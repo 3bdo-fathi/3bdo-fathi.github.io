@@ -19,7 +19,7 @@ hide_stats: true
     line-height: 1.7;
   }
 
-  /* ── Hero Photo Showcase (Wide Natural Hero Banner) ── */
+  /* ── Hero Photo Showcase (Natural Aspect Ratio) ── */
   .about-hero-showcase {
     width: 100%;
     margin-bottom: 2.25rem;
@@ -44,52 +44,12 @@ hide_stats: true
   .about-hero-img {
     width: 100%;
     height: auto;
-    max-height: 520px;
     display: block;
-    object-fit: cover;
-    object-position: center 25%;
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .about-hero-img-box:hover .about-hero-img {
-    transform: scale(1.015);
-  }
-
-  .about-hero-badge {
-    position: absolute;
-    bottom: 1.25rem;
-    left: 1.25rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.45rem 1rem;
-    border-radius: 30px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: #ffffff;
-    background: rgba(9, 13, 20, 0.78);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-    letter-spacing: 0.02em;
-  }
-
-  .about-hero-badge i {
-    color: #38bdf8;
-    font-size: 0.88rem;
-  }
-
-  @media (max-width: 680px) {
-    .about-hero-img {
-      max-height: 280px;
-    }
-    .about-hero-badge {
-      bottom: 0.85rem;
-      left: 0.85rem;
-      font-size: 0.72rem;
-      padding: 0.3rem 0.75rem;
-    }
+    transform: scale(1.012);
   }
 
   /* ── Stacked Profile Identity & Description ── */
@@ -485,14 +445,10 @@ hide_stats: true
 
 <div class="about-wrap">
 
-  <!-- Hero Photo Showcase (Wide Natural Hero Banner) -->
+  <!-- Hero Photo Showcase (Natural Aspect Ratio) -->
   <div class="about-hero-showcase">
     <div class="about-hero-img-box">
-      <img src="{{ '/assets/images/site/preview_enhanced.jpg' | relative_url }}" alt="Abdulrahman M. Fathi - Teaching at Coding School" class="about-hero-img" loading="eager">
-      <div class="about-hero-badge">
-        <i class="fi fi-br-chalkboard-user"></i>
-        <span>Instructor &amp; Security Researcher</span>
-      </div>
+      <img src="{{ '/assets/images/site/preview.jpg' | relative_url }}" alt="Abdulrahman M. Fathi - Teaching at Coding School" class="about-hero-img" loading="eager">
     </div>
   </div>
 
