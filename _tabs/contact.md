@@ -407,12 +407,12 @@ hide_stats: true
     </a>
 
     <!-- Telegram -->
-    <a href="https://t.me/x3bdo" target="_blank" rel="noopener noreferrer" class="channel-pill">
+    <a href="https://t.me/abdofathii" target="_blank" rel="noopener noreferrer" class="channel-pill">
       <div class="channel-left">
         <span class="channel-icon" style="color: #24a1de;"><i class="fab fa-telegram"></i></span>
         <div class="channel-meta">
           <span class="channel-label">Telegram</span>
-          <span class="channel-value">@x3bdo</span>
+          <span class="channel-value">@abdofathii</span>
         </div>
       </div>
       <i class="fi fi-br-arrow-up-right channel-arrow"></i>

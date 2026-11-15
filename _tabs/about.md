@@ -489,6 +489,9 @@ hide_stats: true
         <a href="https://github.com/3bdo-fathi" target="_blank" rel="noopener noreferrer" class="profile-btn">
           <i class="fab fa-github"></i> GitHub
         </a>
+        <a href="https://t.me/abdofathii" target="_blank" rel="noopener noreferrer" class="profile-btn">
+          <i class="fab fa-telegram"></i> Telegram
+        </a>
         <a href="mailto:abdulrahmanmohamedfathi@gmail.com" class="profile-btn">
           <i class="fi fi-br-envelope"></i> Email
         </a>
