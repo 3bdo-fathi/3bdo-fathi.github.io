@@ -43,3 +43,4 @@
   desc: "Bypassing modern TLS pinning, root detection controls, and dynamic binary analysis."
   category: "mobile-security"
   unit: "Parts"
+
