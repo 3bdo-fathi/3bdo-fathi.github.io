@@ -19,7 +19,7 @@ hide_stats: true
     line-height: 1.7;
   }
 
-  /* ── Hero Photo Showcase (Natural Aspect Ratio) ── */
+  /* ── Hero Photo Showcase (Widescreen 2:1 Aspect Ratio) ── */
   .about-hero-showcase {
     width: 100%;
     margin-bottom: 2.25rem;
@@ -44,6 +44,8 @@ hide_stats: true
   .about-hero-img {
     width: 100%;
     height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
     display: block;
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -445,10 +447,10 @@ hide_stats: true
 
 <div class="about-wrap">
 
-  <!-- Hero Photo Showcase (Natural Aspect Ratio) -->
+  <!-- Hero Photo Showcase (Widescreen 2:1 Aspect Ratio) -->
   <div class="about-hero-showcase">
     <div class="about-hero-img-box">
-      <img src="{{ '/assets/images/site/preview.jpg' | relative_url }}" alt="Abdulrahman M. Fathi - Teaching at Coding School" class="about-hero-img" loading="eager">
+      <img src="{{ '/assets/images/site/about-hero.jpg' | relative_url }}" alt="Abdulrahman M. Fathi - Teaching at Coding School" class="about-hero-img" loading="eager">
     </div>
   </div>
 
