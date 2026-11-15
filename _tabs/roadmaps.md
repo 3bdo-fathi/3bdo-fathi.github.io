@@ -489,18 +489,18 @@ hide_stats: true
       <!-- Tabs -->
       <div class="hub-tabs">
         <button type="button" class="hub-tab-btn active" data-type="all">
-          All <span class="hub-tab-count">(105)</span>
+          All <span class="hub-tab-count">(123)</span>
         </button>
         <button type="button" class="hub-tab-btn" data-type="roadmap">
           <i class="fi fi-br-route"></i> Roadmaps <span class="hub-tab-count">(21)</span>
         </button>
         <button type="button" class="hub-tab-btn" data-type="resource">
-          <i class="fi fi-br-boxes"></i> Resources <span class="hub-tab-count">(84)</span>
+          <i class="fi fi-br-boxes"></i> Resources <span class="hub-tab-count">(102)</span>
         </button>
       </div>
 
       <div class="hub-meta">
-        <span>Showing <strong id="visible-count">105</strong> items</span>
+        <span>Showing <strong id="visible-count">123</strong> items</span>
         <button type="button" id="btn-reset" class="hub-reset">Reset</button>
       </div>
     </div>
@@ -2316,6 +2316,312 @@ hide_stats: true
       </div>
       <div class="clean-card-action">
         <a href="https://github.com/WithSecureLabs/chainsaw" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+      <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="drozer withsecure f-secure android ipc content provider activities intent filter attack surface">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/WithSecureLabs/drozer" target="_blank" rel="noopener noreferrer">drozer: Android Security Assessment Framework</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Comprehensive framework for assessing Android vulnerabilities, IPC exposure, intent sniffing, and content providers.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/WithSecureLabs/drozer" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="androguard python android reverse engineering bytecode dex control flow graph static analysis">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/androguard/androguard" target="_blank" rel="noopener noreferrer">Androguard: Reverse Engineering &amp; Malware Analysis for Android</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Python framework for parsing DEX/APK structures, decompiling bytecode, and generating control flow graphs.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/androguard/androguard" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="r2frida nowsecure radare2 frida dynamic memory instrumentation disassembly patching android ios">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/nowsecure/r2frida" target="_blank" rel="noopener noreferrer">r2frida: Radare2 &amp; Frida Mobile Instrumentation</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Seamless integration of radare2 with Frida for advanced binary memory inspection, disassembling, and patching.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/nowsecure/r2frida" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="mariana trench meta facebook android taint tracking static analysis source sink vulnerability">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/facebook/mariana-trench" target="_blank" rel="noopener noreferrer">Mariana Trench: Meta Fast Android Taint Analyzer</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Deep-spec security analysis engine by Meta targeting server and Android apps for source-to-sink taint tracking.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/facebook/mariana-trench" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="qark linkedin quick android review kit static analysis vulnerability scanner source apk">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/linkedin/qark" target="_blank" rel="noopener noreferrer">QARK: Quick Android Review Kit (LinkedIn)</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Automated code review and vulnerability discovery tool for finding common security flaws in Android source and APKs.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/linkedin/qark" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="bagbak chichou ios ipa dumper decrypt fairplay app store decrypted binary extraction">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/ChiChou/bagbak" target="_blank" rel="noopener noreferrer">bagbak: One-Click Decrypted iOS IPA Dumper</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Frida-based utility that extracts and decrypts encrypted iOS App Store apps into cleartext IPA packages.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/ChiChou/bagbak" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="grapefruit passionfruit ios runtime frida web ui keychain memory classes method hooking">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/ChiChou/grapefruit" target="_blank" rel="noopener noreferrer">Grapefruit: iOS Runtime Mobile Security Dashboard</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Full-featured web management dashboard for inspecting iOS application classes, Keychain items, and memory.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/ChiChou/grapefruit" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="frida-ios-dump alonemonkey ios ipa decrypted jailbreak app store extraction fairplay">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/AloneMonkey/frida-ios-dump" target="_blank" rel="noopener noreferrer">Frida-iOS-Dump: Automated iOS Decryption Tool</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Python script leveraging Frida to dump and rebuild unencrypted IPA packages directly from jailbroken devices.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/AloneMonkey/frida-ios-dump" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="magiskt rust user certs nviso burp suite ca certificate android 7 14 transparent proxy interception">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/NVISOsecurity/MagiskTrustUserCerts" target="_blank" rel="noopener noreferrer">MagiskTrustUserCerts: Android System CA Trust Injector</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Magisk module to automatically add user certificates into system trust store for transparent HTTPS proxying.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/NVISOsecurity/MagiskTrustUserCerts" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="classyshark google android apk inspection dex native so libraries method count">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/google/android-classyshark" target="_blank" rel="noopener noreferrer">ClassyShark: Standalone Android Executable Browser</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Google-developed binary inspection tool for investigating APKs, classes, native libraries, and method counts.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/google/android-classyshark" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="pidcat jakewharton logcat android logging debugging runtime filtering adb">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/JakeWharton/pidcat" target="_blank" rel="noopener noreferrer">pidcat: Colorized Android Logcat Filtering</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Essential CLI logcat script by Jake Wharton for filtering and colorizing logs specific to target Android package.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/JakeWharton/pidcat" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="house nccgroup frida web dashboard dynamic hooking interception code generation android">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/nccgroup/house" target="_blank" rel="noopener noreferrer">House: Frida Web UI for Mobile Application Analysis</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">NCC Group runtime mobile analysis toolkit that combines a sleek web dashboard with custom Frida script generation.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/nccgroup/house" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="awesome ios security apple iphone jailbreak mach-o fairplay keychain secure enclave">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/qazbnm456/awesome-cve-poc" target="_blank" rel="noopener noreferrer">Awesome-iOS-Security Collection</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Curated encyclopedia of iOS exploitation techniques, jailbreak mechanics, security writeups, and tooling.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/qazbnm456/awesome-cve-poc" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="insecurebankv2 dineshshetty vulnerable android application lab practice reversing runtime crypto">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/dineshshetty/Android-InsecureBankv2" target="_blank" rel="noopener noreferrer">InsecureBankv2: Vulnerable Android Security Testing Lab</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Intentionally vulnerable Android banking application made to practice reversing, IPC abuse, and crypto flaws.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/dineshshetty/Android-InsecureBankv2" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="burp suite mobile assistant portswigger ios tls pinning certificate injection proxy">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://portswigger.net/burp/documentation/desktop/tools/mobile-assistant" target="_blank" rel="noopener noreferrer">Burp Suite Mobile Assistant for iOS</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">PortSwigger utility for jailbroken iOS devices that automates certificate injection and TLS pinning bypass.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://portswigger.net/burp/documentation/desktop/tools/mobile-assistant" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="android tamer live distribution linux mobile security testing lab environment">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://androidtamer.com/" target="_blank" rel="noopener noreferrer">Android Tamer: Security Testing Platform</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Specialized live Linux distribution preloaded with Android and mobile security testing tools and environments.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://androidtamer.com/" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="ghidra jni analyzer native libraries so android shared object reverse engineering">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/Ariel-Alon/Ghidra-JNI-Analyzer" target="_blank" rel="noopener noreferrer">Ghidra JNI Analyzer for Android Native Libraries</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Ghidra plugin automating the recovery and annotation of JNI native functions inside Android shared libraries (.so).</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/Ariel-Alon/Ghidra-JNI-Analyzer" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="owasp masvs checklist verification matrix audit requirements controls mobile security">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/OWASP/owasp-masvs" target="_blank" rel="noopener noreferrer">OWASP MASVS Checklist &amp; Verification Matrix</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Official audit verification matrix detailing requirements for architecture, data storage, crypto, and network security.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/OWASP/owasp-masvs" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
         </a>
       </div>
