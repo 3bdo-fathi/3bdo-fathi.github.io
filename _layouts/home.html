@@ -552,7 +552,419 @@ layout: default
   .post-fade-in {
     animation: postFadeIn 0.22s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   }
+
+  /* ========================================================
+     Home View Mode Switcher
+     ======================================================== */
+  .home-view-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0.5rem 0 1.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .view-mode-tabs {
+    display: inline-flex;
+    padding: 0.2rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    gap: 0.2rem;
+  }
+
+  html[data-mode="light"] .view-mode-tabs,
+  html[data-bs-theme="light"] .view-mode-tabs {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+  }
+
+  .view-mode-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    padding: 0.4rem 0.95rem;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    transition: all 0.16s ease;
+  }
+
+  .view-mode-btn:hover {
+    color: #ffffff;
+  }
+
+  html[data-mode="light"] .view-mode-btn {
+    color: #64748b;
+  }
+
+  html[data-mode="light"] .view-mode-btn:hover {
+    color: #0f172a;
+  }
+
+  .view-mode-btn.active {
+    background: #0284c7;
+    color: #ffffff !important;
+  }
+
+  .view-count {
+    font-size: 0.74rem;
+    opacity: 0.85;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0.08rem 0.4rem;
+    border-radius: 10px;
+  }
+
+  /* ========================================================
+     Interactive Series Cards Grid
+     ======================================================== */
+  .series-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin-bottom: 2.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .series-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .series-card {
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .series-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: #0284c7;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+  }
+
+  .series-card:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(56, 189, 248, 0.35);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  .series-card:hover::before {
+    opacity: 1;
+  }
+
+  html[data-mode="light"] .series-card,
+  html[data-bs-theme="light"] .series-card {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  }
+
+  html[data-mode="light"] .series-card:hover,
+  html[data-bs-theme="light"] .series-card:hover {
+    background: #f8fafc;
+    border-color: #0284c7;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.1);
+  }
+
+  .series-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .series-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+  }
+
+  .series-meta {
+    font-size: 0.76rem;
+    color: #64748b;
+    font-weight: 500;
+  }
+
+  .series-card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 0.45rem 0;
+    color: #f1f5f9;
+    letter-spacing: -0.015em;
+  }
+
+  html[data-mode="light"] .series-card-title {
+    color: #0f172a;
+  }
+
+  .series-card:hover .series-card-title {
+    color: #38bdf8;
+  }
+
+  html[data-mode="light"] .series-card:hover .series-card-title {
+    color: #0284c7;
+  }
+
+  .series-card-desc {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #8b949e;
+    margin: 0 0 0.95rem 0;
+    flex-grow: 1;
+  }
+
+  html[data-mode="light"] .series-card-desc {
+    color: #64748b;
+  }
+
+  .series-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  html[data-mode="light"] .series-card-footer {
+    border-top-color: #f1f5f9;
+  }
+
+  .series-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #38bdf8;
+    transition: transform 0.15s ease;
+  }
+
+  .series-card:hover .series-btn {
+    transform: translateX(3px);
+    color: #7dd3fc;
+  }
+
+  html[data-mode="light"] .series-btn {
+    color: #0284c7;
+  }
+
+  /* Active Category Bar When Inside a Category */
+  .active-category-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background: rgba(56, 189, 248, 0.06);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .back-to-cats-btn {
+    border: none;
+    background: #0284c7;
+    color: #ffffff;
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: background 0.15s ease;
+  }
+
+  .back-to-cats-btn:hover {
+    background: #0369a1;
+  }
+
+  .active-category-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .active-cat-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #f1f5f9;
+  }
+
+  html[data-mode="light"] .active-cat-name {
+    color: #0f172a;
+  }
+
+  .active-cat-count {
+    font-size: 0.76rem;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    padding: 0.1rem 0.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+  }
+
 </style>
+
+<!-- Home View Switcher -->
+<div class="home-view-controls">
+  <div class="view-mode-tabs" role="tablist" aria-label="Browse Modes">
+    <button type="button" class="view-mode-btn active" id="btn-view-categories" data-mode="categories" role="tab" aria-selected="true">
+      <i class="fi fi-br-grid"></i>
+      <span>Categories &amp; Series</span>
+    </button>
+    <button type="button" class="view-mode-btn" id="btn-view-posts" data-mode="posts" role="tab" aria-selected="false">
+      <i class="fi fi-br-list"></i>
+      <span>All Posts</span>
+      <span class="view-count">{{ posts.size }}</span>
+    </button>
+  </div>
+</div>
+
+<!-- Active Category Header (Shown when browsing a specific category) -->
+<div id="active-category-header" class="active-category-header" style="display: none;">
+  <button type="button" id="btn-back-to-categories" class="back-to-cats-btn">
+    <i class="fi fi-br-arrow-left"></i>
+    <span>All Categories</span>
+  </button>
+  <div class="active-category-meta">
+    <span class="active-cat-name" id="active-cat-title">Category</span>
+    <span class="active-cat-count" id="active-cat-count">0 writeups</span>
+  </div>
+</div>
+
+<!-- Interactive Series Cards Grid -->
+<div id="series-cards-grid" class="series-cards-grid">
+  <div class="series-card" data-category="hack the box" data-title="Hack The Box Academy (CPTS)" data-count="41">
+    <div class="series-card-top">
+      <span class="series-badge"><i class="fi fi-br-cube"></i> 41 Writeups</span>
+      <span class="series-meta">HTB Academy</span>
+    </div>
+    <h3 class="series-card-title">Hack The Box: CPTS 41-Module Solutions</h3>
+    <p class="series-card-desc">Complete solutions, terminal commands, and 700+ verified flags for Active Directory, web attacks, and system pivoting.</p>
+    <div class="series-card-footer">
+      <span class="series-btn"><span>Browse 41 Posts</span> <i class="fi fi-br-arrow-right"></i></span>
+    </div>
+  </div>
+
+  <div class="series-card" data-category="android security" data-title="Android Security Internals" data-count="17">
+    <div class="series-card-top">
+      <span class="series-badge"><i class="fi fi-br-smartphone"></i> 17 Chapters</span>
+      <span class="series-meta">OS Internals</span>
+    </div>
+    <h3 class="series-card-title">Android Security Internals &amp; Mobile Pentesting</h3>
+    <p class="series-card-desc">Deep-dive research into Android permission models, Binder IPC, package manager, and Frida dynamic instrumentation.</p>
+    <div class="series-card-footer">
+      <span class="series-btn"><span>Browse 17 Posts</span> <i class="fi fi-br-arrow-right"></i></span>
+    </div>
+  </div>
+
+  <div class="series-card" data-category="penetration testing" data-title="eCPPTv3 Penetration Testing" data-count="10">
+    <div class="series-card-top">
+      <span class="series-badge"><i class="fi fi-br-bullseye"></i> 10 Guides</span>
+      <span class="series-meta">Network &amp; System</span>
+    </div>
+    <h3 class="series-card-title">eCPPTv3 Penetration Testing Masterclass</h3>
+    <p class="series-card-desc">Comprehensive practical series: x86 buffer overflows, Active Directory privilege escalation, Ligolo-ng pivoting, and web exploits.</p>
+    <div class="series-card-footer">
+      <span class="series-btn"><span>Browse 10 Posts</span> <i class="fi fi-br-arrow-right"></i></span>
+    </div>
+  </div>
+
+  <div class="series-card" data-category="social engineering" data-title="Social Engineering Deep-Dive" data-count="9">
+    <div class="series-card-top">
+      <span class="series-badge"><i class="fi fi-br-shield-check"></i> 9 Chapters</span>
+      <span class="series-meta">Human Hacking</span>
+    </div>
+    <h3 class="series-card-title">The Art of Human Hacking: Social Engineering</h3>
+    <p class="series-card-desc">Chapter-by-chapter breakdowns of elicitation methods, pretexting strategies, cognitive psychology, and defense.</p>
+    <div class="series-card-footer">
+      <span class="series-btn"><span>Browse 9 Posts</span> <i class="fi fi-br-arrow-right"></i></span>
+    </div>
+  </div>
+
+  <div class="series-card" data-category="reverse engineering" data-title="Reverse Engineering &amp; PWN" data-count="5">
+    <div class="series-card-top">
+      <span class="series-badge"><i class="fi fi-br-microchip"></i> 5 Chapters</span>
+      <span class="series-meta">Binary Analysis</span>
+    </div>
+    <h3 class="series-card-title">Practical Reverse Engineering &amp; Exploit Dev</h3>
+    <p class="series-card-desc">Hands-on guides dissecting x86/x64 assembly instruction sets, Windows kernel drivers, and memory debugging.</p>
+    <div class="series-card-footer">
+      <span class="series-btn"><span>Browse 5 Posts</span> <i class="fi fi-br-arrow-right"></i></span>
+    </div>
+  </div>
+
+  <div class="series-card" data-category="network security" data-title="Network &amp; Active Directory" data-count="2">
+    <div class="series-card-top">
+      <span class="series-badge"><i class="fi fi-br-network"></i> 2 Guides</span>
+      <span class="series-meta">Enterprise Infrastructure</span>
+    </div>
+    <h3 class="series-card-title">Network Security &amp; Enterprise Auditing</h3>
+    <p class="series-card-desc">Targeted network perimeter reconnaissance, traffic packet dissection with Wireshark, and lateral movement.</p>
+    <div class="series-card-footer">
+      <span class="series-btn"><span>Browse 2 Posts</span> <i class="fi fi-br-arrow-right"></i></span>
+    </div>
+  </div>
+
+  <div class="series-card" data-category="application security" data-title="Application Security &amp; Architecture" data-count="1">
+    <div class="series-card-top">
+      <span class="series-badge"><i class="fi fi-br-shield-check"></i> Deep Dives</span>
+      <span class="series-meta">Defensive Engineering</span>
+    </div>
+    <h3 class="series-card-title">Application Security &amp; Architecture</h3>
+    <p class="series-card-desc">Comparative analysis of SAST, DAST, IAST, and RASP testing paradigms and Cloudflare DDoS/WAF architecture.</p>
+    <div class="series-card-footer">
+      <span class="series-btn"><span>Browse Articles</span> <i class="fi fi-br-arrow-right"></i></span>
+    </div>
+  </div>
+
+  <div class="series-card" data-category="scripts" data-title="Offensive Automation &amp; Scripts" data-count="2">
+    <div class="series-card-top">
+      <span class="series-badge"><i class="fi fi-br-terminal"></i> Tools &amp; Code</span>
+      <span class="series-meta">Python &amp; Bash</span>
+    </div>
+    <h3 class="series-card-title">Offensive Automation &amp; Tooling</h3>
+    <p class="series-card-desc">Custom multi-threaded DNS reconnaissance frameworks, audit tools, and automated system information scripts.</p>
+    <div class="series-card-footer">
+      <span class="series-btn"><span>Browse Tools</span> <i class="fi fi-br-arrow-right"></i></span>
+    </div>
+  </div>
+</div>
 
 <!-- Modern Single-Row Category Filter Bar -->
 <div class="category-nav-container">
@@ -962,22 +1374,147 @@ layout: default
         });
       }
 
-      let initialFilter = 'all';
-      try {
-        const hash = (window.location.hash || '').replace(/^#/, '').toLowerCase().trim();
-        if (hash) {
+      const viewModeCategoriesBtn = document.getElementById('btn-view-categories');
+      const viewModePostsBtn = document.getElementById('btn-view-posts');
+      const seriesCardsGrid = document.getElementById('series-cards-grid');
+      const seriesCards = Array.from(document.querySelectorAll('.series-card'));
+      const activeCatHeader = document.getElementById('active-category-header');
+      const activeCatTitle = document.getElementById('active-cat-title');
+      const activeCatCount = document.getElementById('active-cat-count');
+      const backToCatsBtn = document.getElementById('btn-back-to-categories');
+      const categoryNavContainer = document.querySelector('.category-nav-container');
+
+      function setViewMode(mode, category, title, count) {
+        if (mode === 'categories') {
+          if (viewModeCategoriesBtn) {
+            viewModeCategoriesBtn.classList.add('active');
+            viewModeCategoriesBtn.setAttribute('aria-selected', 'true');
+          }
+          if (viewModePostsBtn) {
+            viewModePostsBtn.classList.remove('active');
+            viewModePostsBtn.setAttribute('aria-selected', 'false');
+          }
+          if (seriesCardsGrid) seriesCardsGrid.style.display = 'grid';
+          if (activeCatHeader) activeCatHeader.style.display = 'none';
+          if (categoryNavContainer) categoryNavContainer.style.display = 'none';
+          if (postList) postList.style.display = 'none';
+          if (paginationContainer) paginationContainer.style.display = 'none';
+          if (emptyNotice) emptyNotice.style.setProperty('display', 'none', 'important');
+
+          if (window.location.hash && window.location.hash !== '#categories') {
+            try {
+              history.replaceState(null, '', window.location.pathname + window.location.search);
+            } catch (e) {}
+          }
+        } else if (mode === 'category_detail') {
+          if (viewModeCategoriesBtn) {
+            viewModeCategoriesBtn.classList.remove('active');
+            viewModeCategoriesBtn.setAttribute('aria-selected', 'false');
+          }
+          if (viewModePostsBtn) {
+            viewModePostsBtn.classList.remove('active');
+            viewModePostsBtn.setAttribute('aria-selected', 'false');
+          }
+          if (seriesCardsGrid) seriesCardsGrid.style.display = 'none';
+          if (activeCatHeader) activeCatHeader.style.display = 'flex';
+          if (activeCatTitle) activeCatTitle.textContent = title || category;
+          if (activeCatCount) activeCatCount.textContent = count ? count + ' writeups' : 'Series Posts';
+          if (categoryNavContainer) categoryNavContainer.style.display = 'none';
+          if (postList) postList.style.display = '';
+          if (paginationContainer) paginationContainer.style.display = '';
+
+          applyFilter(category, true, false);
+          try {
+            const slug = category.replace(/[\s_]+/g, '-');
+            history.replaceState(null, '', '#' + slug);
+          } catch (e) {}
+        } else if (mode === 'all_posts') {
+          if (viewModeCategoriesBtn) {
+            viewModeCategoriesBtn.classList.remove('active');
+            viewModeCategoriesBtn.setAttribute('aria-selected', 'false');
+          }
+          if (viewModePostsBtn) {
+            viewModePostsBtn.classList.add('active');
+            viewModePostsBtn.setAttribute('aria-selected', 'true');
+          }
+          if (seriesCardsGrid) seriesCardsGrid.style.display = 'none';
+          if (activeCatHeader) activeCatHeader.style.display = 'none';
+          if (categoryNavContainer) categoryNavContainer.style.display = 'flex';
+          if (postList) postList.style.display = '';
+          if (paginationContainer) paginationContainer.style.display = '';
+
+          applyFilter('all', true, false);
+          try {
+            history.replaceState(null, '', '#all-posts');
+          } catch (e) {}
+        }
+      }
+
+      if (viewModeCategoriesBtn) {
+        viewModeCategoriesBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          setViewMode('categories');
+        });
+      }
+
+      if (viewModePostsBtn) {
+        viewModePostsBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          setViewMode('all_posts');
+        });
+      }
+
+      if (backToCatsBtn) {
+        backToCatsBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          setViewMode('categories');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      seriesCards.forEach(function (card) {
+        card.addEventListener('click', function (e) {
+          e.preventDefault();
+          const cat = this.getAttribute('data-category') || '';
+          const title = this.getAttribute('data-title') || this.querySelector('.series-card-title').textContent;
+          const count = this.getAttribute('data-count') || '';
+          setViewMode('category_detail', cat, title, count);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      let initialHash = (window.location.hash || '').replace(/^#/, '').toLowerCase().trim();
+      if (initialHash === 'all-posts' || initialHash === 'all') {
+        setViewMode('all_posts');
+      } else if (initialHash) {
+        const matchedSeries = seriesCards.find(function (c) {
+          const cat = (c.getAttribute('data-category') || '').toLowerCase().trim();
+          const catSlug = cat.replace(/[\s_]+/g, '-');
+          return cat === initialHash || catSlug === initialHash;
+        });
+
+        if (matchedSeries) {
+          const cat = matchedSeries.getAttribute('data-category');
+          const title = matchedSeries.getAttribute('data-title') || matchedSeries.querySelector('.series-card-title').textContent;
+          const count = matchedSeries.getAttribute('data-count') || '';
+          setViewMode('category_detail', cat, title, count);
+        } else {
           const matchedBtn = filterBtns.find(function (b) {
             const bf = (b.getAttribute('data-filter') || '').toLowerCase().trim();
-            const bfSlug = bf.replace(/\s+/g, '-');
-            return bf === hash || bfSlug === hash;
+            const bfSlug = bf.replace(/[\s_]+/g, '-');
+            return bf === initialHash || bfSlug === initialHash;
           });
           if (matchedBtn) {
-            initialFilter = matchedBtn.getAttribute('data-filter') || 'all';
+            const bf = matchedBtn.getAttribute('data-filter') || 'all';
+            const title = matchedBtn.querySelector('span') ? matchedBtn.querySelector('span').textContent : bf;
+            setViewMode('category_detail', bf, title);
+          } else {
+            setViewMode('categories');
           }
         }
-      } catch (err) {}
-
-      applyFilter(initialFilter, true, false);
+      } else {
+        setViewMode('categories');
+      }
     }
 
     if (document.readyState === 'loading') {
