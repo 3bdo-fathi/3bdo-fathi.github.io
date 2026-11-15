@@ -63,3 +63,12 @@
   icon: "fas fa-book-dead"
   description: "The global reference encyclopedia for penetration testing, Linux and Windows privilege escalation, Active Directory, and cloud security."
 
+- id: "0x7orvs"
+  name: "0x70RVS (Tarek Mostafa)"
+  category: "Malware Analysis & Threat Profiling"
+  url: "https://7orvs.github.io/"
+  badge: "Malware & RE"
+  badge_color: "#a855f7"
+  icon: "fas fa-biohazard"
+  description: "Advanced malware analysis, ransomware group profiling (Akira, Payload), and reverse engineering methodology by Tarek Mostafa."
+

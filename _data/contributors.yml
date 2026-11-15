@@ -3,6 +3,24 @@
 # Add any researcher or guest author who publishes or collaborates on this blog.
 # ==============================================================================
 
+- id: "tarek-mostafa"
+  name: "Tarek Mostafa"
+  handle: "@0x7ORVS"
+  role: "Malware Analyst & Reverse Engineer"
+  badge: "Featured Researcher"
+  badge_color: "#a855f7"
+  avatar: ""
+  featured: true
+  message: "خالص الشكر والتقدير للصديق والباحث الأمني طارق مصطفى (0x7ORVS) على أبحاثه المتميزة ومشاركاته القيمة في تحليل البرمجيات الخبيثة وتفكيك مجموعات الفدية المتقدمة ودعمه المستمر لمجتمع الأمن السيبراني العربي."
+  message_en: "Deep gratitude to Tarek Mostafa (@0x7ORVS) for his high-caliber research in malware analysis, threat actor profiling, and reverse engineering."
+  contributions:
+    - title: "0x70RVS Security Research & Malware Analysis"
+      url: "https://7orvs.github.io/"
+      date: "Nov 2026"
+  social:
+    linkedin: "https://www.linkedin.com/in/tarek-mostafa-277b911a4/"
+    github: "https://7orvs.github.io/"
+
 - id: "ahmed-hassan"
   name: "Ahmed Hassan"
   handle: "@0x_ahmed"

@@ -562,6 +562,48 @@ hide_stats: true
       </div>
     </div>
 
+    <!-- Tarek Mostafa - 0x70RVS Malware Analysis & Threat Profiling -->
+    <div class="resource-card">
+      <div>
+        <div class="resource-card-top">
+          <div class="resource-icon-wrapper" style="background: rgba(168, 85, 247, 0.12); color: #c084fc; border-color: rgba(168, 85, 247, 0.25);">
+            <i class="fas fa-biohazard"></i>
+          </div>
+          <div class="resource-meta">
+            <div class="resource-title-row">
+              <h3 class="resource-title">
+                <a href="https://7orvs.github.io/" target="_blank" rel="noopener noreferrer">
+                  0x70RVS Research Blog
+                </a>
+              </h3>
+              <span class="resource-badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border-color: rgba(168, 85, 247, 0.3);">Malware &amp; RE</span>
+            </div>
+            <div class="resource-author">
+              By <a href="https://www.linkedin.com/in/tarek-mostafa-277b911a4/" target="_blank" rel="noopener noreferrer">Tarek Mostafa (@0x7ORVS)</a>
+            </div>
+          </div>
+        </div>
+        <p class="resource-desc">
+          High-caliber offensive and defensive security research focusing on advanced threat actor profiling (NightSpire, Akira), ransomware group dissections, and reverse engineering methodology.
+        </p>
+        <div class="resource-quote">
+          خالص الشكر والتقدير للصديق والباحث الأمني <strong>طارق مصطفى (Tarek Mostafa - 0x7ORVS)</strong> على أبحاثه المتميزة ومشاركاته القيمة في تحليل البرمجيات الخبيثة وتفكيك مجموعات الفدية المتقدمة ودعمه المستمر لمجتمع الأمن السيبراني العربي.
+        </div>
+      </div>
+      <div class="resource-card-bottom">
+        <div class="resource-tags">
+          <span class="rtag">Malware Analysis</span>
+          <span class="rtag">Reverse Engineering</span>
+          <span class="rtag">Threat Intel</span>
+          <span class="rtag">Ransomware</span>
+        </div>
+        <a href="https://7orvs.github.io/" target="_blank" rel="noopener noreferrer" class="resource-btn">
+          <i class="fas fa-external-link-alt"></i>
+          <span>Visit Blog</span>
+        </a>
+      </div>
+    </div>
+
     <!-- Slot ready for next resource -->
     <div class="resource-card-placeholder">
       <i class="fas fa-plus-circle"></i>
