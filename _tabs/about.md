@@ -1,6 +1,6 @@
 ---
 icon: fi fi-br-shield-check
-order: 6
+order: 1
 title: About Me
 permalink: /about/
 hide_stats: true

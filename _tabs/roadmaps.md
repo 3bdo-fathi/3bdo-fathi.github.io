@@ -1,6 +1,6 @@
 ---
 icon: fi fi-br-route
-order: 3
+order: 2
 title: Roadmaps & Resources
 permalink: /roadmaps/
 hide_stats: true

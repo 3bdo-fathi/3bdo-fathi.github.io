@@ -1,7 +1,7 @@
 ---
 layout: page
 icon: fi fi-br-paper-plane
-order: 8
+order: 5
 title: Contact Me
 permalink: /contact-me/
 image: /assets/images/site/preview.jpg
