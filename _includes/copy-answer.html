@@ -1,0 +1,299 @@
+<!-- Click-to-Copy for HTB / Lab Solutions Answers & Flags -->
+<style>
+  /* Copyable Answer & Flag Pills */
+  .copyable-answer {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+    padding: 0.18rem 0.55rem !important;
+    margin: 0.15rem 0.2rem !important;
+    border-radius: 6px !important;
+    font-family: 'Source Code Pro', 'JetBrains Mono', ui-monospace, monospace !important;
+    font-size: 0.9em !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    user-select: all !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    text-decoration: none !important;
+    vertical-align: middle !important;
+  }
+
+  /* Dark mode (Pitch Black & Sky Blue Accent) */
+  html:not([data-mode="light"]):not([data-bs-theme="light"]) .copyable-answer,
+  html[data-mode="dark"] .copyable-answer,
+  html[data-bs-theme="dark"] .copyable-answer {
+    background: rgba(29, 155, 240, 0.12) !important;
+    border: 1px solid rgba(29, 155, 240, 0.38) !important;
+    color: #71c9f8 !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  html:not([data-mode="light"]):not([data-bs-theme="light"]) .copyable-answer:hover,
+  html[data-mode="dark"] .copyable-answer:hover,
+  html[data-bs-theme="dark"] .copyable-answer:hover {
+    background: rgba(29, 155, 240, 0.25) !important;
+    border-color: #1d9bf0 !important;
+    color: #ffffff !important;
+    transform: translateY(-1.5px) !important;
+    box-shadow: 0 4px 12px rgba(29, 155, 240, 0.35) !important;
+  }
+
+  /* Light mode (Crisp Clean Blue) */
+  html[data-mode="light"] .copyable-answer,
+  html[data-bs-theme="light"] .copyable-answer {
+    background: #f0f7ff !important;
+    border: 1px solid #bae0ff !important;
+    color: #0969da !important;
+    box-shadow: 0 1px 3px rgba(9, 105, 218, 0.08) !important;
+  }
+
+  html[data-mode="light"] .copyable-answer:hover,
+  html[data-bs-theme="light"] .copyable-answer:hover {
+    background: #e1f0ff !important;
+    border-color: #1e3fc2 !important;
+    color: #1e3fc2 !important;
+    transform: translateY(-1.5px) !important;
+    box-shadow: 0 3px 10px rgba(30, 63, 194, 0.18) !important;
+  }
+
+  /* Copy Icon inside pill */
+  .copyable-answer .copy-answer-icon {
+    font-size: 0.8em !important;
+    opacity: 0.7 !important;
+    transition: all 0.2s ease !important;
+    pointer-events: none !important;
+  }
+
+  .copyable-answer:hover .copy-answer-icon {
+    opacity: 1 !important;
+    transform: scale(1.15) !important;
+  }
+
+  /* Copied Active State */
+  .copyable-answer.is-copied {
+    background: rgba(46, 160, 67, 0.22) !important;
+    border-color: #3fb950 !important;
+    color: #3fb950 !important;
+    transform: scale(1.02) !important;
+  }
+
+  html[data-mode="light"] .copyable-answer.is-copied,
+  html[data-bs-theme="light"] .copyable-answer.is-copied {
+    background: #dcfce7 !important;
+    border-color: #16a34a !important;
+    color: #15803d !important;
+  }
+
+  /* Floating Toast Notification */
+  #answer-copy-toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.7rem 1.25rem;
+    border-radius: 10px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #answer-copy-toast.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Toast Dark */
+  html:not([data-mode="light"]):not([data-bs-theme="light"]) #answer-copy-toast,
+  html[data-mode="dark"] #answer-copy-toast,
+  html[data-bs-theme="dark"] #answer-copy-toast {
+    background: #16181c;
+    border: 1px solid #3fb950;
+    color: #3fb950;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Toast Light */
+  html[data-mode="light"] #answer-copy-toast,
+  html[data-bs-theme="light"] #answer-copy-toast {
+    background: #ffffff;
+    border: 1px solid #16a34a;
+    color: #15803d;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  }
+</style>
+
+<script>
+  (function() {
+    function copyTextToClipboard(text, onSuccess) {
+      let done = false;
+      function triggerSuccess() {
+        if (!done) {
+          done = true;
+          if (onSuccess) onSuccess();
+        }
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(triggerSuccess).catch(function() {
+          fallbackCopyText(text, triggerSuccess);
+        });
+      } else {
+        fallbackCopyText(text, triggerSuccess);
+      }
+
+      // Safety net for fast tactile UI feedback
+      setTimeout(function() {
+        triggerSuccess();
+      }, 50);
+    }
+
+    function fallbackCopyText(text, onSuccess) {
+      try {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-999999px";
+        textArea.style.top = "-999999px";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+      } catch (err) {
+        // Fallback suppressed
+      }
+      if (onSuccess) onSuccess();
+    }
+
+    function initCopyableAnswers() {
+      const article = document.querySelector('article .content');
+      if (!article) return;
+
+      // Toast element creation
+      let toast = document.getElementById('answer-copy-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'answer-copy-toast';
+        toast.innerHTML = '<i class="fas fa-check-circle"></i> <span class="toast-msg">Copied to clipboard!</span>';
+        document.body.appendChild(toast);
+      }
+
+      let toastTimer = null;
+      function showToast(text) {
+        const msg = toast.querySelector('.toast-msg');
+        const truncated = text.length > 36 ? text.substring(0, 33) + '...' : text;
+        msg.textContent = 'Copied: "' + truncated + '"';
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() {
+          toast.classList.remove('show');
+        }, 2200);
+      }
+
+      function makeCopyable(el, textToCopy) {
+        if (!el || el.classList.contains('copyable-answer-init')) return;
+        const cleanVal = (textToCopy || el.innerText || '').trim();
+        if (!cleanVal) return;
+
+        el.classList.add('copyable-answer', 'copyable-answer-init');
+        el.setAttribute('title', 'Click to copy answer / اضغط لنسخ الإجابة');
+        el.setAttribute('data-answer', cleanVal);
+
+        // Add copy icon if not already present
+        if (!el.querySelector('.copy-answer-icon')) {
+          const icon = document.createElement('i');
+          icon.className = 'far fa-copy copy-answer-icon ms-1';
+          el.appendChild(icon);
+        }
+
+        el.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const value = el.getAttribute('data-answer') || cleanVal;
+
+          copyTextToClipboard(value, function() {
+            el.classList.add('is-copied');
+            const icon = el.querySelector('.copy-answer-icon');
+            if (icon) {
+              icon.className = 'fas fa-check copy-answer-icon ms-1';
+            }
+            showToast(value);
+
+            setTimeout(function() {
+              el.classList.remove('is-copied');
+              if (icon) {
+                icon.className = 'far fa-copy copy-answer-icon ms-1';
+              }
+            }, 1500);
+          });
+        });
+      }
+
+      // 1. Process <strong>Flag / Answer</strong>: <code>...</code> or <strong>Answer</strong>: <code>...</code>
+      const strongs = article.querySelectorAll('strong');
+      strongs.forEach(function(st) {
+        const txt = st.textContent.trim().toLowerCase();
+        if (txt.includes('flag / answer') || txt.includes('flag') || txt === 'answer:' || txt === 'answer') {
+          const parent = st.parentElement;
+          if (parent) {
+            const codes = parent.querySelectorAll('code');
+            codes.forEach(function(cd) {
+              const val = cd.textContent.replace(/[\n\r]/g, '').trim();
+              if (val) makeCopyable(cd, val);
+            });
+          }
+        }
+      });
+
+      // 2. Process all codes inside prompt boxes (prompt-info, prompt-tip)
+      const promptCodes = article.querySelectorAll('blockquote.prompt-info code, blockquote.prompt-tip code');
+      promptCodes.forEach(function(cd) {
+        const val = cd.textContent.replace(/[\n\r]/g, '').trim();
+        if (val) makeCopyable(cd, val);
+      });
+
+      // 3. Process HTB{...} flags in any inline code
+      const allCodes = article.querySelectorAll('code:not(pre code)');
+      allCodes.forEach(function(cd) {
+        const val = cd.textContent.replace(/[\n\r]/g, '').trim();
+        if (/^HTB\{[^}]+\}$/i.test(val) || /^flag\{[^}]+\}$/i.test(val)) {
+          makeCopyable(cd, val);
+        }
+      });
+
+      // 4. Process raw text "Answer: [VALUE]" inside <p> and <li>
+      const paragraphs = article.querySelectorAll('p, li');
+      paragraphs.forEach(function(p) {
+        if (p.querySelector('.copyable-answer') || p.closest('pre')) return;
+
+        if (p.innerHTML.includes('Answer:')) {
+          p.innerHTML = p.innerHTML.replace(/(?:^|\b)(Answer\s*:\s*)([^\n\r<]+)/g, function(match, prefix, ans) {
+            const trimmed = ans.trim();
+            if (!trimmed || trimmed.toLowerCase().startsWith('http') || trimmed.length > 80) {
+              return match;
+            }
+            return '<strong>' + prefix + '</strong><code class="copyable-answer" data-answer="' + trimmed.replace(/"/g, '&quot;') + '">' + trimmed + '<i class="far fa-copy copy-answer-icon ms-1"></i></code>';
+          });
+
+          p.querySelectorAll('.copyable-answer:not(.copyable-answer-init)').forEach(function(cd) {
+            makeCopyable(cd, cd.getAttribute('data-answer'));
+          });
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCopyableAnswers);
+    } else {
+      initCopyableAnswers();
+    }
+  })();
+</script>

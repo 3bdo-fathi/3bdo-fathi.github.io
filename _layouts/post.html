@@ -99,6 +99,8 @@ tail_includes:
     {% include series-nav-bottom.html %}
   </div>
 
+  {% include copy-answer.html %}
+
   {% if content contains 'class="language-mermaid"' or page.mermaid %}
     {% include mermaid.html %}
   {% endif %}
