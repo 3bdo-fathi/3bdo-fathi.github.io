@@ -7,6 +7,11 @@ hide_stats: true
 ---
 
 <style>
+  /* Remove duplicate dynamic page title from layout */
+  h1.dynamic-title {
+    display: none !important;
+  }
+
   .hub-container {
     max-width: 920px;
     margin: 0.5rem auto 3.5rem;
