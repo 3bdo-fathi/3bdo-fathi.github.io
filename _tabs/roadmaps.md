@@ -489,18 +489,18 @@ hide_stats: true
       <!-- Tabs -->
       <div class="hub-tabs">
         <button type="button" class="hub-tab-btn active" data-type="all">
-          All <span class="hub-tab-count">(51)</span>
+          All <span class="hub-tab-count">(75)</span>
         </button>
         <button type="button" class="hub-tab-btn" data-type="roadmap">
           <i class="fi fi-br-route"></i> Roadmaps <span class="hub-tab-count">(21)</span>
         </button>
         <button type="button" class="hub-tab-btn" data-type="resource">
-          <i class="fi fi-br-boxes"></i> Resources <span class="hub-tab-count">(30)</span>
+          <i class="fi fi-br-boxes"></i> Resources <span class="hub-tab-count">(54)</span>
         </button>
       </div>
 
       <div class="hub-meta">
-        <span>Showing <strong id="visible-count">51</strong> items</span>
+        <span>Showing <strong id="visible-count">75</strong> items</span>
         <button type="button" id="btn-reset" class="hub-reset">Reset</button>
       </div>
     </div>
@@ -1402,7 +1402,415 @@ hide_stats: true
         </a>
       </div>
     </article>
-  </div>
+    <article class="clean-card" data-type="resource" data-category="web" data-keywords="ffuf fast web fuzzer go directory discovery fuzzing vhost parameters endpoint brute force web security bug bounty">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/ffuf/ffuf" target="_blank" rel="noopener noreferrer">ffuf: High-Speed Web Fuzzing Suite</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Blazing-fast CLI web fuzzer in Go for discovering endpoints, directories, virtual hosts, and parameters.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/ffuf/ffuf" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="web" data-keywords="caido rust lightweight burp suite web security proxy intercepting replay http https bug bounty">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://caido.io/" target="_blank" rel="noopener noreferrer">Caido: Lightweight Web Security Toolkit</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Modern, lightweight Burp Suite alternative written in Rust with fast proxying and replay capabilities.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://caido.io/" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="web" data-keywords="nuclei projectdiscovery vulnerability scanner yaml templates cve automation bug bounty recon">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/projectdiscovery/nuclei" target="_blank" rel="noopener noreferrer">Nuclei: Fast Community-Powered Vulnerability Scanner</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Fast and customizable vulnerability scanner based on community-curated YAML templates.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/projectdiscovery/nuclei" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="web" data-keywords="subfinder projectdiscovery recon subdomain enumeration passive reconnaissance dns attack surface">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/projectdiscovery/subfinder" target="_blank" rel="noopener noreferrer">Subfinder: Fast Subdomain Enumeration Tool</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Passive subdomain enumeration tool that discovers valid subdomains using passive online sources.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/projectdiscovery/subfinder" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="web" data-keywords="kiterunner assetnote api discovery swagger graphql rest endpoints fuzzing routes">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/assetnote/kiterunner" target="_blank" rel="noopener noreferrer">Kiterunner: API Endpoint &amp; Route Discovery</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">High-speed context-aware API fuzzer tailored for modern REST, GraphQL, and Swagger routes.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/assetnote/kiterunner" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="web" data-keywords="katana projectdiscovery web crawler spider endpoint discovery scraping javascript parsing recon">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/projectdiscovery/katana" target="_blank" rel="noopener noreferrer">Katana: High-Performance Web Crawler</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Next-generation crawling and spidering framework for web applications and API surfaces.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/projectdiscovery/katana" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="web" data-keywords="sqlmap sqli sql injection database takeover automated exploitation database extraction rce">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://sqlmap.org/" target="_blank" rel="noopener noreferrer">SQLMap: Automatic SQL Injection &amp; Takeover</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Open-source penetration testing tool that automates detecting and exploiting SQL injection flaws.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://sqlmap.org/" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="web" data-keywords="xss cross site scripting portswigger cheat sheet payloads waf bypass vectors dom xss burp suite">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://portswigger.net/web-security/cross-site-scripting/cheat-sheet" target="_blank" rel="noopener noreferrer">PortSwigger XSS Cheat Sheet</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Interactive encyclopedia of modern cross-site scripting vectors, WAF bypasses, and browser execution payloads.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://portswigger.net/web-security/cross-site-scripting/cheat-sheet" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="jadx decompiler dex java apk reverse engineering smali android static analysis gui cli">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/skylot/jadx" target="_blank" rel="noopener noreferrer">JADX: Dex to Java Decompiler (GUI &amp; CLI)</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">The industry-standard tool for decompiling Android DEX and APK files into readable Java source code.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/skylot/jadx" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="apktool apk smali decoding rebuilding manifest resources android reversing patch">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://apktool.org/" target="_blank" rel="noopener noreferrer">Apktool: Decode &amp; Rebuild Android Binary APKs</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Essential tool for decoding APK resources to nearly original form and rebuilding after modification.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://apktool.org/" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="owasp masvs mastg mobile application security testing guide android ios verification standard baseline">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://mas.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP MASVS &amp; MASTG: Mobile Security Standard</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">The definitive security standard and testing guide for iOS and Android application security.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://mas.owasp.org/" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="medusa frida dynamic instrumentation android hooking memory dump trace interception runtime">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/medusax/medusa" target="_blank" rel="noopener noreferrer">Medusa: Extensible Frida Mobile Framework</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Powerful Frida-based dynamic analysis framework for tracing and intercepting Android app behaviors.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/medusax/medusa" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="scrcpy genymobile android screen mirror usb control device physical testing adb mobile">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/Genymobile/scrcpy" target="_blank" rel="noopener noreferrer">Scrcpy: High-Performance Android Display &amp; Control</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Lightweight utility to display and control physical Android devices over USB or TCP/IP without root.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/Genymobile/scrcpy" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="frida snippets ssl pinning root detection bypass certificate unpinning hooks android ios runtime">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/iddoeldor/frida-snippets" target="_blank" rel="noopener noreferrer">Frida Snippets: SSL Pinning &amp; Root Bypass Collection</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Curated collection of practical Frida scripts for SSL unpinning, root bypass, and crypto inspection.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/iddoeldor/frida-snippets" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="network" data-keywords="netexec nxc crackmapexec active directory smb winrm ldap mssql rdp spray lateral movement post exploitation">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/Pennyw0rth/NetExec" target="_blank" rel="noopener noreferrer">NetExec (nxc): Active Directory &amp; Network Auditing</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">The modern successor to CrackMapExec for automating security assessments of large Active Directory networks.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/Pennyw0rth/NetExec" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="network" data-keywords="impacket fortra secretsdump psexec wmiexec ticketer ntlmrelayx active directory kerberos smb">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/fortra/impacket" target="_blank" rel="noopener noreferrer">Impacket: Network Protocol &amp; Exploit Suite</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Essential Python collection for crafting network packets, dumping NTDS secrets, and executing remote commands.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/fortra/impacket" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="network" data-keywords="mimikatz gentilkiwi lsass dump kerberos tickets pass the hash golden ticket silver ticket dpapi lsa">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/gentilkiwi/mimikatz" target="_blank" rel="noopener noreferrer">Mimikatz: Windows Credential &amp; Kerberos Extraction</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">The landmark Windows post-exploitation tool for extracting plaintext passwords, hashes, and Kerberos tickets.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/gentilkiwi/mimikatz" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="network" data-keywords="certipy ly4k ad cs active directory certificate services esc1 esc8 domain privilege escalation pki">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/ly4k/Certipy" target="_blank" rel="noopener noreferrer">Certipy: AD CS Enumeration &amp; Exploitation</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Comprehensive tool for analyzing, enumerating, and exploiting misconfigured Active Directory Certificate Services.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/ly4k/Certipy" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="network" data-keywords="chisel tunneling pivoting socks5 proxy port forwarding firewall evasion reverse tunnel network">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/jpillora/chisel" target="_blank" rel="noopener noreferrer">Chisel: Fast Network Pivoting &amp; Port Forwarding</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Fast TCP/UDP tunnel transported over HTTP and secured via SSH, built for enterprise pivoting.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/jpillora/chisel" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="network" data-keywords="responder spiderlabs llmnr nbt-ns mdns poisoning netntlm rogue authentication relay hash capture">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/SpiderLabs/Responder" target="_blank" rel="noopener noreferrer">Responder: LLMNR, NBT-NS &amp; MDNS Poisoning Toolkit</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Offensive tool for poisoning multicast name resolution requests and capturing NetNTLM credentials.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/SpiderLabs/Responder" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="reverse" data-keywords="cyberchef gchq decoding hashing base64 hex deobfuscation crypto analysis data conversion cyber swiss knife">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Reverse Engineering</span>
+          <h3 class="clean-card-title">
+            <a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">CyberChef: The Cyber Swiss Army Knife (GCHQ)</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Web application for analyzing and decoding data, encryption formats, compression, and regex matching.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="reverse" data-keywords="x64dbg debugger windows assembly disassembly malware analysis reverse engineering breakpoints x86 x64">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Reverse Engineering</span>
+          <h3 class="clean-card-title">
+            <a href="https://x64dbg.com/" target="_blank" rel="noopener noreferrer">x64dbg: Windows Binary Debugging Platform</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Modern, open-source x64 and x32 debugger for Windows with assembly disassembly and memory inspection.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://x64dbg.com/" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="privesc" data-keywords="lse linux smart enumeration privilege escalation bash sudo suid cron capabilities privesc local">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Privilege Escalation</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/diego-treitos/linux-smart-enumeration" target="_blank" rel="noopener noreferrer">Linux Smart Enumeration (LSE)</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Clean Linux privilege escalation script with graduated verbosity levels to highlight privilege flaws.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/diego-treitos/linux-smart-enumeration" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="cloud" data-keywords="prowler cloud security aws azure gcp kubernetes cis benchmark compliance iam audits posture">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Cloud &amp; DevSecOps</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/prowler-cloud/prowler" target="_blank" rel="noopener noreferrer">Prowler: Multi-Cloud Security Assessment Engine</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Comprehensive security tool for AWS, Azure, GCP, and Kubernetes security assessments and CIS benchmarks.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/prowler-cloud/prowler" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    </div>
 
   <!-- Minimal Footer Suggestion -->
   <div class="hub-footer-box">
