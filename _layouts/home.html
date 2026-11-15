@@ -802,6 +802,13 @@ layout: default
     box-sizing: border-box;
   }
 
+  .hero-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
   .hero-count-pill {
     display: inline-flex;
     align-items: center;
@@ -819,6 +826,31 @@ layout: default
 
   .hero-count-pill i {
     font-size: 0.76rem;
+  }
+
+  .hero-updated-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.22rem 0.65rem;
+    border-radius: 20px;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-updated-pill i {
+    font-size: 0.72rem;
+    color: var(--accent, #38bdf8);
+  }
+
+  html[data-mode="light"] .hero-updated-pill {
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+    color: #475569;
   }
 
   .folder-title {
@@ -985,6 +1017,7 @@ layout: default
 <!-- Sleek Folders Stack (فولدرات تحت بعض) -->
 <div id="series-cards-grid" class="folders-stack">
   {% assign count_htb = site.categories['Hack The Box'].size | default: 0 %}
+  {% assign latest_htb = site.categories['Hack The Box'].first %}
   <div class="folder-row" data-category="hack the box" data-title="Hack The Box" data-count="{{ count_htb }}" style="--accent: #9FEF00; --accent-rgb: 159, 239, 0;">
     <div class="hero-card-accent-bar"></div>
     <div class="hero-card-bg">
@@ -992,12 +1025,18 @@ layout: default
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_htb }} Writeups</span>
+      <div class="hero-meta-row">
+        <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_htb }} Writeups</span>
+        {% if latest_htb %}
+          <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_htb.date | date: "%b %d, %Y" }}</span>
+        {% endif %}
+      </div>
       <h3 class="folder-title">Hack The Box <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
   {% assign count_android = site.categories['Android Security'].size | default: 0 %}
+  {% assign latest_android = site.categories['Android Security'].first %}
   <div class="folder-row" data-category="android security" data-title="Android Security Internals" data-count="{{ count_android }}" style="--accent: #3DDC84; --accent-rgb: 61, 220, 132;">
     <div class="hero-card-accent-bar"></div>
     <div class="hero-card-bg">
@@ -1005,12 +1044,18 @@ layout: default
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_android }} Chapters</span>
+      <div class="hero-meta-row">
+        <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_android }} Chapters</span>
+        {% if latest_android %}
+          <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_android.date | date: "%b %d, %Y" }}</span>
+        {% endif %}
+      </div>
       <h3 class="folder-title">Android Security &amp; Mobile Pentesting <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
   {% assign count_ecppt = site.categories['Penetration Testing'].size | default: 0 %}
+  {% assign latest_ecppt = site.categories['Penetration Testing'].first %}
   <div class="folder-row" data-category="penetration testing" data-title="eCPPTv3 Penetration Testing" data-count="{{ count_ecppt }}" style="--accent: #F97316; --accent-rgb: 249, 115, 22;">
     <div class="hero-card-accent-bar"></div>
     <div class="hero-card-bg">
@@ -1018,12 +1063,18 @@ layout: default
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_ecppt }} Guides</span>
+      <div class="hero-meta-row">
+        <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_ecppt }} Guides</span>
+        {% if latest_ecppt %}
+          <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_ecppt.date | date: "%b %d, %Y" }}</span>
+        {% endif %}
+      </div>
       <h3 class="folder-title">eCPPTv3 Penetration Testing Masterclass <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
   {% assign count_social = site.categories['Social Engineering'].size | default: 0 %}
+  {% assign latest_social = site.categories['Social Engineering'].first %}
   <div class="folder-row" data-category="social engineering" data-title="Social Engineering Deep-Dive" data-count="{{ count_social }}" style="--accent: #A855F7; --accent-rgb: 168, 85, 247;">
     <div class="hero-card-accent-bar"></div>
     <div class="hero-card-bg">
@@ -1031,12 +1082,18 @@ layout: default
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_social }} Chapters</span>
+      <div class="hero-meta-row">
+        <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_social }} Chapters</span>
+        {% if latest_social %}
+          <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_social.date | date: "%b %d, %Y" }}</span>
+        {% endif %}
+      </div>
       <h3 class="folder-title">Social Engineering: Human Hacking <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
   {% assign count_rev = site.categories['Reverse Engineering'].size | default: 0 %}
+  {% assign latest_rev = site.categories['Reverse Engineering'].first %}
   <div class="folder-row" data-category="reverse engineering" data-title="Reverse Engineering &amp; PWN" data-count="{{ count_rev }}" style="--accent: #F59E0B; --accent-rgb: 245, 158, 11;">
     <div class="hero-card-accent-bar"></div>
     <div class="hero-card-bg">
@@ -1044,12 +1101,18 @@ layout: default
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_rev }} Chapters</span>
+      <div class="hero-meta-row">
+        <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_rev }} Chapters</span>
+        {% if latest_rev %}
+          <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_rev.date | date: "%b %d, %Y" }}</span>
+        {% endif %}
+      </div>
       <h3 class="folder-title">Reverse Engineering &amp; Exploit Dev <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
   {% assign count_net = site.categories['Network Security'].size | default: 0 %}
+  {% assign latest_net = site.categories['Network Security'].first %}
   <div class="folder-row" data-category="network security" data-title="Network &amp; Active Directory" data-count="{{ count_net }}" style="--accent: #3B82F6; --accent-rgb: 59, 130, 246;">
     <div class="hero-card-accent-bar"></div>
     <div class="hero-card-bg">
@@ -1057,12 +1120,18 @@ layout: default
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_net }} Guides</span>
+      <div class="hero-meta-row">
+        <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_net }} Guides</span>
+        {% if latest_net %}
+          <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_net.date | date: "%b %d, %Y" }}</span>
+        {% endif %}
+      </div>
       <h3 class="folder-title">Network Security &amp; Enterprise Auditing <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
   {% assign count_app = site.categories['Application Security'].size | default: 0 %}
+  {% assign latest_app = site.categories['Application Security'].first %}
   <div class="folder-row" data-category="application security" data-title="Application Security &amp; Architecture" data-count="{{ count_app }}" style="--accent: #06B6D4; --accent-rgb: 6, 182, 212;">
     <div class="hero-card-accent-bar"></div>
     <div class="hero-card-bg">
@@ -1070,12 +1139,18 @@ layout: default
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_app }} Guide</span>
+      <div class="hero-meta-row">
+        <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_app }} Guide</span>
+        {% if latest_app %}
+          <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_app.date | date: "%b %d, %Y" }}</span>
+        {% endif %}
+      </div>
       <h3 class="folder-title">Application Security &amp; Architecture <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
   {% assign count_scripts = site.categories['Scripts'].size | default: 0 %}
+  {% assign latest_scripts = site.categories['Scripts'].first %}
   <div class="folder-row" data-category="scripts" data-title="Offensive Automation &amp; Scripts" data-count="{{ count_scripts }}" style="--accent: #10B981; --accent-rgb: 16, 185, 129;">
     <div class="hero-card-accent-bar"></div>
     <div class="hero-card-bg">
@@ -1083,7 +1158,12 @@ layout: default
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_scripts }} Tools</span>
+      <div class="hero-meta-row">
+        <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_scripts }} Tools</span>
+        {% if latest_scripts %}
+          <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_scripts.date | date: "%b %d, %Y" }}</span>
+        {% endif %}
+      </div>
       <h3 class="folder-title">Offensive Automation &amp; Tooling <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
