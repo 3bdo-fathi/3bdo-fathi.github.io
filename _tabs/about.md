@@ -560,43 +560,65 @@ hide_stats: true
     </div>
   </div>
 
-  <!-- Research & Series on this Blog -->
+  <!-- Research & Series on this Blog (100% Dynamic) -->
   <div class="section-heading">
     <i class="fi fi-br-book-bookmark"></i>
     <span>Research &amp; Series on this Blog</span>
   </div>
+
+  {% assign all_series_list = "" | split: "" %}
+  {% for p in site.posts %}
+    {% if p.series and p.series != "" %}
+      {% unless all_series_list contains p.series %}
+        {% assign all_series_list = all_series_list | push: p.series %}
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+
   <div class="series-list">
-    <a href="/categories/hack-the-box/" class="series-link-card">
-      <div class="series-card-left">
-        <span class="series-card-title">Hack The Box Academy Walkthroughs (41 Modules)</span>
-        <span class="series-card-sub">Step-by-step walkthroughs, terminal commands, and methodology notes.</span>
-      </div>
-      <i class="fi fi-br-arrow-right"></i>
-    </a>
+    {% for s_name in all_series_list %}
+      {% assign s_posts = site.posts | where: "series", s_name %}
+      {% assign s_count = s_posts.size %}
+      {% if s_count == 0 %}{% continue %}{% endif %}
 
-    <a href="/categories/penetration-testing/" class="series-link-card">
-      <div class="series-card-left">
-        <span class="series-card-title">eCPPTv3 Pentesting Guide (10 Parts)</span>
-        <span class="series-card-sub">Buffer overflows, Active Directory attack paths, pivoting with Ligolo-ng, and C2 concepts.</span>
-      </div>
-      <i class="fi fi-br-arrow-right"></i>
-    </a>
+      {% assign first_p = s_posts.last %}
+      {% assign latest_p = s_posts.first %}
+      {% assign s_meta = site.data.series[s_name] %}
 
-    <a href="/categories/android-security/" class="series-link-card">
-      <div class="series-card-left">
-        <span class="series-card-title">Android Security Internals (13 Chapters)</span>
-        <span class="series-card-sub">Breakdowns of kernel sandboxing, Binder IPC mechanisms, SELinux policies, and KeyStore storage.</span>
-      </div>
-      <i class="fi fi-br-arrow-right"></i>
-    </a>
+      {%- comment -%} Determine Title & Unit {%- endcomment -%}
+      {% assign s_title = s_meta.title | default: s_name %}
+      {% assign s_unit = s_meta.unit | default: "Parts" %}
 
-    <a href="/categories/reverse-engineering/" class="series-link-card">
-      <div class="series-card-left">
-        <span class="series-card-title">Practical Reverse Engineering</span>
-        <span class="series-card-sub">Disassembly workflows, Windows kernel mechanics, WinDbg debugging, and anti-reversing analysis.</span>
-      </div>
-      <i class="fi fi-br-arrow-right"></i>
-    </a>
+      {%- comment -%} Determine URL {%- endcomment -%}
+      {% assign target_url = first_p.url %}
+      {% if s_meta.category %}
+        {% capture target_url %}/categories/{{ s_meta.category | slugify }}/{% endcapture %}
+      {% elsif s_name contains 'Hack The Box' or s_name == 'HTB Labs' %}
+        {% assign target_url = '/categories/hack-the-box/' %}
+      {% elsif s_name contains 'eCPPT' %}
+        {% assign target_url = '/categories/penetration-testing/' %}
+      {% elsif s_name contains 'Android' or s_name contains 'Mobile' %}
+        {% assign target_url = '/categories/android-security/' %}
+      {% elsif s_name contains 'Reverse' %}
+        {% assign target_url = '/categories/reverse-engineering/' %}
+      {% elsif s_name contains 'Social Engineering' %}
+        {% assign target_url = '/categories/social-engineering/' %}
+      {% elsif first_p.categories.size > 0 %}
+        {% assign candidate = first_p.categories[1] | default: first_p.categories[0] %}
+        {% capture target_url %}/categories/{{ candidate | slugify }}/{% endcapture %}
+      {% endif %}
+
+      {%- comment -%} Determine Description {%- endcomment -%}
+      {% assign s_desc = s_meta.desc | default: first_p.description | default: first_p.excerpt | strip_html | strip_newlines | truncate: 130 %}
+
+      <a href="{{ target_url | relative_url }}" class="series-link-card">
+        <div class="series-card-left">
+          <span class="series-card-title">{{ s_title }} ({{ s_count }} {{ s_unit }})</span>
+          <span class="series-card-sub">{{ s_desc }}</span>
+        </div>
+        <i class="fi fi-br-arrow-right"></i>
+      </a>
+    {% endfor %}
   </div>
 
   <!-- Dedication Box -->

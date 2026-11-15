@@ -1022,162 +1022,112 @@ layout: default
   </div>
 </div>
 
-<!-- Sleek Folders Stack (فولدرات تحت بعض) -->
+<!-- Sleek Folders Stack (فولدرات تحت بعض - 100% Dynamic) -->
 <div id="series-cards-grid" class="folders-stack">
-  {% assign count_htb = site.categories['Hack The Box'].size | default: 0 %}
-  {% assign latest_htb = site.categories['Hack The Box'].first %}
-  <div class="folder-row" data-category="hack the box" data-title="Hack The Box" data-count="{{ count_htb }}" style="--accent: #9FEF00; --accent-rgb: 159, 239, 0;">
-    <div class="hero-card-accent-bar"></div>
-    <div class="hero-card-bg">
-      <img src="{{ '/assets/images/topics/htb-cpts.png' | relative_url }}" alt="Hack The Box" loading="lazy">
-      <div class="hero-card-overlay"></div>
-    </div>
-    <div class="hero-card-body">
-      <div class="hero-meta-row">
-        <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_htb }} Writeups</span>
-        {% if latest_htb %}
-          <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_htb.date | date: "%b %d, %Y" }}</span>
-        {% endif %}
-      </div>
-      <h3 class="folder-title">Hack The Box <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
-    </div>
-  </div>
+  {% assign priority_folders = "Hack The Box,Android Security,Penetration Testing,Social Engineering,Reverse Engineering,Network Security,Application Security,Scripts,Threat Intelligence,Python,Bash" | split: "," %}
+  {% assign rendered_folders = "" | split: "" %}
 
-  {% assign count_android = site.categories['Android Security'].size | default: 0 %}
-  {% assign latest_android = site.categories['Android Security'].first %}
-  <div class="folder-row" data-category="android security" data-title="Android Security Internals" data-count="{{ count_android }}" style="--accent: #3DDC84; --accent-rgb: 61, 220, 132;">
-    <div class="hero-card-accent-bar"></div>
-    <div class="hero-card-bg">
-      <img src="{{ '/assets/images/topics/android-security.png' | relative_url }}" alt="Android Security" loading="lazy">
-      <div class="hero-card-overlay"></div>
-    </div>
-    <div class="hero-card-body">
-      <div class="hero-meta-row">
-        <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_android }} Chapters</span>
-        {% if latest_android %}
-          <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_android.date | date: "%b %d, %Y" }}</span>
-        {% endif %}
-      </div>
-      <h3 class="folder-title">Android Security &amp; Mobile Pentesting <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
-    </div>
-  </div>
+  {% for cat_name in priority_folders %}
+    {% assign cat_posts = site.categories[cat_name] %}
+    {% if cat_posts.size > 0 %}
+      {% assign rendered_folders = rendered_folders | push: cat_name %}
+      {% assign count_val = cat_posts.size %}
+      {% assign latest_post = cat_posts.first %}
 
-  {% assign count_ecppt = site.categories['Penetration Testing'].size | default: 0 %}
-  {% assign latest_ecppt = site.categories['Penetration Testing'].first %}
-  <div class="folder-row" data-category="penetration testing" data-title="eCPPTv3 Penetration Testing" data-count="{{ count_ecppt }}" style="--accent: #F97316; --accent-rgb: 249, 115, 22;">
-    <div class="hero-card-accent-bar"></div>
-    <div class="hero-card-bg">
-      <img src="{{ '/assets/images/topics/ecppt-v3.png' | relative_url }}" alt="eCPPT" loading="lazy">
-      <div class="hero-card-overlay"></div>
-    </div>
-    <div class="hero-card-body">
-      <div class="hero-meta-row">
-        <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_ecppt }} Guides</span>
-        {% if latest_ecppt %}
-          <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_ecppt.date | date: "%b %d, %Y" }}</span>
-        {% endif %}
-      </div>
-      <h3 class="folder-title">eCPPTv3 Penetration Testing Masterclass <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
-    </div>
-  </div>
+      {% assign cat_accent = "#38bdf8" %}
+      {% assign cat_accent_rgb = "56, 189, 248" %}
+      {% assign cat_img = "/assets/images/topics/htb-cpts.png" %}
+      {% assign cat_unit = "Writeups" %}
 
-  {% assign count_social = site.categories['Social Engineering'].size | default: 0 %}
-  {% assign latest_social = site.categories['Social Engineering'].first %}
-  <div class="folder-row" data-category="social engineering" data-title="Social Engineering Deep-Dive" data-count="{{ count_social }}" style="--accent: #A855F7; --accent-rgb: 168, 85, 247;">
-    <div class="hero-card-accent-bar"></div>
-    <div class="hero-card-bg">
-      <img src="{{ '/assets/images/topics/social-engineering.png' | relative_url }}" alt="Social Engineering" loading="lazy">
-      <div class="hero-card-overlay"></div>
-    </div>
-    <div class="hero-card-body">
-      <div class="hero-meta-row">
-        <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_social }} Chapters</span>
-        {% if latest_social %}
-          <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_social.date | date: "%b %d, %Y" }}</span>
-        {% endif %}
-      </div>
-      <h3 class="folder-title">Social Engineering: Human Hacking <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
-    </div>
-  </div>
+      {% if cat_name == 'Hack The Box' %}
+        {% assign cat_accent = "#9FEF00" %}
+        {% assign cat_accent_rgb = "159, 239, 0" %}
+        {% assign cat_img = "/assets/images/topics/htb-cpts.png" %}
+      {% elsif cat_name == 'Android Security' %}
+        {% assign cat_accent = "#3DDC84" %}
+        {% assign cat_accent_rgb = "61, 220, 132" %}
+        {% assign cat_img = "/assets/images/topics/android-security.png" %}
+        {% assign cat_unit = "Chapters" %}
+      {% elsif cat_name == 'Penetration Testing' %}
+        {% assign cat_accent = "#F97316" %}
+        {% assign cat_accent_rgb = "249, 115, 22" %}
+        {% assign cat_img = "/assets/images/topics/ecppt-v3.png" %}
+        {% assign cat_unit = "Guides" %}
+      {% elsif cat_name == 'Social Engineering' %}
+        {% assign cat_accent = "#A855F7" %}
+        {% assign cat_accent_rgb = "168, 85, 247" %}
+        {% assign cat_img = "/assets/images/topics/social-engineering.png" %}
+        {% assign cat_unit = "Chapters" %}
+      {% elsif cat_name == 'Reverse Engineering' %}
+        {% assign cat_accent = "#F59E0B" %}
+        {% assign cat_accent_rgb = "245, 158, 11" %}
+        {% assign cat_img = "/assets/images/topics/reverse-engineering.png" %}
+        {% assign cat_unit = "Chapters" %}
+      {% elsif cat_name == 'Network Security' %}
+        {% assign cat_accent = "#3B82F6" %}
+        {% assign cat_accent_rgb = "59, 130, 246" %}
+        {% assign cat_img = "/assets/images/topics/network-security.png" %}
+        {% assign cat_unit = "Guides" %}
+      {% elsif cat_name == 'Application Security' %}
+        {% assign cat_accent = "#06B6D4" %}
+        {% assign cat_accent_rgb = "6, 182, 212" %}
+        {% assign cat_img = "/assets/images/topics/application-security.png" %}
+      {% elsif cat_name == 'Scripts' or cat_name == 'Python' or cat_name == 'Bash' %}
+        {% assign cat_accent = "#10B981" %}
+        {% assign cat_accent_rgb = "16, 185, 129" %}
+        {% assign cat_img = "/assets/images/topics/offensive-tooling.png" %}
+        {% assign cat_unit = "Tools" %}
+      {% endif %}
 
-  {% assign count_rev = site.categories['Reverse Engineering'].size | default: 0 %}
-  {% assign latest_rev = site.categories['Reverse Engineering'].first %}
-  <div class="folder-row" data-category="reverse engineering" data-title="Reverse Engineering &amp; PWN" data-count="{{ count_rev }}" style="--accent: #F59E0B; --accent-rgb: 245, 158, 11;">
-    <div class="hero-card-accent-bar"></div>
-    <div class="hero-card-bg">
-      <img src="{{ '/assets/images/topics/reverse-engineering.png' | relative_url }}" alt="Reverse Engineering" loading="lazy">
-      <div class="hero-card-overlay"></div>
-    </div>
-    <div class="hero-card-body">
-      <div class="hero-meta-row">
-        <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_rev }} Chapters</span>
-        {% if latest_rev %}
-          <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_rev.date | date: "%b %d, %Y" }}</span>
-        {% endif %}
+      <div class="folder-row" data-category="{{ cat_name | downcase }}" data-title="{{ cat_name }}" data-count="{{ count_val }}" style="--accent: {{ cat_accent }}; --accent-rgb: {{ cat_accent_rgb }};">
+        <div class="hero-card-accent-bar"></div>
+        <div class="hero-card-bg">
+          <img src="{{ cat_img | relative_url }}" alt="{{ cat_name }}" loading="lazy">
+          <div class="hero-card-overlay"></div>
+        </div>
+        <div class="hero-card-body">
+          <div class="hero-meta-row">
+            <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_val }} {{ cat_unit }}</span>
+            {% if latest_post %}
+              <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_post.date | date: "%b %d, %Y" }}</span>
+            {% endif %}
+          </div>
+          <h3 class="folder-title">{{ cat_name }} <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
+        </div>
       </div>
-      <h3 class="folder-title">Reverse Engineering &amp; Exploit Dev <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
-    </div>
-  </div>
+    {% endif %}
+  {% endfor %}
 
-  {% assign count_net = site.categories['Network Security'].size | default: 0 %}
-  {% assign latest_net = site.categories['Network Security'].first %}
-  <div class="folder-row" data-category="network security" data-title="Network &amp; Active Directory" data-count="{{ count_net }}" style="--accent: #3B82F6; --accent-rgb: 59, 130, 246;">
-    <div class="hero-card-accent-bar"></div>
-    <div class="hero-card-bg">
-      <img src="{{ '/assets/images/topics/network-security.png' | relative_url }}" alt="Network Security" loading="lazy">
-      <div class="hero-card-overlay"></div>
-    </div>
-    <div class="hero-card-body">
-      <div class="hero-meta-row">
-        <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_net }} Guides</span>
-        {% if latest_net %}
-          <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_net.date | date: "%b %d, %Y" }}</span>
-        {% endif %}
-      </div>
-      <h3 class="folder-title">Network Security &amp; Enterprise Auditing <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
-    </div>
-  </div>
-
-  {% assign count_app = site.categories['Application Security'].size | default: 0 %}
-  {% assign latest_app = site.categories['Application Security'].first %}
-  <div class="folder-row" data-category="application security" data-title="Application Security &amp; Architecture" data-count="{{ count_app }}" style="--accent: #06B6D4; --accent-rgb: 6, 182, 212;">
-    <div class="hero-card-accent-bar"></div>
-    <div class="hero-card-bg">
-      <img src="{{ '/assets/images/topics/application-security.png' | relative_url }}" alt="Application Security" loading="lazy">
-      <div class="hero-card-overlay"></div>
-    </div>
-    <div class="hero-card-body">
-      <div class="hero-meta-row">
-        <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_app }} Guide</span>
-        {% if latest_app %}
-          <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_app.date | date: "%b %d, %Y" }}</span>
-        {% endif %}
-      </div>
-      <h3 class="folder-title">Application Security &amp; Architecture <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
-    </div>
-  </div>
-
-  {% assign count_scripts = site.categories['Scripts'].size | default: 0 %}
-  {% assign latest_scripts = site.categories['Scripts'].first %}
-  <div class="folder-row" data-category="scripts" data-title="Offensive Automation &amp; Scripts" data-count="{{ count_scripts }}" style="--accent: #10B981; --accent-rgb: 16, 185, 129;">
-    <div class="hero-card-accent-bar"></div>
-    <div class="hero-card-bg">
-      <img src="{{ '/assets/images/topics/offensive-tooling.png' | relative_url }}" alt="Automation" loading="lazy">
-      <div class="hero-card-overlay"></div>
-    </div>
-    <div class="hero-card-body">
-      <div class="hero-meta-row">
-        <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_scripts }} Tools</span>
-        {% if latest_scripts %}
-          <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_scripts.date | date: "%b %d, %Y" }}</span>
-        {% endif %}
-      </div>
-      <h3 class="folder-title">Offensive Automation &amp; Tooling <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
-    </div>
-  </div>
+  {%- comment -%} Dynamically render any newly added category {%- endcomment -%}
+  {% for category in site.categories %}
+    {% assign extra_name = category | first %}
+    {% assign extra_posts = category | last %}
+    {% unless rendered_folders contains extra_name %}
+      {% if extra_posts.size > 0 %}
+        {% assign count_val = extra_posts.size %}
+        {% assign latest_post = extra_posts.first %}
+        <div class="folder-row" data-category="{{ extra_name | downcase }}" data-title="{{ extra_name }}" data-count="{{ count_val }}" style="--accent: #38bdf8; --accent-rgb: 56, 189, 248;">
+          <div class="hero-card-accent-bar"></div>
+          <div class="hero-card-bg">
+            <img src="{{ '/assets/images/site/preview.jpg' | relative_url }}" alt="{{ extra_name }}" loading="lazy">
+            <div class="hero-card-overlay"></div>
+          </div>
+          <div class="hero-card-body">
+            <div class="hero-meta-row">
+              <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_val }} Writeups</span>
+              {% if latest_post %}
+                <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_post.date | date: "%b %d, %Y" }}</span>
+              {% endif %}
+            </div>
+            <h3 class="folder-title">{{ extra_name }} <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
+          </div>
+        </div>
+      {% endif %}
+    {% endunless %}
+  {% endfor %}
 </div>
 
-<!-- Modern Single-Row Category Filter Bar -->
+<!-- Modern Single-Row Category Filter Bar (100% Dynamic) -->
 <div class="category-nav-container">
   <button type="button" class="category-scroll-btn btn-prev" id="cat-scroll-prev" aria-label="Scroll categories left" title="Scroll left">
     <i class="fi fi-br-angle-left"></i>
@@ -1191,10 +1141,11 @@ layout: default
         <span class="cat-pill-count">{{ posts.size }}</span>
       </button>
 
-      {% assign priority_order = "Hack The Box,Android Security,Penetration Testing,Social Engineering,Reverse Engineering,Mobile Security,Network Security,Application Security,Threat Intelligence,Scripts,Python,Bash" | split: "," %}
-      {% for cat_name in priority_order %}
+      {% assign rendered_pills = "" | split: "" %}
+      {% for cat_name in priority_folders %}
         {% assign cat_posts_count = site.categories[cat_name].size | default: 0 %}
         {% if cat_posts_count > 0 %}
+          {% assign rendered_pills = rendered_pills | push: cat_name %}
           <button type="button" class="cat-pill" data-filter="{{ cat_name | downcase }}" role="tab" aria-selected="false">
             {% case cat_name %}
               {% when 'Hack The Box' %}
@@ -1228,6 +1179,21 @@ layout: default
             <span class="cat-pill-count">{{ cat_posts_count }}</span>
           </button>
         {% endif %}
+      {% endfor %}
+
+      {%- comment -%} Dynamically render pills for any new category {%- endcomment -%}
+      {% for category in site.categories %}
+        {% assign extra_name = category | first %}
+        {% assign extra_posts_count = category.last.size | default: 0 %}
+        {% unless rendered_pills contains extra_name %}
+          {% if extra_posts_count > 0 %}
+            <button type="button" class="cat-pill" data-filter="{{ extra_name | downcase }}" role="tab" aria-selected="false">
+              <i class="fi fi-br-folder-open cat-pill-icon"></i>
+              <span>{{ extra_name }}</span>
+              <span class="cat-pill-count">{{ extra_posts_count }}</span>
+            </button>
+          {% endif %}
+        {% endunless %}
       {% endfor %}
     </div>
   </div>

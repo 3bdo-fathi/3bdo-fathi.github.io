@@ -1,0 +1,45 @@
+# Research & Series Metadata Directory
+# Allows defining clean titles, descriptions, and category associations for series.
+# Any series created in _posts with 'series: "..."' is automatically rendered dynamically.
+
+"HTB Labs":
+  title: "Hack The Box Academy Walkthroughs"
+  desc: "Step-by-step walkthroughs, terminal commands, and methodology notes."
+  category: "hack-the-box"
+  unit: "Modules"
+
+"Android Security Internals":
+  title: "Android Security Internals"
+  desc: "Breakdowns of kernel sandboxing, Binder IPC mechanisms, SELinux policies, and KeyStore storage."
+  category: "android-security"
+  unit: "Chapters"
+
+"eCPPTv3 Certified Professional Penetration Tester":
+  title: "eCPPTv3 Pentesting Guide"
+  desc: "Buffer overflows, Active Directory attack paths, pivoting with Ligolo-ng, and C2 concepts."
+  category: "penetration-testing"
+  unit: "Parts"
+
+"Practical Reverse Engineering":
+  title: "Practical Reverse Engineering"
+  desc: "Disassembly workflows, Windows kernel mechanics, WinDbg debugging, and anti-reversing analysis."
+  category: "reverse-engineering"
+  unit: "Chapters"
+
+"Social Engineering: The Art of Human Hacking":
+  title: "Social Engineering: Human Hacking"
+  desc: "Psychological attack vectors, elicitation tradecraft, influence principles, and human attack surface audits."
+  category: "social-engineering"
+  unit: "Chapters"
+
+"Mobile Penetration Testing Guide":
+  title: "Mobile Penetration Testing Guide"
+  desc: "Hands-on Android security assessment methodology, MASVS verification, and Frida instrumentation."
+  category: "mobile-security"
+  unit: "Chapters"
+
+"Advanced Mobile Pentesting Playbook":
+  title: "Advanced Mobile Pentesting Playbook"
+  desc: "Bypassing modern TLS pinning, root detection controls, and dynamic binary analysis."
+  category: "mobile-security"
+  unit: "Parts"
