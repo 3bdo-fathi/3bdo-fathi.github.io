@@ -319,18 +319,56 @@ hide_stats: true
     transform: none !important;
   }
 
-  .direct-email-link {
-    font-size: 0.84rem;
+  .direct-email-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.86rem;
+    color: #64748b;
+    flex-wrap: wrap;
+  }
+
+  .direct-email-link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.95rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    text-decoration: none !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .direct-email-link-pill:hover {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.2);
+  }
+
+  .direct-email-link-pill i {
+    font-size: 0.8rem;
+  }
+
+  html[data-mode="light"] .direct-email-wrap {
     color: #64748b;
   }
 
-  .direct-email-link a {
-    color: #38bdf8;
-    text-decoration: underline;
+  html[data-mode="light"] .direct-email-link-pill {
+    background: rgba(2, 132, 199, 0.08);
+    border-color: rgba(2, 132, 199, 0.25);
+    color: #0284c7;
   }
 
-  html[data-mode="light"] .direct-email-link a {
-    color: #0284c7;
+  html[data-mode="light"] .direct-email-link-pill:hover {
+    background: #0284c7;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
   }
 
   /* Status Alert */
@@ -462,8 +500,13 @@ hide_stats: true
           <span>Send Message</span>
         </button>
 
-        <div class="direct-email-link">
-          Prefer mail client? <a href="mailto:abdulrahmanmohamedfathi@gmail.com">abdulrahmanmohamedfathi@gmail.com</a>
+        <div class="direct-email-wrap">
+          <span>Prefer mail client?</span>
+          <a href="mailto:abdulrahmanmohamedfathi@gmail.com" class="direct-email-link-pill">
+            <i class="fi fi-br-envelope"></i>
+            <span>Send Email</span>
+            <i class="fi fi-br-arrow-right"></i>
+          </a>
         </div>
       </div>
 
