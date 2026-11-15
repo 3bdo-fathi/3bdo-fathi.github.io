@@ -321,6 +321,9 @@
         });
       }
 
+      window.makeAnswerCopyable = makeCopyable;
+      window.copyTextToClipboard = copyTextToClipboard;
+
       // Clean up stray colon nodes after Flag / Answer strong tag
       const strongs = article.querySelectorAll('blockquote.prompt-info p strong, .prompt-info p strong');
       strongs.forEach(function(st) {

@@ -1,0 +1,525 @@
+<!-- Fast Lab Solutions & Flags Summary Cheatsheet Component -->
+<style>
+  /* ========================================================
+     Executive Lab Solutions & Flags Summary Card
+     ======================================================== */
+  .lab-summary-container {
+    margin: 3rem 0 2rem 0;
+    padding: 1.5rem;
+    background: #08090a;
+    border: 1px solid #2f3336;
+    border-top: 4px solid #1d9bf0;
+    border-radius: 14px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    box-sizing: border-box;
+    scroll-margin-top: 80px;
+  }
+
+  html[data-mode="light"] .lab-summary-container,
+  html[data-bs-theme="light"] .lab-summary-container {
+    background: #ffffff !important;
+    border: 1px solid #d0d7de !important;
+    border-top: 4px solid #0969da !important;
+    box-shadow: 0 4px 16px rgba(140, 149, 159, 0.15) !important;
+  }
+
+  .lab-summary-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  html[data-mode="light"] .lab-summary-header,
+  html[data-bs-theme="light"] .lab-summary-header {
+    border-bottom-color: #d0d7de !important;
+  }
+
+  .lab-summary-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #1d9bf0;
+    margin-bottom: 0.35rem;
+  }
+
+  html[data-mode="light"] .lab-summary-badge,
+  html[data-bs-theme="light"] .lab-summary-badge {
+    color: #0969da !important;
+  }
+
+  .lab-summary-heading {
+    margin: 0 0 0.35rem 0 !important;
+    font-size: 1.3rem !important;
+    font-weight: 700 !important;
+    color: #f0f6fc !important;
+    letter-spacing: -0.01em !important;
+  }
+
+  html[data-mode="light"] .lab-summary-heading,
+  html[data-bs-theme="light"] .lab-summary-heading {
+    color: #1f2328 !important;
+  }
+
+  .lab-summary-desc {
+    margin: 0 !important;
+    font-size: 0.88rem !important;
+    color: #8b949e !important;
+    line-height: 1.5 !important;
+    max-width: 620px !important;
+  }
+
+  html[data-mode="light"] .lab-summary-desc,
+  html[data-bs-theme="light"] .lab-summary-desc {
+    color: #57606a !important;
+  }
+
+  .lab-summary-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .lab-summary-counter {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    background: rgba(29, 155, 240, 0.1);
+    border: 1px solid rgba(29, 155, 240, 0.25);
+    color: #1d9bf0;
+  }
+
+  html[data-mode="light"] .lab-summary-counter,
+  html[data-bs-theme="light"] .lab-summary-counter {
+    background: #eef6fc !important;
+    border-color: #c7e1f7 !important;
+    color: #0969da !important;
+  }
+
+  .btn-copy-all-flags {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: 8px;
+    background: #16181c;
+    border: 1px solid #30363d;
+    color: #f0f6fc;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-copy-all-flags:hover {
+    border-color: #1d9bf0;
+    color: #1d9bf0;
+    background: rgba(29, 155, 240, 0.08);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(29, 155, 240, 0.2);
+  }
+
+  .btn-copy-all-flags.is-copied {
+    border-color: #2ea043 !important;
+    color: #3fb950 !important;
+    background: rgba(46, 160, 67, 0.15) !important;
+  }
+
+  html[data-mode="light"] .btn-copy-all-flags,
+  html[data-bs-theme="light"] .btn-copy-all-flags {
+    background: #f6f8fa !important;
+    border-color: #d0d7de !important;
+    color: #1f2328 !important;
+  }
+
+  html[data-mode="light"] .btn-copy-all-flags:hover,
+  html[data-bs-theme="light"] .btn-copy-all-flags:hover {
+    border-color: #0969da !important;
+    color: #0969da !important;
+    background: #ffffff !important;
+  }
+
+  /* Table Specific Styles */
+  .lab-summary-table {
+    width: 100% !important;
+    min-width: 620px !important;
+    border-collapse: collapse !important;
+    font-size: 0.88rem !important;
+    margin: 0 !important;
+  }
+
+  .lab-summary-table th {
+    padding: 0.75rem 1rem !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    color: #8b949e !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border-bottom: 2px solid #30363d !important;
+  }
+
+  html[data-mode="light"] .lab-summary-table th,
+  html[data-bs-theme="light"] .lab-summary-table th {
+    color: #57606a !important;
+    background: #f6f8fa !important;
+    border-bottom-color: #d0d7de !important;
+  }
+
+  .lab-summary-table td {
+    padding: 0.85rem 1rem !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    vertical-align: middle !important;
+  }
+
+  html[data-mode="light"] .lab-summary-table td,
+  html[data-bs-theme="light"] .lab-summary-table td {
+    border-bottom-color: #e1e4e8 !important;
+  }
+
+  .lab-summary-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02) !important;
+  }
+
+  html[data-mode="light"] .lab-summary-table tr:hover td,
+  html[data-bs-theme="light"] .lab-summary-table tr:hover td {
+    background: #f8fafc !important;
+  }
+
+  .lab-page-badge {
+    display: inline-block;
+    padding: 0.22rem 0.55rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #c9d1d9;
+    white-space: nowrap;
+  }
+
+  html[data-mode="light"] .lab-page-badge,
+  html[data-bs-theme="light"] .lab-page-badge {
+    background: #f0f2f5 !important;
+    border-color: #d0d7de !important;
+    color: #24292f !important;
+  }
+
+  .lab-q-text {
+    color: #e6edf3;
+    line-height: 1.5;
+    font-weight: 500;
+    max-width: 480px;
+  }
+
+  html[data-mode="light"] .lab-q-text,
+  html[data-bs-theme="light"] .lab-q-text {
+    color: #1f2328 !important;
+  }
+
+  .btn-jump-walkthrough {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: #38bdf8 !important;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .btn-jump-walkthrough:hover {
+    background: #1d9bf0 !important;
+    border-color: #1d9bf0 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(29, 155, 240, 0.3);
+  }
+
+  html[data-mode="light"] .btn-jump-walkthrough,
+  html[data-bs-theme="light"] .btn-jump-walkthrough {
+    background: #eef6fc !important;
+    border-color: #c7e1f7 !important;
+    color: #0969da !important;
+  }
+
+  html[data-mode="light"] .btn-jump-walkthrough:hover,
+  html[data-bs-theme="light"] .btn-jump-walkthrough:hover {
+    background: #0969da !important;
+    border-color: #0969da !important;
+    color: #ffffff !important;
+  }
+
+  /* Top Fast Solve Jump Pill */
+  .fast-solve-top-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 20px;
+    background: rgba(234, 179, 8, 0.12);
+    border: 1px solid rgba(234, 179, 8, 0.35);
+    color: #facc15 !important;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .fast-solve-top-pill:hover {
+    background: #eab308 !important;
+    color: #000000 !important;
+    border-color: #eab308 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(234, 179, 8, 0.3);
+  }
+
+  html[data-mode="light"] .fast-solve-top-pill,
+  html[data-bs-theme="light"] .fast-solve-top-pill {
+    background: rgba(202, 138, 4, 0.1) !important;
+    border-color: rgba(202, 138, 4, 0.3) !important;
+    color: #b45309 !important;
+  }
+
+  html[data-mode="light"] .fast-solve-top-pill:hover,
+  html[data-bs-theme="light"] .fast-solve-top-pill:hover {
+    background: #ca8a04 !important;
+    color: #ffffff !important;
+  }
+</style>
+
+<div id="lab-solutions-summary" class="lab-summary-container" style="display: none;">
+  <div class="lab-summary-header">
+    <div class="lab-summary-title-group">
+      <div class="lab-summary-badge">
+        <i class="fas fa-flag-checkered"></i>
+        <span>Fast Solve Cheatsheet</span>
+      </div>
+      <h3 class="lab-summary-heading">All Lab Answers & Flags Summary</h3>
+      <p class="lab-summary-desc">
+        Need to solve the lab quickly without reading the walkthrough? Here is the complete list of verified flags and answers for this module.
+      </p>
+    </div>
+    <div class="lab-summary-actions">
+      <span class="lab-summary-counter"><span class="count-val">0</span> Questions</span>
+      <button type="button" class="btn-copy-all-flags" id="btn-copy-all-flags" title="Copy all answers to clipboard">
+        <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span class="btn-text">Copy All Answers</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="lab-summary-table">
+      <thead>
+        <tr>
+          <th style="width: 85px; text-align: center;">Page / #</th>
+          <th>Lab Question</th>
+          <th style="width: 260px;">Flag / Answer</th>
+          <th style="width: 110px; text-align: center;">Walkthrough</th>
+        </tr>
+      </thead>
+      <tbody id="lab-summary-tbody">
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  (function() {
+    function initLabSummary() {
+      const article = document.querySelector('article .content');
+      if (!article) return;
+
+      const summaryBox = document.getElementById('lab-solutions-summary');
+      const tbody = document.getElementById('lab-summary-tbody');
+      const counterBadge = summaryBox ? summaryBox.querySelector('.count-val') : null;
+      const topPill = document.getElementById('fast-solve-top-pill');
+      const topCountNum = topPill ? topPill.querySelector('.flags-count-num') : null;
+      const copyAllBtn = document.getElementById('btn-copy-all-flags');
+
+      if (!summaryBox || !tbody) return;
+
+      // Collect all prompt-info blocks inside article content
+      const promptBlocks = article.querySelectorAll('blockquote.prompt-info');
+      if (!promptBlocks || promptBlocks.length === 0) {
+        summaryBox.style.display = 'none';
+        if (topPill) topPill.style.display = 'none';
+        return;
+      }
+
+      const collected = [];
+
+      promptBlocks.forEach(function(block, idx) {
+        const qNum = idx + 1;
+        const anchorId = 'lab-question-' + qNum;
+        block.id = anchorId;
+        block.style.scrollMarginTop = '90px';
+
+        // 1. Extract Question info
+        const p1 = block.querySelector('p:first-child');
+        let questionHtml = '';
+        let pageLabel = 'Q' + qNum;
+
+        if (p1) {
+          const strong = p1.querySelector('strong');
+          if (strong) {
+            const sText = strong.textContent.trim();
+            const pageMatch = sText.match(/Page\s*(\d+)/i);
+            if (pageMatch) {
+              pageLabel = 'Page ' + pageMatch[1];
+            }
+          }
+          let fullText = p1.textContent.trim();
+          fullText = fullText.replace(/^Lab Question\s*(\([^\)]+\))?\s*:\s*/i, '');
+          questionHtml = fullText;
+        }
+
+        // 2. Extract Answer / Code
+        const p2 = block.querySelector('p:nth-child(2)');
+        let ansVal = '';
+        if (p2) {
+          const cd = p2.querySelector('code');
+          if (cd) {
+            ansVal = cd.getAttribute('data-answer') || cd.textContent.trim();
+          }
+        }
+
+        if (ansVal) {
+          collected.push({
+            idx: qNum,
+            pageLabel: pageLabel,
+            question: questionHtml || ('Lab Question ' + qNum),
+            answer: ansVal,
+            anchor: '#' + anchorId
+          });
+        }
+      });
+
+      if (collected.length === 0) {
+        summaryBox.style.display = 'none';
+        if (topPill) topPill.style.display = 'none';
+        return;
+      }
+
+      // Populate table rows
+      tbody.innerHTML = '';
+      collected.forEach(function(item) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = 
+          '<td style="text-align: center;"><span class="lab-page-badge">' + escapeHtml(item.pageLabel) + '</span></td>' +
+          '<td><div class="lab-q-text">' + escapeHtml(item.question) + '</div></td>' +
+          '<td><code class="copyable-answer-box" title="Click to copy" data-answer="' + escapeAttr(item.answer) + '">' +
+            '<span class="answer-text">' + escapeHtml(item.answer) + '</span>' +
+            '<span class="answer-action">' +
+              '<svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>' +
+              '<svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+              '<span class="action-label">Copy</span>' +
+            '</span>' +
+          '</code></td>' +
+          '<td style="text-align: center;"><a href="' + item.anchor + '" class="btn-jump-walkthrough" title="Jump to technical solution"><i class="fas fa-arrow-up"></i> <span>Jump</span></a></td>';
+        tbody.appendChild(tr);
+      });
+
+      // Update counters
+      if (counterBadge) counterBadge.textContent = collected.length;
+      if (topCountNum) topCountNum.textContent = collected.length;
+      summaryBox.style.display = 'block';
+      if (topPill) topPill.style.display = 'inline-flex';
+
+      // Attach 1-click copy handlers to table's answer pills
+      tbody.querySelectorAll('.copyable-answer-box').forEach(function(box) {
+        if (typeof window.makeAnswerCopyable === 'function') {
+          window.makeAnswerCopyable(box, box.getAttribute('data-answer'));
+        }
+      });
+
+      // Copy All Answers Button
+      if (copyAllBtn) {
+        let copyAllTimer = null;
+        copyAllBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const postHeading = document.querySelector('article header h1');
+          const title = postHeading ? postHeading.textContent.trim() : document.title;
+          let formatted = title + ' - Lab Answers & Flags:\n\n';
+          collected.forEach(function(item) {
+            formatted += item.pageLabel + ': ' + item.answer + '\n';
+          });
+
+          if (typeof window.copyTextToClipboard === 'function') {
+            window.copyTextToClipboard(formatted);
+          } else if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(formatted);
+          }
+
+          // Visual feedback
+          const btnText = copyAllBtn.querySelector('.btn-text');
+          const iconCopy = copyAllBtn.querySelector('.icon-copy');
+          const iconCheck = copyAllBtn.querySelector('.icon-check');
+
+          if (btnText) btnText.textContent = 'Copied All (' + collected.length + ')!';
+          if (iconCopy) iconCopy.style.display = 'none';
+          if (iconCheck) iconCheck.style.display = 'inline-block';
+          copyAllBtn.classList.add('is-copied');
+
+          // Trigger Floating Toast
+          const toast = document.getElementById('answer-copy-toast');
+          if (toast) {
+            const msg = toast.querySelector('.toast-msg');
+            if (msg) msg.textContent = 'Copied all ' + collected.length + ' lab answers to clipboard!';
+            toast.classList.add('show');
+            setTimeout(function() { toast.classList.remove('show'); }, 2200);
+          }
+
+          if (copyAllTimer) clearTimeout(copyAllTimer);
+          copyAllTimer = setTimeout(function() {
+            if (btnText) btnText.textContent = 'Copy All Answers';
+            if (iconCopy) iconCopy.style.display = 'inline-block';
+            if (iconCheck) iconCheck.style.display = 'none';
+            copyAllBtn.classList.remove('is-copied');
+          }, 2200);
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+    function escapeAttr(str) {
+      if (!str) return '';
+      return String(str).replace(/"/g, '&quot;');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initLabSummary);
+    } else {
+      initLabSummary();
+    }
+  })();
+</script>
