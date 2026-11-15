@@ -8,30 +8,28 @@ hide_stats: true
 
 <style>
   .about-wrap {
-    max-width: 860px;
-    margin: 0.5rem auto 3rem;
+    max-width: 880px;
+    margin: 0.5rem auto 3.5rem;
     font-size: 0.96rem;
     line-height: 1.7;
   }
 
-  /* Profile Header */
+  /* ── Profile Header ── */
   .profile-header {
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
-    gap: 1.5rem;
-    padding-bottom: 2rem;
+    gap: 1.75rem;
+    padding-bottom: 2.25rem;
     margin-bottom: 2rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  @media (min-width: 680px) {
+  @media (min-width: 720px) {
     .profile-header {
       flex-direction: row;
       align-items: center;
-      text-align: left;
-      gap: 2rem;
+      gap: 2.25rem;
     }
   }
 
@@ -40,18 +38,47 @@ hide_stats: true
     border-bottom-color: rgba(0, 0, 0, 0.08);
   }
 
-  .profile-avatar {
-    width: 124px;
-    height: 124px;
-    min-width: 124px;
-    border-radius: 50%;
+  /* Full Complete Photo */
+  .profile-photo-box {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    background: #000000;
+    flex-shrink: 0;
+  }
+
+  html[data-mode="light"] .profile-photo-box,
+  html[data-bs-theme="light"] .profile-photo-box {
+    border-color: #d0d7de;
+    box-shadow: 0 4px 16px rgba(140, 149, 159, 0.2);
+    background: #ffffff;
+  }
+
+  .profile-photo-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    border: 2px solid rgba(56, 189, 248, 0.5);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease;
+  }
+
+  .profile-photo-box:hover .profile-photo-img {
+    transform: scale(1.02);
   }
 
   .profile-details {
     flex-grow: 1;
+    text-align: center;
+  }
+
+  @media (min-width: 720px) {
+    .profile-details {
+      text-align: left;
+    }
   }
 
   .profile-name-row {
@@ -59,43 +86,43 @@ hide_stats: true
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 0.35rem;
+    gap: 0.65rem;
+    margin-bottom: 0.4rem;
   }
 
-  @media (min-width: 680px) {
+  @media (min-width: 720px) {
     .profile-name-row {
       justify-content: flex-start;
     }
   }
 
   .profile-name {
-    font-size: 1.75rem;
-    font-weight: 700;
+    font-size: 1.85rem;
+    font-weight: 800;
     color: #f0f6fc;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     margin: 0;
   }
 
   html[data-mode="light"] .profile-name,
   html[data-bs-theme="light"] .profile-name {
-    color: #1f2328;
+    color: #0f172a;
   }
 
   .profile-handle {
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 700;
     color: #38bdf8;
-    background: rgba(56, 189, 248, 0.1);
+    background: rgba(56, 189, 248, 0.12);
     border: 1px solid rgba(56, 189, 248, 0.25);
-    padding: 0.15rem 0.5rem;
+    padding: 0.15rem 0.55rem;
     border-radius: 6px;
     font-family: var(--font-family-monospace, monospace);
   }
 
   .profile-title {
-    font-size: 1rem;
-    font-weight: 500;
+    font-size: 1.05rem;
+    font-weight: 600;
     color: #94a3b8;
     margin-bottom: 0.85rem;
   }
@@ -110,13 +137,13 @@ hide_stats: true
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.95rem;
     font-size: 0.85rem;
     color: #64748b;
-    margin-bottom: 1.1rem;
+    margin-bottom: 1.25rem;
   }
 
-  @media (min-width: 680px) {
+  @media (min-width: 720px) {
     .profile-meta {
       justify-content: flex-start;
     }
@@ -133,10 +160,10 @@ hide_stats: true
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.55rem;
   }
 
-  @media (min-width: 680px) {
+  @media (min-width: 720px) {
     .profile-links {
       justify-content: flex-start;
     }
@@ -145,11 +172,11 @@ hide_stats: true
   .profile-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.38rem 0.85rem;
-    border-radius: 7px;
-    font-size: 0.82rem;
-    font-weight: 500;
+    gap: 0.45rem;
+    padding: 0.42rem 0.95rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
     text-decoration: none !important;
     transition: all 0.18s ease;
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -187,18 +214,18 @@ hide_stats: true
   .profile-btn-primary:hover {
     background: #0369a1;
     border-color: #0369a1;
-    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
   }
 
-  /* Section Styles */
+  /* ── Section Titles ── */
   .section-heading {
     display: flex;
     align-items: center;
     gap: 0.55rem;
     font-size: 1.15rem;
-    font-weight: 600;
+    font-weight: 700;
     color: #f1f5f9;
-    margin: 2rem 0 1rem;
+    margin: 2.25rem 0 1rem;
     letter-spacing: -0.01em;
   }
 
@@ -215,6 +242,8 @@ hide_stats: true
   .bio-text {
     color: #94a3b8;
     margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
   }
 
   html[data-mode="light"] .bio-text,
@@ -222,122 +251,122 @@ hide_stats: true
     color: #475569;
   }
 
-  /* Simple Clean Grid for Focus Areas */
-  .focus-simple-grid {
+  /* ── Core Technical Focus (Web, Mobile, Network) ── */
+  .focus-3col-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.85rem;
-    margin-bottom: 2rem;
+    gap: 1rem;
+    margin-bottom: 2.25rem;
   }
 
-  @media (min-width: 640px) {
-    .focus-simple-grid {
-      grid-template-columns: repeat(2, 1fr);
+  @media (min-width: 768px) {
+    .focus-3col-grid {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 
-  .focus-item {
-    padding: 1rem 1.15rem;
-    border-radius: 9px;
+  .focus-box {
+    padding: 1.25rem 1.2rem;
+    border-radius: 10px;
     background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    transition: border-color 0.18s ease;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.18s ease, border-color 0.18s ease;
   }
 
-  .focus-item:hover {
+  .focus-box:hover {
+    transform: translateY(-2px);
     border-color: rgba(56, 189, 248, 0.35);
   }
 
-  html[data-mode="light"] .focus-item,
-  html[data-bs-theme="light"] .focus-item {
-    background: #f8fafc;
+  html[data-mode="light"] .focus-box,
+  html[data-bs-theme="light"] .focus-box {
+    background: #ffffff;
     border-color: #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   }
 
-  html[data-mode="light"] .focus-item:hover,
-  html[data-bs-theme="light"] .focus-item:hover {
-    border-color: #38bdf8;
+  html[data-mode="light"] .focus-box:hover,
+  html[data-bs-theme="light"] .focus-box:hover {
+    border-color: #0284c7;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1);
   }
 
-  .focus-item-header {
+  .focus-box-top {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.4rem;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: #f8fafc;
+    gap: 0.55rem;
+    margin-bottom: 0.55rem;
   }
 
-  html[data-mode="light"] .focus-item-header,
-  html[data-bs-theme="light"] .focus-item-header {
-    color: #1e293b;
-  }
-
-  .focus-item-header i {
-    font-size: 0.9rem;
+  .focus-box-top i {
+    font-size: 1.05rem;
     color: #38bdf8;
   }
 
-  .focus-item-desc {
-    font-size: 0.84rem;
-    line-height: 1.55;
-    color: #94a3b8;
+  .focus-box-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #f8fafc;
     margin: 0;
   }
 
-  html[data-mode="light"] .focus-item-desc,
-  html[data-bs-theme="light"] .focus-item-desc {
-    color: #64748b;
-  }
-
-  /* Certifications Badge Cloud */
-  .certs-cloud {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
-  }
-
-  .cert-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.35rem 0.75rem;
-    border-radius: 6px;
-    font-size: 0.82rem;
-    font-weight: 500;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    color: #cbd5e1;
-  }
-
-  html[data-mode="light"] .cert-badge,
-  html[data-bs-theme="light"] .cert-badge {
-    background: #f1f5f9;
-    border-color: #cbd5e1;
+  html[data-mode="light"] .focus-box-title,
+  html[data-bs-theme="light"] .focus-box-title {
     color: #1e293b;
   }
 
-  .cert-badge i {
-    color: #38bdf8;
-    font-size: 0.78rem;
+  .focus-box-desc {
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin: 0 0 0.85rem 0;
+    flex-grow: 1;
   }
 
-  /* Publications / Series List */
+  html[data-mode="light"] .focus-box-desc,
+  html[data-bs-theme="light"] .focus-box-desc {
+    color: #64748b;
+  }
+
+  .focus-box-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .focus-box-pill {
+    font-size: 0.72rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+  }
+
+  html[data-mode="light"] .focus-box-pill,
+  html[data-bs-theme="light"] .focus-box-pill {
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+    color: #475569;
+  }
+
+  /* ── Published Research Series ── */
   .series-list {
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
-    margin-bottom: 2.25rem;
+    gap: 0.7rem;
+    margin-bottom: 2.5rem;
   }
 
   .series-link-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.85rem 1.15rem;
-    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    border-radius: 9px;
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.06);
     text-decoration: none !important;
@@ -370,7 +399,7 @@ hide_stats: true
   }
 
   .series-card-title {
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     font-weight: 600;
     color: #f1f5f9;
   }
@@ -381,7 +410,7 @@ hide_stats: true
   }
 
   .series-card-sub {
-    font-size: 0.8rem;
+    font-size: 0.81rem;
     color: #64748b;
   }
 
@@ -396,7 +425,7 @@ hide_stats: true
     transform: translateX(2px);
   }
 
-  /* Simple Dedication Box */
+  /* ── Dedication Box ── */
   .dedication-card {
     border-radius: 9px;
     background: rgba(56, 189, 248, 0.03);
@@ -426,9 +455,11 @@ hide_stats: true
 
 <div class="about-wrap">
 
-  <!-- Profile Header -->
+  <!-- Profile Header (Full Prominent Photo & Executive Bio) -->
   <header class="profile-header">
-    <img src="/assets/images/site/preview.jpg" alt="Abdulrahman M. Fathi" class="profile-avatar">
+    <div class="profile-photo-box">
+      <img src="/assets/images/site/preview.jpg" alt="Abdulrahman M. Fathi" class="profile-photo-img">
+    </div>
     
     <div class="profile-details">
       <div class="profile-name-row">
@@ -475,71 +506,71 @@ hide_stats: true
     Active in vulnerability research, responsible disclosure bug bounty programs, and technical authoring, with a passion for decomposing complex systems through in-depth architectural breakdowns and practical exploit analyses.
   </p>
 
-  <!-- Core Focus Areas -->
+  <!-- Technical Focus: Web, Mobile, Network -->
   <div class="section-heading">
     <i class="fi fi-br-crosshair"></i>
     <span>Technical Focus</span>
   </div>
-  <div class="focus-simple-grid">
-    <div class="focus-item">
-      <div class="focus-item-header">
-        <i class="fi fi-br-browser"></i>
-        <span>Web &amp; API Security</span>
+  <div class="focus-3col-grid">
+    <!-- Web & API Security -->
+    <div class="focus-box">
+      <div>
+        <div class="focus-box-top">
+          <i class="fi fi-br-browser"></i>
+          <h3 class="focus-box-title">Web &amp; API Security</h3>
+        </div>
+        <p class="focus-box-desc">
+          Auditing web apps and modern APIs (REST, GraphQL), authorization logic flaws (BOLA/IDOR), OAuth/JWT workflows, SSRF, injection attacks, and secure code reviews.
+        </p>
       </div>
-      <p class="focus-item-desc">
-        OWASP Top 10, REST &amp; GraphQL APIs, business logic flaws, OAuth/JWT authentication, authorization bypasses (BOLA/IDOR), SSRF, and secure code review.
-      </p>
+      <div class="focus-box-pills">
+        <span class="focus-box-pill">OWASP Top 10</span>
+        <span class="focus-box-pill">GraphQL / REST</span>
+        <span class="focus-box-pill">IDOR / BOLA</span>
+        <span class="focus-box-pill">OAuth &amp; JWT</span>
+      </div>
     </div>
 
-    <div class="focus-item">
-      <div class="focus-item-header">
-        <i class="fi fi-br-mobile-button"></i>
-        <span>Mobile Application Security</span>
+    <!-- Mobile Security -->
+    <div class="focus-box">
+      <div>
+        <div class="focus-box-top">
+          <i class="fi fi-br-mobile-button"></i>
+          <h3 class="focus-box-title">Mobile Application Security</h3>
+        </div>
+        <p class="focus-box-desc">
+          Static and dynamic security assessments for Android and iOS applications, SSL/TLS pinning bypass, root/jailbreak detection evasion, and Frida dynamic instrumentation.
+        </p>
       </div>
-      <p class="focus-item-desc">
-        Static and dynamic auditing for Android and iOS, SSL/TLS pinning bypass, root/jailbreak detection bypass, Frida dynamic instrumentation, and OWASP MASVS compliance.
-      </p>
+      <div class="focus-box-pills">
+        <span class="focus-box-pill">Android &amp; iOS</span>
+        <span class="focus-box-pill">Frida Hooking</span>
+        <span class="focus-box-pill">TLS Pinning</span>
+        <span class="focus-box-pill">OWASP MASVS</span>
+      </div>
     </div>
 
-    <div class="focus-item">
-      <div class="focus-item-header">
-        <i class="fi fi-br-network"></i>
-        <span>Network &amp; Active Directory</span>
+    <!-- Network & Active Directory -->
+    <div class="focus-box">
+      <div>
+        <div class="focus-box-top">
+          <i class="fi fi-br-network"></i>
+          <h3 class="focus-box-title">Network &amp; Active Directory</h3>
+        </div>
+        <p class="focus-box-desc">
+          Enterprise internal penetration testing, BloodHound attack path analysis, Kerberos abuse, NTLM relaying, AD CS exploitation, and multi-subnet network pivoting.
+        </p>
       </div>
-      <p class="focus-item-desc">
-        Internal penetration testing, BloodHound attack path auditing, Kerberos exploitation (Kerberoasting, AS-REP roasting), AD CS misconfigurations, and multi-subnet pivoting.
-      </p>
-    </div>
-
-    <div class="focus-item">
-      <div class="focus-item-header">
-        <i class="fi fi-br-terminal"></i>
-        <span>Reverse Engineering &amp; Tooling</span>
+      <div class="focus-box-pills">
+        <span class="focus-box-pill">Active Directory</span>
+        <span class="focus-box-pill">BloodHound</span>
+        <span class="focus-box-pill">Kerberoasting</span>
+        <span class="focus-box-pill">Ligolo-ng</span>
       </div>
-      <p class="focus-item-desc">
-        Binary analysis with Ghidra and WinDbg, x86/x64 disassembly, buffer overflow exploitation, and custom automation tooling built with Python and Bash.
-      </p>
     </div>
   </div>
 
-  <!-- Certifications & Credentials -->
-  <div class="section-heading">
-    <i class="fi fi-br-diploma"></i>
-    <span>Certifications &amp; Training</span>
-  </div>
-  <div class="certs-cloud">
-    <span class="cert-badge"><i class="fi fi-br-check"></i> eCPPTv3 (Certified Professional Penetration Tester)</span>
-    <span class="cert-badge"><i class="fi fi-br-check"></i> eJPTv2 &amp; eJPTv1 (Junior Penetration Tester)</span>
-    <span class="cert-badge"><i class="fi fi-br-check"></i> CompTIA Security+</span>
-    <span class="cert-badge"><i class="fi fi-br-check"></i> Cisco CCNA v7</span>
-    <span class="cert-badge"><i class="fi fi-br-check"></i> Cisco CyberOps Associate</span>
-    <span class="cert-badge"><i class="fi fi-br-check"></i> HCIA-Security (Huawei Certified ICT Associate)</span>
-    <span class="cert-badge"><i class="fi fi-br-check"></i> Web Application Penetration Testing (Security Meter)</span>
-    <span class="cert-badge"><i class="fi fi-br-check"></i> Mobile Application Security (Hextree &amp; GreenArmor)</span>
-    <span class="cert-badge"><i class="fi fi-br-check"></i> Network Penetration Testing (Security Meter)</span>
-  </div>
-
-  <!-- Published Research Series -->
+  <!-- Research & Series on this Blog -->
   <div class="section-heading">
     <i class="fi fi-br-book-bookmark"></i>
     <span>Research &amp; Series on this Blog</span>
