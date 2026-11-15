@@ -621,163 +621,218 @@ layout: default
   }
 
   /* ========================================================
-     Interactive Series Cards Grid
+     Sleek Folder Stack (فولدرات تحت بعض)
      ======================================================== */
-  .series-cards-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
-    margin-bottom: 2.5rem;
-  }
-
-  @media (min-width: 640px) {
-    .series-cards-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  .series-card {
-    border-radius: 9px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 1.15rem 1.25rem;
+  .folders-stack {
     display: flex;
     flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .folder-row {
+    display: flex;
+    align-items: center;
     justify-content: space-between;
+    padding: 0.85rem 1.15rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.015);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-left: 3px solid #0284c7;
     cursor: pointer;
-    transition: all 0.18s ease;
+    transition: all 0.16s ease;
     box-sizing: border-box;
-    position: relative;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 100%;
     overflow: hidden;
   }
 
-  .series-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 3px;
-    height: 100%;
-    background: #0284c7;
-    opacity: 0;
-    transition: opacity 0.18s ease;
-  }
-
-  .series-card:hover {
+  .folder-row:hover {
     background: rgba(255, 255, 255, 0.04);
     border-color: rgba(56, 189, 248, 0.35);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    border-left-color: #38bdf8;
+    transform: translateX(4px);
   }
 
-  .series-card:hover::before {
-    opacity: 1;
-  }
-
-  html[data-mode="light"] .series-card,
-  html[data-bs-theme="light"] .series-card {
+  html[data-mode="light"] .folder-row,
+  html[data-bs-theme="light"] .folder-row {
     background: #ffffff;
     border-color: #e2e8f0;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    border-left-color: #0284c7;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
   }
 
-  html[data-mode="light"] .series-card:hover,
-  html[data-bs-theme="light"] .series-card:hover {
+  html[data-mode="light"] .folder-row:hover,
+  html[data-bs-theme="light"] .folder-row:hover {
     background: #f8fafc;
-    border-color: #0284c7;
-    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.1);
+    border-color: #cbd5e1;
+    border-left-color: #0284c7;
+    transform: translateX(4px);
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08);
   }
 
-  .series-card-top {
+  .folder-left {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.65rem;
+    gap: 1rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
   }
 
-  .series-badge {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    padding: 0.2rem 0.55rem;
-    border-radius: 5px;
-    display: inline-flex;
+  .folder-icon-wrap {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    display: flex;
     align-items: center;
-    gap: 0.35rem;
-    background: rgba(56, 189, 248, 0.12);
+    justify-content: center;
     color: #38bdf8;
-    border: 1px solid rgba(56, 189, 248, 0.25);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    transition: all 0.16s ease;
   }
 
-  .series-meta {
-    font-size: 0.76rem;
-    color: #64748b;
-    font-weight: 500;
+  .folder-row:hover .folder-icon-wrap {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #0284c7;
   }
 
-  .series-card-title {
-    font-size: 1.05rem;
+  html[data-mode="light"] .folder-icon-wrap {
+    background: rgba(2, 132, 199, 0.08);
+    border-color: rgba(2, 132, 199, 0.2);
+    color: #0284c7;
+  }
+
+  .folder-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .folder-header-line {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .folder-title {
+    font-size: 1rem;
     font-weight: 700;
-    line-height: 1.35;
-    margin: 0 0 0.45rem 0;
     color: #f1f5f9;
-    letter-spacing: -0.015em;
+    margin: 0;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
   }
 
-  html[data-mode="light"] .series-card-title {
+  html[data-mode="light"] .folder-title {
     color: #0f172a;
   }
 
-  .series-card:hover .series-card-title {
+  .folder-row:hover .folder-title {
     color: #38bdf8;
   }
 
-  html[data-mode="light"] .series-card:hover .series-card-title {
+  html[data-mode="light"] .folder-row:hover .folder-title {
     color: #0284c7;
   }
 
-  .series-card-desc {
-    font-size: 0.84rem;
-    line-height: 1.5;
-    color: #8b949e;
-    margin: 0 0 0.95rem 0;
-    flex-grow: 1;
+  .folder-count-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.12rem 0.5rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #94a3b8;
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  html[data-mode="light"] .series-card-desc {
+  html[data-mode="light"] .folder-count-badge {
+    background: #f1f5f9;
+    color: #64748b;
+    border-color: #cbd5e1;
+  }
+
+  .folder-desc {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: #8b949e;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  html[data-mode="light"] .folder-desc {
     color: #64748b;
   }
 
-  .series-card-footer {
+  .folder-right {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    padding-top: 0.65rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    gap: 0.5rem;
+    flex-shrink: 0;
   }
 
-  html[data-mode="light"] .series-card-footer {
-    border-top-color: #f1f5f9;
-  }
-
-  .series-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.8rem;
+  .folder-action-txt {
+    font-size: 0.78rem;
     font-weight: 600;
+    color: #64748b;
+    transition: color 0.15s ease;
+  }
+
+  .folder-arrow {
+    font-size: 0.85rem;
+    color: #64748b;
+    transition: all 0.16s ease;
+  }
+
+  .folder-row:hover .folder-action-txt {
     color: #38bdf8;
-    transition: transform 0.15s ease;
   }
 
-  .series-card:hover .series-btn {
+  .folder-row:hover .folder-arrow {
+    color: #38bdf8;
     transform: translateX(3px);
-    color: #7dd3fc;
   }
 
-  html[data-mode="light"] .series-btn {
+  html[data-mode="light"] .folder-row:hover .folder-action-txt,
+  html[data-mode="light"] .folder-row:hover .folder-arrow {
     color: #0284c7;
+  }
+
+  @media (max-width: 640px) {
+    .folder-row {
+      padding: 0.75rem 0.9rem;
+      gap: 0.75rem;
+    }
+    .folder-icon-wrap {
+      width: 32px;
+      height: 32px;
+      font-size: 0.95rem;
+    }
+    .folder-title {
+      font-size: 0.92rem;
+    }
+    .folder-desc {
+      white-space: normal;
+    }
+    .folder-action-txt {
+      display: none;
+    }
   }
 
   /* Active Category Bar When Inside a Category */
@@ -844,8 +899,8 @@ layout: default
 <div class="home-view-controls">
   <div class="view-mode-tabs" role="tablist" aria-label="Browse Modes">
     <button type="button" class="view-mode-btn active" id="btn-view-categories" data-mode="categories" role="tab" aria-selected="true">
-      <i class="fi fi-br-grid"></i>
-      <span>Categories &amp; Series</span>
+      <i class="fi fi-br-folder"></i>
+      <span>Folders</span>
     </button>
     <button type="button" class="view-mode-btn" id="btn-view-posts" data-mode="posts" role="tab" aria-selected="false">
       <i class="fi fi-br-list"></i>
@@ -859,7 +914,7 @@ layout: default
 <div id="active-category-header" class="active-category-header" style="display: none;">
   <button type="button" id="btn-back-to-categories" class="back-to-cats-btn">
     <i class="fi fi-br-arrow-left"></i>
-    <span>All Categories</span>
+    <span>All Folders</span>
   </button>
   <div class="active-category-meta">
     <span class="active-cat-name" id="active-cat-title">Category</span>
@@ -867,101 +922,157 @@ layout: default
   </div>
 </div>
 
-<!-- Interactive Series Cards Grid -->
-<div id="series-cards-grid" class="series-cards-grid">
-  <div class="series-card" data-category="hack the box" data-title="Hack The Box Academy (CPTS)" data-count="41">
-    <div class="series-card-top">
-      <span class="series-badge"><i class="fi fi-br-cube"></i> 41 Writeups</span>
-      <span class="series-meta">HTB Academy</span>
+<!-- Sleek Folders Stack (فولدرات تحت بعض) -->
+<div id="series-cards-grid" class="folders-stack">
+  <div class="folder-row" data-category="hack the box" data-title="Hack The Box Academy (CPTS)" data-count="41">
+    <div class="folder-left">
+      <div class="folder-icon-wrap">
+        <i class="fi fi-br-folder"></i>
+      </div>
+      <div class="folder-body">
+        <div class="folder-header-line">
+          <h3 class="folder-title">Hack The Box: CPTS 41-Module Solutions</h3>
+          <span class="folder-count-badge">41 writeups</span>
+        </div>
+        <p class="folder-desc">Complete solutions, terminal commands, and 700+ verified flags for Active Directory, web attacks, and pivoting.</p>
+      </div>
     </div>
-    <h3 class="series-card-title">Hack The Box: CPTS 41-Module Solutions</h3>
-    <p class="series-card-desc">Complete solutions, terminal commands, and 700+ verified flags for Active Directory, web attacks, and system pivoting.</p>
-    <div class="series-card-footer">
-      <span class="series-btn"><span>Browse 41 Posts</span> <i class="fi fi-br-arrow-right"></i></span>
-    </div>
-  </div>
-
-  <div class="series-card" data-category="android security" data-title="Android Security Internals" data-count="17">
-    <div class="series-card-top">
-      <span class="series-badge"><i class="fi fi-br-smartphone"></i> 17 Chapters</span>
-      <span class="series-meta">OS Internals</span>
-    </div>
-    <h3 class="series-card-title">Android Security Internals &amp; Mobile Pentesting</h3>
-    <p class="series-card-desc">Deep-dive research into Android permission models, Binder IPC, package manager, and Frida dynamic instrumentation.</p>
-    <div class="series-card-footer">
-      <span class="series-btn"><span>Browse 17 Posts</span> <i class="fi fi-br-arrow-right"></i></span>
+    <div class="folder-right">
+      <span class="folder-action-txt">Open</span>
+      <i class="fi fi-br-angle-right folder-arrow"></i>
     </div>
   </div>
 
-  <div class="series-card" data-category="penetration testing" data-title="eCPPTv3 Penetration Testing" data-count="10">
-    <div class="series-card-top">
-      <span class="series-badge"><i class="fi fi-br-bullseye"></i> 10 Guides</span>
-      <span class="series-meta">Network &amp; System</span>
+  <div class="folder-row" data-category="android security" data-title="Android Security Internals" data-count="17">
+    <div class="folder-left">
+      <div class="folder-icon-wrap">
+        <i class="fi fi-br-folder"></i>
+      </div>
+      <div class="folder-body">
+        <div class="folder-header-line">
+          <h3 class="folder-title">Android Security Internals &amp; Mobile Pentesting</h3>
+          <span class="folder-count-badge">17 chapters</span>
+        </div>
+        <p class="folder-desc">Deep-dive research into Android permission models, Binder IPC, package manager, and Frida dynamic instrumentation.</p>
+      </div>
     </div>
-    <h3 class="series-card-title">eCPPTv3 Penetration Testing Masterclass</h3>
-    <p class="series-card-desc">Comprehensive practical series: x86 buffer overflows, Active Directory privilege escalation, Ligolo-ng pivoting, and web exploits.</p>
-    <div class="series-card-footer">
-      <span class="series-btn"><span>Browse 10 Posts</span> <i class="fi fi-br-arrow-right"></i></span>
-    </div>
-  </div>
-
-  <div class="series-card" data-category="social engineering" data-title="Social Engineering Deep-Dive" data-count="9">
-    <div class="series-card-top">
-      <span class="series-badge"><i class="fi fi-br-shield-check"></i> 9 Chapters</span>
-      <span class="series-meta">Human Hacking</span>
-    </div>
-    <h3 class="series-card-title">The Art of Human Hacking: Social Engineering</h3>
-    <p class="series-card-desc">Chapter-by-chapter breakdowns of elicitation methods, pretexting strategies, cognitive psychology, and defense.</p>
-    <div class="series-card-footer">
-      <span class="series-btn"><span>Browse 9 Posts</span> <i class="fi fi-br-arrow-right"></i></span>
+    <div class="folder-right">
+      <span class="folder-action-txt">Open</span>
+      <i class="fi fi-br-angle-right folder-arrow"></i>
     </div>
   </div>
 
-  <div class="series-card" data-category="reverse engineering" data-title="Reverse Engineering &amp; PWN" data-count="5">
-    <div class="series-card-top">
-      <span class="series-badge"><i class="fi fi-br-microchip"></i> 5 Chapters</span>
-      <span class="series-meta">Binary Analysis</span>
+  <div class="folder-row" data-category="penetration testing" data-title="eCPPTv3 Penetration Testing" data-count="10">
+    <div class="folder-left">
+      <div class="folder-icon-wrap">
+        <i class="fi fi-br-folder"></i>
+      </div>
+      <div class="folder-body">
+        <div class="folder-header-line">
+          <h3 class="folder-title">eCPPTv3 Penetration Testing Masterclass</h3>
+          <span class="folder-count-badge">10 guides</span>
+        </div>
+        <p class="folder-desc">Production-grade series: x86 buffer overflows, Active Directory privilege escalation, and Ligolo-ng pivoting.</p>
+      </div>
     </div>
-    <h3 class="series-card-title">Practical Reverse Engineering &amp; Exploit Dev</h3>
-    <p class="series-card-desc">Hands-on guides dissecting x86/x64 assembly instruction sets, Windows kernel drivers, and memory debugging.</p>
-    <div class="series-card-footer">
-      <span class="series-btn"><span>Browse 5 Posts</span> <i class="fi fi-br-arrow-right"></i></span>
-    </div>
-  </div>
-
-  <div class="series-card" data-category="network security" data-title="Network &amp; Active Directory" data-count="2">
-    <div class="series-card-top">
-      <span class="series-badge"><i class="fi fi-br-network"></i> 2 Guides</span>
-      <span class="series-meta">Enterprise Infrastructure</span>
-    </div>
-    <h3 class="series-card-title">Network Security &amp; Enterprise Auditing</h3>
-    <p class="series-card-desc">Targeted network perimeter reconnaissance, traffic packet dissection with Wireshark, and lateral movement.</p>
-    <div class="series-card-footer">
-      <span class="series-btn"><span>Browse 2 Posts</span> <i class="fi fi-br-arrow-right"></i></span>
+    <div class="folder-right">
+      <span class="folder-action-txt">Open</span>
+      <i class="fi fi-br-angle-right folder-arrow"></i>
     </div>
   </div>
 
-  <div class="series-card" data-category="application security" data-title="Application Security &amp; Architecture" data-count="1">
-    <div class="series-card-top">
-      <span class="series-badge"><i class="fi fi-br-shield-check"></i> Deep Dives</span>
-      <span class="series-meta">Defensive Engineering</span>
+  <div class="folder-row" data-category="social engineering" data-title="Social Engineering Deep-Dive" data-count="9">
+    <div class="folder-left">
+      <div class="folder-icon-wrap">
+        <i class="fi fi-br-folder"></i>
+      </div>
+      <div class="folder-body">
+        <div class="folder-header-line">
+          <h3 class="folder-title">The Art of Human Hacking: Social Engineering</h3>
+          <span class="folder-count-badge">9 chapters</span>
+        </div>
+        <p class="folder-desc">Chapter-by-chapter breakdowns of elicitation methods, pretexting strategies, and cognitive psychology.</p>
+      </div>
     </div>
-    <h3 class="series-card-title">Application Security &amp; Architecture</h3>
-    <p class="series-card-desc">Comparative analysis of SAST, DAST, IAST, and RASP testing paradigms and Cloudflare DDoS/WAF architecture.</p>
-    <div class="series-card-footer">
-      <span class="series-btn"><span>Browse Articles</span> <i class="fi fi-br-arrow-right"></i></span>
+    <div class="folder-right">
+      <span class="folder-action-txt">Open</span>
+      <i class="fi fi-br-angle-right folder-arrow"></i>
     </div>
   </div>
 
-  <div class="series-card" data-category="scripts" data-title="Offensive Automation &amp; Scripts" data-count="2">
-    <div class="series-card-top">
-      <span class="series-badge"><i class="fi fi-br-terminal"></i> Tools &amp; Code</span>
-      <span class="series-meta">Python &amp; Bash</span>
+  <div class="folder-row" data-category="reverse engineering" data-title="Reverse Engineering &amp; PWN" data-count="5">
+    <div class="folder-left">
+      <div class="folder-icon-wrap">
+        <i class="fi fi-br-folder"></i>
+      </div>
+      <div class="folder-body">
+        <div class="folder-header-line">
+          <h3 class="folder-title">Practical Reverse Engineering &amp; Exploit Dev</h3>
+          <span class="folder-count-badge">5 chapters</span>
+        </div>
+        <p class="folder-desc">Hands-on guides dissecting x86/x64 assembly instruction sets, Windows kernel drivers, and debugging.</p>
+      </div>
     </div>
-    <h3 class="series-card-title">Offensive Automation &amp; Tooling</h3>
-    <p class="series-card-desc">Custom multi-threaded DNS reconnaissance frameworks, audit tools, and automated system information scripts.</p>
-    <div class="series-card-footer">
-      <span class="series-btn"><span>Browse Tools</span> <i class="fi fi-br-arrow-right"></i></span>
+    <div class="folder-right">
+      <span class="folder-action-txt">Open</span>
+      <i class="fi fi-br-angle-right folder-arrow"></i>
+    </div>
+  </div>
+
+  <div class="folder-row" data-category="network security" data-title="Network &amp; Active Directory" data-count="2">
+    <div class="folder-left">
+      <div class="folder-icon-wrap">
+        <i class="fi fi-br-folder"></i>
+      </div>
+      <div class="folder-body">
+        <div class="folder-header-line">
+          <h3 class="folder-title">Network Security &amp; Enterprise Auditing</h3>
+          <span class="folder-count-badge">2 guides</span>
+        </div>
+        <p class="folder-desc">Targeted network perimeter reconnaissance, traffic packet dissection with Wireshark, and lateral movement.</p>
+      </div>
+    </div>
+    <div class="folder-right">
+      <span class="folder-action-txt">Open</span>
+      <i class="fi fi-br-angle-right folder-arrow"></i>
+    </div>
+  </div>
+
+  <div class="folder-row" data-category="application security" data-title="Application Security &amp; Architecture" data-count="1">
+    <div class="folder-left">
+      <div class="folder-icon-wrap">
+        <i class="fi fi-br-folder"></i>
+      </div>
+      <div class="folder-body">
+        <div class="folder-header-line">
+          <h3 class="folder-title">Application Security &amp; Architecture</h3>
+          <span class="folder-count-badge">1 guide</span>
+        </div>
+        <p class="folder-desc">Comparative analysis of SAST, DAST, IAST, and RASP testing paradigms and Cloudflare DDoS/WAF architecture.</p>
+      </div>
+    </div>
+    <div class="folder-right">
+      <span class="folder-action-txt">Open</span>
+      <i class="fi fi-br-angle-right folder-arrow"></i>
+    </div>
+  </div>
+
+  <div class="folder-row" data-category="scripts" data-title="Offensive Automation &amp; Scripts" data-count="2">
+    <div class="folder-left">
+      <div class="folder-icon-wrap">
+        <i class="fi fi-br-folder"></i>
+      </div>
+      <div class="folder-body">
+        <div class="folder-header-line">
+          <h3 class="folder-title">Offensive Automation &amp; Tooling</h3>
+          <span class="folder-count-badge">2 tools</span>
+        </div>
+        <p class="folder-desc">Custom multi-threaded DNS reconnaissance frameworks, audit tools, and automated system gathering scripts.</p>
+      </div>
+    </div>
+    <div class="folder-right">
+      <span class="folder-action-txt">Open</span>
+      <i class="fi fi-br-angle-right folder-arrow"></i>
     </div>
   </div>
 </div>
@@ -1377,7 +1488,7 @@ layout: default
       const viewModeCategoriesBtn = document.getElementById('btn-view-categories');
       const viewModePostsBtn = document.getElementById('btn-view-posts');
       const seriesCardsGrid = document.getElementById('series-cards-grid');
-      const seriesCards = Array.from(document.querySelectorAll('.series-card'));
+      const seriesCards = Array.from(document.querySelectorAll('.folder-row'));
       const activeCatHeader = document.getElementById('active-category-header');
       const activeCatTitle = document.getElementById('active-cat-title');
       const activeCatCount = document.getElementById('active-cat-count');
@@ -1394,7 +1505,7 @@ layout: default
             viewModePostsBtn.classList.remove('active');
             viewModePostsBtn.setAttribute('aria-selected', 'false');
           }
-          if (seriesCardsGrid) seriesCardsGrid.style.display = 'grid';
+          if (seriesCardsGrid) seriesCardsGrid.style.display = 'flex';
           if (activeCatHeader) activeCatHeader.style.display = 'none';
           if (categoryNavContainer) categoryNavContainer.style.display = 'none';
           if (postList) postList.style.display = 'none';
@@ -1495,7 +1606,7 @@ layout: default
 
         if (matchedSeries) {
           const cat = matchedSeries.getAttribute('data-category');
-          const title = matchedSeries.getAttribute('data-title') || matchedSeries.querySelector('.series-card-title').textContent;
+          const title = matchedSeries.getAttribute('data-title') || matchedSeries.querySelector('.folder-title').textContent;
           const count = matchedSeries.getAttribute('data-count') || '';
           setViewMode('category_detail', cat, title, count);
         } else {
