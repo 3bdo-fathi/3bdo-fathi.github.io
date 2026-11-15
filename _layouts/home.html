@@ -728,7 +728,7 @@ layout: default
     position: relative;
     width: 100%;
     max-width: 100%;
-    min-height: 145px;
+    min-height: 120px;
     border-radius: 16px;
     background: #090d14;
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -793,69 +793,32 @@ layout: default
   .hero-card-body {
     position: relative;
     z-index: 3;
-    padding: 1.4rem 2rem;
+    padding: 1.35rem 2.2rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 0.5rem;
-    max-width: 64%;
+    gap: 0.55rem;
+    max-width: 68%;
     box-sizing: border-box;
   }
 
-  .hero-pill-row {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-  }
-
-  .hero-pill {
+  .hero-count-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
     color: var(--accent, #38bdf8);
     background: rgba(var(--accent-rgb, 56, 189, 248), 0.12);
-    border: 1px solid rgba(var(--accent-rgb, 56, 189, 248), 0.3);
-    padding: 0.25rem 0.65rem;
+    border: 1px solid rgba(var(--accent-rgb, 56, 189, 248), 0.28);
+    padding: 0.22rem 0.7rem;
     border-radius: 20px;
+    width: fit-content;
   }
 
-  .hero-pill i {
-    font-size: 0.78rem;
-  }
-
-  .hero-count {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: #94a3b8;
-  }
-
-  .hero-author {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: #94a3b8;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 0.2rem 0.55rem;
-    border-radius: 20px;
-    letter-spacing: 0.02em;
-  }
-
-  .hero-author i {
-    font-size: 0.72rem;
-    color: var(--accent, #38bdf8);
-  }
-
-  html[data-mode="light"] .hero-author {
-    background: #f1f5f9;
-    border-color: #e2e8f0;
-    color: #475569;
+  .hero-count-pill i {
+    font-size: 0.76rem;
   }
 
   .folder-title {
@@ -864,37 +827,23 @@ layout: default
     color: #ffffff;
     margin: 0;
     letter-spacing: -0.01em;
-    line-height: 1.25;
+    line-height: 1.3;
     transition: color 0.18s ease;
   }
 
-  .folder-row:hover .folder-title {
-    color: #ffffff;
-  }
-
-  .folder-action {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.88rem;
-    font-weight: 700;
+  .folder-title .folder-arrow {
+    display: inline-block;
+    font-size: 0.95rem;
     color: var(--accent, #38bdf8);
-    transition: all 0.2s ease;
-    margin-top: 0.2rem;
+    opacity: 0.8;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
   }
 
-  .folder-action i {
-    font-size: 0.85rem;
-    transition: transform 0.2s ease;
-  }
-
-  .folder-row:hover .folder-action {
-    gap: 0.75rem;
-    filter: brightness(1.2);
-  }
-
-  .folder-row:hover .folder-action i {
-    transform: translateX(4px);
+  .folder-row:hover .folder-title .folder-arrow {
+    transform: translateX(6px);
+    opacity: 1;
   }
 
   /* Light mode adjustments */
@@ -917,8 +866,8 @@ layout: default
     color: #0f172a;
   }
 
-  html[data-mode="light"] .hero-count {
-    color: #64748b;
+  html[data-mode="light"] .hero-count-pill {
+    background: rgba(var(--accent-rgb, 56, 189, 248), 0.1);
   }
 
   /* Mobile responsiveness */
@@ -928,7 +877,8 @@ layout: default
     }
     .hero-card-body {
       max-width: 100%;
-      padding: 1.35rem;
+      padding: 1.25rem 1.35rem;
+      gap: 0.5rem;
     }
     .hero-card-bg img {
       width: 100%;
@@ -941,7 +891,7 @@ layout: default
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, #ffffff 100%);
     }
     .folder-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
     }
   }
 
@@ -1041,16 +991,8 @@ layout: default
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <div class="hero-pill-row">
-        <span class="hero-pill"><i class="fi fi-br-folder"></i> TOPIC FOLDER</span>
-        <span class="hero-count">41 Writeups</span>
-        <span class="hero-author"><i class="fi fi-br-shield-check"></i> Abdulrahman M. Fathi</span>
-      </div>
-      <h3 class="folder-title">Hack The Box</h3>
-      <div class="folder-action">
-        <span>Open Folder (41 Writeups)</span>
-        <i class="fi fi-br-arrow-right"></i>
-      </div>
+      <span class="hero-count-pill"><i class="fi fi-br-document"></i> 41 Writeups</span>
+      <h3 class="folder-title">Hack The Box <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
@@ -1061,16 +1003,8 @@ layout: default
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <div class="hero-pill-row">
-        <span class="hero-pill"><i class="fi fi-br-folder"></i> TOPIC FOLDER</span>
-        <span class="hero-count">17 Chapters</span>
-        <span class="hero-author"><i class="fi fi-br-shield-check"></i> Abdulrahman M. Fathi</span>
-      </div>
-      <h3 class="folder-title">Android Security &amp; Mobile Pentesting</h3>
-      <div class="folder-action">
-        <span>Open Folder (17 Chapters)</span>
-        <i class="fi fi-br-arrow-right"></i>
-      </div>
+      <span class="hero-count-pill"><i class="fi fi-br-document"></i> 17 Chapters</span>
+      <h3 class="folder-title">Android Security &amp; Mobile Pentesting <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
@@ -1081,16 +1015,8 @@ layout: default
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <div class="hero-pill-row">
-        <span class="hero-pill"><i class="fi fi-br-folder"></i> TOPIC FOLDER</span>
-        <span class="hero-count">10 Guides</span>
-        <span class="hero-author"><i class="fi fi-br-shield-check"></i> Abdulrahman M. Fathi</span>
-      </div>
-      <h3 class="folder-title">eCPPTv3 Penetration Testing Masterclass</h3>
-      <div class="folder-action">
-        <span>Open Folder (10 Guides)</span>
-        <i class="fi fi-br-arrow-right"></i>
-      </div>
+      <span class="hero-count-pill"><i class="fi fi-br-document"></i> 10 Guides</span>
+      <h3 class="folder-title">eCPPTv3 Penetration Testing Masterclass <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
@@ -1101,16 +1027,8 @@ layout: default
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <div class="hero-pill-row">
-        <span class="hero-pill"><i class="fi fi-br-folder"></i> TOPIC FOLDER</span>
-        <span class="hero-count">9 Chapters</span>
-        <span class="hero-author"><i class="fi fi-br-shield-check"></i> Abdulrahman M. Fathi</span>
-      </div>
-      <h3 class="folder-title">Social Engineering: Human Hacking</h3>
-      <div class="folder-action">
-        <span>Open Folder (9 Chapters)</span>
-        <i class="fi fi-br-arrow-right"></i>
-      </div>
+      <span class="hero-count-pill"><i class="fi fi-br-document"></i> 9 Chapters</span>
+      <h3 class="folder-title">Social Engineering: Human Hacking <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
@@ -1121,16 +1039,8 @@ layout: default
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <div class="hero-pill-row">
-        <span class="hero-pill"><i class="fi fi-br-folder"></i> TOPIC FOLDER</span>
-        <span class="hero-count">5 Chapters</span>
-        <span class="hero-author"><i class="fi fi-br-shield-check"></i> Abdulrahman M. Fathi</span>
-      </div>
-      <h3 class="folder-title">Reverse Engineering &amp; Exploit Dev</h3>
-      <div class="folder-action">
-        <span>Open Folder (5 Chapters)</span>
-        <i class="fi fi-br-arrow-right"></i>
-      </div>
+      <span class="hero-count-pill"><i class="fi fi-br-document"></i> 5 Chapters</span>
+      <h3 class="folder-title">Reverse Engineering &amp; Exploit Dev <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
@@ -1141,16 +1051,8 @@ layout: default
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <div class="hero-pill-row">
-        <span class="hero-pill"><i class="fi fi-br-folder"></i> TOPIC FOLDER</span>
-        <span class="hero-count">2 Guides</span>
-        <span class="hero-author"><i class="fi fi-br-shield-check"></i> Abdulrahman M. Fathi</span>
-      </div>
-      <h3 class="folder-title">Network Security &amp; Enterprise Auditing</h3>
-      <div class="folder-action">
-        <span>Open Folder (2 Guides)</span>
-        <i class="fi fi-br-arrow-right"></i>
-      </div>
+      <span class="hero-count-pill"><i class="fi fi-br-document"></i> 2 Guides</span>
+      <h3 class="folder-title">Network Security &amp; Enterprise Auditing <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
@@ -1161,16 +1063,8 @@ layout: default
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <div class="hero-pill-row">
-        <span class="hero-pill"><i class="fi fi-br-folder"></i> TOPIC FOLDER</span>
-        <span class="hero-count">1 Guide</span>
-        <span class="hero-author"><i class="fi fi-br-shield-check"></i> Abdulrahman M. Fathi</span>
-      </div>
-      <h3 class="folder-title">Application Security &amp; Architecture</h3>
-      <div class="folder-action">
-        <span>Open Folder (1 Guide)</span>
-        <i class="fi fi-br-arrow-right"></i>
-      </div>
+      <span class="hero-count-pill"><i class="fi fi-br-document"></i> 1 Guide</span>
+      <h3 class="folder-title">Application Security &amp; Architecture <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
@@ -1181,16 +1075,8 @@ layout: default
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <div class="hero-pill-row">
-        <span class="hero-pill"><i class="fi fi-br-folder"></i> TOPIC FOLDER</span>
-        <span class="hero-count">2 Tools</span>
-        <span class="hero-author"><i class="fi fi-br-shield-check"></i> Abdulrahman M. Fathi</span>
-      </div>
-      <h3 class="folder-title">Offensive Automation &amp; Tooling</h3>
-      <div class="folder-action">
-        <span>Open Folder (2 Tools)</span>
-        <i class="fi fi-br-arrow-right"></i>
-      </div>
+      <span class="hero-count-pill"><i class="fi fi-br-document"></i> 2 Tools</span>
+      <h3 class="folder-title">Offensive Automation &amp; Tooling <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 </div>
