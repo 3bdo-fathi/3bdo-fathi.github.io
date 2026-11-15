@@ -1026,6 +1026,7 @@ layout: default
 <div id="series-cards-grid" class="folders-stack">
   {% assign priority_folders = "Hack The Box,Android Security,Penetration Testing,Social Engineering,Reverse Engineering,Network Security,Application Security,Scripts,Threat Intelligence,Python,Bash" | split: "," %}
   {% assign rendered_folders = "" | split: "" %}
+  {% assign excluded_folders = "Cyber Security,Mobile Security,HTB Academy" | split: "," %}
 
   {% for cat_name in priority_folders %}
     {% assign cat_posts = site.categories[cat_name] %}
@@ -1098,18 +1099,18 @@ layout: default
     {% endif %}
   {% endfor %}
 
-  {%- comment -%} Dynamically render any newly added category {%- endcomment -%}
+  {%- comment -%} Dynamically render any newly added category (excluding parent umbrellas and duplicates) {%- endcomment -%}
   {% for category in site.categories %}
     {% assign extra_name = category | first %}
     {% assign extra_posts = category | last %}
-    {% unless rendered_folders contains extra_name %}
+    {% unless rendered_folders contains extra_name or excluded_folders contains extra_name %}
       {% if extra_posts.size > 0 %}
         {% assign count_val = extra_posts.size %}
         {% assign latest_post = extra_posts.first %}
         <div class="folder-row" data-category="{{ extra_name | downcase }}" data-title="{{ extra_name }}" data-count="{{ count_val }}" style="--accent: #38bdf8; --accent-rgb: 56, 189, 248;">
           <div class="hero-card-accent-bar"></div>
           <div class="hero-card-bg">
-            <img src="{{ '/assets/images/site/preview.jpg' | relative_url }}" alt="{{ extra_name }}" loading="lazy">
+            <img src="{{ '/assets/images/topics/offensive-tooling.png' | relative_url }}" alt="{{ extra_name }}" loading="lazy">
             <div class="hero-card-overlay"></div>
           </div>
           <div class="hero-card-body">
@@ -1185,7 +1186,7 @@ layout: default
       {% for category in site.categories %}
         {% assign extra_name = category | first %}
         {% assign extra_posts_count = category.last.size | default: 0 %}
-        {% unless rendered_pills contains extra_name %}
+        {% unless rendered_pills contains extra_name or excluded_folders contains extra_name %}
           {% if extra_posts_count > 0 %}
             <button type="button" class="cat-pill" data-filter="{{ extra_name | downcase }}" role="tab" aria-selected="false">
               <i class="fi fi-br-folder-open cat-pill-icon"></i>
