@@ -294,8 +294,8 @@
         alreadySeen = false;
       }
 
-      /* If already acknowledged, do not show ever again */
-      if (alreadySeen) {
+      /* If already acknowledged or previewing with ?no_popup, do not show */
+      if (alreadySeen || window.location.search.indexOf('no_popup') !== -1) {
         return;
       }
 
