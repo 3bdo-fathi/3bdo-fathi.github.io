@@ -306,6 +306,176 @@
     background: #ca8a04 !important;
     color: #ffffff !important;
   }
+
+  /* ========================================================
+     100% Mobile Responsive System (Transforms Table to Thumb Cards)
+     ======================================================== */
+  @media (max-width: 768px) {
+    .lab-summary-container {
+      margin: 2rem 0 1.5rem 0 !important;
+      padding: 1.15rem 0.85rem !important;
+      border-radius: 12px !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      overflow-x: hidden !important;
+    }
+
+    .lab-summary-header {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 0.85rem !important;
+      padding-bottom: 1rem !important;
+      margin-bottom: 1rem !important;
+    }
+
+    .lab-summary-heading {
+      font-size: 1.15rem !important;
+    }
+
+    .lab-summary-desc {
+      font-size: 0.82rem !important;
+    }
+
+    .lab-summary-actions {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 0.5rem !important;
+      width: 100% !important;
+    }
+
+    .lab-summary-counter {
+      padding: 0.35rem 0.65rem !important;
+      font-size: 0.74rem !important;
+      white-space: nowrap !important;
+    }
+
+    .btn-copy-all-flags {
+      flex: 1 !important;
+      justify-content: center !important;
+      padding: 0.45rem 0.75rem !important;
+      font-size: 0.78rem !important;
+    }
+
+    /* Transform Table to Native Mobile Cards (Zero Horizontal Scroll!) */
+    .lab-summary-container .table-wrapper {
+      overflow-x: visible !important;
+      min-width: 0 !important;
+      width: 100% !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+    }
+
+    .lab-summary-table,
+    .lab-summary-table tbody {
+      display: block !important;
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+
+    .lab-summary-table thead {
+      display: none !important;
+    }
+
+    .lab-summary-table tr {
+      display: grid !important;
+      grid-template-columns: 1fr auto !important;
+      grid-template-rows: auto auto auto !important;
+      gap: 0.55rem 0.5rem !important;
+      padding: 0.85rem !important;
+      margin-bottom: 0.85rem !important;
+      border-radius: 10px !important;
+      background: #111317 !important;
+      border: 1px solid #2f3336 !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+      box-sizing: border-box !important;
+      width: 100% !important;
+    }
+
+    html[data-mode="light"] .lab-summary-table tr,
+    html[data-bs-theme="light"] .lab-summary-table tr {
+      background: #f8fafc !important;
+      border-color: #d0d7de !important;
+      box-shadow: 0 1px 4px rgba(140, 149, 159, 0.12) !important;
+    }
+
+    /* Card Row 1: Page Badge (Left) + Walkthrough Jump Button (Right) */
+    .lab-summary-table td:nth-child(1) {
+      grid-column: 1 / 2 !important;
+      grid-row: 1 / 2 !important;
+      display: flex !important;
+      align-items: center !important;
+      padding: 0 !important;
+      border: none !important;
+    }
+
+    .lab-summary-table td:nth-child(4) {
+      grid-column: 2 / 3 !important;
+      grid-row: 1 / 2 !important;
+      display: flex !important;
+      justify-content: flex-end !important;
+      align-items: center !important;
+      padding: 0 !important;
+      border: none !important;
+    }
+
+    /* Card Row 2: Lab Question Text (Spans Full Width) */
+    .lab-summary-table td:nth-child(2) {
+      grid-column: 1 / 3 !important;
+      grid-row: 2 / 3 !important;
+      padding: 0.15rem 0 !important;
+      border: none !important;
+    }
+
+    .lab-summary-table td:nth-child(2) .lab-q-text {
+      max-width: 100% !important;
+      font-size: 0.85rem !important;
+      line-height: 1.5 !important;
+      color: #e6edf3 !important;
+    }
+
+    html[data-mode="light"] .lab-summary-table td:nth-child(2) .lab-q-text {
+      color: #1f2328 !important;
+    }
+
+    /* Card Row 3: Flag / Answer Copy Badge (Spans Full Width) */
+    .lab-summary-table td:nth-child(3) {
+      grid-column: 1 / 3 !important;
+      grid-row: 3 / 4 !important;
+      display: flex !important;
+      align-items: center !important;
+      padding-top: 0.5rem !important;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08) !important;
+      border-bottom: none !important;
+    }
+
+    html[data-mode="light"] .lab-summary-table td:nth-child(3),
+    html[data-bs-theme="light"] .lab-summary-table td:nth-child(3) {
+      border-top-color: rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .lab-summary-table td:nth-child(3) .copyable-answer-box {
+      width: 100% !important;
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      margin: 0 !important;
+      padding: 0.38rem 0.75rem !important;
+      box-sizing: border-box !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .fast-solve-top-pill {
+      padding: 0.18rem 0.5rem !important;
+      font-size: 0.7rem !important;
+    }
+    .fast-solve-top-pill span {
+      font-size: 0.7rem !important;
+    }
+  }
 </style>
 
 <div id="lab-solutions-summary" class="lab-summary-container" style="display: none;">
