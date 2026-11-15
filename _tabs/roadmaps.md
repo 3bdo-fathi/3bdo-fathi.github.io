@@ -832,6 +832,39 @@ permalink: /roadmaps/
       </div>
     </div>
 
+    <!-- Red Nexus: Bug Bounty & Web Pentest Methodology -->
+    <div class="roadmap-card is-featured" data-category="offensive" data-featured="true" data-keywords="red nexus methodology bug bounty web pentest reconnaissance attack surface subdomain enumeration nuclei injection idor race conditions graphql">
+      <div>
+        <div class="roadmap-card-top">
+          <div class="roadmap-icon-box" style="background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.25);">
+            <i class="fi fi-br-bullseye"></i>
+          </div>
+          <div class="card-badges-wrap">
+            <span class="rm-badge rm-badge-featured"><i class="fas fa-star"></i> Featured</span>
+            <span class="rm-badge rm-badge-source">Red Nexus</span>
+          </div>
+        </div>
+        <h2 class="roadmap-card-title">Red Nexus: Bug Bounty &amp; Web Pentest Methodology</h2>
+        <p class="roadmap-card-desc">
+          Interactive full-spectrum offensive testing methodology covering 8 modular phases: Reconnaissance &amp; Attack Surface, Authentication &amp; ATO, Server-Side Injections, Business Logic &amp; IDOR, Client-Side vectors, Tech Stack Exploitation, and Cloud Storage audits.
+        </p>
+        <div class="roadmap-skills-wrap">
+          <span class="skill-pill">Recon &amp; OSINT</span>
+          <span class="skill-pill">Nuclei / Burp Suite</span>
+          <span class="skill-pill">Injection &amp; SSRF</span>
+          <span class="skill-pill">IDOR &amp; Logic Flaws</span>
+          <span class="skill-pill">OAuth / JWT / ATO</span>
+          <span class="skill-pill">GraphQL &amp; APIs</span>
+        </div>
+      </div>
+      <div class="roadmap-card-actions">
+        <a href="https://rednexus.academy/ar/methodology" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
+          <span>Explore Methodology on Red Nexus</span>
+          <i class="fas fa-external-link-alt small"></i>
+        </a>
+      </div>
+    </div>
+
     <!-- 7. OWASP Web & API Top 10 Standard -->
     <div class="roadmap-card" data-category="offensive" data-keywords="owasp web api top 10 standard appsec vulnerabilities broken access control injection security misconfiguration">
       <div>

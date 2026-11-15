@@ -1,6 +1,6 @@
 ---
 icon: fi fi-br-shield-check
-order: 5
+order: 6
 title: About Me
 permalink: /about/
 ---

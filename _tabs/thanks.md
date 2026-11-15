@@ -1,7 +1,7 @@
 ---
 layout: page
 icon: fi fi-br-award
-order: 6
+order: 7
 title: Thanks & Recognition
 permalink: /thanks/
 hide_stats: true
