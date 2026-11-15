@@ -1,5 +1,5 @@
 ---
 layout: archives
-icon: fas fa-clock-rotate-left
+icon: fas fa-box-archive
 order: 4
 ---
