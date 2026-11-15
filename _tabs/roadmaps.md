@@ -255,56 +255,65 @@ hide_stats: true
     display: none;
   }
 
-  /* ── Compact Cards Grid ── */
+  /* ── Linear Rows List (سطور تحت بعض) ── */
   .clean-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
     margin-bottom: 2rem;
   }
 
-  @media (min-width: 640px) {
-    .clean-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
   .clean-card {
-    border-radius: 9px;
-    background: rgba(255, 255, 255, 0.02);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.015);
     border: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 0.95rem 1.05rem;
+    border-left: 3px solid transparent;
+    padding: 0.7rem 1rem;
     display: flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: space-between;
-    transition: transform 0.16s ease, border-color 0.16s ease;
+    gap: 1.25rem;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     box-sizing: border-box;
   }
 
   .clean-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(56, 189, 248, 0.35);
+    background: rgba(255, 255, 255, 0.035);
+    border-color: rgba(56, 189, 248, 0.28);
+    border-left-color: #38bdf8;
+    transform: translateX(3px);
   }
 
   html[data-mode="light"] .clean-card,
   html[data-bs-theme="light"] .clean-card {
     background: #ffffff;
     border-color: #e2e8f0;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    border-left-color: transparent;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
   }
 
   html[data-mode="light"] .clean-card:hover,
   html[data-bs-theme="light"] .clean-card:hover {
-    border-color: #0284c7;
-    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.1);
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    border-left-color: #0284c7;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.06);
+    transform: translateX(3px);
   }
 
-  .clean-card-header {
+  .clean-row-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .clean-row-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.4rem;
-    margin-bottom: 0.45rem;
+    gap: 0.55rem;
+    flex-wrap: wrap;
   }
 
   .card-type-pill {
@@ -317,6 +326,7 @@ hide_stats: true
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
+    flex-shrink: 0;
   }
 
   .card-type-pill.type-rm {
@@ -334,13 +344,14 @@ hide_stats: true
   .card-cat-pill {
     font-size: 0.72rem;
     color: #64748b;
+    flex-shrink: 0;
   }
 
   .clean-card-title {
     font-size: 0.95rem;
     font-weight: 700;
     line-height: 1.35;
-    margin: 0 0 0.35rem 0;
+    margin: 0;
   }
 
   .clean-card-title a {
@@ -362,10 +373,9 @@ hide_stats: true
 
   .clean-card-desc {
     font-size: 0.82rem;
-    line-height: 1.5;
+    line-height: 1.45;
     color: #8b949e;
-    margin: 0 0 0.75rem 0;
-    flex-grow: 1;
+    margin: 0;
   }
 
   html[data-mode="light"] .clean-card-desc {
@@ -375,32 +385,52 @@ hide_stats: true
   .clean-card-action {
     display: flex;
     align-items: center;
-    padding-top: 0.55rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-  }
-
-  html[data-mode="light"] .clean-card-action {
-    border-top-color: #f1f5f9;
+    flex-shrink: 0;
   }
 
   .clean-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
+    gap: 0.35rem;
     font-size: 0.78rem;
     font-weight: 600;
     color: #38bdf8 !important;
     text-decoration: none !important;
+    padding: 0.32rem 0.75rem;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    white-space: nowrap;
     transition: all 0.15s ease;
   }
 
   .clean-btn:hover {
-    color: #7dd3fc !important;
-    transform: translateX(2px);
+    background: #0284c7;
+    color: #ffffff !important;
+    border-color: #0284c7;
   }
 
   html[data-mode="light"] .clean-btn {
     color: #0284c7 !important;
+    background: rgba(2, 132, 199, 0.06);
+    border-color: rgba(2, 132, 199, 0.18);
+  }
+
+  html[data-mode="light"] .clean-btn:hover {
+    background: #0284c7;
+    color: #ffffff !important;
+  }
+
+  @media (max-width: 640px) {
+    .clean-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.75rem 0.85rem;
+    }
+    .clean-card-action {
+      align-self: flex-end;
+    }
   }
 
   /* Empty State */
@@ -506,14 +536,16 @@ hide_stats: true
   <!-- Cards Grid -->
   <div class="clean-grid" id="cards-grid">
     <article class="clean-card" data-type="roadmap" data-category="foundations" data-keywords="roadmap.sh cybersecurity engineer career path security operations networking protocols cryptosystem compliance cyber security engineer roadmap community-curated interactive career roadmap covering security architecture, offensive fundamentals, defense-in-depth, identity management, and governance standards. cyber security engineer roadmap interactive career roadmap covering security architecture, offensive tactics, and governance.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Security Foundations</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Security Foundations</span>
+          <h3 class="clean-card-title">
+            <a href="https://roadmap.sh/cyber-security" target="_blank" rel="noopener noreferrer">Cyber Security Engineer Roadmap</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Interactive career roadmap covering security architecture, offensive tactics, and governance.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://roadmap.sh/cyber-security" target="_blank" rel="noopener noreferrer">Cyber Security Engineer Roadmap</a>
-      </h3>
-      <p class="clean-card-desc">Interactive career roadmap covering security architecture, offensive tactics, and governance.</p>
       <div class="clean-card-action">
         <a href="https://roadmap.sh/cyber-security" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -521,14 +553,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="foundations" data-keywords="essentials foundations networking tcp ip linux cli bash windows internals dns osi security cybersecurity essentials roadmap the essential technical bedrock: computer networking (osi model, tcp/ip, dns, routing), linux command line &amp; permission models, windows os architecture, and python scripting. cybersecurity essentials roadmap core fundamentals: computer networking, tcp/ip, linux cli, and os architecture.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Security Foundations</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Security Foundations</span>
+          <h3 class="clean-card-title">
+            <a href="https://fahemsec.com/roadmaps/essentials" target="_blank" rel="noopener noreferrer">Cybersecurity Essentials Roadmap</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Core fundamentals: computer networking, TCP/IP, Linux CLI, and OS architecture.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://fahemsec.com/roadmaps/essentials" target="_blank" rel="noopener noreferrer">Cybersecurity Essentials Roadmap</a>
-      </h3>
-      <p class="clean-card-desc">Core fundamentals: computer networking, TCP/IP, Linux CLI, and OS architecture.</p>
       <div class="clean-card-action">
         <a href="https://fahemsec.com/roadmaps/essentials" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -536,14 +570,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="mobile" data-keywords="android security mobile penetration testing apk reversing smali frida hooking binder ipc masvs apktool jadx android security roadmap comprehensive pathway for android os internals, apk reverse engineering (smali &amp; jadx), binder ipc subsystem, deep link hijacking, frida dynamic hooking, and owasp masvs. android security roadmap learning path for android os internals, apk reversing, frida, and owasp masvs.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Mobile AppSec</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://fahemsec.com/roadmaps/android-security" target="_blank" rel="noopener noreferrer">Android Security Roadmap</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Learning path for Android OS internals, APK reversing, Frida, and OWASP MASVS.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://fahemsec.com/roadmaps/android-security" target="_blank" rel="noopener noreferrer">Android Security Roadmap</a>
-      </h3>
-      <p class="clean-card-desc">Learning path for Android OS internals, APK reversing, Frida, and OWASP MASVS.</p>
       <div class="clean-card-action">
         <a href="https://fahemsec.com/roadmaps/android-security" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -551,14 +587,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="network" data-keywords="active directory kerberos bloodhound mimikatz kerberoasting pass the ticket ad cs domain admin lateral movement active directory pentesting roadmap systematic mastery of enterprise windows environments: kerberos protocol internals (kerberoasting, as-rep roasting, delegation), bloodhound graph analysis, ad cs certificate abuse, and domain compromise. active directory pentesting roadmap enterprise windows attacks: kerberos, bloodhound, ad cs, and domain privilege escalation.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Active Directory &amp; Network</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://fahemsec.com/roadmaps/active-directory" target="_blank" rel="noopener noreferrer">Active Directory Pentesting Roadmap</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Enterprise Windows attacks: Kerberos, BloodHound, AD CS, and domain privilege escalation.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://fahemsec.com/roadmaps/active-directory" target="_blank" rel="noopener noreferrer">Active Directory Pentesting Roadmap</a>
-      </h3>
-      <p class="clean-card-desc">Enterprise Windows attacks: Kerberos, BloodHound, AD CS, and domain privilege escalation.</p>
       <div class="clean-card-action">
         <a href="https://fahemsec.com/roadmaps/active-directory" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -566,14 +604,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="network" data-keywords="hack the box htb academy cpts certified penetration testing specialist active directory privilege escalation web attacks command injection file transfers footprinting flags writeups htb cpts labs: complete 41-module solutions the definitive 41-part technical field guide covering the entire hack the box certified penetration testing specialist (cpts) and web exploitation syllabus: getting started, file transfers, web recon, footprinting, linux/windows privilege escalation, login brute forcing, broken authentication, command injections, file inclusion (lfi/rfi), attacking common services &amp; applications, active directory attacks, enterprise pivoting, web proxies, shells &amp; payloads, sqli fundamentals &amp; sqlmap, password attacks, server-side attacks, api exploitation, metasploit, crackmapexec, linux/windows x86 buffer overflows, wordpress cms hacking, file uploads, xss, web fuzzing, wsdl/soap attacks, and complete 802.11 / wep / wps wireless penetration testing. includes 700+ verified lab flags, exploit commands, and 3,600+ lab screenshots. htb cpts labs: complete 41-module solutions complete write-ups, terminal commands, and verified flags for 41 htb academy modules.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Active Directory &amp; Network</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="/posts/htb-academy-part-1-getting-started/">HTB CPTS Labs: Complete 41-Module Solutions</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Complete write-ups, terminal commands, and verified flags for 41 HTB Academy modules.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="/posts/htb-academy-part-1-getting-started/">HTB CPTS Labs: Complete 41-Module Solutions</a>
-      </h3>
-      <p class="clean-card-desc">Complete write-ups, terminal commands, and verified flags for 41 HTB Academy modules.</p>
       <div class="clean-card-action">
         <a href="/posts/htb-academy-part-1-getting-started/" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-right"></i>
@@ -581,14 +621,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="network" data-keywords="ecppt ine certified professional penetration tester x86 assembly buffer overflow active directory pivoting c2 web pentesting client side powershell privilege escalation ecppt penetration testing masterclass an exhaustive, 10-part hands-on guide covering the entire ecppt syllabus: x86 assembly, stack-based &amp; seh buffer overflows, network attacks, active directory kerberos exploitation, privilege escalation, multi-tier pivoting (ligolo-ng), c2 infrastructure, web attacks, client-side weaponization, and powershell amsi evasion. ecppt penetration testing masterclass production-grade series: buffer overflows, active directory, ligolo-ng pivoting, and c2.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Active Directory &amp; Network</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="/posts/ecppt-v3-part-1-system-security-x86-assembly/">eCPPT Penetration Testing Masterclass</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Production-grade series: buffer overflows, Active Directory, Ligolo-ng pivoting, and C2.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="/posts/ecppt-v3-part-1-system-security-x86-assembly/">eCPPT Penetration Testing Masterclass</a>
-      </h3>
-      <p class="clean-card-desc">Production-grade series: buffer overflows, Active Directory, Ligolo-ng pivoting, and C2.</p>
       <div class="clean-card-action">
         <a href="/posts/ecppt-v3-part-1-system-security-x86-assembly/" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-right"></i>
@@ -596,14 +638,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="reverse" data-keywords="reverse engineering x86 x64 arm assembly ida pro ghidra windbg x64dbg kernel rootkits deobfuscation pe elf reverse engineering roadmap low-level binary analysis mastery: x86/x64 and arm assembly, calling conventions, pe/elf executable headers, ida pro and ghidra workflows, windbg kernel debugging, and rootkit internals. reverse engineering roadmap x86/x64 assembly, ghidra, windbg, kernel internals, and anti-reversing analysis.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Reverse Engineering &amp; PWN</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Reverse Engineering &amp; PWN</span>
+          <h3 class="clean-card-title">
+            <a href="https://fahemsec.com/roadmaps/reverse-engineering" target="_blank" rel="noopener noreferrer">Reverse Engineering Roadmap</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">x86/x64 assembly, Ghidra, WinDbg, kernel internals, and anti-reversing analysis.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://fahemsec.com/roadmaps/reverse-engineering" target="_blank" rel="noopener noreferrer">Reverse Engineering Roadmap</a>
-      </h3>
-      <p class="clean-card-desc">x86/x64 assembly, Ghidra, WinDbg, kernel internals, and anti-reversing analysis.</p>
       <div class="clean-card-action">
         <a href="https://fahemsec.com/roadmaps/reverse-engineering" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -611,14 +655,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="web" data-keywords="hossam shady red nexus methodology bug bounty web pentest reconnaissance attack surface subdomain enumeration nuclei injection idor race conditions graphql red nexus: bug bounty &amp; web pentest methodology interactive full-spectrum offensive testing methodology covering 8 modular phases: reconnaissance &amp; attack surface, authentication &amp; ato, server-side injections, business logic &amp; idor, client-side vectors, tech stack exploitation, and cloud storage audits. red nexus: bug bounty &amp; web pentest methodology modular 8-phase offensive methodology by hossam shady for web and bug bounty.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Web &amp; API Security</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://rednexus.academy/ar/methodology" target="_blank" rel="noopener noreferrer">Red Nexus: Bug Bounty &amp; Web Pentest Methodology</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Modular 8-phase offensive methodology by Hossam Shady for web and bug bounty.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://rednexus.academy/ar/methodology" target="_blank" rel="noopener noreferrer">Red Nexus: Bug Bounty &amp; Web Pentest Methodology</a>
-      </h3>
-      <p class="clean-card-desc">Modular 8-phase offensive methodology by Hossam Shady for web and bug bounty.</p>
       <div class="clean-card-action">
         <a href="https://rednexus.academy/ar/methodology" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -626,14 +672,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="web" data-keywords="web security owasp top 10 burp suite sqli xss ssrf csrf idor auth bypass api testing web security roadmap web application penetration testing: http protocol mechanics, owasp top 10 vulnerabilities, burp suite mastery, sql injection, xss, ssrf, authorization bypass, and business logic flaws. web security roadmap web penetration testing: http protocol, owasp top 10, burp suite, and api security.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Web &amp; API Security</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://fahemsec.com/roadmaps/web-security" target="_blank" rel="noopener noreferrer">Web Security Roadmap</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Web penetration testing: HTTP protocol, OWASP Top 10, Burp Suite, and API security.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://fahemsec.com/roadmaps/web-security" target="_blank" rel="noopener noreferrer">Web Security Roadmap</a>
-      </h3>
-      <p class="clean-card-desc">Web penetration testing: HTTP protocol, OWASP Top 10, Burp Suite, and API security.</p>
       <div class="clean-card-action">
         <a href="https://fahemsec.com/roadmaps/web-security" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -641,14 +689,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="cloud" data-keywords="cloud security pentesting aws azure gcp iam privilege escalation s3 bucket misconfigurations serverless container security cloud pentesting roadmap offensive cloud engineering across aws, azure, and google cloud platform: iam privilege escalation paths, cloud storage misconfigurations, serverless function security, and posture assessment. cloud pentesting roadmap offensive cloud security across aws, azure, and gcp iam, buckets, and metadata services.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Cloud &amp; DevSecOps</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Cloud &amp; DevSecOps</span>
+          <h3 class="clean-card-title">
+            <a href="https://fahemsec.com/roadmaps/cloud-security" target="_blank" rel="noopener noreferrer">Cloud Pentesting Roadmap</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Offensive cloud security across AWS, Azure, and GCP IAM, buckets, and metadata services.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://fahemsec.com/roadmaps/cloud-security" target="_blank" rel="noopener noreferrer">Cloud Pentesting Roadmap</a>
-      </h3>
-      <p class="clean-card-desc">Offensive cloud security across AWS, Azure, and GCP IAM, buckets, and metadata services.</p>
       <div class="clean-card-action">
         <a href="https://fahemsec.com/roadmaps/cloud-security" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -656,14 +706,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="cloud" data-keywords="devsecops roadmap.sh sast dast iast rasp sca ci cd pipeline security docker kubernetes secrets scanning devsecops &amp; pipeline security roadmap integrating security into continuous integration and delivery: sast, dast, sca dependency scanning, container image hardening (docker/kubernetes), and infrastructure as code (iac) checks. devsecops &amp; pipeline security roadmap integrating sast, dast, sca, secrets detection, and container security into ci/cd pipelines.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Cloud &amp; DevSecOps</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Cloud &amp; DevSecOps</span>
+          <h3 class="clean-card-title">
+            <a href="https://roadmap.sh/devops" target="_blank" rel="noopener noreferrer">DevSecOps &amp; Pipeline Security Roadmap</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Integrating SAST, DAST, SCA, secrets detection, and container security into CI/CD pipelines.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://roadmap.sh/devops" target="_blank" rel="noopener noreferrer">DevSecOps &amp; Pipeline Security Roadmap</a>
-      </h3>
-      <p class="clean-card-desc">Integrating SAST, DAST, SCA, secrets detection, and container security into CI/CD pipelines.</p>
       <div class="clean-card-action">
         <a href="https://roadmap.sh/devops" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -671,14 +723,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="defensive" data-keywords="incident response dfir digital forensics memory forensics volatility event logs threat hunting blue team incident response &amp; dfir roadmap defensive security operations and forensic methodology: adversary tactics analysis, evidence acquisition, memory analysis (volatility), event log timeline correlation, and enterprise containment. incident response &amp; dfir roadmap digital forensics, memory analysis with volatility, log correlation, and threat hunting.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">DFIR &amp; Blue Team</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">DFIR &amp; Blue Team</span>
+          <h3 class="clean-card-title">
+            <a href="https://fahemsec.com/roadmaps/incident-response" target="_blank" rel="noopener noreferrer">Incident Response &amp; DFIR Roadmap</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Digital forensics, memory analysis with Volatility, log correlation, and threat hunting.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://fahemsec.com/roadmaps/incident-response" target="_blank" rel="noopener noreferrer">Incident Response &amp; DFIR Roadmap</a>
-      </h3>
-      <p class="clean-card-desc">Digital forensics, memory analysis with Volatility, log correlation, and threat hunting.</p>
       <div class="clean-card-action">
         <a href="https://fahemsec.com/roadmaps/incident-response" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -686,14 +740,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="foundations" data-keywords="cryptography aes rsa ecc hashing tls certificates math padding oracle public key cryptanalysis applied cryptography roadmap mathematical foundations and practical security applications of modern cryptography: symmetric block ciphers (aes), asymmetric key exchange (rsa, ecc), hashing algorithms, and tls protocols. applied cryptography roadmap symmetric and asymmetric encryption, hashing algorithms, pki, and cryptographic flaws.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Security Foundations</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Security Foundations</span>
+          <h3 class="clean-card-title">
+            <a href="https://fahemsec.com/roadmaps/cryptography" target="_blank" rel="noopener noreferrer">Applied Cryptography Roadmap</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Symmetric and asymmetric encryption, hashing algorithms, PKI, and cryptographic flaws.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://fahemsec.com/roadmaps/cryptography" target="_blank" rel="noopener noreferrer">Applied Cryptography Roadmap</a>
-      </h3>
-      <p class="clean-card-desc">Symmetric and asymmetric encryption, hashing algorithms, PKI, and cryptographic flaws.</p>
       <div class="clean-card-action">
         <a href="https://fahemsec.com/roadmaps/cryptography" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -701,14 +757,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="foundations" data-keywords="desktop application pentesting thick client dll search hijacking named pipes local memory tampering net c++ desktop app pentesting roadmap thick client application security: dll search-order hijacking, insecure ipc and named pipes, local memory tampering, reverse engineering .net/c++ desktop software, and privilege escalation. desktop app pentesting roadmap auditing desktop software, dll hijacking, local memory inspection, and ipc mechanisms.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Security Foundations</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Security Foundations</span>
+          <h3 class="clean-card-title">
+            <a href="https://fahemsec.com/roadmaps/desktop-app-pentesting" target="_blank" rel="noopener noreferrer">Desktop App Pentesting Roadmap</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Auditing desktop software, DLL hijacking, local memory inspection, and IPC mechanisms.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://fahemsec.com/roadmaps/desktop-app-pentesting" target="_blank" rel="noopener noreferrer">Desktop App Pentesting Roadmap</a>
-      </h3>
-      <p class="clean-card-desc">Auditing desktop software, DLL hijacking, local memory inspection, and IPC mechanisms.</p>
       <div class="clean-card-action">
         <a href="https://fahemsec.com/roadmaps/desktop-app-pentesting" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -716,14 +774,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="mobile" data-keywords="owasp masvs mastg mobile appsec verification guide android ios testing standards owasp masvs &amp; mastg standards the authoritative industry standard for mobile app security verification (masvs) and comprehensive technical testing guide (mastg) covering android and ios platforms. owasp masvs &amp; mastg standards authoritative mobile application security verification standard and technical testing guide.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Mobile AppSec</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://mas.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP MASVS &amp; MASTG Standards</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Authoritative mobile application security verification standard and technical testing guide.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://mas.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP MASVS &amp; MASTG Standards</a>
-      </h3>
-      <p class="clean-card-desc">Authoritative mobile application security verification standard and technical testing guide.</p>
       <div class="clean-card-action">
         <a href="https://mas.owasp.org/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -731,14 +791,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="mobile" data-keywords="ios security mobile pentesting jailbreak frida objection swift objective c keychain mach o secure enclave ios security &amp; reversing roadmap apple mobile platform security: mach-o binary dissection, objective-c/swift runtime manipulation, jailbreak mechanics, frida instrumentation, keychain storage, and secure enclave boundaries. ios security &amp; reversing roadmap apple platform security: mach-o binaries, runtime manipulation, and keychain auditing.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Mobile AppSec</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://fahemsec.com/roadmaps/ios-pentesting" target="_blank" rel="noopener noreferrer">iOS Security &amp; Reversing Roadmap</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Apple platform security: Mach-O binaries, runtime manipulation, and Keychain auditing.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://fahemsec.com/roadmaps/ios-pentesting" target="_blank" rel="noopener noreferrer">iOS Security &amp; Reversing Roadmap</a>
-      </h3>
-      <p class="clean-card-desc">Apple platform security: Mach-O binaries, runtime manipulation, and Keychain auditing.</p>
       <div class="clean-card-action">
         <a href="https://fahemsec.com/roadmaps/ios-pentesting" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -746,14 +808,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="network" data-keywords="network pentesting nmap wireshark port scanning vulnerability assessment pivoting lateral movement metasploit network pentesting roadmap internal and perimeter network assessment: host enumeration, port scanning with nmap, service vulnerability analysis, automated exploitation, pivoting techniques, and post-exploitation. network pentesting roadmap port scanning, service enumeration, network vulnerability assessment, and lateral movement.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Active Directory &amp; Network</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://fahemsec.com/roadmaps/network-pentesting" target="_blank" rel="noopener noreferrer">Network Pentesting Roadmap</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Port scanning, service enumeration, network vulnerability assessment, and lateral movement.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://fahemsec.com/roadmaps/network-pentesting" target="_blank" rel="noopener noreferrer">Network Pentesting Roadmap</a>
-      </h3>
-      <p class="clean-card-desc">Port scanning, service enumeration, network vulnerability assessment, and lateral movement.</p>
       <div class="clean-card-action">
         <a href="https://fahemsec.com/roadmaps/network-pentesting" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -761,14 +825,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="osint" data-keywords="osint open source intelligence reconnaissance shodan dorking digital footprints metadata profiling attribution osint &amp; intelligence roadmap open source intelligence techniques: gathering and analyzing publicly available data, advanced search engine operators, shodan network intelligence, metadata extraction, and threat attribution. osint &amp; intelligence roadmap open source intelligence techniques, digital profiling, and metadata investigation.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">OSINT &amp; Intelligence</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">OSINT &amp; Intelligence</span>
+          <h3 class="clean-card-title">
+            <a href="https://fahemsec.com/roadmaps/osint" target="_blank" rel="noopener noreferrer">OSINT &amp; Intelligence Roadmap</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Open source intelligence techniques, digital profiling, and metadata investigation.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://fahemsec.com/roadmaps/osint" target="_blank" rel="noopener noreferrer">OSINT &amp; Intelligence Roadmap</a>
-      </h3>
-      <p class="clean-card-desc">Open source intelligence techniques, digital profiling, and metadata investigation.</p>
       <div class="clean-card-action">
         <a href="https://fahemsec.com/roadmaps/osint" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -776,14 +842,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="osint" data-keywords="osint framework tools matrix intel techniques domain ip geolocation social records darknet osint framework knowledge base an exhaustive web-based taxonomy linking to open source intelligence resources, categorizing tools for username search, domain resolution, email verification, darknet, and geolocation. osint framework knowledge base curated directory of osint tools, search engines, and intelligence gathering resources.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">OSINT &amp; Intelligence</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">OSINT &amp; Intelligence</span>
+          <h3 class="clean-card-title">
+            <a href="https://osintframework.com/" target="_blank" rel="noopener noreferrer">OSINT Framework Knowledge Base</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Curated directory of OSINT tools, search engines, and intelligence gathering resources.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://osintframework.com/" target="_blank" rel="noopener noreferrer">OSINT Framework Knowledge Base</a>
-      </h3>
-      <p class="clean-card-desc">Curated directory of OSINT tools, search engines, and intelligence gathering resources.</p>
       <div class="clean-card-action">
         <a href="https://osintframework.com/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -791,14 +859,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="reverse" data-keywords="binary exploitation pwn buffer overflow rop return oriented programming shellcoding gdb pwntools aslr dep binary exploitation (pwn) roadmap foundations of user-space exploit development: memory allocation mechanics, stack buffer overflows, rop gadget chaining, shellcoding, format string flaws, and modern mitigation bypasses. binary exploitation (pwn) roadmap memory corruption, stack overflows, rop chains, shellcoding, and defense bypasses.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Reverse Engineering &amp; PWN</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Reverse Engineering &amp; PWN</span>
+          <h3 class="clean-card-title">
+            <a href="https://fahemsec.com/roadmaps/exploitation" target="_blank" rel="noopener noreferrer">Binary Exploitation (PWN) Roadmap</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Memory corruption, stack overflows, ROP chains, shellcoding, and defense bypasses.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://fahemsec.com/roadmaps/exploitation" target="_blank" rel="noopener noreferrer">Binary Exploitation (PWN) Roadmap</a>
-      </h3>
-      <p class="clean-card-desc">Memory corruption, stack overflows, ROP chains, shellcoding, and defense bypasses.</p>
       <div class="clean-card-action">
         <a href="https://fahemsec.com/roadmaps/exploitation" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -806,14 +876,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="roadmap" data-category="web" data-keywords="owasp web api top 10 standard appsec vulnerabilities broken access control injection security misconfiguration owasp web &amp; api security standards the global consensus standard on the most critical security risks for web applications and modern api architectures, complete with risk models and mitigation controls. owasp web &amp; api security standards the global standard for critical vulnerabilities in web applications and modern apis.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
-        <span class="card-cat-pill">Web &amp; API Security</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer">OWASP Web &amp; API Security Standards</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">The global standard for critical vulnerabilities in web applications and modern APIs.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer">OWASP Web &amp; API Security Standards</a>
-      </h3>
-      <p class="clean-card-desc">The global standard for critical vulnerabilities in web applications and modern APIs.</p>
       <div class="clean-card-action">
         <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -821,14 +893,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="cloud" data-keywords="cloudfox bishop fox aws azure attack paths situational awareness iam privilege escalation enumeration cloudfox: situational awareness for cloud testers  cloudfox: situational awareness for cloud testers cli tool for automating situational awareness and attack path discovery in cloud environments.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Cloud &amp; DevSecOps</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Cloud &amp; DevSecOps</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/BishopFox/cloudfox" target="_blank" rel="noopener noreferrer">CloudFox: Situational Awareness for Cloud Testers</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">CLI tool for automating situational awareness and attack path discovery in cloud environments.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://github.com/BishopFox/cloudfox" target="_blank" rel="noopener noreferrer">CloudFox: Situational Awareness for Cloud Testers</a>
-      </h3>
-      <p class="clean-card-desc">CLI tool for automating situational awareness and attack path discovery in cloud environments.</p>
       <div class="clean-card-action">
         <a href="https://github.com/BishopFox/cloudfox" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -836,14 +910,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="cloud" data-keywords="hacking the cloud aws azure gcp cloud security iam escalation s3 bucket metadata service imds serverless lambda hacking the cloud (encyclopedia)  hacking the cloud (encyclopedia) encyclopedia of offensive tactics and privilege escalation techniques for aws, azure, and gcp.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Cloud &amp; DevSecOps</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Cloud &amp; DevSecOps</span>
+          <h3 class="clean-card-title">
+            <a href="https://hackingthe.cloud/" target="_blank" rel="noopener noreferrer">Hacking the Cloud (Encyclopedia)</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Encyclopedia of offensive tactics and privilege escalation techniques for AWS, Azure, and GCP.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://hackingthe.cloud/" target="_blank" rel="noopener noreferrer">Hacking the Cloud (Encyclopedia)</a>
-      </h3>
-      <p class="clean-card-desc">Encyclopedia of offensive tactics and privilege escalation techniques for AWS, Azure, and GCP.</p>
       <div class="clean-card-action">
         <a href="https://hackingthe.cloud/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -851,14 +927,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="cloud" data-keywords="scoutsuite ncc group multi cloud auditing compliance aws azure gcp alibaba cloud security posture scoutsuite: multi-cloud security auditing  scoutsuite: multi-cloud security auditing open-source multi-cloud security-posture auditing tool for aws, azure, and google cloud.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Cloud &amp; DevSecOps</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Cloud &amp; DevSecOps</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/nccgroup/ScoutSuite" target="_blank" rel="noopener noreferrer">ScoutSuite: Multi-Cloud Security Auditing</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Open-source multi-cloud security-posture auditing tool for AWS, Azure, and Google Cloud.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://github.com/nccgroup/ScoutSuite" target="_blank" rel="noopener noreferrer">ScoutSuite: Multi-Cloud Security Auditing</a>
-      </h3>
-      <p class="clean-card-desc">Open-source multi-cloud security-posture auditing tool for AWS, Azure, and Google Cloud.</p>
       <div class="clean-card-action">
         <a href="https://github.com/nccgroup/ScoutSuite" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -866,14 +944,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="foundations" data-keywords="0x7orvs tarek mostafa malware analysis reverse engineering threat intelligence ransomware nightspire akira triage ida x64dbg 0x70rvs research blog (tarek mostafa)  0x70rvs research blog (tarek mostafa) deep-dive malware analysis, ransomware reversing, and threat actor profiling by tarek mostafa.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Security Foundations</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Security Foundations</span>
+          <h3 class="clean-card-title">
+            <a href="https://7orvs.github.io/" target="_blank" rel="noopener noreferrer">0x70RVS Research Blog (Tarek Mostafa)</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Deep-dive malware analysis, ransomware reversing, and threat actor profiling by Tarek Mostafa.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://7orvs.github.io/" target="_blank" rel="noopener noreferrer">0x70RVS Research Blog (Tarek Mostafa)</a>
-      </h3>
-      <p class="clean-card-desc">Deep-dive malware analysis, ransomware reversing, and threat actor profiling by Tarek Mostafa.</p>
       <div class="clean-card-action">
         <a href="https://7orvs.github.io/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -881,14 +961,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="foundations" data-keywords="owasp api security top 10 bola bfla mass assignment ssrf broken auth rest graphql swagger owasp api security top 10  owasp api security top 10 reference standard on the top 10 most critical security risks in modern rest/graphql apis.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Security Foundations</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Security Foundations</span>
+          <h3 class="clean-card-title">
+            <a href="https://owasp.org/www-project-api-security/" target="_blank" rel="noopener noreferrer">OWASP API Security Top 10</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Reference standard on the top 10 most critical security risks in modern REST/GraphQL APIs.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://owasp.org/www-project-api-security/" target="_blank" rel="noopener noreferrer">OWASP API Security Top 10</a>
-      </h3>
-      <p class="clean-card-desc">Reference standard on the top 10 most critical security risks in modern REST/GraphQL APIs.</p>
       <div class="clean-card-action">
         <a href="https://owasp.org/www-project-api-security/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -896,14 +978,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="awesome android security ashishb vulnerable apps decompilers smali jadx apktool dex2jar android internals awesome android security collection  awesome android security collection curated collection of android security tools, vulnerable apps, and reversing resources.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Mobile AppSec</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/ashishb/android-security-awesome" target="_blank" rel="noopener noreferrer">Awesome Android Security Collection</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Curated collection of Android security tools, vulnerable apps, and reversing resources.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://github.com/ashishb/android-security-awesome" target="_blank" rel="noopener noreferrer">Awesome Android Security Collection</a>
-      </h3>
-      <p class="clean-card-desc">Curated collection of Android security tools, vulnerable apps, and reversing resources.</p>
       <div class="clean-card-action">
         <a href="https://github.com/ashishb/android-security-awesome" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -911,14 +995,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="frida dynamic instrumentation code hooking tls pinning bypass memory tampering android ios runtime frida: dynamic code instrumentation toolkit  frida: dynamic code instrumentation toolkit dynamic code injection and instrumentation toolkit for android and ios runtime auditing.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Mobile AppSec</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://frida.re/" target="_blank" rel="noopener noreferrer">Frida: Dynamic Code Instrumentation Toolkit</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Dynamic code injection and instrumentation toolkit for Android and iOS runtime auditing.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://frida.re/" target="_blank" rel="noopener noreferrer">Frida: Dynamic Code Instrumentation Toolkit</a>
-      </h3>
-      <p class="clean-card-desc">Dynamic code injection and instrumentation toolkit for Android and iOS runtime auditing.</p>
       <div class="clean-card-action">
         <a href="https://frida.re/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -926,14 +1012,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="mobsf mobile security framework automated static dynamic analysis android apk ios ipa permissions secrets mobsf: mobile security framework  mobsf: mobile security framework automated framework for static and dynamic analysis of android and ios mobile applications.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Mobile AppSec</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/MobSF/Mobile-Security-Framework-MobSF" target="_blank" rel="noopener noreferrer">MobSF: Mobile Security Framework</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Automated framework for static and dynamic analysis of Android and iOS mobile applications.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://github.com/MobSF/Mobile-Security-Framework-MobSF" target="_blank" rel="noopener noreferrer">MobSF: Mobile Security Framework</a>
-      </h3>
-      <p class="clean-card-desc">Automated framework for static and dynamic analysis of Android and iOS mobile applications.</p>
       <div class="clean-card-action">
         <a href="https://github.com/MobSF/Mobile-Security-Framework-MobSF" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -941,14 +1029,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="objection sensepost mobile exploration runtime frida keystore keychain ssl pinning jailbreak root detection objection: runtime mobile exploration  objection: runtime mobile exploration frida-powered runtime exploration toolkit for mobile assessment and ssl pinning bypass.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Mobile AppSec</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/sensepost/objection" target="_blank" rel="noopener noreferrer">Objection: Runtime Mobile Exploration</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Frida-powered runtime exploration toolkit for mobile assessment and SSL pinning bypass.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://github.com/sensepost/objection" target="_blank" rel="noopener noreferrer">Objection: Runtime Mobile Exploration</a>
-      </h3>
-      <p class="clean-card-desc">Frida-powered runtime exploration toolkit for mobile assessment and SSL pinning bypass.</p>
       <div class="clean-card-action">
         <a href="https://github.com/sensepost/objection" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -956,14 +1046,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="droidhunter hexsecteam android security assessment framework adb device management apk analysis network checks vulnerability scanning remote control tools droidhunter: android security assessment framework cli-based framework for android assessment, adb management, apk analysis, and scanning.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Mobile AppSec</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/hexsecteam/DroidHunter" target="_blank" rel="noopener noreferrer">DroidHunter: Android Security Assessment Framework</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">CLI-based framework for Android assessment, ADB management, APK analysis, and scanning.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://github.com/hexsecteam/DroidHunter" target="_blank" rel="noopener noreferrer">DroidHunter: Android Security Assessment Framework</a>
-      </h3>
-      <p class="clean-card-desc">CLI-based framework for Android assessment, ADB management, APK analysis, and scanning.</p>
       <div class="clean-card-action">
         <a href="https://github.com/hexsecteam/DroidHunter" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -971,14 +1063,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="selimdroid selimwdev automated android dynamic security scanner runtime auditing mobile pentest apk instrumentation selimdroid: automated android dynamic scanner automated dynamic runtime security scanner for android vulnerability discovery.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Mobile AppSec</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/selimwdev/SelimDroid" target="_blank" rel="noopener noreferrer">SelimDroid: Automated Android Dynamic Scanner</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Automated dynamic runtime security scanner for Android vulnerability discovery.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://github.com/selimwdev/SelimDroid" target="_blank" rel="noopener noreferrer">SelimDroid: Automated Android Dynamic Scanner</a>
-      </h3>
-      <p class="clean-card-desc">Automated dynamic runtime security scanner for Android vulnerability discovery.</p>
       <div class="clean-card-action">
         <a href="https://github.com/selimwdev/SelimDroid" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -986,14 +1080,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="network" data-keywords="bloodhound sharphound specterops active directory attack path graph theory domain admin lateral movement bloodhound community edition (specterops)  bloodhound community edition (specterops) graph theory tool for discovering hidden attack paths in active directory and azure environments.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Active Directory &amp; Network</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/SpecterOps/BloodHound" target="_blank" rel="noopener noreferrer">BloodHound Community Edition (SpecterOps)</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Graph theory tool for discovering hidden attack paths in Active Directory and Azure environments.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://github.com/SpecterOps/BloodHound" target="_blank" rel="noopener noreferrer">BloodHound Community Edition (SpecterOps)</a>
-      </h3>
-      <p class="clean-card-desc">Graph theory tool for discovering hidden attack paths in Active Directory and Azure environments.</p>
       <div class="clean-card-action">
         <a href="https://github.com/SpecterOps/BloodHound" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1001,14 +1097,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="network" data-keywords="ad cs active directory certificate services specterops certified pre-owned esc1 esc8 esc13 pki certification authority certified pre-owned: ad cs exploitation whitepaper  certified pre-owned: ad cs exploitation whitepaper groundbreaking research whitepaper detailing active directory certificate services attacks.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Active Directory &amp; Network</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf" target="_blank" rel="noopener noreferrer">Certified Pre-Owned: AD CS Exploitation Whitepaper</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Groundbreaking research whitepaper detailing Active Directory Certificate Services attacks.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf" target="_blank" rel="noopener noreferrer">Certified Pre-Owned: AD CS Exploitation Whitepaper</a>
-      </h3>
-      <p class="clean-card-desc">Groundbreaking research whitepaper detailing Active Directory Certificate Services attacks.</p>
       <div class="clean-card-action">
         <a href="https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1016,14 +1114,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="network" data-keywords="ligolo-ng tunneling pivoting tun interface lateral movement proxy socks5 multi-homed internal networks ligolo-ng: advanced pivoting &amp; tunneling  ligolo-ng: advanced pivoting &amp; tunneling lightweight, high-performance tunneling tool using tun interfaces for internal network pivoting.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Active Directory &amp; Network</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/nicocha30/ligolo-ng" target="_blank" rel="noopener noreferrer">Ligolo-ng: Advanced Pivoting &amp; Tunneling</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Lightweight, high-performance tunneling tool using TUN interfaces for internal network pivoting.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://github.com/nicocha30/ligolo-ng" target="_blank" rel="noopener noreferrer">Ligolo-ng: Advanced Pivoting &amp; Tunneling</a>
-      </h3>
-      <p class="clean-card-desc">Lightweight, high-performance tunneling tool using TUN interfaces for internal network pivoting.</p>
       <div class="clean-card-action">
         <a href="https://github.com/nicocha30/ligolo-ng" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1031,14 +1131,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="network" data-keywords="nmap network scanner nse scripts port scanning banner grabbing service enumeration gordon lyon fyodor nmap network scanning &amp; nse reference  nmap network scanning &amp; nse reference the industry-standard network discovery, port scanning, and vulnerability detection tool.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Active Directory &amp; Network</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://nmap.org/book/man.html" target="_blank" rel="noopener noreferrer">Nmap Network Scanning &amp; NSE Reference</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">The industry-standard network discovery, port scanning, and vulnerability detection tool.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://nmap.org/book/man.html" target="_blank" rel="noopener noreferrer">Nmap Network Scanning &amp; NSE Reference</a>
-      </h3>
-      <p class="clean-card-desc">The industry-standard network discovery, port scanning, and vulnerability detection tool.</p>
       <div class="clean-card-action">
         <a href="https://nmap.org/book/man.html" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1046,14 +1148,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="network" data-keywords="the hacker recipes chews active directory kerberos as-rep roasting kerberoasting ntlm relay coerce petitpotam ldap the hacker recipes (ad &amp; network attacks)  the hacker recipes (ad &amp; network attacks) hands-on cheat sheet for active directory, kerberos, and internal network exploitation.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Active Directory &amp; Network</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://www.thehacker.recipes/" target="_blank" rel="noopener noreferrer">The Hacker Recipes (AD &amp; Network Attacks)</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Hands-on cheat sheet for Active Directory, Kerberos, and internal network exploitation.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://www.thehacker.recipes/" target="_blank" rel="noopener noreferrer">The Hacker Recipes (AD &amp; Network Attacks)</a>
-      </h3>
-      <p class="clean-card-desc">Hands-on cheat sheet for Active Directory, Kerberos, and internal network exploitation.</p>
       <div class="clean-card-action">
         <a href="https://www.thehacker.recipes/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1061,14 +1165,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="osint" data-keywords="bellingcat investigation toolkit satellite imagery flight tracking digital verification open source research bellingcat online investigation toolkit  bellingcat online investigation toolkit digital forensics, geolocation, satellite imagery, and open-source investigative tools.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">OSINT &amp; Intelligence</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">OSINT &amp; Intelligence</span>
+          <h3 class="clean-card-title">
+            <a href="https://www.bellingcat.com/resources/how-tos/2021/04/09/investigating-the-internet-bellingcats-online-investigation-toolkit/" target="_blank" rel="noopener noreferrer">Bellingcat Online Investigation Toolkit</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Digital forensics, geolocation, satellite imagery, and open-source investigative tools.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://www.bellingcat.com/resources/how-tos/2021/04/09/investigating-the-internet-bellingcats-online-investigation-toolkit/" target="_blank" rel="noopener noreferrer">Bellingcat Online Investigation Toolkit</a>
-      </h3>
-      <p class="clean-card-desc">Digital forensics, geolocation, satellite imagery, and open-source investigative tools.</p>
       <div class="clean-card-action">
         <a href="https://www.bellingcat.com/resources/how-tos/2021/04/09/investigating-the-internet-bellingcats-online-investigation-toolkit/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1076,14 +1182,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="privesc" data-keywords="gtfobins unix linux binaries suid sudo capabilities privilege escalation reverse shells bypass escape gtfobins: unix binaries privesc catalog  gtfobins: unix binaries privesc catalog curated list of unix binaries usable for security restrictions bypass and privilege escalation.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">PrivEsc &amp; Post-Exploit</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">PrivEsc &amp; Post-Exploit</span>
+          <h3 class="clean-card-title">
+            <a href="https://gtfobins.github.io/" target="_blank" rel="noopener noreferrer">GTFOBins: Unix Binaries PrivEsc Catalog</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Curated list of Unix binaries usable for security restrictions bypass and privilege escalation.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://gtfobins.github.io/" target="_blank" rel="noopener noreferrer">GTFOBins: Unix Binaries PrivEsc Catalog</a>
-      </h3>
-      <p class="clean-card-desc">Curated list of Unix binaries usable for security restrictions bypass and privilege escalation.</p>
       <div class="clean-card-action">
         <a href="https://gtfobins.github.io/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1091,14 +1199,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="privesc" data-keywords="hacktricks carlos polop privilege escalation network pivoting active directory cloud forensics pentesting wiki hacktricks knowledge base  hacktricks knowledge base massive offensive security wiki covering web, network, cloud, and privilege escalation.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">PrivEsc &amp; Post-Exploit</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">PrivEsc &amp; Post-Exploit</span>
+          <h3 class="clean-card-title">
+            <a href="https://book.hacktricks.xyz/" target="_blank" rel="noopener noreferrer">HackTricks Knowledge Base</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Massive offensive security wiki covering web, network, cloud, and privilege escalation.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://book.hacktricks.xyz/" target="_blank" rel="noopener noreferrer">HackTricks Knowledge Base</a>
-      </h3>
-      <p class="clean-card-desc">Massive offensive security wiki covering web, network, cloud, and privilege escalation.</p>
       <div class="clean-card-action">
         <a href="https://book.hacktricks.xyz/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1106,14 +1216,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="privesc" data-keywords="lolbas windows binaries scripts lolbins living off the land certutil msiexec mshta rundll32 defense evasion persistence lolbas: living off the land binaries (windows)  lolbas: living off the land binaries (windows) catalog of native windows binaries and scripts usable for defense evasion and post-exploit.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">PrivEsc &amp; Post-Exploit</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">PrivEsc &amp; Post-Exploit</span>
+          <h3 class="clean-card-title">
+            <a href="https://lolbas-project.github.io/" target="_blank" rel="noopener noreferrer">LOLBAS: Living Off The Land Binaries (Windows)</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Catalog of native Windows binaries and scripts usable for defense evasion and post-exploit.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://lolbas-project.github.io/" target="_blank" rel="noopener noreferrer">LOLBAS: Living Off The Land Binaries (Windows)</a>
-      </h3>
-      <p class="clean-card-desc">Catalog of native Windows binaries and scripts usable for defense evasion and post-exploit.</p>
       <div class="clean-card-action">
         <a href="https://lolbas-project.github.io/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1121,14 +1233,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="privesc" data-keywords="peass-ng linpeas winpeas privilege escalation awesome scripts carloss polop automated audit unquoted service paths token abuse peass-ng: linpeas &amp; winpeas suite  peass-ng: linpeas &amp; winpeas suite privilege escalation audit scripts for automated misconfiguration discovery on linux and windows.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">PrivEsc &amp; Post-Exploit</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">PrivEsc &amp; Post-Exploit</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/peass-ng/PEASS-ng" target="_blank" rel="noopener noreferrer">PEASS-ng: LinPEAS &amp; WinPEAS Suite</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Privilege escalation audit scripts for automated misconfiguration discovery on Linux and Windows.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://github.com/peass-ng/PEASS-ng" target="_blank" rel="noopener noreferrer">PEASS-ng: LinPEAS &amp; WinPEAS Suite</a>
-      </h3>
-      <p class="clean-card-desc">Privilege escalation audit scripts for automated misconfiguration discovery on Linux and Windows.</p>
       <div class="clean-card-action">
         <a href="https://github.com/peass-ng/PEASS-ng" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1136,14 +1250,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="reverse" data-keywords="ghidra nsa software reverse engineering disassembler decompiler byte code analysis plugins java ghidra sre framework (nsa)  ghidra sre framework (nsa) free open-source software reverse engineering suite with decompiler and disassembler.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Reverse Engineering &amp; PWN</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Reverse Engineering &amp; PWN</span>
+          <h3 class="clean-card-title">
+            <a href="https://ghidra-sre.org/" target="_blank" rel="noopener noreferrer">Ghidra SRE Framework (NSA)</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Free open-source software reverse engineering suite with decompiler and disassembler.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://ghidra-sre.org/" target="_blank" rel="noopener noreferrer">Ghidra SRE Framework (NSA)</a>
-      </h3>
-      <p class="clean-card-desc">Free open-source software reverse engineering suite with decompiler and disassembler.</p>
       <div class="clean-card-action">
         <a href="https://ghidra-sre.org/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1151,14 +1267,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="reverse" data-keywords="malwarebazaar abuse ch malware samples sha256 hashes threat intelligence sandbox yara rules malwarebazaar (abuse.ch)  malwarebazaar (abuse.ch) community repository of verified malware samples and threat intelligence hashes.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Reverse Engineering &amp; PWN</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Reverse Engineering &amp; PWN</span>
+          <h3 class="clean-card-title">
+            <a href="https://bazaar.abuse.ch/" target="_blank" rel="noopener noreferrer">MalwareBazaar (abuse.ch)</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Community repository of verified malware samples and threat intelligence hashes.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://bazaar.abuse.ch/" target="_blank" rel="noopener noreferrer">MalwareBazaar (abuse.ch)</a>
-      </h3>
-      <p class="clean-card-desc">Community repository of verified malware samples and threat intelligence hashes.</p>
       <div class="clean-card-action">
         <a href="https://bazaar.abuse.ch/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1166,14 +1284,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="reverse" data-keywords="nightmare guyinatuxedo binary exploitation pwn stack buffer overflow rop return oriented programming format string ctf nightmare: hands-on binary exploitation  nightmare: hands-on binary exploitation comprehensive course on binary exploitation, stack overflows, format strings, and rop.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Reverse Engineering &amp; PWN</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Reverse Engineering &amp; PWN</span>
+          <h3 class="clean-card-title">
+            <a href="https://guyinatuxedo.github.io/" target="_blank" rel="noopener noreferrer">Nightmare: Hands-On Binary Exploitation</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Comprehensive course on binary exploitation, stack overflows, format strings, and ROP.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://guyinatuxedo.github.io/" target="_blank" rel="noopener noreferrer">Nightmare: Hands-On Binary Exploitation</a>
-      </h3>
-      <p class="clean-card-desc">Comprehensive course on binary exploitation, stack overflows, format strings, and ROP.</p>
       <div class="clean-card-action">
         <a href="https://guyinatuxedo.github.io/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1181,14 +1301,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="web" data-keywords="bvxbuster ixzodiak web fuzzing vulnerability discovery bug bounty penetration testing ctf directory fuzzing parameter discovery bvxbuster: web fuzzing &amp; vulnerability discovery high-performance web fuzzing and vulnerability discovery framework for bug bounty and ctfs.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Web &amp; API Security</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/ixZODiAK/BVxBuster" target="_blank" rel="noopener noreferrer">BVxBuster: Web Fuzzing &amp; Vulnerability Discovery</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">High-performance web fuzzing and vulnerability discovery framework for bug bounty and CTFs.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://github.com/ixZODiAK/BVxBuster" target="_blank" rel="noopener noreferrer">BVxBuster: Web Fuzzing &amp; Vulnerability Discovery</a>
-      </h3>
-      <p class="clean-card-desc">High-performance web fuzzing and vulnerability discovery framework for bug bounty and CTFs.</p>
       <div class="clean-card-action">
         <a href="https://github.com/ixZODiAK/BVxBuster" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1196,14 +1318,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="web" data-keywords="assetnote wordlists recon routing parameters content discovery fuzzing technology discovery assetnote automated wordlists  assetnote automated wordlists continuously updated wordlists mined from high-traffic internet technologies and apis.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Web &amp; API Security</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://wordlists.assetnote.io/" target="_blank" rel="noopener noreferrer">Assetnote Automated Wordlists</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Continuously updated wordlists mined from high-traffic internet technologies and APIs.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://wordlists.assetnote.io/" target="_blank" rel="noopener noreferrer">Assetnote Automated Wordlists</a>
-      </h3>
-      <p class="clean-card-desc">Continuously updated wordlists mined from high-traffic internet technologies and APIs.</p>
       <div class="clean-card-action">
         <a href="https://wordlists.assetnote.io/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1211,14 +1335,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="web" data-keywords="owasp wstg web security testing guide standard checklist authorization input validation session crypto owasp web security testing guide (wstg v4.2)  owasp web security testing guide (wstg v4.2) comprehensive technical guide for testing the security of web applications and web services.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Web &amp; API Security</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener noreferrer">OWASP Web Security Testing Guide (WSTG v4.2)</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Comprehensive technical guide for testing the security of web applications and web services.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener noreferrer">OWASP Web Security Testing Guide (WSTG v4.2)</a>
-      </h3>
-      <p class="clean-card-desc">Comprehensive technical guide for testing the security of web applications and web services.</p>
       <div class="clean-card-action">
         <a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1226,14 +1352,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="web" data-keywords="payloadsallthethings swissky sqli xss rce ssti csrf lfi rfi bypass cheatsheet git payloads payloadsallthethings  payloadsallthethings extensive repository of bypass payloads, cheatsheets, and exploit syntax for web penetration testing.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Web &amp; API Security</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/swisskyrepo/PayloadsAllTheThings" target="_blank" rel="noopener noreferrer">PayloadsAllTheThings</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Extensive repository of bypass payloads, cheatsheets, and exploit syntax for web penetration testing.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://github.com/swisskyrepo/PayloadsAllTheThings" target="_blank" rel="noopener noreferrer">PayloadsAllTheThings</a>
-      </h3>
-      <p class="clean-card-desc">Extensive repository of bypass payloads, cheatsheets, and exploit syntax for web penetration testing.</p>
       <div class="clean-card-action">
         <a href="https://github.com/swisskyrepo/PayloadsAllTheThings" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1241,14 +1369,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="web" data-keywords="portswigger web security academy burp suite labs sqli xss ssrf csrf cors oauth request smuggling business logic portswigger web security academy  portswigger web security academy free interactive hands-on laboratories covering owasp web vulnerabilities and burp suite.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Web &amp; API Security</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Free interactive hands-on laboratories covering OWASP web vulnerabilities and Burp Suite.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy</a>
-      </h3>
-      <p class="clean-card-desc">Free interactive hands-on laboratories covering OWASP web vulnerabilities and Burp Suite.</p>
       <div class="clean-card-action">
         <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
@@ -1256,14 +1386,16 @@ hide_stats: true
       </div>
     </article>
     <article class="clean-card" data-type="resource" data-category="web" data-keywords="seclists daniel miessler fuzzing bruteforce usernames passwords common web directories patterns seclists repository  seclists repository the security tester&#x27;s essential collection of usernames, passwords, urls, and fuzzing payloads.">
-      <div class="clean-card-header">
-        <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
-        <span class="card-cat-pill">Web &amp; API Security</span>
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/danielmiessler/SecLists" target="_blank" rel="noopener noreferrer">SecLists Repository</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">The security tester&#x27;s essential collection of usernames, passwords, URLs, and fuzzing payloads.</p>
       </div>
-      <h3 class="clean-card-title">
-        <a href="https://github.com/danielmiessler/SecLists" target="_blank" rel="noopener noreferrer">SecLists Repository</a>
-      </h3>
-      <p class="clean-card-desc">The security tester&#x27;s essential collection of usernames, passwords, URLs, and fuzzing payloads.</p>
       <div class="clean-card-action">
         <a href="https://github.com/danielmiessler/SecLists" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
