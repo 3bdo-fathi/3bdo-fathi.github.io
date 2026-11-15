@@ -984,98 +984,106 @@ layout: default
 
 <!-- Sleek Folders Stack (فولدرات تحت بعض) -->
 <div id="series-cards-grid" class="folders-stack">
-  <div class="folder-row" data-category="hack the box" data-title="Hack The Box" data-count="41" style="--accent: #9FEF00; --accent-rgb: 159, 239, 0;">
+  {% assign count_htb = site.categories['Hack The Box'].size | default: 0 %}
+  <div class="folder-row" data-category="hack the box" data-title="Hack The Box" data-count="{{ count_htb }}" style="--accent: #9FEF00; --accent-rgb: 159, 239, 0;">
     <div class="hero-card-accent-bar"></div>
     <div class="hero-card-bg">
       <img src="{{ '/assets/images/topics/htb-cpts.png' | relative_url }}" alt="Hack The Box" loading="lazy">
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <span class="hero-count-pill"><i class="fi fi-br-document"></i> 41 Writeups</span>
+      <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_htb }} Writeups</span>
       <h3 class="folder-title">Hack The Box <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
-  <div class="folder-row" data-category="android security" data-title="Android Security Internals" data-count="17" style="--accent: #3DDC84; --accent-rgb: 61, 220, 132;">
+  {% assign count_android = site.categories['Android Security'].size | default: 0 %}
+  <div class="folder-row" data-category="android security" data-title="Android Security Internals" data-count="{{ count_android }}" style="--accent: #3DDC84; --accent-rgb: 61, 220, 132;">
     <div class="hero-card-accent-bar"></div>
     <div class="hero-card-bg">
       <img src="{{ '/assets/images/topics/android-security.png' | relative_url }}" alt="Android Security" loading="lazy">
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <span class="hero-count-pill"><i class="fi fi-br-document"></i> 17 Chapters</span>
+      <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_android }} Chapters</span>
       <h3 class="folder-title">Android Security &amp; Mobile Pentesting <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
-  <div class="folder-row" data-category="penetration testing" data-title="eCPPTv3 Penetration Testing" data-count="10" style="--accent: #F97316; --accent-rgb: 249, 115, 22;">
+  {% assign count_ecppt = site.categories['Penetration Testing'].size | default: 0 %}
+  <div class="folder-row" data-category="penetration testing" data-title="eCPPTv3 Penetration Testing" data-count="{{ count_ecppt }}" style="--accent: #F97316; --accent-rgb: 249, 115, 22;">
     <div class="hero-card-accent-bar"></div>
     <div class="hero-card-bg">
       <img src="{{ '/assets/images/topics/ecppt-v3.png' | relative_url }}" alt="eCPPT" loading="lazy">
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <span class="hero-count-pill"><i class="fi fi-br-document"></i> 10 Guides</span>
+      <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_ecppt }} Guides</span>
       <h3 class="folder-title">eCPPTv3 Penetration Testing Masterclass <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
-  <div class="folder-row" data-category="social engineering" data-title="Social Engineering Deep-Dive" data-count="9" style="--accent: #A855F7; --accent-rgb: 168, 85, 247;">
+  {% assign count_social = site.categories['Social Engineering'].size | default: 0 %}
+  <div class="folder-row" data-category="social engineering" data-title="Social Engineering Deep-Dive" data-count="{{ count_social }}" style="--accent: #A855F7; --accent-rgb: 168, 85, 247;">
     <div class="hero-card-accent-bar"></div>
     <div class="hero-card-bg">
       <img src="{{ '/assets/images/topics/social-engineering.png' | relative_url }}" alt="Social Engineering" loading="lazy">
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <span class="hero-count-pill"><i class="fi fi-br-document"></i> 9 Chapters</span>
+      <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_social }} Chapters</span>
       <h3 class="folder-title">Social Engineering: Human Hacking <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
-  <div class="folder-row" data-category="reverse engineering" data-title="Reverse Engineering &amp; PWN" data-count="5" style="--accent: #F59E0B; --accent-rgb: 245, 158, 11;">
+  {% assign count_rev = site.categories['Reverse Engineering'].size | default: 0 %}
+  <div class="folder-row" data-category="reverse engineering" data-title="Reverse Engineering &amp; PWN" data-count="{{ count_rev }}" style="--accent: #F59E0B; --accent-rgb: 245, 158, 11;">
     <div class="hero-card-accent-bar"></div>
     <div class="hero-card-bg">
       <img src="{{ '/assets/images/topics/reverse-engineering.png' | relative_url }}" alt="Reverse Engineering" loading="lazy">
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <span class="hero-count-pill"><i class="fi fi-br-document"></i> 5 Chapters</span>
+      <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_rev }} Chapters</span>
       <h3 class="folder-title">Reverse Engineering &amp; Exploit Dev <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
-  <div class="folder-row" data-category="network security" data-title="Network &amp; Active Directory" data-count="2" style="--accent: #3B82F6; --accent-rgb: 59, 130, 246;">
+  {% assign count_net = site.categories['Network Security'].size | default: 0 %}
+  <div class="folder-row" data-category="network security" data-title="Network &amp; Active Directory" data-count="{{ count_net }}" style="--accent: #3B82F6; --accent-rgb: 59, 130, 246;">
     <div class="hero-card-accent-bar"></div>
     <div class="hero-card-bg">
       <img src="{{ '/assets/images/topics/network-security.png' | relative_url }}" alt="Network Security" loading="lazy">
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <span class="hero-count-pill"><i class="fi fi-br-document"></i> 2 Guides</span>
+      <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_net }} Guides</span>
       <h3 class="folder-title">Network Security &amp; Enterprise Auditing <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
-  <div class="folder-row" data-category="application security" data-title="Application Security &amp; Architecture" data-count="1" style="--accent: #06B6D4; --accent-rgb: 6, 182, 212;">
+  {% assign count_app = site.categories['Application Security'].size | default: 0 %}
+  <div class="folder-row" data-category="application security" data-title="Application Security &amp; Architecture" data-count="{{ count_app }}" style="--accent: #06B6D4; --accent-rgb: 6, 182, 212;">
     <div class="hero-card-accent-bar"></div>
     <div class="hero-card-bg">
       <img src="{{ '/assets/images/topics/application-security.png' | relative_url }}" alt="Application Security" loading="lazy">
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <span class="hero-count-pill"><i class="fi fi-br-document"></i> 1 Guide</span>
+      <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_app }} Guide</span>
       <h3 class="folder-title">Application Security &amp; Architecture <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
 
-  <div class="folder-row" data-category="scripts" data-title="Offensive Automation &amp; Scripts" data-count="2" style="--accent: #10B981; --accent-rgb: 16, 185, 129;">
+  {% assign count_scripts = site.categories['Scripts'].size | default: 0 %}
+  <div class="folder-row" data-category="scripts" data-title="Offensive Automation &amp; Scripts" data-count="{{ count_scripts }}" style="--accent: #10B981; --accent-rgb: 16, 185, 129;">
     <div class="hero-card-accent-bar"></div>
     <div class="hero-card-bg">
       <img src="{{ '/assets/images/topics/offensive-tooling.png' | relative_url }}" alt="Automation" loading="lazy">
       <div class="hero-card-overlay"></div>
     </div>
     <div class="hero-card-body">
-      <span class="hero-count-pill"><i class="fi fi-br-document"></i> 2 Tools</span>
+      <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_scripts }} Tools</span>
       <h3 class="folder-title">Offensive Automation &amp; Tooling <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
     </div>
   </div>
