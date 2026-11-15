@@ -587,7 +587,7 @@ hide_stats: true
           High-caliber offensive and defensive security research focusing on advanced threat actor profiling (NightSpire, Akira), ransomware group dissections, and reverse engineering methodology.
         </p>
         <div class="resource-quote">
-          خالص الشكر والتقدير للصديق والباحث الأمني <strong>طارق مصطفى (Tarek Mostafa - 0x7ORVS)</strong> على أبحاثه المتميزة ومشاركاته القيمة في تحليل البرمجيات الخبيثة وتفكيك مجموعات الفدية المتقدمة ودعمه المستمر لمجتمع الأمن السيبراني العربي.
+          Deepest gratitude and special recognition to <strong>Tarek Mostafa (@0x7ORVS)</strong> for his exceptional security research in malware analysis, ransomware group profiling, and continuous dedication to elevating the offensive security community.
         </div>
       </div>
       <div class="resource-card-bottom">
