@@ -621,12 +621,12 @@ layout: default
   }
 
   /* ========================================================
-     Prominent Cyber Folder Cards (فولدرات كبيرة مع صور المسارات)
+     Prominent Cyber Folder Cards (فولدرات احترافية نظيفة)
      ======================================================== */
   .folders-stack {
     display: flex;
     flex-direction: column;
-    gap: 1.15rem;
+    gap: 0.95rem;
     margin-bottom: 2.5rem;
     width: 100%;
     max-width: 100%;
@@ -634,14 +634,14 @@ layout: default
 
   .folder-row {
     display: flex;
-    align-items: stretch;
+    align-items: center;
     justify-content: space-between;
     background: #0d1117;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-left: 4px solid #0284c7;
+    border-left: 4px solid var(--accent, #38bdf8);
     border-radius: 12px;
-    padding: 1.15rem 1.25rem;
-    gap: 1.25rem;
+    padding: 1.15rem 1.35rem;
+    gap: 1.5rem;
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     box-sizing: border-box;
@@ -651,10 +651,9 @@ layout: default
   }
 
   .folder-row:hover {
-    background: #111822;
-    border-color: rgba(56, 189, 248, 0.4);
-    border-left-color: #38bdf8;
-    transform: translateY(-3px);
+    background: #111824;
+    border-color: var(--accent, #38bdf8);
+    transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   }
 
@@ -662,7 +661,7 @@ layout: default
   html[data-bs-theme="light"] .folder-row {
     background: #ffffff;
     border-color: #e2e8f0;
-    border-left-color: #0284c7;
+    border-left-color: var(--accent, #0284c7);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   }
 
@@ -670,16 +669,15 @@ layout: default
   html[data-bs-theme="light"] .folder-row:hover {
     background: #f8fafc;
     border-color: #cbd5e1;
-    border-left-color: #0284c7;
-    transform: translateY(-3px);
+    border-left-color: var(--accent, #0284c7);
+    transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(2, 132, 199, 0.12);
   }
 
   .folder-left {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 0.65rem;
+    gap: 0.6rem;
     flex: 1 1 auto;
     min-width: 0;
   }
@@ -688,45 +686,37 @@ layout: default
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.72rem;
     font-weight: 700;
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.1);
-    border: 1px solid rgba(56, 189, 248, 0.22);
-    padding: 0.22rem 0.65rem;
-    border-radius: 6px;
+    letter-spacing: 0.06em;
+    color: var(--accent, #38bdf8);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.2rem 0.55rem;
+    border-radius: 5px;
     width: fit-content;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
     transition: all 0.16s ease;
   }
 
   .folder-row:hover .folder-tab {
-    background: rgba(56, 189, 248, 0.18);
-    border-color: #38bdf8;
-    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
   }
 
   html[data-mode="light"] .folder-tab {
     background: rgba(2, 132, 199, 0.08);
     border-color: rgba(2, 132, 199, 0.2);
-    color: #0284c7;
-  }
-
-  html[data-mode="light"] .folder-row:hover .folder-tab {
-    background: #0284c7;
-    border-color: #0284c7;
-    color: #ffffff;
+    color: var(--accent, #0284c7);
   }
 
   .folder-title {
-    font-size: 1.22rem;
+    font-size: 1.3rem;
     font-weight: 800;
-    color: #f1f5f9;
+    color: #ffffff;
     margin: 0;
-    line-height: 1.35;
+    line-height: 1.3;
     letter-spacing: -0.015em;
-    transition: color 0.15s ease;
+    transition: color 0.18s ease;
   }
 
   html[data-mode="light"] .folder-title {
@@ -734,61 +724,47 @@ layout: default
   }
 
   .folder-row:hover .folder-title {
-    color: #38bdf8;
+    color: var(--accent, #38bdf8);
   }
 
-  html[data-mode="light"] .folder-row:hover .folder-title {
-    color: #0284c7;
-  }
-
-  .folder-desc {
-    font-size: 0.84rem;
-    line-height: 1.48;
-    color: #8b949e;
-    margin: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  html[data-mode="light"] .folder-desc {
-    color: #64748b;
-  }
-
-  .folder-footer-line {
-    display: flex;
+  .folder-action {
+    display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.45rem;
     font-size: 0.82rem;
     font-weight: 600;
-    color: #38bdf8;
-    margin-top: 0.25rem;
-    transition: all 0.15s ease;
+    color: var(--accent, #38bdf8);
+    transition: transform 0.18s ease;
   }
 
-  .folder-footer-line i {
-    transition: transform 0.15s ease;
+  .folder-action i {
+    transition: transform 0.18s ease;
   }
 
-  .folder-row:hover .folder-footer-line i {
+  .folder-row:hover .folder-action i {
     transform: translateX(4px);
   }
 
-  html[data-mode="light"] .folder-footer-line {
-    color: #0284c7;
+  html[data-mode="light"] .folder-action {
+    color: var(--accent, #0284c7);
   }
 
   .folder-img-box {
     flex: 0 0 250px;
     width: 250px;
     height: 135px;
-    border-radius: 8px;
+    border-radius: 9px;
     overflow: hidden;
     position: relative;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    background: #161b22;
+    background: #090d14;
     flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+
+  .folder-row:hover .folder-img-box {
+    border-color: var(--accent, #38bdf8);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
   }
 
   html[data-mode="light"] .folder-img-box {
@@ -802,40 +778,17 @@ layout: default
     object-fit: cover;
     object-position: center;
     display: block;
-    transition: transform 0.35s ease;
+    transition: transform 0.3s ease;
   }
 
   .folder-row:hover .folder-img-box img {
-    transform: scale(1.05);
-  }
-
-  .folder-img-badge {
-    position: absolute;
-    bottom: 8px;
-    right: 8px;
-    background: rgba(13, 17, 23, 0.88);
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #e6edf3;
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 0.2rem 0.55rem;
-    border-radius: 5px;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-  }
-
-  html[data-mode="light"] .folder-img-badge {
-    background: rgba(15, 23, 42, 0.85);
-    color: #ffffff;
+    transform: scale(1.04);
   }
 
   @media (max-width: 768px) {
     .folder-row {
       flex-direction: column-reverse;
-      padding: 1rem;
+      padding: 1.15rem;
       gap: 1rem;
     }
     .folder-img-box {
@@ -844,7 +797,7 @@ layout: default
       flex: 0 0 155px;
     }
     .folder-title {
-      font-size: 1.12rem;
+      font-size: 1.15rem;
     }
   }
 
@@ -937,171 +890,139 @@ layout: default
 
 <!-- Sleek Folders Stack (فولدرات تحت بعض) -->
 <div id="series-cards-grid" class="folders-stack">
-  <div class="folder-row" data-category="hack the box" data-title="Hack The Box Academy (CPTS)" data-count="41">
+  <div class="folder-row" data-category="hack the box" data-title="Hack The Box Academy (CPTS)" data-count="41" style="--accent: #00e599;">
     <div class="folder-left">
-      <div>
-        <div class="folder-tab">
-          <i class="fi fi-br-folder"></i>
-          <span>FOLDER // HTB-CPTS &bull; 41 WRITEUPS</span>
-        </div>
-        <h3 class="folder-title">Hack The Box: CPTS 41-Module Solutions</h3>
-        <p class="folder-desc">Complete solutions, terminal commands, and 700+ verified flags for Active Directory, web attacks, and pivoting.</p>
+      <div class="folder-tab">
+        <i class="fi fi-br-folder"></i>
+        <span>FOLDER // 01 &bull; 41 WRITEUPS</span>
       </div>
-      <div class="folder-footer-line">
+      <h3 class="folder-title">Hack The Box: CPTS 41-Module Solutions</h3>
+      <div class="folder-action">
         <span>Open Folder (41 Writeups)</span>
         <i class="fi fi-br-arrow-right"></i>
       </div>
     </div>
     <div class="folder-img-box">
-      <img src="{{ '/assets/images/posts/htb-academy/active-directory-enumeration-and-attacks-cover.png' | relative_url }}" alt="Hack The Box CPTS" loading="lazy">
-      <span class="folder-img-badge"><i class="fi fi-br-folder"></i> 41 Writeups</span>
+      <img src="{{ '/assets/images/topics/htb-cpts.png' | relative_url }}" alt="Hack The Box CPTS" loading="lazy">
     </div>
   </div>
 
-  <div class="folder-row" data-category="android security" data-title="Android Security Internals" data-count="17">
+  <div class="folder-row" data-category="android security" data-title="Android Security Internals" data-count="17" style="--accent: #38bdf8;">
     <div class="folder-left">
-      <div>
-        <div class="folder-tab">
-          <i class="fi fi-br-folder"></i>
-          <span>FOLDER // ANDROID-SEC &bull; 17 CHAPTERS</span>
-        </div>
-        <h3 class="folder-title">Android Security Internals &amp; Mobile Pentesting</h3>
-        <p class="folder-desc">Deep-dive research into Android permission models, Binder IPC, package manager, and Frida dynamic instrumentation.</p>
+      <div class="folder-tab">
+        <i class="fi fi-br-folder"></i>
+        <span>FOLDER // 02 &bull; 17 CHAPTERS</span>
       </div>
-      <div class="folder-footer-line">
+      <h3 class="folder-title">Android Security Internals &amp; Mobile Pentesting</h3>
+      <div class="folder-action">
         <span>Open Folder (17 Chapters)</span>
         <i class="fi fi-br-arrow-right"></i>
       </div>
     </div>
     <div class="folder-img-box">
-      <img src="{{ '/assets/images/posts/android-security/chapter-1-cover.png' | relative_url }}" alt="Android Security Internals" loading="lazy">
-      <span class="folder-img-badge"><i class="fi fi-br-folder"></i> 17 Chapters</span>
+      <img src="{{ '/assets/images/topics/android-security.png' | relative_url }}" alt="Android Security Internals" loading="lazy">
     </div>
   </div>
 
-  <div class="folder-row" data-category="penetration testing" data-title="eCPPTv3 Penetration Testing" data-count="10">
+  <div class="folder-row" data-category="penetration testing" data-title="eCPPTv3 Penetration Testing" data-count="10" style="--accent: #f97316;">
     <div class="folder-left">
-      <div>
-        <div class="folder-tab">
-          <i class="fi fi-br-folder"></i>
-          <span>FOLDER // ECPPT-V3 &bull; 10 GUIDES</span>
-        </div>
-        <h3 class="folder-title">eCPPTv3 Penetration Testing Masterclass</h3>
-        <p class="folder-desc">Production-grade series: x86 buffer overflows, Active Directory privilege escalation, and Ligolo-ng pivoting.</p>
+      <div class="folder-tab">
+        <i class="fi fi-br-folder"></i>
+        <span>FOLDER // 03 &bull; 10 GUIDES</span>
       </div>
-      <div class="folder-footer-line">
+      <h3 class="folder-title">eCPPTv3 Penetration Testing Masterclass</h3>
+      <div class="folder-action">
         <span>Open Folder (10 Guides)</span>
         <i class="fi fi-br-arrow-right"></i>
       </div>
     </div>
     <div class="folder-img-box">
-      <img src="{{ '/assets/images/posts/ecppt/part-1-cover.png' | relative_url }}" alt="eCPPTv3 Masterclass" loading="lazy">
-      <span class="folder-img-badge"><i class="fi fi-br-folder"></i> 10 Guides</span>
+      <img src="{{ '/assets/images/topics/ecppt-v3.png' | relative_url }}" alt="eCPPTv3 Masterclass" loading="lazy">
     </div>
   </div>
 
-  <div class="folder-row" data-category="social engineering" data-title="Social Engineering Deep-Dive" data-count="9">
+  <div class="folder-row" data-category="social engineering" data-title="Social Engineering Deep-Dive" data-count="9" style="--accent: #a855f7;">
     <div class="folder-left">
-      <div>
-        <div class="folder-tab">
-          <i class="fi fi-br-folder"></i>
-          <span>FOLDER // SOCIAL-ENG &bull; 9 CHAPTERS</span>
-        </div>
-        <h3 class="folder-title">The Art of Human Hacking: Social Engineering</h3>
-        <p class="folder-desc">Chapter-by-chapter breakdowns of elicitation methods, pretexting strategies, and cognitive psychology.</p>
+      <div class="folder-tab">
+        <i class="fi fi-br-folder"></i>
+        <span>FOLDER // 04 &bull; 9 CHAPTERS</span>
       </div>
-      <div class="folder-footer-line">
+      <h3 class="folder-title">The Art of Human Hacking: Social Engineering</h3>
+      <div class="folder-action">
         <span>Open Folder (9 Chapters)</span>
         <i class="fi fi-br-arrow-right"></i>
       </div>
     </div>
     <div class="folder-img-box">
-      <img src="{{ '/assets/images/posts/social-engineering/chapter-1-cover.png' | relative_url }}" alt="Social Engineering" loading="lazy">
-      <span class="folder-img-badge"><i class="fi fi-br-folder"></i> 9 Chapters</span>
+      <img src="{{ '/assets/images/topics/social-engineering.png' | relative_url }}" alt="Social Engineering" loading="lazy">
     </div>
   </div>
 
-  <div class="folder-row" data-category="reverse engineering" data-title="Reverse Engineering &amp; PWN" data-count="5">
+  <div class="folder-row" data-category="reverse engineering" data-title="Reverse Engineering &amp; PWN" data-count="5" style="--accent: #f59e0b;">
     <div class="folder-left">
-      <div>
-        <div class="folder-tab">
-          <i class="fi fi-br-folder"></i>
-          <span>FOLDER // REVERSE-ENG &bull; 5 CHAPTERS</span>
-        </div>
-        <h3 class="folder-title">Practical Reverse Engineering &amp; Exploit Dev</h3>
-        <p class="folder-desc">Hands-on guides dissecting x86/x64 assembly instruction sets, Windows kernel drivers, and debugging.</p>
+      <div class="folder-tab">
+        <i class="fi fi-br-folder"></i>
+        <span>FOLDER // 05 &bull; 5 CHAPTERS</span>
       </div>
-      <div class="folder-footer-line">
+      <h3 class="folder-title">Practical Reverse Engineering &amp; Exploit Dev</h3>
+      <div class="folder-action">
         <span>Open Folder (5 Chapters)</span>
         <i class="fi fi-br-arrow-right"></i>
       </div>
     </div>
     <div class="folder-img-box">
-      <img src="{{ '/assets/images/posts/reverse-engineering/chapter-1-cover.png' | relative_url }}" alt="Reverse Engineering" loading="lazy">
-      <span class="folder-img-badge"><i class="fi fi-br-folder"></i> 5 Chapters</span>
+      <img src="{{ '/assets/images/topics/reverse-engineering.png' | relative_url }}" alt="Reverse Engineering" loading="lazy">
     </div>
   </div>
 
-  <div class="folder-row" data-category="network security" data-title="Network &amp; Active Directory" data-count="2">
+  <div class="folder-row" data-category="network security" data-title="Network &amp; Active Directory" data-count="2" style="--accent: #3b82f6;">
     <div class="folder-left">
-      <div>
-        <div class="folder-tab">
-          <i class="fi fi-br-folder"></i>
-          <span>FOLDER // NET-SEC &bull; 2 GUIDES</span>
-        </div>
-        <h3 class="folder-title">Network Security &amp; Enterprise Auditing</h3>
-        <p class="folder-desc">Targeted network perimeter reconnaissance, traffic packet dissection with Wireshark, and lateral movement.</p>
+      <div class="folder-tab">
+        <i class="fi fi-br-folder"></i>
+        <span>FOLDER // 06 &bull; 2 GUIDES</span>
       </div>
-      <div class="folder-footer-line">
+      <h3 class="folder-title">Network Security &amp; Enterprise Auditing</h3>
+      <div class="folder-action">
         <span>Open Folder (2 Guides)</span>
         <i class="fi fi-br-arrow-right"></i>
       </div>
     </div>
     <div class="folder-img-box">
-      <img src="{{ '/assets/images/posts/htb-academy/network-enumeration-with-nmap-cover.png' | relative_url }}" alt="Network Security" loading="lazy">
-      <span class="folder-img-badge"><i class="fi fi-br-folder"></i> 2 Guides</span>
+      <img src="{{ '/assets/images/topics/network-security.png' | relative_url }}" alt="Network Security" loading="lazy">
     </div>
   </div>
 
-  <div class="folder-row" data-category="application security" data-title="Application Security &amp; Architecture" data-count="1">
+  <div class="folder-row" data-category="application security" data-title="Application Security &amp; Architecture" data-count="1" style="--accent: #06b6d4;">
     <div class="folder-left">
-      <div>
-        <div class="folder-tab">
-          <i class="fi fi-br-folder"></i>
-          <span>FOLDER // APP-SEC &bull; 1 GUIDE</span>
-        </div>
-        <h3 class="folder-title">Application Security &amp; Architecture</h3>
-        <p class="folder-desc">Comparative analysis of SAST, DAST, IAST, and RASP testing paradigms and Cloudflare DDoS/WAF architecture.</p>
+      <div class="folder-tab">
+        <i class="fi fi-br-folder"></i>
+        <span>FOLDER // 07 &bull; 1 GUIDE</span>
       </div>
-      <div class="folder-footer-line">
+      <h3 class="folder-title">Application Security &amp; Architecture</h3>
+      <div class="folder-action">
         <span>Open Folder (1 Guide)</span>
         <i class="fi fi-br-arrow-right"></i>
       </div>
     </div>
     <div class="folder-img-box">
-      <img src="{{ '/assets/images/posts/appsec/appsec-sast-dast-rasp-cover.png' | relative_url }}" alt="Application Security" loading="lazy">
-      <span class="folder-img-badge"><i class="fi fi-br-folder"></i> 1 Guide</span>
+      <img src="{{ '/assets/images/topics/application-security.png' | relative_url }}" alt="Application Security" loading="lazy">
     </div>
   </div>
 
-  <div class="folder-row" data-category="scripts" data-title="Offensive Automation &amp; Scripts" data-count="2">
+  <div class="folder-row" data-category="scripts" data-title="Offensive Automation &amp; Scripts" data-count="2" style="--accent: #10b981;">
     <div class="folder-left">
-      <div>
-        <div class="folder-tab">
-          <i class="fi fi-br-folder"></i>
-          <span>FOLDER // AUTOMATION &bull; 2 TOOLS</span>
-        </div>
-        <h3 class="folder-title">Offensive Automation &amp; Tooling</h3>
-        <p class="folder-desc">Custom multi-threaded DNS reconnaissance frameworks, audit tools, and automated system gathering scripts.</p>
+      <div class="folder-tab">
+        <i class="fi fi-br-folder"></i>
+        <span>FOLDER // 08 &bull; 2 TOOLS</span>
       </div>
-      <div class="folder-footer-line">
+      <h3 class="folder-title">Offensive Automation &amp; Tooling</h3>
+      <div class="folder-action">
         <span>Open Folder (2 Tools)</span>
         <i class="fi fi-br-arrow-right"></i>
       </div>
     </div>
     <div class="folder-img-box">
-      <img src="{{ '/assets/images/posts/automation/recon-dns-framework-cover.png' | relative_url }}" alt="Offensive Automation" loading="lazy">
-      <span class="folder-img-badge"><i class="fi fi-br-folder"></i> 2 Tools</span>
+      <img src="{{ '/assets/images/topics/offensive-tooling.png' | relative_url }}" alt="Offensive Automation" loading="lazy">
     </div>
   </div>
 </div>

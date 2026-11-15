@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 315" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c14"/>
+      <stop offset="100%" stop-color="#0d1522"/>
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="315" fill="url(#bg-grad)"/>
+  <rect width="600" height="315" fill="url(#grid)"/>
+
+  <!-- Glowing Accent Corner / Line -->
+  <rect x="0" y="0" width="6" height="315" fill="url(#accent-grad)"/>
+  <circle cx="520" cy="80" r="140" fill="#a855f7" opacity="0.06" filter="blur(40px)"/>
+
+  <!-- Top Badge -->
+  <g transform="translate(40, 48)">
+    <rect width="120" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    <text x="60" y="17" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#a855f7" text-anchor="middle" letter-spacing="1.5">TOPIC // 04</text>
+  </g>
+
+  <!-- Main Topic Title -->
+  <text x="40" y="145" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="32" font-weight="900" fill="#ffffff" letter-spacing="-0.5">Social Engineering</text>
+  <text x="40" y="185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="700" fill="#94a3b8" letter-spacing="-0.3">The Art of Human Hacking</text>
+
+  <!-- Bottom Meta Pill -->
+  <g transform="translate(40, 240)">
+    <rect width="140" height="32" rx="16" fill="#a855f7" opacity="0.15"/>
+    <rect width="140" height="32" rx="16" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.4"/>
+    <text x="70" y="20" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">9 CHAPTERS</text>
+  </g>
+
+  <!-- Right Decorative Icon / Insignia -->
+  <g transform="translate(460, 160)" opacity="0.12">
+    <circle cx="0" cy="0" r="50" fill="none" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="0" cy="0" r="70" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="6 6"/>
+    <path d="M -25 -25 L 25 25 M -25 25 L 25 -25" stroke="#ffffff" stroke-width="2"/>
+  </g>
+</svg>
