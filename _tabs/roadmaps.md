@@ -489,18 +489,18 @@ hide_stats: true
       <!-- Tabs -->
       <div class="hub-tabs">
         <button type="button" class="hub-tab-btn active" data-type="all">
-          All <span class="hub-tab-count">(75)</span>
+          All <span class="hub-tab-count">(105)</span>
         </button>
         <button type="button" class="hub-tab-btn" data-type="roadmap">
           <i class="fi fi-br-route"></i> Roadmaps <span class="hub-tab-count">(21)</span>
         </button>
         <button type="button" class="hub-tab-btn" data-type="resource">
-          <i class="fi fi-br-boxes"></i> Resources <span class="hub-tab-count">(54)</span>
+          <i class="fi fi-br-boxes"></i> Resources <span class="hub-tab-count">(84)</span>
         </button>
       </div>
 
       <div class="hub-meta">
-        <span>Showing <strong id="visible-count">75</strong> items</span>
+        <span>Showing <strong id="visible-count">105</strong> items</span>
         <button type="button" id="btn-reset" class="hub-reset">Reset</button>
       </div>
     </div>
@@ -1806,6 +1806,516 @@ hide_stats: true
       </div>
       <div class="clean-card-action">
         <a href="https://github.com/prowler-cloud/prowler" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+      <article class="clean-card" data-type="resource" data-category="web" data-keywords="httpx projectdiscovery http prober probe tech detection status codes headers recon">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/projectdiscovery/httpx" target="_blank" rel="noopener noreferrer">httpx: Fast &amp; Multi-Purpose HTTP Prober</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Fast HTTP toolkit for probing multiple hosts, detecting technologies, status codes, and TLS data.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/projectdiscovery/httpx" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="web" data-keywords="arjun s0md3v parameter discovery hidden query params json fuzzing endpoints web">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/s0md3v/Arjun" target="_blank" rel="noopener noreferrer">Arjun: HTTP Parameter Discovery Suite</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">High-precision CLI parameter discovery tool to uncover hidden query, body, and JSON parameters.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/s0md3v/Arjun" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="web" data-keywords="dalfox hahwul xss scanner dom reflected parameter analysis automation bug bounty">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/hahwul/dalfox" target="_blank" rel="noopener noreferrer">DalFox: Powerful Parameter Analysis &amp; XSS Scanner</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Fast, parameter analysis and XSS scanner engine designed for high-confidence vulnerability finding.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/hahwul/dalfox" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="web" data-keywords="dirsearch maurosoria directory brute force paths admin panel discovery web fuzzing">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/maurosoria/dirsearch" target="_blank" rel="noopener noreferrer">dirsearch: Advanced Web Path Scanner</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Mature, multi-threaded directory and file brute-forcer with wordlist management and proxy support.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/maurosoria/dirsearch" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="web" data-keywords="jwt_tool ticarpi jwt json web token none algorithm forging cracking hmac rsa">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/ticarpi/jwt_tool" target="_blank" rel="noopener noreferrer">jwt_tool: JSON Web Token Exploitation Suite</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Comprehensive toolkit for validating, forging, cracking, and tampering with JSON Web Tokens (JWT).</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/ticarpi/jwt_tool" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="web" data-keywords="gittools internetwache exposed git repository dumper source code extraction leak">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/internetwache/GitTools" target="_blank" rel="noopener noreferrer">GitTools: Exposed .git Repository Dumper</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Utility suite to find, dump, and extract source code from publicly accessible .git repositories.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/internetwache/GitTools" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="web" data-keywords="graphqlmap swisskyrepo graphql api introspection schema query mutation injection">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/swisskyrepo/GraphQLmap" target="_blank" rel="noopener noreferrer">GraphQLmap: GraphQL Auditing Engine</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">CLI auditing tool to interrogate GraphQL endpoints for introspection, queries, and mutations.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/swisskyrepo/GraphQLmap" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="web" data-keywords="smuggler defparam http request smuggling desync cl te te cl transfer encoding rfc">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/defparam/smuggler" target="_blank" rel="noopener noreferrer">Smuggler: HTTP Request Smuggling Scanner</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Specialized Python 3 engine for detecting and exploiting HTTP Request Smuggling vulnerabilities.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/defparam/smuggler" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="web" data-keywords="trufflehog trufflesecurity secrets scanner api keys tokens private credentials git leak">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Web &amp; API Security</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/trufflesecurity/trufflehog" target="_blank" rel="noopener noreferrer">TruffleHog: High-Entropy Secrets Scanner</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">High-performance secrets scanner that detects API keys, private credentials, and tokens across files and git history.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/trufflesecurity/trufflehog" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="bytecode viewer konloch java android decompiler apk dex jar reverse engineering workbench">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/Konloch/bytecode-viewer" target="_blank" rel="noopener noreferrer">Bytecode Viewer: Java &amp; Android Reverse Suite</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Unified GUI workbench bundling Procyon, CFR, Fernflower, and Dex2Jar for in-depth bytecode reversing.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/Konloch/bytecode-viewer" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="apkleaks dwisiswant0 secrets scanner hardcoded api keys uri endpoints android apk">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/dwisiswant0/apkleaks" target="_blank" rel="noopener noreferrer">APKLeaks: Secret &amp; URI Scanner for APKs</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Automated tool that scans decompiled APK source code for sensitive URIs, endpoints, and hardcoded secrets.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/dwisiswant0/apkleaks" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="rms runtime mobile security frida web gui hooking dynamic analysis android ios">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/m0bilesecurity/RMS-Runtime-Mobile-Security" target="_blank" rel="noopener noreferrer">RMS: Runtime Mobile Security (Web Interface for Frida)</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Web-based GUI interface powered by Frida to dynamically monitor and intercept mobile app calls at runtime.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/m0bilesecurity/RMS-Runtime-Mobile-Security" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="dex2jar pxb1988 android dex classes jar java bytecode reverse engineering">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/pxb1988/dex2jar" target="_blank" rel="noopener noreferrer">dex2jar: Android DEX to Java Class Translator</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Foundational tools to convert Android .dex format into standard Java .class JAR archives.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/pxb1988/dex2jar" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="ios frida scripts jailbreak detection bypass keychain dump method swizzling mobile">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Mobile AppSec</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/interference-security/frida-scripts" target="_blank" rel="noopener noreferrer">iOS Frida Scripts Collection</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Handy repository of Frida hooks for iOS jailbreak bypass, Keychain dumping, and method swizzling.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/interference-security/frida-scripts" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="network" data-keywords="kerbrute ropnop kerberos user enumeration password spray pre auth active directory">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/ropnop/kerbrute" target="_blank" rel="noopener noreferrer">Kerbrute: Kerberos Brute-Force &amp; Username Enumeration</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Rapid tool for Kerberos pre-authentication brute forcing, user enumeration, and password spraying.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/ropnop/kerbrute" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="network" data-keywords="coercer p0dalirius petitpotam dfscoerce shadowcoerce rpc coercion active directory relay">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/p0dalirius/Coercer" target="_blank" rel="noopener noreferrer">Coercer: Windows Authentication Coercion Engine</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Automates forcing Windows servers to authenticate to external SMB/HTTP listeners across diverse RPC protocols.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/p0dalirius/Coercer" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="network" data-keywords="bloodhound.py fox-it ingestor active directory graph neo4j python remote enumeration">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/fox-it/BloodHound.py" target="_blank" rel="noopener noreferrer">BloodHound.py: Python Active Directory Ingestor</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Pure Python ingestor for BloodHound to collect active directory relationship graphs from non-domain systems.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/fox-it/BloodHound.py" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="network" data-keywords="powerview powersploit powershell active directory situational awareness ldap enumeration">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/PowerShellMafia/PowerSploit" target="_blank" rel="noopener noreferrer">PowerView: Comprehensive PowerShell AD Situational Awareness</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">The landmark PowerShell script for querying Active Directory domain trusts, group policies, and user permissions.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/PowerShellMafia/PowerSploit" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="network" data-keywords="rubeus ghostpack c# kerberos kerberoasting asrep roasting golden ticket tgt ticket">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/GhostPack/Rubeus" target="_blank" rel="noopener noreferrer">Rubeus: Raw C# Kerberos Interaction &amp; Abuse</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">C# toolset designed for raw Kerberos interaction, Kerberoasting, AS-REP roasting, and ticket requests.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/GhostPack/Rubeus" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="network" data-keywords="snaffler snaffcon smb network share secrets certificates passwords connection strings">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/SnaffCon/Snaffler" target="_blank" rel="noopener noreferrer">Snaffler: Enterprise Network Share Credential Finder</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">C# tool for discovery of sensitive files, connection strings, and certificates across enterprise SMB shares.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/SnaffCon/Snaffler" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="privesc" data-keywords="beroot alessandroz privilege escalation checker windows linux macos misconfiguration">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Privilege Escalation</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/AlessandroZ/BeRoot" target="_blank" rel="noopener noreferrer">BeRoot: Multi-Platform Privilege Escalation Checker</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Post-exploitation tool checking for local privilege escalation vectors on Windows, Linux, and macOS.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/AlessandroZ/BeRoot" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="privesc" data-keywords="watson rasta mouse windows privilege escalation missing kbs patch kernel exploit c#">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Privilege Escalation</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/rasta-mouse/Watson" target="_blank" rel="noopener noreferrer">Watson: Windows Missing KBs &amp; Exploit Recommender</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">C# .NET tool that inspects the local Windows host for missing patches and highlights matching kernel exploits.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/rasta-mouse/Watson" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="reverse" data-keywords="pwntools gallopsled pwn exploit development binary buffer overflow rop shellcode ctf">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Reverse Engineering</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/Gallopsled/pwntools" target="_blank" rel="noopener noreferrer">pwntools: CTF Framework &amp; Exploit Development</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">The premier Python framework for rapid prototyping of binary exploits, shellcoding, and socket interaction.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/Gallopsled/pwntools" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="reverse" data-keywords="ropgadget jonathan salwan rop return oriented programming binary gadgets elf pe">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Reverse Engineering</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/JonathanSalwan/ROPgadget" target="_blank" rel="noopener noreferrer">ROPgadget: Binary Gadget Search &amp; ROP Generator</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Command-line tool that finds ROP and JOP gadgets in ELF/PE binaries to assist in crafting return-oriented exploits.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/JonathanSalwan/ROPgadget" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="reverse" data-keywords="radare2 r2 reverse engineering disassembly debugging binary analysis elf pe unix">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Reverse Engineering</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/radareorg/radare2" target="_blank" rel="noopener noreferrer">radare2: UNIX-Like Reverse Engineering Framework</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Open-source command-line framework for binary analysis, disassembly, debugging, and hex editing.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/radareorg/radare2" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="cloud" data-keywords="pacu rhino security labs aws amazon cloud penetration testing iam privesc s3">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Cloud &amp; DevSecOps</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/RhinoSecurityLabs/pacu" target="_blank" rel="noopener noreferrer">Pacu: AWS Posture Exploitation Framework</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Modular open-source AWS exploitation framework created by Rhino Security Labs for cloud penetration testing.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/RhinoSecurityLabs/pacu" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="osint" data-keywords="sherlock sherlock-project osint username social media reconnaissance hunter account">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">OSINT</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/sherlock-project/sherlock" target="_blank" rel="noopener noreferrer">Sherlock: Username Reconnaissance Across Social Networks</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">High-speed OSINT tool to hunt down social media accounts by target username across hundreds of platforms.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/sherlock-project/sherlock" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="osint" data-keywords="spiderfoot smicallef osint automation reconnaissance threat intelligence ip domain email">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">OSINT</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/smicallef/spiderfoot" target="_blank" rel="noopener noreferrer">SpiderFoot: Automated OSINT &amp; Reconnaissance Engine</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Comprehensive OSINT automation tool that gathers intelligence on IP addresses, domain names, and e-mails.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/smicallef/spiderfoot" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="defensive" data-keywords="volatility volatility3 memory forensics ram dump malware analysis incident response dfir">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">DFIR &amp; Threat Hunting</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/volatilityfoundation/volatility3" target="_blank" rel="noopener noreferrer">Volatility 3: Advanced Memory Forensics Framework</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">The world-leading Python 3 framework for analyzing RAM dumps, hidden processes, and kernel malware.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/volatilityfoundation/volatility3" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="defensive" data-keywords="chainsaw withsecure rust windows event logs sigma rules forensics triage threat hunting dfir">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">DFIR &amp; Threat Hunting</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/WithSecureLabs/chainsaw" target="_blank" rel="noopener noreferrer">Chainsaw: Rapid Windows Event Log &amp; Artifact Analyzer</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Blazing-fast command-line tool written in Rust to triage and search Windows Event Logs using Sigma rules.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/WithSecureLabs/chainsaw" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
         </a>
       </div>
