@@ -1,5 +1,5 @@
 ---
-icon: fas fa-shield-halved
+icon: fi fi-br-shield-check
 order: 5
 title: About Me
 permalink: /about/

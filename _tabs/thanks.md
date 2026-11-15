@@ -1,6 +1,6 @@
 ---
 layout: page
-icon: fas fa-award
+icon: fi fi-br-award
 order: 6
 title: Thanks & Recognition
 permalink: /thanks/

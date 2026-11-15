@@ -36,7 +36,7 @@
       <!-- home -->
       <li class="nav-item{% if page.layout == 'home' %} active{% endif %}">
         <a href="{{ '/' | relative_url }}" class="nav-link nav-home">
-          <i class="fa-fw fas fa-house"></i>
+          <i class="fa-fw fi fi-br-home"></i>
           <span>{{ site.data.locales[lang].tabs.home | default: 'Home' }}</span>
         </a>
       </li>
@@ -59,7 +59,7 @@
     <div class="sidebar-cr-card">
       <div class="cr-top-row">
         <span class="cr-badge">
-          <i class="fas fa-bookmark"></i>
+          <i class="fi fi-br-book-bookmark"></i>
           <span id="cr-status-text">Continue Reading</span>
         </span>
         <button type="button" id="cr-dismiss-btn" class="cr-dismiss-btn" title="Dismiss" aria-label="Dismiss">&times;</button>
@@ -231,20 +231,20 @@
       transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease !important;
     }
 
-    /* 4. Executive Icon Badges System (Optically Balanced & Curated Theme Accents) */
+    /* 4. Flaticon UIcons Bold Rounded Icon System */
     #sidebar ul li.nav-item a.nav-link i,
     #sidebar nav .nav-link i {
-      width: 28px !important;
-      min-width: 28px !important;
-      max-width: 28px !important;
-      height: 28px !important;
-      min-height: 28px !important;
-      border-radius: 7px !important;
+      width: 32px !important;
+      min-width: 32px !important;
+      max-width: 32px !important;
+      height: 32px !important;
+      min-height: 32px !important;
+      border-radius: 9px !important;
       box-sizing: border-box !important;
       text-align: center !important;
       margin: 0 12px 0 0 !important;
-      font-size: 13.5px !important;
-      line-height: 26px !important;
+      font-size: 17.5px !important;
+      line-height: 1 !important;
       flex-shrink: 0 !important;
       display: inline-flex !important;
       align-items: center !important;
@@ -879,7 +879,7 @@
 
       <!-- Theme Mode Toggle Button -->
       <button type="button" class="dock-btn" aria-label="Toggle Theme" id="mode-toggle" title="Toggle Theme">
-        <i class="fas fa-moon"></i>
+        <i class="fi fi-br-moon"></i>
       </button>
     </div>
   </div>

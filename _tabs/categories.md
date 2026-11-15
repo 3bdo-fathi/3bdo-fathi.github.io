@@ -1,5 +1,5 @@
 ---
 layout: categories
-icon: fas fa-layer-group
+icon: fi fi-br-apps
 order: 1
 ---

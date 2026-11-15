@@ -1,5 +1,5 @@
 ---
 layout: archives
-icon: fas fa-box-archive
+icon: fi fi-br-time-past
 order: 4
 ---

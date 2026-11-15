@@ -1,6 +1,6 @@
 ---
 layout: page
-icon: fas fa-paper-plane
+icon: fi fi-br-paper-plane
 order: 7
 title: Contact Me
 permalink: /contact-me/

@@ -1,6 +1,6 @@
 ---
 layout: tags
-icon: fas fa-hashtag
+icon: fi fi-br-tags
 order: 2
 ---
 

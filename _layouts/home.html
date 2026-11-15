@@ -557,13 +557,13 @@ layout: default
 <!-- Modern Single-Row Category Filter Bar -->
 <div class="category-nav-container">
   <button type="button" class="category-scroll-btn btn-prev" id="cat-scroll-prev" aria-label="Scroll categories left" title="Scroll left">
-    <i class="fas fa-chevron-left"></i>
+    <i class="fi fi-br-angle-left"></i>
   </button>
 
   <div class="category-track-wrapper">
     <div class="category-filter-bar" id="category-filter-bar" role="tablist" aria-label="Category Filters">
       <button type="button" class="cat-pill active" data-filter="all" role="tab" aria-selected="true">
-        <i class="fas fa-layer-group cat-pill-icon"></i>
+        <i class="fi fi-br-apps cat-pill-icon"></i>
         <span>All</span>
         <span class="cat-pill-count">{{ posts.size }}</span>
       </button>
@@ -575,31 +575,31 @@ layout: default
           <button type="button" class="cat-pill" data-filter="{{ cat_name | downcase }}" role="tab" aria-selected="false">
             {% case cat_name %}
               {% when 'Hack The Box' %}
-                <i class="fas fa-cube cat-pill-icon"></i>
+                <i class="fi fi-br-cube cat-pill-icon"></i>
               {% when 'Android Security' %}
-                <i class="fab fa-android cat-pill-icon"></i>
+                <i class="fi fi-br-smartphone cat-pill-icon"></i>
               {% when 'Penetration Testing' %}
-                <i class="fas fa-crosshairs cat-pill-icon"></i>
+                <i class="fi fi-br-bullseye cat-pill-icon"></i>
               {% when 'Social Engineering' %}
-                <i class="fas fa-user-secret cat-pill-icon"></i>
+                <i class="fi fi-br-shield-check cat-pill-icon"></i>
               {% when 'Reverse Engineering' %}
-                <i class="fas fa-microchip cat-pill-icon"></i>
+                <i class="fi fi-br-microchip cat-pill-icon"></i>
               {% when 'Mobile Security' %}
-                <i class="fas fa-mobile-alt cat-pill-icon"></i>
+                <i class="fi fi-br-mobile-notch cat-pill-icon"></i>
               {% when 'Network Security' %}
-                <i class="fas fa-network-wired cat-pill-icon"></i>
+                <i class="fi fi-br-network cat-pill-icon"></i>
               {% when 'Application Security' %}
-                <i class="fas fa-shield-alt cat-pill-icon"></i>
+                <i class="fi fi-br-shield-check cat-pill-icon"></i>
               {% when 'Threat Intelligence' %}
-                <i class="fas fa-satellite-dish cat-pill-icon"></i>
+                <i class="fi fi-br-radar cat-pill-icon"></i>
               {% when 'Python' %}
-                <i class="fab fa-python cat-pill-icon"></i>
+                <i class="fi fi-br-terminal cat-pill-icon"></i>
               {% when 'Bash' %}
-                <i class="fas fa-terminal cat-pill-icon"></i>
+                <i class="fi fi-br-terminal cat-pill-icon"></i>
               {% when 'Scripts' %}
-                <i class="fas fa-code cat-pill-icon"></i>
+                <i class="fi fi-br-code-simple cat-pill-icon"></i>
               {% else %}
-                <i class="fas fa-folder-open cat-pill-icon"></i>
+                <i class="fi fi-br-folder-open cat-pill-icon"></i>
             {% endcase %}
             <span>{{ cat_name }}</span>
             <span class="cat-pill-count">{{ cat_posts_count }}</span>
@@ -610,7 +610,7 @@ layout: default
   </div>
 
   <button type="button" class="category-scroll-btn btn-next" id="cat-scroll-next" aria-label="Scroll categories right" title="Scroll right">
-    <i class="fas fa-chevron-right"></i>
+    <i class="fi fi-br-angle-right"></i>
   </button>
 </div>
 
@@ -671,11 +671,11 @@ layout: default
 
             <div class="post-meta flex-grow-1 d-flex align-items-end flex-wrap">
               <div class="me-auto">
-                <i class="far fa-calendar fa-fw me-1"></i>
+                <i class="fi fi-br-calendar fa-fw me-1"></i>
                 {% include datetime.html date=post.date lang=lang %}
 
                 {% if post.categories.size > 0 %}
-                  <i class="far fa-folder-open fa-fw me-1"></i>
+                  <i class="fi fi-br-folder-open fa-fw me-1"></i>
                   <span class="categories">
                     {% for category in post.categories %}
                       {{ category }}
@@ -687,7 +687,7 @@ layout: default
 
               {% if post.pin %}
                 <div class="pin ms-1">
-                  <i class="fas fa-thumbtack fa-fw"></i>
+                  <i class="fi fi-br-thumbtack fa-fw"></i>
                   <span>{{ site.data.locales[lang].post.pin_prompt }}</span>
                 </div>
               {% endif %}
@@ -703,7 +703,7 @@ layout: default
 <div id="category-filter-empty" class="text-center py-5 d-none text-muted" style="display: none !important;">
   <p class="mb-2 fs-6">No write-ups found matching this category.</p>
   <button type="button" class="btn btn-sm btn-outline-primary mt-2" id="reset-filter-btn">
-    <i class="fas fa-layer-group me-1"></i> View all {{ posts.size }} write-ups
+    <i class="fi fi-br-apps me-1"></i> View all {{ posts.size }} write-ups
   </button>
 </div>
 
@@ -711,13 +711,13 @@ layout: default
 <div id="pagination-container" class="pagination-container">
   <nav class="pagination-bar" id="pagination-bar" aria-label="Page navigation">
     <button type="button" class="page-nav-action" id="prev-page-btn" aria-label="Previous page">
-      <i class="fas fa-chevron-left"></i>
+      <i class="fi fi-br-angle-left"></i>
       <span>Prev</span>
     </button>
     <div id="page-numbers-slot" class="d-inline-flex align-items-center gap-1"></div>
     <button type="button" class="page-nav-action" id="next-page-btn" aria-label="Next page">
       <span>Next</span>
-      <i class="fas fa-chevron-right"></i>
+      <i class="fi fi-br-angle-right"></i>
     </button>
   </nav>
   <div class="pagination-info" id="pagination-info"></div>

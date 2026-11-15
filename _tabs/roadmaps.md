@@ -1,6 +1,6 @@
 ---
 layout: page
-icon: fas fa-route
+icon: fi fi-br-route
 order: 3
 title: Roadmaps
 permalink: /roadmaps/
