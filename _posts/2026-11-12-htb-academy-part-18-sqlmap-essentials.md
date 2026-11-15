@@ -19,26 +19,6 @@ Welcome to **Part 18** of our comprehensive, production-grade masterclass coveri
 
 In this installment, we conduct an exhaustive technical deep-dive into **SQLMap Essentials** (Tier I • Easy • Offensive). We break down the underlying mechanics of automated SQL injection testing with SQLMap, tamper script evasion, database fingerprinting, schema dumping, and OS shell spawning, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-17-sql-injection-fundamentals/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 17: SQL Injection Fundamentals & Exploitation</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 18 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-19-password-attacks/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 19: Password Attacks & Credential Harvesting</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -891,24 +871,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [SQLmap Official Documentation & User's Manual](https://github.com/sqlmapproject/sqlmap/wiki) — *Full manual of parameters, techniques, and tamper scripts*
 - [OWASP Testing for SQL Injection (WSTG-INPV-05)](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05-Testing_for_SQL_Injection) — *Methodological testing reference*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-17-sql-injection-fundamentals/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 17: SQL Injection Fundamentals & Exploitation</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 18 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-19-password-attacks/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 19: Password Attacks & Credential Harvesting</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

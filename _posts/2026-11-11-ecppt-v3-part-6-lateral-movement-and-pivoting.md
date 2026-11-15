@@ -19,27 +19,6 @@ In real-world enterprise penetration tests and specifically within the **eCPPT (
 
 To compromise an entire network, a penetration tester must master **Pivoting, Port Forwarding, and Lateral Movement**. In this deep dive, we explore how to transform a single dual-homed host into a high-performance routing bridge, compare traditional SSH tunnels with modern Layer-3 routing via **Ligolo-ng**, and execute lateral movement using native Windows administration protocols.
 
-<div class="ff-series-nav">
-  <a href="/posts/ecppt-v3-part-5-privilege-escalation-playbook/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 5: Privilege Escalation Playbook</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> eCPPTv3 Series</span>
-    <span class="ff-center-part">Part 6 of 10</span>
-  </div>
-  <a href="/posts/ecppt-v3-part-7-command-and-control-c2/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 7: Command & Control (C2)</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Key Takeaways
 
 * **The Dual-Homed Pivot Concept**: When a host possesses two network interface cards (NICs)—one connected to the internet/DMZ and another to an internal subnet—it acts as an architectural pivot point, allowing an attacker to route packets into non-routable private networks.

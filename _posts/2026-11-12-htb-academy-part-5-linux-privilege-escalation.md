@@ -19,26 +19,6 @@ Welcome to **Part 5** of our comprehensive, production-grade masterclass coverin
 
 In this installment, we conduct an exhaustive technical deep-dive into **Linux Privilege Escalation** (Tier II • Easy • Offensive). We break down the underlying mechanics of local Linux privilege escalation tradecraft, SUID/SGID binary exploitation, Linux capabilities, cron job hijacking, vulnerable system services, Docker container escapes, and kernel exploitation, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-4-footprinting/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 4: Footprinting External Infrastructure & Services</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 5 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-6-login-brute-forcing/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 6: Login Brute Forcing with Hydra & Wordlists</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -602,24 +582,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [HackTricks: Linux Local Privilege Escalation](https://book.hacktricks.xyz/linux-hardening/privilege-escalation) — *Complete Linux post-exploitation methodology*
 - [PayloadsAllTheThings: Linux Privilege Escalation](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Methodology%20and%20Resources/Linux%20-%20Privilege%20Escalation) — *Practical privilege escalation commands*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-4-footprinting/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 4: Footprinting External Infrastructure & Services</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 5 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-6-login-brute-forcing/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 6: Login Brute Forcing with Hydra & Wordlists</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

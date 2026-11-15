@@ -20,27 +20,6 @@ In [Chapter 4](/posts/android-security-internals-chapter-4/), we explored multi-
 
 Cryptography on Android is built atop the **Java Cryptography Architecture (JCA)**. However, Android deviates significantly from standard desktop Oracle Java. In this deep dive, we examine how Android transitioned from Apache Harmony and Bouncy Castle to high-performance native OpenSSL/BoringSSL C engines, analyze how the system collects entropy, mathematically deconstruct the infamous 2013 Android PRNG flaw that resulted in the mass theft of Bitcoin wallets worldwide, and audit common mobile cryptographic anti-patterns.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/android-security-internals-chapter-4/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 4: User Management</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Android Security</span>
-    <span class="ff-center-part">Chapter 5: Cryptographic Providers</span>
-  </div>
-  <a href="/posts/android-security-internals-chapter-6/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 6: Network Security and PKI</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **JCA Provider Architecture**: Android decouples cryptographic APIs from their underlying implementations. Applications request primitives via engine classes (`Cipher`, `Signature`, `KeyStore`), and the framework delegates execution to registered security providers configured in `java.security`.

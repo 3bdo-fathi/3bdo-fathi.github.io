@@ -19,20 +19,6 @@ Welcome to **Part 41** of our comprehensive, production-grade masterclass coveri
 
 In this installment, we conduct an exhaustive technical deep-dive into **Wired Equivalent Privacy (WEP) Attacks** (Tier I • Easy • Offensive). We break down the underlying mechanics of legacy WEP encryption flaws, RC4 stream cipher vulnerabilities, 24-bit Initialization Vector (IV) collisions, ARP request replay attacks, and statistical key recovery (FMS/PTW), dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-40-wifi-penetration-testing-basics/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 40: Wi-Fi Penetration Testing Basics & 802.11 Analysis</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 41 of 41</span>
-  </div>
-  <div class="ff-nav-placeholder"></div>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -746,18 +732,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [Aircrack-ng PTW Attack Documentation](https://www.aircrack-ng.org/doku.php?id=ptw) — *Pyshkin, Tews, Weinmann fast WEP key recovery paper*
 - [IEEE 802.11i Security Amendment](https://standards.ieee.org/) — *Standard deprecating WEP in favor of WPA/WPA2/WPA3*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-40-wifi-penetration-testing-basics/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 40: Wi-Fi Penetration Testing Basics & 802.11 Analysis</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 41 of 41</span>
-  </div>
-  <div class="ff-nav-placeholder"></div>
-</div>

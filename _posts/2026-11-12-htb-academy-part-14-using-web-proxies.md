@@ -19,26 +19,6 @@ Welcome to **Part 14** of our comprehensive, production-grade masterclass coveri
 
 In this installment, we conduct an exhaustive technical deep-dive into **Using Web Proxies** (Tier I • Easy • General). We break down the underlying mechanics of interception proxies, Burp Suite, OWASP ZAP, request manipulation, intruder fuzzing, repeater workflows, and proxy chaining, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-13-attacking-enterprise-networks/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 13: Attacking Enterprise Networks & Multi-Homed Pivoting</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 14 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-15-vulnerability-assessment/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 15: Vulnerability Assessment Methodologies & Scanners</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -866,24 +846,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [OWASP Zed Attack Proxy (ZAP) Documentation](https://www.zaproxy.org/docs/) — *Open-source web proxy and vulnerability scanner*
 - [Caido Web Security Tool](https://caido.io/) — *Modern lightweight interception proxy*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-13-attacking-enterprise-networks/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 13: Attacking Enterprise Networks & Multi-Homed Pivoting</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 14 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-15-vulnerability-assessment/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 15: Vulnerability Assessment Methodologies & Scanners</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

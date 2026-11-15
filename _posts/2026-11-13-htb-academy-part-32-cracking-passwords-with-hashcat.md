@@ -19,26 +19,6 @@ Welcome to **Part 32** of our comprehensive, production-grade masterclass coveri
 
 In this installment, we conduct an exhaustive technical deep-dive into **Cracking Passwords with Hashcat** (Tier I • Medium • Offensive). We break down the underlying mechanics of advanced password cracking with Hashcat, GPU acceleration, attack modes (0, 1, 3, 6, 7), rule-based cracking, and mask-based brute forcing, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-31-session-security/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 31: Session Security & Token Manipulation</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 32 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-33-using-the-metasploit-framework/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 33: Using the Metasploit Framework</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -716,24 +696,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [Hashcat Example Hashes](https://hashcat.net/wiki/doku.php?id=example_hashes) — *List of supported hash modes and formats*
 - [NIST SP 800-63B: Password Storage Recommendations](https://pages.nist.gov/800-63-3/sp800-63b.html) — *Standard government guidelines for hash security*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-31-session-security/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 31: Session Security & Token Manipulation</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 32 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-33-using-the-metasploit-framework/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 33: Using the Metasploit Framework</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

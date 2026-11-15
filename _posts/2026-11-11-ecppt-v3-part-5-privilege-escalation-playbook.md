@@ -19,27 +19,6 @@ Securing an initial foothold—whether through web application command injection
 
 In this deep dive, we present an exhaustive field engineering playbook for **Windows and Linux Local Privilege Escalation**, detailing automated auditing workflows, core operating system security primitives, and reliable manual exploit techniques.
 
-<div class="ff-series-nav">
-  <a href="/posts/ecppt-v3-part-4-active-directory-penetration-testing/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 4: Active Directory Pentesting</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> eCPPTv3 Series</span>
-    <span class="ff-center-part">Part 5 of 10</span>
-  </div>
-  <a href="/posts/ecppt-v3-part-6-lateral-movement-and-pivoting/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 6: Lateral Movement & Pivoting</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Key Takeaways
 
 * **Windows Token Impersonation (`SeImpersonatePrivilege`)**: Service accounts such as `LOCAL SERVICE` or `NETWORK SERVICE` frequently hold token impersonation rights. By coercing high-privilege system services (such as Print Spooler or RPC) to authenticate against a rogue local Named Pipe, attackers trigger token impersonation (via the "Potato" exploit family) to instantly elevate to `NT AUTHORITY\SYSTEM`.

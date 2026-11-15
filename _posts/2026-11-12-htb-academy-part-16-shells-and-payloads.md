@@ -19,26 +19,6 @@ Welcome to **Part 16** of our comprehensive, production-grade masterclass coveri
 
 In this installment, we conduct an exhaustive technical deep-dive into **Shells & Payloads** (Tier I • Medium • Offensive). We break down the underlying mechanics of reverse shells, bind shells, web shells, MSFvenom payload generation, shell stabilization (TTY upgrading), and encrypted command-and-control channels, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-15-vulnerability-assessment/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 15: Vulnerability Assessment Methodologies & Scanners</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 16 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-17-sql-injection-fundamentals/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 17: SQL Injection Fundamentals & Exploitation</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -1299,24 +1279,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [PayloadsAllTheThings: Reverse Shells](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Reverse%20Shell%20Cheatsheet.md) — *Technical reverse and bind shell tradecraft*
 - [Rapid7 MSFvenom Payload Generation Guide](https://docs.rapid7.com/metasploit/msfvenom/) — *Metasploit payload compiler reference*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-15-vulnerability-assessment/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 15: Vulnerability Assessment Methodologies & Scanners</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 16 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-17-sql-injection-fundamentals/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 17: SQL Injection Fundamentals & Exploitation</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

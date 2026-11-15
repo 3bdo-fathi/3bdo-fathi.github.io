@@ -19,26 +19,6 @@ Welcome to **Part 26** of our comprehensive, production-grade masterclass coveri
 
 In this installment, we conduct an exhaustive technical deep-dive into **Attacking Web Applications with Ffuf** (Tier I • Medium • Offensive). We break down the underlying mechanics of high-performance web fuzzing with ffuf, directory discovery, page fuzzing, parameter fuzzing (GET & POST), virtual host enumeration, and advanced filtering, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-25-network-enumeration-with-nmap/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 25: Network Enumeration with Nmap</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 26 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-27-hacking-wordpress/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 27: Hacking WordPress (WPScan to Remote Code Execution)</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -751,24 +731,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [SecLists Web Discovery Wordlists](https://github.com/danielmiessler/SecLists/tree/master/Discovery/Web-Content) — *Standard wordlists for directory and file discovery*
 - [OWASP WSTG: Testing for Directory Traversal / File Inclusion](https://owasp.org/www-project-web-security-testing-guide/) — *Standard testing methodologies*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-25-network-enumeration-with-nmap/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 25: Network Enumeration with Nmap</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 26 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-27-hacking-wordpress/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 27: Hacking WordPress (WPScan to Remote Code Execution)</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

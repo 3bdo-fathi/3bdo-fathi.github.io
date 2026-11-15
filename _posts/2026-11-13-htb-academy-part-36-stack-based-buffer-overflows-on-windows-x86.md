@@ -19,26 +19,6 @@ Welcome to **Part 36** of our comprehensive, production-grade masterclass coveri
 
 In this installment, we conduct an exhaustive technical deep-dive into **Stack-Based Buffer Overflows on Windows x86** (Tier II • Medium • Offensive). We break down the underlying mechanics of x86 Windows binary exploitation, Immunity Debugger, Mona.py, EIP redirection, bad character filtering, finding JMP ESP in non-protected modules, and shellcode execution, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-35-stack-based-buffer-overflows-on-linux-x86/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 35: Stack-Based Buffer Overflows on Linux x86</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 36 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-37-attacking-wifi-protected-setup-wps/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 37: Attacking Wi-Fi Protected Setup (WPS) & WPA2</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -1259,24 +1239,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [Mona.py Plugin for Immunity Debugger / x64dbg](https://github.com/corelan/mona) — *Corelan automation script for finding jumps and bad characters*
 - [Microsoft Security: Exploit Protection Documentation](https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection) — *Windows platform defenses*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-35-stack-based-buffer-overflows-on-linux-x86/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 35: Stack-Based Buffer Overflows on Linux x86</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 36 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-37-attacking-wifi-protected-setup-wps/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 37: Attacking Wi-Fi Protected Setup (WPS) & WPA2</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

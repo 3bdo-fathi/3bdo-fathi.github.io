@@ -19,26 +19,6 @@ Welcome to **Part 3** of our comprehensive, production-grade masterclass coverin
 
 In this installment, we conduct an exhaustive technical deep-dive into **Information Gathering (Web Edition)** (Tier I • Easy • General). We break down the underlying mechanics of passive and active web reconnaissance, domain footprinting, DNS record analysis, virtual host (vhost) discovery, and search engine open-source intelligence (OSINT), dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-2-file-transfers/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 2: File Transfers</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 3 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-4-footprinting/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 4: Footprinting External Infrastructure & Services</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -766,24 +746,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [crt.sh: Certificate Search Engine](https://crt.sh/) — *Public Certificate Transparency log inspection*
 - [RFC 1035: Domain Names - Implementation and Specification](https://www.ietf.org/rfc/rfc1035.txt) — *Standard DNS protocol specification*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-2-file-transfers/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 2: File Transfers</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 3 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-4-footprinting/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 4: Footprinting External Infrastructure & Services</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

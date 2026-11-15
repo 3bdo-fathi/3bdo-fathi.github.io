@@ -19,26 +19,6 @@ Welcome to **Part 10** of our comprehensive, production-grade masterclass coveri
 
 In this installment, we conduct an exhaustive technical deep-dive into **Attacking Common Services** (Tier II • Medium • Offensive). We break down the underlying mechanics of exploiting common network infrastructure services including SMB, FTP, SSH, RDP, MySQL, MSSQL, Oracle TNS, and DNS, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-9-file-inclusion/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 9: File Inclusion (LFI/RFI) Exploitation & Defense</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 10 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-11-attacking-common-applications/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 11: Attacking Common Applications (Tomcat, Jenkins, Splunk)</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -1277,24 +1257,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [Impacket Network Protocols Toolkit](https://github.com/fortra/impacket) — *Standard Python library for network protocol manipulation*
 - [Nmap NSE Script Reference](https://nmap.org/nsedoc/) — *Official NSE scripts for service probing*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-9-file-inclusion/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 9: File Inclusion (LFI/RFI) Exploitation & Defense</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 10 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-11-attacking-common-applications/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 11: Attacking Common Applications (Tomcat, Jenkins, Splunk)</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

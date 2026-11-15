@@ -22,27 +22,6 @@ While users typically perceive permissions as interactive prompt dialogs, under 
 
 Let's dive into the technical internals of Android's permission framework.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/android-security-internals-chapter-1/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 1: Android's Security Model</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Android Security</span>
-    <span class="ff-center-part">Chapter 2: Permissions Architecture</span>
-  </div>
-  <a href="/posts/android-security-internals-chapter-3/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 3: Package Management</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **Declaration vs. Request**: Applications define new permissions using `<permission>` tags and request access to existing permissions via `<uses-permission>` tags in `AndroidManifest.xml`.

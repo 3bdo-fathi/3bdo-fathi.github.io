@@ -19,27 +19,6 @@ In the vast majority of real-world assessments and specifically within the **eCP
 
 In this deep dive, we walk through the standardized testing framework defined by the **OWASP Web Security Testing Guide (WSTG v4.2)** and provide an in-depth technical breakdown of high-impact vulnerabilities: **SQL Injection (In-Band, Error-based, and Blind)**, escalating **Local File Inclusion (LFI) to Remote Code Execution (RCE)** via log poisoning, and bypassing restrictive **File Upload Filters**.
 
-<div class="ff-series-nav">
-  <a href="/posts/ecppt-v3-part-7-command-and-control-c2/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 7: Command & Control (C2)</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> eCPPTv3 Series</span>
-    <span class="ff-center-part">Part 8 of 10</span>
-  </div>
-  <a href="/posts/ecppt-v3-part-9-client-side-attacks/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 9: Client-Side Attacks</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Key Takeaways
 
 * **OWASP WSTG v4.2 Framework**: Industry-standard web assessment methodology encompassing 12 testing categories, from passive information gathering and identity verification to input validation and business logic testing.

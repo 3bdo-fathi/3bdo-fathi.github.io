@@ -19,27 +19,6 @@ Welcome to the inaugural article of our comprehensive, production-grade mastercl
 
 In this first installment, we dissect the foundational pillars of **System Security and x86 Assembly Language**. Mastering the execution cycle of the central processing unit (CPU), memory virtualization, stack frame mechanics, and compiler calling conventions is an absolute prerequisite for binary exploitation, custom exploit development, and bypassing modern operating system mitigations.
 
-<div class="ff-series-nav">
-  <div class="ff-nav-btn ff-nav-disabled text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-flag"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Series Inception</span>
-      <span class="ff-nav-title">Part 1 - Start Chapter</span>
-    </div>
-  </div>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> eCPPTv3 Series</span>
-    <span class="ff-center-part">Part 1 of 10</span>
-  </div>
-  <a href="/posts/ecppt-v3-part-2-exploit-development-buffer-overflows/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 2: Exploit Dev & Buffer Overflows</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Key Takeaways
 
 * **Processor Architecture**: The Central Processing Unit (CPU) executes code via a continuous hardware cycle: **Fetch** (retrieving instructions from the address pointed to by `EIP`), **Decode** (parsing opcodes and operands), and **Execute** (performing ALU operations, branch jumps, or memory reads/writes).

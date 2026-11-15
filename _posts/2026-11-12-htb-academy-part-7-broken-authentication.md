@@ -19,26 +19,6 @@ Welcome to **Part 7** of our comprehensive, production-grade masterclass coverin
 
 In this installment, we conduct an exhaustive technical deep-dive into **Broken Authentication** (Tier II • Medium • Offensive). We break down the underlying mechanics of web authentication flaws, session fixation, credential stuffing, insecure password reset flows, 2FA bypasses, and JSON Web Token (JWT) signature vulnerabilities, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-6-login-brute-forcing/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 6: Login Brute Forcing with Hydra & Wordlists</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 7 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-8-command-injections/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 8: Command Injections & Filter Evasion</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -792,24 +772,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [RFC 7519: JSON Web Token (JWT)](https://datatracker.ietf.org/doc/html/rfc7519) — *JWT standard specifications*
 - [PortSwigger: Authentication Vulnerabilities](https://portswigger.net/web-security/authentication) — *Web Security Academy lab guides*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-6-login-brute-forcing/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 6: Login Brute Forcing with Hydra & Wordlists</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 7 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-8-command-injections/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 8: Command Injections & Filter Evasion</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

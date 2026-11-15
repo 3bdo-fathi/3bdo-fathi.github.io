@@ -20,27 +20,6 @@ Reverse engineering compiled binaries requires an exact mental model of hardware
 
 In this first post, we dissect the foundational pillars of the **x86 and x64 processor architectures**: CPU execution rings, register sets, flags, arithmetic strength reduction, stack layouts across 32-bit and 64-bit calling conventions, physical memory translation via PAE/4-level paging, the complete reverse engineering of **Sample J (DllMain)**, and exhaustive solutions to the chapter exercises.
 
-
-<div class="ff-series-nav">
-  <div class="ff-nav-btn ff-nav-disabled text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-flag"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Series Inception</span>
-      <span class="ff-nav-title">First Chapter</span>
-    </div>
-  </div>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Reverse Engineering</span>
-    <span class="ff-center-part">Chapter 1: x86 and x64 Architecture</span>
-  </div>
-  <a href="/posts/practical-reverse-engineering-chapter-2/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 2: ARM Architecture & Assembly</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **Architectural Evolution**: The x86 architecture evolved from the 16-bit 8086 to 32-bit IA-32 (Protected Mode) and 64-bit AMD64/Intel 64 (Long Mode). In 64-bit mode, architectural registers doubled from 8 to 16, memory segmentation was effectively eliminated, and RIP-relative addressing became the default for Position-Independent Code (PIC).

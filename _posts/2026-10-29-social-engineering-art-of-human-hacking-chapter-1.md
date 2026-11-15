@@ -24,27 +24,6 @@ In this series, we will dissect Hadnagy's framework systematically. We will anal
 
 Let's dive into **Chapter 1: A Look into the World of Social Engineering**.
 
-
-<div class="ff-series-nav">
-  <div class="ff-nav-btn ff-nav-disabled text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-flag"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Series Inception</span>
-      <span class="ff-nav-title">First Chapter</span>
-    </div>
-  </div>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Social Engineering</span>
-    <span class="ff-center-part">Chapter 1: The World of Social Engineering</span>
-  </div>
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-2/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 2: Information Gathering</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **Social Engineering Defined**: It is not merely "lying" or "acting." It is the science and art of skillfully maneuvering human beings into taking actions that may or may not be in their best interest.
@@ -286,27 +265,6 @@ The framework models the lifecycle of a human-centric penetration test:
 [ Process Request ]
 ```
 
-
-<div class="ff-series-nav">
-  <div class="ff-nav-btn ff-nav-disabled text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-flag"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Series Inception</span>
-      <span class="ff-nav-title">First Chapter</span>
-    </div>
-  </div>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Social Engineering</span>
-    <span class="ff-center-part">Chapter 1: The World of Social Engineering</span>
-  </div>
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-2/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 2: Information Gathering</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Next in the Series: Chapter 2 Preview
 
 In the next installment of this series, we will examine [Chapter 2: Information Gathering](/posts/social-engineering-art-of-human-hacking-chapter-2/). We will explore:

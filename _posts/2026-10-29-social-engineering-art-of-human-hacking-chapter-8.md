@@ -29,27 +29,6 @@ Hadnagy opens Chapter 8 with a guiding thought from Mati Aharoni:
 
 Let's dissect these six operations through the lens of the Social Engineering Framework.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-7/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 7: The Tools of the Social Engineer</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Social Engineering</span>
-    <span class="ff-center-part">Chapter 8: Real-World Case Studies</span>
-  </div>
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-9/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 9: Prevention & Mitigation</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **Mitnick's Reverse Sting**: Taking over a state telephone switch to route law enforcement calls to a disposable burner phone, harvesting police credentials in real time.
@@ -210,27 +189,6 @@ By adopting the humble pretext of an inexperienced "n00b" hacker, John fed the i
 
 The intruder believed he had made a friend; the client received a comprehensive incident response dossier that eliminated the threat permanently.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-7/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 7: The Tools of the Social Engineer</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Social Engineering</span>
-    <span class="ff-center-part">Chapter 8: Real-World Case Studies</span>
-  </div>
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-9/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 9: Prevention & Mitigation</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Next in the Series: Chapter 9 (Final Chapter) Preview
 
 In the final installment, **[Chapter 9: Prevention and Mitigation](/posts/social-engineering-art-of-human-hacking-chapter-9/)**, we will synthesize the entire book into an actionable defensive blueprint:

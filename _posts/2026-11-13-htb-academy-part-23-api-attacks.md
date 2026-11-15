@@ -19,26 +19,6 @@ Welcome to **Part 23** of our comprehensive, production-grade masterclass coveri
 
 In this installment, we conduct an exhaustive technical deep-dive into **API Attacks** (Tier II • Medium • Offensive). We break down the underlying mechanics of REST and GraphQL API security, Broken Object Level Authorization (BOLA/IDOR), excessive data exposure, mass assignment, and API token manipulation, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-22-pivoting-tunneling-and-port-forwarding/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 22: Pivoting, Tunneling & Port Forwarding</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 23 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-24-introduction-to-penetration-testing/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 24: Introduction to Penetration Testing & Standards</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -785,24 +765,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [Postman API Security Testing Guide](https://learning.postman.com/docs/api-governance/api-security/) — *Standard testing workflows*
 - [PortSwigger: API Testing](https://portswigger.net/web-security/api-testing) — *Web Security Academy interactive modules*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-22-pivoting-tunneling-and-port-forwarding/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 22: Pivoting, Tunneling & Port Forwarding</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 23 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-24-introduction-to-penetration-testing/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 24: Introduction to Penetration Testing & Standards</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

@@ -19,26 +19,6 @@ Welcome to **Part 24** of our comprehensive, production-grade masterclass coveri
 
 In this installment, we conduct an exhaustive technical deep-dive into **Introduction to Penetration Testing** (Tier 0 • Fundamental • Fundamental). We break down the underlying mechanics of penetration testing methodologies, ethics, legal frameworks, Rules of Engagement (RoE), vulnerability management, and technical reporting, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-23-api-attacks/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 23: Web Service & API Attacks (REST, GraphQL & SOAP)</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 24 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-25-network-enumeration-with-nmap/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 25: Network Enumeration with Nmap</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -186,24 +166,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [NIST SP 800-115: Technical Guide to Information Security Testing](https://csrc.nist.gov/publications/detail/sp/800-115/final) — *Federal testing standard*
 - [OSSTMM 3.0: Open Source Security Testing Methodology Manual](https://www.isecom.org/OSSTMM.3.pdf) — *Scientific security testing framework*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-23-api-attacks/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 23: Web Service & API Attacks (REST, GraphQL & SOAP)</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 24 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-25-network-enumeration-with-nmap/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 25: Network Enumeration with Nmap</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

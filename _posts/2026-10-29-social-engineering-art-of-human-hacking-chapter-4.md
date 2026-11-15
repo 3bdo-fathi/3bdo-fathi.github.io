@@ -29,27 +29,6 @@ Hadnagy frames this chapter with comic Richard Jeni's biting quote:
 
 Let's dissect how professional social engineers construct believable realities—and where the legal boundaries lie.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-3/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 3: Elicitation</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Social Engineering</span>
-    <span class="ff-center-part">Chapter 4: Pretexting</span>
-  </div>
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-5/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 5: Mind Tricks & Psychology</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **Pretexting Defined**: It is far more than a lie or a script; it is the comprehensive synthesis of backstory, dress, grooming, demeanor, and psychological conviction required to become the persona.
@@ -177,27 +156,6 @@ In 2006, one of the most infamous corporate pretexting scandals erupted at **Hew
 
 > **Ethical Red Line for Pentesters**: An authorized penetration testing contract protects you when testing the client's internal personnel and assets. **It does not authorize you to impersonate law enforcement, commit perjury, or social engineer third-party telecommunications and banking infrastructure.**
 
-
-<div class="ff-series-nav">
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-3/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 3: Elicitation</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Social Engineering</span>
-    <span class="ff-center-part">Chapter 4: Pretexting</span>
-  </div>
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-5/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 5: Mind Tricks & Psychology</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Next in the Series: Chapter 5 Preview
 
 In **[Chapter 5: Mind Tricks - Psychological Principles Used in Social Engineering](/posts/social-engineering-art-of-human-hacking-chapter-5/)**, we will break down:

@@ -19,20 +19,6 @@ Welcome to **Part 1** of our comprehensive, production-grade masterclass coverin
 
 In this installment, we conduct an exhaustive technical deep-dive into **Getting Started** (Tier 0 • Fundamental • Fundamental). We break down the underlying mechanics of penetration testing fundamentals, network reconnaissance with Nmap, public-facing CMS vulnerability exploitation (Nibblesblog), Metasploit fundamentals, and privilege escalation on both Linux and Windows systems, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><div class="ff-nav-placeholder"></div>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 1 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-2-file-transfers/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 2: File Transfers</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -1168,18 +1154,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [GTFOBins: Sudo Privilege Escalation](https://gtfobins.github.io/) — *Curated list of Unix binaries that can be exploited for privilege escalation*
 - [Exploit-DB Nibbleblog 4.0.3 RCE (CVE-2015-6967)](https://www.exploit-db.com/exploits/38489) — *Public vulnerability details and exploit proof-of-concept*
 
-
-<div class="ff-series-nav">
-  <div class="ff-nav-placeholder"></div>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 1 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-2-file-transfers/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 2: File Transfers</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

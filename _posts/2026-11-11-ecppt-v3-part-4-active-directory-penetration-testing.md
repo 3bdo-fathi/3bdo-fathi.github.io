@@ -19,27 +19,6 @@ Active Directory (AD) is the central identity and access management architecture
 
 In this deep dive, we break down Active Directory architecture, analyze the internal workings of the **Kerberos** authentication protocol, evaluate domain relationships via **BloodHound**, execute ticket-based attacks (**Kerberoasting** and **AS-REP Roasting**), and establish domain persistence using **Golden and Silver Tickets**.
 
-<div class="ff-series-nav">
-  <a href="/posts/ecppt-v3-part-3-network-penetration-testing/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 3: Network Penetration Testing</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> eCPPTv3 Series</span>
-    <span class="ff-center-part">Part 4 of 10</span>
-  </div>
-  <a href="/posts/ecppt-v3-part-5-privilege-escalation-playbook/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 5: Privilege Escalation Playbook</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Key Takeaways
 
 * **Kerberos 5-Step Protocol Architecture**: Authentication is orchestrated by the Key Distribution Center (KDC) via two sub-services: the Authentication Service (AS), which issues Ticket Granting Tickets (TGTs), and the Ticket Granting Service (TGS), which issues service-specific session tickets.

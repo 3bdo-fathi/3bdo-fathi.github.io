@@ -19,26 +19,6 @@ Welcome to **Part 25** of our comprehensive, production-grade masterclass coveri
 
 In this installment, we conduct an exhaustive technical deep-dive into **Network Enumeration with Nmap** (Tier I • Medium • Offensive). We break down the underlying mechanics of advanced Nmap scanning techniques, host discovery, TCP/UDP port scans, service fingerprinting, Nmap Scripting Engine (NSE), and firewall evasion, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-24-introduction-to-penetration-testing/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 24: Introduction to Penetration Testing & Standards</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 25 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-26-attacking-web-applications-with-ffuf/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 26: Attacking Web Applications with Ffuf</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -409,24 +389,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [Nmap Scripting Engine (NSE) Documentation](https://nmap.org/nsedoc/) — *Official library of NSE automation scripts*
 - [RFC 793: Transmission Control Protocol](https://www.ietf.org/rfc/rfc793.txt) — *TCP specifications regarding flag handling*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-24-introduction-to-penetration-testing/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 24: Introduction to Penetration Testing & Standards</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 25 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-26-attacking-web-applications-with-ffuf/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 26: Attacking Web Applications with Ffuf</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

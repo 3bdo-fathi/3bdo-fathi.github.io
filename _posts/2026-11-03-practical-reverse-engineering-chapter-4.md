@@ -22,27 +22,6 @@ In the Windows realm, Microsoft's **Debugging Tools for Windows (WinDbg, CDB, KD
 
 In this chapter, we dissect: WinDbg architecture, MASM vs. C++ expression evaluators, event filters, memory inspection commands, hardware breakpoints, pseudo-registers, writing complex loop-based DbgEng scripts, an automated **UPX unpacker script**, a live **File I/O monitor**, the **DbgEng C++ Extension SDK**, and complete solutions to the chapter exercises.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/practical-reverse-engineering-chapter-3/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 3: The Windows Kernel & Rootkits</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Reverse Engineering</span>
-    <span class="ff-center-part">Chapter 4: Windows Debugging & Automation</span>
-  </div>
-  <a href="/posts/practical-reverse-engineering-chapter-5/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 5: Software Obfuscation & Deobfuscation</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **The DbgEng Architecture**: WinDbg, CDB (Command-line Debugger), and NTSD are GUI and console frontends sitting atop a common core dynamic link library: `dbgeng.dll`. Any script or extension written for DbgEng runs seamlessly across user-mode and kernel-mode targets.

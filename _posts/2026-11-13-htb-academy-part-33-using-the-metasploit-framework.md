@@ -19,26 +19,6 @@ Welcome to **Part 33** of our comprehensive, production-grade masterclass coveri
 
 In this installment, we conduct an exhaustive technical deep-dive into **Using the Metasploit Framework** (Tier I • Easy • Offensive). We break down the underlying mechanics of Metasploit Framework architecture, msfconsole navigation, auxiliary scanner modules, exploit execution, Meterpreter post-exploitation, and database workspace management, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-32-cracking-passwords-with-hashcat/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 32: Cracking Passwords with Hashcat</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 33 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-34-using-crackmapexec/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 34: Using CrackMapExec for Active Directory Dominance</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -707,24 +687,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [Rapid7 Metasploit Documentation](https://docs.rapid7.com/metasploit/) — *Official Rapid7 documentation*
 - [Metasploit Framework GitHub Repository](https://github.com/rapid7/metasploit-framework) — *Source code and module contributions*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-32-cracking-passwords-with-hashcat/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 32: Cracking Passwords with Hashcat</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 33 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-34-using-crackmapexec/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 34: Using CrackMapExec for Active Directory Dominance</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

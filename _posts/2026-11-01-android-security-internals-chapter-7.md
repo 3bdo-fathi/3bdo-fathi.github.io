@@ -22,27 +22,6 @@ Storing private cryptographic keys on a mobile device presents a classic securit
 
 Android resolves this through a multi-layered credential subsystem anchored by the native `/system/bin/keystore` daemon, user-derived master keys, hardware isolation powered by the Keymaster Hardware Abstraction Layer (HAL) running inside ARM TrustZone, and dedicated tamper-resistant **StrongBox** security chips.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/android-security-internals-chapter-6/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 6: Network Security and PKI</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Android Security</span>
-    <span class="ff-center-part">Chapter 7: Credential Storage</span>
-  </div>
-  <a href="/posts/android-security-internals-chapter-8/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 8: Online Account Management</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **The Insecurity of Software Storage**: Storing cryptographic secrets in `SharedPreferences`, SQLite databases, or hardcoded strings leaves them vulnerable to backup extraction, memory dumping, and root compromise.

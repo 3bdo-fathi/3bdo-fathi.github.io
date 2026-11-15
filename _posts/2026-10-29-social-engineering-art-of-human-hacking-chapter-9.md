@@ -35,27 +35,6 @@ Hadnagy closes the book with Anton Chekhov's poignant insight:
 
 Let's examine the six strategic pillars of social engineering defense.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-8/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 8: Real-World Case Studies</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Social Engineering</span>
-    <span class="ff-center-part">Chapter 9: Prevention & Mitigation</span>
-  </div>
-  <div class="ff-nav-btn ff-nav-disabled text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Series Complete</span>
-      <span class="ff-nav-title">Latest Chapter</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-check"></i></div>
-  </div>
-</div>
 ## Key Takeaways
 
 * **The Fallacy of Annual Compliance Training**: A 45-minute slide presentation once a year creates zero behavioral retention. Security awareness must be a continuous organizational culture.

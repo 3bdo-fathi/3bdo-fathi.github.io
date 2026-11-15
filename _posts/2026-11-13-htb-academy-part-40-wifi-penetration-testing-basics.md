@@ -19,26 +19,6 @@ Welcome to **Part 40** of our comprehensive, production-grade masterclass coveri
 
 In this installment, we conduct an exhaustive technical deep-dive into **Wi-Fi Penetration Testing Basics** (Tier I • Easy • Offensive). We break down the underlying mechanics of IEEE 802.11 wireless fundamentals, monitor mode, packet sniffing (Airodump-ng), deauthentication attacks (Aireplay-ng), and capturing 4-way WPA/WPA2 handshakes, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-39-web-service-and-api-attacks/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 39: Web Service & API Attacks (WSDL, SOAP & REST)</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 40 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-41-wired-equivalent-privacy-wep-attacks/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 41: Wired Equivalent Privacy (WEP) Attacks & Cracking</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -843,24 +823,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [Wireshark 802.11 Wireless Capture Guide](https://wiki.wireshark.org/CaptureSetup/WLAN) — *Network packet capture and frame analysis*
 - [IEEE 802.11 Wireless LAN Standards](https://standards.ieee.org/ieee/802.11/) — *Official standard specifications*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-39-web-service-and-api-attacks/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 39: Web Service & API Attacks (WSDL, SOAP & REST)</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 40 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-41-wired-equivalent-privacy-wep-attacks/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 41: Wired Equivalent Privacy (WEP) Attacks & Cracking</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

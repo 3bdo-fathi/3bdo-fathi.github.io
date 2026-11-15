@@ -29,27 +29,6 @@ As psychologist Carl Gustav Jung famously observed:
 
 Let's dissect the science of hacking the human cognitive operating system.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-4/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 4: Pretexting</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Social Engineering</span>
-    <span class="ff-center-part">Chapter 5: Mind Tricks & Psychology</span>
-  </div>
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-6/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 6: Influence & Persuasion</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **The 7 Universal Microexpressions**: Dr. Paul Ekman's FACS research proves that emotional facial contractions last 1/25th of a second and are biologically universal across all humans.
@@ -231,27 +210,6 @@ Without rapport, social engineering fails. Hadnagy identifies three essential st
    * Auditor: *"It sounds like you're completely overwhelmed by how unpredictable things have been lately."*
    * This signals active listening, validates the target's emotions, and cements subconscious trust.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-4/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 4: Pretexting</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Social Engineering</span>
-    <span class="ff-center-part">Chapter 5: Mind Tricks & Psychology</span>
-  </div>
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-6/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 6: Influence & Persuasion</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Next in the Series: Chapter 6 Preview
 
 In **[Chapter 6: Influence - The Power of Persuasion](/posts/social-engineering-art-of-human-hacking-chapter-6/)**, we will explore:

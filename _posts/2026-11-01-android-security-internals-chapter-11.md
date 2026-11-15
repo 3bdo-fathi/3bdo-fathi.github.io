@@ -22,27 +22,6 @@ For years, contactless mobile transactions were trapped behind a formidable arch
 
 In this deep dive, we trace the evolution from hardware-bound Secure Elements (UICC and eSE) to Android 4.4's industry-disrupting innovation: **Host-based Card Emulation (HCE)**. We will analyze the ISO 7816-4 smart card protocol, trace how `NfcService` dispatches APDUs, and evaluate contactless attack surfaces like relay attacks and rogue AID registrations.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/android-security-internals-chapter-10/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 10: Device Security</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Android Security</span>
-    <span class="ff-center-part">Chapter 11: NFC and Secure Elements</span>
-  </div>
-  <a href="/posts/android-security-internals-chapter-12/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 12: SELinux in Android</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **The Three Operating Modes**: Android's NFC subsystem operates in three distinct modes: Reader/Writer mode, Peer-to-Peer mode (Android Beam), and Card Emulation mode.

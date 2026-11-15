@@ -22,27 +22,6 @@ Enterprise mobile security demands strict controls: enforcing complex PINs, prev
 
 In this deep dive, we dissect the **Device Administration API**, examine how `DevicePolicyManagerService` enforces hardware policies, explore the containerization models of **Samsung KNOX** and **Managed Profiles**, and analyze how Android ransomware abused these enterprise APIs to hold user devices hostage.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/android-security-internals-chapter-8/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 8: Online Account Management</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Android Security</span>
-    <span class="ff-center-part">Chapter 9: Enterprise Security</span>
-  </div>
-  <a href="/posts/android-security-internals-chapter-10/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 10: Device Security</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **The Device Administration API**: Introduced in Android 2.2, this framework allows authorized applications to enforce system-wide security policies including PIN complexity, screen lock timeouts, and remote wiping.

@@ -19,26 +19,6 @@ Welcome to **Part 35** of our comprehensive, production-grade masterclass coveri
 
 In this installment, we conduct an exhaustive technical deep-dive into **Stack-Based Buffer Overflows on Linux x86** (Tier II • Medium • Offensive). We break down the underlying mechanics of x86 Linux binary exploitation, stack frame anatomy, CPU registers, buffer overflow offsets, bad character analysis, EIP overwrite, and custom shellcode injection, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-34-using-crackmapexec/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 34: Using CrackMapExec for Active Directory Dominance</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 35 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-36-stack-based-buffer-overflows-on-windows-x86/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 36: Stack-Based Buffer Overflows on Windows x86</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -696,24 +676,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [GDB GEF / Pwndbg Exploit Development Plugins](https://github.com/hugsy/gef) — *GDB enhancements for vulnerability research*
 - [Corelan Team Exploit Writing Series](https://www.corelan.be/) — *Premier binary exploitation tutorials*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-34-using-crackmapexec/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 34: Using CrackMapExec for Active Directory Dominance</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 35 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-36-stack-based-buffer-overflows-on-windows-x86/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 36: Stack-Based Buffer Overflows on Windows x86</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

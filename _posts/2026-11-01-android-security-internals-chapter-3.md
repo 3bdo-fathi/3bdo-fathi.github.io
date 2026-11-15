@@ -20,27 +20,6 @@ In [Chapter 2](/posts/android-security-internals-chapter-2/), we analyzed the An
 
 We will deconstruct the anatomy of the APK archive, trace how `PackageManagerService` orchestrates installations with the native `installd` daemon, inspect the Java JAR signing architecture (`MANIFEST.MF`, `CERT.SF`, `CERT.RSA`), contrast it with modern **v2, v3, and v4 APK Signature Schemes**, and examine the mechanics behind historic signature tampering exploits including **FakeID (CVE-2014-4451)** and **Janus (CVE-2017-13156)**.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/android-security-internals-chapter-2/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 2: Permissions Architecture</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Android Security</span>
-    <span class="ff-center-part">Chapter 3: Package Management</span>
-  </div>
-  <a href="/posts/android-security-internals-chapter-4/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 4: User Management</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **The APK Container**: An Android application package (`.apk`) is a standard ZIP 32 archive containing compiled Dalvik Executable bytecode (`classes.dex`), binary XML manifests, compiled resources (`resources.arsc`), native ELF shared libraries (`lib/`), and cryptographic signature blocks.

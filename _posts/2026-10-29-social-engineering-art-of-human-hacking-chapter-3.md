@@ -27,27 +27,6 @@ Hadnagy opens Chapter 3 with Sun Tzu's famous maxim:
 
 When done masterfully, elicitation leaves zero trace. The target never realizes an interrogation occurred, never suspects foul play, and often walks away feeling valued, respected, and happy with the interaction.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-2/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 2: Information Gathering</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Social Engineering</span>
-    <span class="ff-center-part">Chapter 3: Elicitation</span>
-  </div>
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-4/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 4: Pretexting</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **The NSA Definition**: Elicitation is *"the subtle extraction of information during an apparently normal and innocent conversation."*
@@ -210,27 +189,6 @@ Questions structured on the assumption that the target already possesses the dat
 * Instead of asking: *"Do you have a database administrator onsite?"*
 * An assumptive operator asks: *"When does your database administrator step out for lunch so I don't disrupt his cluster maintenance?"*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-2/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 2: Information Gathering</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Social Engineering</span>
-    <span class="ff-center-part">Chapter 3: Elicitation</span>
-  </div>
-  <a href="/posts/social-engineering-art-of-human-hacking-chapter-4/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 4: Pretexting</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Next in the Series: Chapter 4 Preview
 
 In **[Chapter 4: Pretexting - How to Become Anyone](/posts/social-engineering-art-of-human-hacking-chapter-4/)**, we will break down:

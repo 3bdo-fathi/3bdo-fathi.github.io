@@ -19,27 +19,6 @@ Network penetration testing forms the bedrock of real-world security assessments
 
 In this deep dive, we deconstruct the full network assessment lifecycle: executing multi-layered host discovery, analyzing Nmap packet exchanges at the wire level, auditing legacy network services, and weaponizing Man-in-the-Middle (MITM) attacks via **LLMNR/NBT-NS Poisoning** and **SMB Relaying**.
 
-<div class="ff-series-nav">
-  <a href="/posts/ecppt-v3-part-2-exploit-development-buffer-overflows/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 2: Exploit Dev & Buffer Overflows</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> eCPPTv3 Series</span>
-    <span class="ff-center-part">Part 3 of 10</span>
-  </div>
-  <a href="/posts/ecppt-v3-part-4-active-directory-penetration-testing/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 4: Active Directory Pentesting</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Key Takeaways
 
 * **Multi-Layer Host Discovery**: Relying solely on ICMP Echo requests (`ping`) is inadequate in modern environments where perimeter firewalls drop ICMP packets. We combine Layer 2 ARP sweeps on local subnets with multi-vector Layer 3 and Layer 4 probes (TCP SYN, TCP ACK, and UDP pings) across routed networks.

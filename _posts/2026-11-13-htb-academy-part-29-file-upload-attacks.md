@@ -19,26 +19,6 @@ Welcome to **Part 29** of our comprehensive, production-grade masterclass coveri
 
 In this installment, we conduct an exhaustive technical deep-dive into **File Upload Attacks** (Tier II • Medium • Offensive). We break down the underlying mechanics of unrestricted file upload vulnerabilities, extension validation bypasses, MIME-type spoofing, magic byte manipulation, polyglot payloads, and web shell execution, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-28-cross-site-scripting-xss/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 28: Cross-Site Scripting (XSS) Exploitation</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 29 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-30-web-attacks/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 30: Web Attacks (HTTP Verb Tampering & IDOR)</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -858,24 +838,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [PortSwigger: File Upload Vulnerabilities](https://portswigger.net/web-security/file-upload) — *Practical testing labs*
 - [PayloadsAllTheThings: File Upload](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files) — *Polyglot and extension bypass techniques*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-28-cross-site-scripting-xss/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 28: Cross-Site Scripting (XSS) Exploitation</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 29 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-30-web-attacks/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 30: Web Attacks (HTTP Verb Tampering & IDOR)</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

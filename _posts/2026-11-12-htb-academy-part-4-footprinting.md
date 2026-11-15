@@ -19,26 +19,6 @@ Welcome to **Part 4** of our comprehensive, production-grade masterclass coverin
 
 In this installment, we conduct an exhaustive technical deep-dive into **Footprinting** (Tier I • Medium • Offensive). We break down the underlying mechanics of systematic enumeration of enterprise network daemons including FTP, SMB, NFS, DNS, SMTP, IMAP, SNMP, MySQL, MSSQL, Oracle TNS, and IPMI, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-3-information-gathering-web-edition/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 3: Information Gathering (Web Edition)</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 4 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-5-linux-privilege-escalation/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 5: Linux Privilege Escalation</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -1586,24 +1566,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [HackTricks: Pentesting Network Services](https://book.hacktricks.xyz/network-services-pentesting) — *In-depth cheat sheets for foot printing individual ports*
 - [RFC 793: Transmission Control Protocol](https://www.ietf.org/rfc/rfc793.txt) — *Core TCP protocol specification*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-3-information-gathering-web-edition/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 3: Information Gathering (Web Edition)</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 4 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-5-linux-privilege-escalation/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 5: Linux Privilege Escalation</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>

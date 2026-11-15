@@ -20,27 +20,6 @@ While x86 and x64 dominate traditional desktop and server workloads, **ARM (Adva
 
 In this post, we dissect the ARM architecture: privilege modes, banked registers, the ARM vs. Thumb-2 execution states, the zero-cycle hardware barrel shifter, coprocessor interactions (`CP15`), AAPCS calling conventions, memory synchronization primitives, cache coherency in self-modifying code, the complete decompilation of the Chapter 2 **`unk_function`** walk-through, and comprehensive solutions to all chapter exercises.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/practical-reverse-engineering-chapter-1/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 1: x86 and x64 Architecture</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Reverse Engineering</span>
-    <span class="ff-center-part">Chapter 2: ARM Architecture & Assembly</span>
-  </div>
-  <a href="/posts/practical-reverse-engineering-chapter-3/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 3: The Windows Kernel & Rootkits</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **Load-Store Architecture**: In ARM, data-processing instructions (`ADD`, `SUB`, `AND`, `ORR`) operate strictly on registers. Memory can never be directly modified in place; operands must be explicitly loaded into registers via `LDR`, manipulated, and committed back using `STR`.

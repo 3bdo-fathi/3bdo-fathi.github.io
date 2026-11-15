@@ -20,27 +20,6 @@ In [Chapter 5](/posts/android-security-internals-chapter-5/), we examined crypto
 
 As mobile security engineers and penetration testers, intercepting network traffic via Man-In-The-Middle (MITM) proxies is one of our most fundamental workflows. In this chapter, we explore the deep internal mechanics of Android's TLS stack, understand the difference between system and user CA stores, analyze flawed custom `TrustManager` implementations, deconstruct certificate pinning defenses, and deploy advanced Frida scripts to bypass pinning across Java, OkHttp, and Flutter native BoringSSL runtimes.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/android-security-internals-chapter-5/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 5: Cryptographic Providers</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Android Security</span>
-    <span class="ff-center-part">Chapter 6: Network Security and PKI</span>
-  </div>
-  <a href="/posts/android-security-internals-chapter-7/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 7: Credential Storage</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **The Android TLS Stack**: Android transitioned from the legacy Apache `HttpClient` to `HttpURLConnection` powered by Conscrypt/OpenSSL, providing modern TLS protocol support, SNI (Server Name Indication), and optimized session resumption.

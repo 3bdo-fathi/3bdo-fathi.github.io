@@ -20,27 +20,6 @@ In [Chapter 7](/posts/android-security-internals-chapter-7/), we explored creden
 
 Rather than forcing every application to implement its own login screens, store raw user passwords, and handle OAuth token refresh loops independently, Android introduced the **`AccountManager`** framework. In this chapter, we dissect how `AccountManagerService` coordinates authenticators, manages SQLite token storage, and enforces security boundaries to prevent unauthorized token harvesting.
 
-
-<div class="ff-series-nav">
-  <a href="/posts/android-security-internals-chapter-7/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous</span>
-      <span class="ff-nav-title">Chapter 7: Credential Storage</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Android Security</span>
-    <span class="ff-center-part">Chapter 8: Online Account Management</span>
-  </div>
-  <a href="/posts/android-security-internals-chapter-9/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 9: Enterprise Security</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **Centralized Identity**: Android decouples account authentication from third-party applications. Apps request authentication tokens through `AccountManager` without ever handling raw user passwords.

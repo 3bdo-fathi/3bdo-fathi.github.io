@@ -20,27 +20,6 @@ Android is the most widely deployed operating system on the planet, running on b
 
 In this chapter, we dissect the foundational pillars of the Android security model: the modified Linux kernel, userspace privilege separation, Dalvik/ART runtime isolation, the low-level mechanics of the Binder Inter-Process Communication (IPC) subsystem, and the kernel memory vulnerabilities that threaten this boundary.
 
-
-<div class="ff-series-nav">
-  <div class="ff-nav-btn ff-nav-disabled text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-flag"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Series Inception</span>
-      <span class="ff-nav-title">First Chapter</span>
-    </div>
-  </div>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-layer-group"></i> Android Security</span>
-    <span class="ff-center-part">Chapter 1: Android's Security Model</span>
-  </div>
-  <a href="/posts/android-security-internals-chapter-2/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next</span>
-      <span class="ff-nav-title">Chapter 2: Permissions Architecture</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
 ## Key Takeaways
 
 * **Defense in Depth**: Android implements multi-tiered security boundaries. A compromise at the application layer must bypass runtime controls, Binder IPC authentication, Linux UID/GID boundaries, and SELinux mandatory access controls before reaching the kernel.

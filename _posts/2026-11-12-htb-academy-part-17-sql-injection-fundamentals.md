@@ -19,26 +19,6 @@ Welcome to **Part 17** of our comprehensive, production-grade masterclass coveri
 
 In this installment, we conduct an exhaustive technical deep-dive into **SQL Injection Fundamentals** (Tier I • Medium • Offensive). We break down the underlying mechanics of SQL injection mechanics, In-Band UNION-based SQLi, Error-based SQLi, Blind Boolean and Time-based SQLi, database schema enumeration, and data extraction, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
 
-<div class="ff-series-nav"><a href="/posts/htb-academy-part-16-shells-and-payloads/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 16: Shells & Payloads (Reverse, Bind & Web Shells)</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 17 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-18-sqlmap-essentials/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 18: SQLMap Essentials for Automated Database Takeover</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
-
 ## Module Specifications & Target Architecture
 
 | Attribute | Specification |
@@ -642,24 +622,3 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [PortSwigger: SQL Injection Vulnerabilities](https://portswigger.net/web-security/sql-injection) — *Interactive Web Security Academy training*
 - [PayloadsAllTheThings: SQL Injection](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/SQL%20Injection) — *Complete cheat sheet by SQL dialect (MySQL, MSSQL, PostgreSQL, Oracle)*
 
-
-<div class="ff-series-nav">
-  <a href="/posts/htb-academy-part-16-shells-and-payloads/" class="ff-nav-btn text-start">
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Previous Part</span>
-      <span class="ff-nav-title">Part 16: Shells & Payloads (Reverse, Bind & Web Shells)</span>
-    </div>
-  </a>
-  <div class="ff-nav-center">
-    <span class="ff-center-badge"><i class="fas fa-cube"></i> HTB Academy Series</span>
-    <span class="ff-center-part">Part 17 of 41</span>
-  </div>
-  <a href="/posts/htb-academy-part-18-sqlmap-essentials/" class="ff-nav-btn text-end">
-    <div class="ff-nav-text">
-      <span class="ff-nav-kicker">Next Part</span>
-      <span class="ff-nav-title">Part 18: SQLMap Essentials for Automated Database Takeover</span>
-    </div>
-    <div class="ff-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-  </a>
-</div>
