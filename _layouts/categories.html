@@ -1,22 +1,361 @@
 ---
 layout: page
-# All the Categories of posts
+# All the Categories of posts - Cyber Security Knowledge Grid
 ---
 
 {% include lang.html %}
 
-{% assign HEAD_PREFIX = 'h_' %}
-{% assign LIST_PREFIX = 'l_' %}
-
-{% assign group_index = 0 %}
-
 {% assign sort_categories = site.categories | sort %}
 
-{% if content != '' %}
-<div class="taxonomy-intro">{{ content }}</div>
-{% endif %}
+<style>
+  /* Remove duplicate dynamic page title from layout */
+  h1.dynamic-title {
+    display: none !important;
+  }
 
-<div class="taxonomy-categories mx-xl-2">
+  /* ── Categories Directory Hero ── */
+  .categories-directory-hero {
+    margin-bottom: 2.25rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  html[data-mode="light"] .categories-directory-hero,
+  html[data-bs-theme="light"] .categories-directory-hero {
+    border-bottom-color: rgba(0, 0, 0, 0.08);
+  }
+
+  .cat-dir-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  .cat-dir-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .cat-dir-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 0.2rem 0.65rem;
+    border-radius: 20px;
+    width: fit-content;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .cat-dir-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #f1f5f9;
+    letter-spacing: -0.02em;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  html[data-mode="light"] .cat-dir-title,
+  html[data-bs-theme="light"] .cat-dir-title {
+    color: #0f172a;
+  }
+
+  .cat-dir-desc {
+    font-size: 0.94rem;
+    color: #94a3b8;
+    margin: 0;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  html[data-mode="light"] .cat-dir-desc,
+  html[data-bs-theme="light"] .cat-dir-desc {
+    color: #64748b;
+  }
+
+  /* Live Filter Input */
+  .cat-dir-filter-wrapper {
+    position: relative;
+    min-width: 260px;
+    max-width: 340px;
+    width: 100%;
+  }
+
+  .cat-dir-filter-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 1rem 0 2.35rem;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f1f5f9;
+    font-size: 0.86rem;
+    transition: all 0.25s ease;
+  }
+
+  .cat-dir-filter-input:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    background: #090d16;
+  }
+
+  html[data-mode="light"] .cat-dir-filter-input,
+  html[data-bs-theme="light"] .cat-dir-filter-input {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+
+  .cat-dir-filter-icon {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.82rem;
+    color: #64748b;
+    pointer-events: none;
+  }
+
+  /* ── Modern Category Cards Grid ── */
+  .categories-modern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.35rem;
+    margin-bottom: 3.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .categories-modern-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .category-hub-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.6rem 1.6rem 1.35rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  .category-hub-card:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(56, 189, 248, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  html[data-mode="light"] .category-hub-card,
+  html[data-bs-theme="light"] .category-hub-card {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  }
+
+  html[data-mode="light"] .category-hub-card:hover,
+  html[data-bs-theme="light"] .category-hub-card:hover {
+    border-color: #0284c7;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+  }
+
+  .hub-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .hub-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .hub-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+  }
+
+  .hub-title-link {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #f1f5f9;
+    text-decoration: none !important;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    transition: color 0.18s ease;
+  }
+
+  .category-hub-card:hover .hub-title-link {
+    color: #38bdf8;
+  }
+
+  html[data-mode="light"] .hub-title-link,
+  html[data-bs-theme="light"] .hub-title-link {
+    color: #0f172a;
+  }
+
+  .hub-count-pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.22rem 0.7rem;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  /* Subcategories Grid */
+  .hub-subcategories-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.35rem;
+    flex-grow: 1;
+  }
+
+  .hub-subcat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #cbd5e1 !important;
+    transition: all 0.18s ease;
+  }
+
+  .hub-subcat-chip:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(56, 189, 248, 0.35);
+    color: #ffffff !important;
+    transform: translateY(-1px);
+  }
+
+  html[data-mode="light"] .hub-subcat-chip,
+  html[data-bs-theme="light"] .hub-subcat-chip {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #334155 !important;
+  }
+
+  html[data-mode="light"] .hub-subcat-chip:hover,
+  html[data-bs-theme="light"] .hub-subcat-chip:hover {
+    background: #ffffff;
+    border-color: #0284c7;
+    color: #0f172a !important;
+  }
+
+  .hub-subcat-chip .chip-count {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.1rem 0.4rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+  }
+
+  html[data-mode="light"] .hub-subcat-chip .chip-count,
+  html[data-bs-theme="light"] .hub-subcat-chip .chip-count {
+    background: #e2e8f0;
+    color: #475569;
+  }
+
+  /* Card Footer Action */
+  .hub-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  html[data-mode="light"] .hub-card-footer,
+  html[data-bs-theme="light"] .hub-card-footer {
+    border-top-color: rgba(0, 0, 0, 0.05);
+  }
+
+  .hub-action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #38bdf8;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+  }
+
+  .hub-action-link:hover {
+    color: #7dd3fc;
+    transform: translateX(3px);
+  }
+
+  html[data-mode="light"] .hub-action-link,
+  html[data-bs-theme="light"] .hub-action-link {
+    color: #0284c7;
+  }
+
+  .cat-dir-empty-msg {
+    display: none;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #64748b;
+    font-size: 0.95rem;
+  }
+</style>
+
+<div class="categories-directory-hero">
+  <div class="cat-dir-header-row">
+    <div class="cat-dir-title-wrap">
+      <div class="cat-dir-badge">
+        <i class="fi fi-br-apps"></i> Knowledge Taxonomy
+      </div>
+      <h1 class="cat-dir-title">Categories &amp; Disciplines</h1>
+      <p class="cat-dir-desc">
+        Browse writeups, attack walkthroughs, and technical research grouped by offensive security domain.
+      </p>
+    </div>
+
+    <div class="cat-dir-filter-wrapper">
+      <i class="fi fi-br-search cat-dir-filter-icon"></i>
+      <input
+        type="text"
+        id="categories-live-filter"
+        class="cat-dir-filter-input"
+        placeholder="Filter categories &amp; topics..."
+        autocomplete="off"
+      >
+    </div>
+  </div>
+</div>
+
+<div class="categories-modern-grid" id="categories-grid">
 {% for category in sort_categories %}
   {% assign category_name = category | first %}
   {% assign posts_of_category = category | last %}
@@ -36,109 +375,131 @@ layout: page
 
     {% assign sub_categories = sub_categories | sort %}
     {% assign sub_categories_size = sub_categories | size %}
+    {% assign top_posts_size = site.categories[category_name] | size %}
 
-    <div class="card categories">
-      <!-- top-category -->
-      <div
-        id="{{ HEAD_PREFIX }}{{ group_index }}"
-        class="card-header d-flex justify-content-between hide-border-bottom"
-      >
-        <span class="ms-2">
-          <i class="far fa-folder{% if sub_categories_size > 0 %}-open{% endif %} fa-fw"></i>
+    {% assign icon_class = "fi fi-br-folder" %}
+    {% assign accent_color = "#38bdf8" %}
+    {% assign accent_bg = "rgba(56, 189, 248, 0.12)" %}
+    {% assign accent_border = "rgba(56, 189, 248, 0.28)" %}
 
-          {% capture _category_url %}/categories/{{ category_name | slugify | url_encode }}/{% endcapture %}
-          <a href="{{ _category_url | relative_url }}" class="mx-2">{{ category_name }}</a>
+    {% if category_name == 'Hack The Box' or category_name == 'HTB Academy' %}
+      {% assign icon_class = "fi fi-br-box" %}
+      {% assign accent_color = "#22c55e" %}
+      {% assign accent_bg = "rgba(34, 197, 94, 0.12)" %}
+      {% assign accent_border = "rgba(34, 197, 94, 0.28)" %}
+    {% elsif category_name contains 'Android' or category_name contains 'Mobile' %}
+      {% assign icon_class = "fi fi-br-mobile-button" %}
+      {% assign accent_color = "#a855f7" %}
+      {% assign accent_bg = "rgba(168, 85, 247, 0.12)" %}
+      {% assign accent_border = "rgba(168, 85, 247, 0.28)" %}
+    {% elsif category_name contains 'Penetration' or category_name contains 'Red Team' %}
+      {% assign icon_class = "fi fi-br-shield-network" %}
+      {% assign accent_color = "#f97316" %}
+      {% assign accent_bg = "rgba(249, 115, 22, 0.12)" %}
+      {% assign accent_border = "rgba(249, 115, 22, 0.28)" %}
+    {% elsif category_name contains 'Reverse' or category_name contains 'Binary' %}
+      {% assign icon_class = "fi fi-br-binary" %}
+      {% assign accent_color = "#eab308" %}
+      {% assign accent_bg = "rgba(234, 179, 8, 0.12)" %}
+      {% assign accent_border = "rgba(234, 179, 8, 0.28)" %}
+    {% elsif category_name contains 'Social' %}
+      {% assign icon_class = "fi fi-br-users-alt" %}
+      {% assign accent_color = "#f43f5e" %}
+      {% assign accent_bg = "rgba(244, 63, 94, 0.12)" %}
+      {% assign accent_border = "rgba(244, 63, 94, 0.28)" %}
+    {% elsif category_name contains 'Scripts' or category_name contains 'Python' or category_name contains 'Bash' %}
+      {% assign icon_class = "fi fi-br-terminal" %}
+      {% assign accent_color = "#10b981" %}
+      {% assign accent_bg = "rgba(16, 185, 129, 0.12)" %}
+      {% assign accent_border = "rgba(16, 185, 129, 0.28)" %}
+    {% endif %}
 
-          <!-- content count -->
-          {% assign top_posts_size = site.categories[category_name] | size %}
-          <span class="text-muted small font-weight-light">
-            {% if sub_categories_size > 0 %}
-              {{ sub_categories_size }}
-              {% if sub_categories_size > 1 %}
-                {{
-                  site.data.locales[lang].categories.category_measure.plural
-                  | default: site.data.locales[lang].categories.category_measure
-                }}
-              {% else %}
-                {{
-                  site.data.locales[lang].categories.category_measure.singular
-                  | default: site.data.locales[lang].categories.category_measure
-                }}
-              {% endif -%}
-              ,
-            {% endif %}
+    {% capture _category_url %}/categories/{{ category_name | slugify | url_encode }}/{% endcapture %}
 
-            {{ top_posts_size }}
+    <div
+      class="category-hub-card"
+      data-category="{{ category_name | downcase }}"
+      data-subs="{% for sub in sub_categories %}{{ sub | downcase }} {% endfor %}"
+    >
+      <div>
+        <div class="hub-card-header">
+          <div class="hub-identity">
+            <div
+              class="hub-icon-box"
+              style="color: {{ accent_color }}; background: {{ accent_bg }}; border: 1px solid {{ accent_border }};"
+            >
+              <i class="{{ icon_class }}"></i>
+            </div>
+            <a href="{{ _category_url | relative_url }}" class="hub-title-link">
+              {{ category_name }}
+            </a>
+          </div>
 
-            {% if top_posts_size > 1 %}
-              {{
-                site.data.locales[lang].categories.post_measure.plural
-                | default: site.data.locales[lang].categories.post_measure
-              }}
-            {% else %}
-              {{
-                site.data.locales[lang].categories.post_measure.singular
-                | default: site.data.locales[lang].categories.post_measure
-              }}
-            {% endif %}
-          </span>
-        </span>
-
-        <!-- arrow -->
-        {% if sub_categories_size > 0 %}
-          <a
-            href="#{{ LIST_PREFIX }}{{ group_index }}"
-            data-bs-toggle="collapse"
-            aria-expanded="true"
-            aria-label="{{ HEAD_PREFIX }}{{ group_index }}-trigger"
-            class="category-trigger hide-border-bottom"
+          <span
+            class="hub-count-pill"
+            style="color: {{ accent_color }}; background: {{ accent_bg }}; border: 1px solid {{ accent_border }};"
           >
-            <i class="fas fa-fw fa-angle-down"></i>
-          </a>
-        {% else %}
-          <span data-bs-toggle="collapse" class="category-trigger hide-border-bottom disabled">
-            <i class="fas fa-fw fa-angle-right"></i>
+            {{ top_posts_size }} {% if top_posts_size == 1 %}Writeup{% else %}Writeups{% endif %}
           </span>
+        </div>
+
+        {% if sub_categories_size > 0 %}
+          <div class="hub-subcategories-list">
+            {% for sub_category in sub_categories %}
+              {% capture _sub_ctg_url %}/categories/{{ sub_category | slugify | url_encode }}/{% endcapture %}
+              {% assign posts_size = site.categories[sub_category] | size %}
+              <a href="{{ _sub_ctg_url | relative_url }}" class="hub-subcat-chip">
+                <span>{{ sub_category }}</span>
+                <span class="chip-count">{{ posts_size }}</span>
+              </a>
+            {% endfor %}
+          </div>
         {% endif %}
       </div>
-      <!-- .card-header -->
 
-      <!-- Sub-categories -->
-      {% if sub_categories_size > 0 %}
-        <div id="{{ LIST_PREFIX }}{{ group_index }}" class="collapse show" aria-expanded="true">
-          <ul class="list-group">
-            {% for sub_category in sub_categories %}
-              <li class="list-group-item">
-                <i class="far fa-folder fa-fw"></i>
-
-                {% capture _sub_ctg_url %}/categories/{{ sub_category | slugify | url_encode }}/{% endcapture %}
-                <a href="{{ _sub_ctg_url | relative_url }}" class="mx-2">{{ sub_category }}</a>
-
-                {% assign posts_size = site.categories[sub_category] | size %}
-                <span class="text-muted small font-weight-light">
-                  {{ posts_size }}
-
-                  {% if posts_size > 1 %}
-                    {{
-                      site.data.locales[lang].categories.post_measure.plural
-                      | default: site.data.locales[lang].categories.post_measure
-                    }}
-                  {% else %}
-                    {{
-                      site.data.locales[lang].categories.post_measure.singular
-                      | default: site.data.locales[lang].categories.post_measure
-                    }}
-                  {% endif %}
-                </span>
-              </li>
-            {% endfor %}
-          </ul>
-        </div>
-      {% endif %}
+      <div class="hub-card-footer">
+        <a href="{{ _category_url | relative_url }}" class="hub-action-link" style="color: {{ accent_color }};">
+          <span>Explore {{ category_name }}</span>
+          <i class="fi fi-br-arrow-right"></i>
+        </a>
+      </div>
     </div>
-    <!-- .card -->
-
-    {% assign group_index = group_index | plus: 1 %}
   {% endif %}
 {% endfor %}
 </div>
+
+<div id="cat-dir-empty-msg" class="cat-dir-empty-msg">
+  <i class="fi fi-br-search" style="font-size: 1.8rem; display: block; margin-bottom: 0.5rem; opacity: 0.5;"></i>
+  No categories or topics matched your filter.
+</div>
+
+<script>
+  (function () {
+    var filter = document.getElementById('categories-live-filter');
+    var cards = document.querySelectorAll('#categories-grid .category-hub-card');
+    var emptyMsg = document.getElementById('cat-dir-empty-msg');
+
+    if (!filter || !cards.length) return;
+
+    filter.addEventListener('input', function () {
+      var query = filter.value.trim().toLowerCase();
+      var visible = 0;
+
+      cards.forEach(function (card) {
+        var catName = card.getAttribute('data-category') || '';
+        var subCats = card.getAttribute('data-subs') || '';
+
+        if (!query || catName.includes(query) || subCats.includes(query)) {
+          card.style.display = 'flex';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (emptyMsg) {
+        emptyMsg.style.display = visible === 0 ? 'block' : 'none';
+      }
+    });
+  })();
+</script>
