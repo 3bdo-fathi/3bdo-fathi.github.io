@@ -616,7 +616,10 @@ hide_stats: true
       Fill out the form below. Messages are routed straight to my primary inbox.
     </p>
 
-    <form id="contact-form" action="https://formspree.io/f/mqakgvby" method="POST">
+    <form id="contact-form" action="https://formsubmit.co/ajax/abdulrahmanmohamedfathi@gmail.com" method="POST">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none">
       <div class="form-grid-2">
         <div class="form-group">
           <label for="c-name" class="form-label">
@@ -728,22 +731,31 @@ hide_stats: true
         e.preventDefault();
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<i class="fi fi-br-clock"></i> Dispatching...';
+        alertBox.style.display = 'none';
+
+        const formData = new FormData(form);
+        const object = {};
+        formData.forEach((value, key) => { object[key] = value; });
 
         fetch(form.action, {
           method: 'POST',
-          body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(object)
         })
-        .then(res => {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res;
-        })
-        .then(() => {
-          alertBox.className = 'form-status-alert success';
-          alertBox.innerHTML = '<i class="fi fi-br-check"></i> <div><strong>Message Dispatched Successfully!</strong><br>Thank you for reaching out. I will respond to your inquiry shortly.</div>';
-          alertBox.style.display = 'flex';
-          form.reset();
-          if (counter) counter.textContent = '0 / 2000';
+        .then(res => res.json())
+        .then(data => {
+          if (data.success === 'true' || data.success === true) {
+            alertBox.className = 'form-status-alert success';
+            alertBox.innerHTML = '<i class="fi fi-br-check"></i> <div><strong>Message Dispatched Successfully!</strong><br>Thank you for reaching out. I will respond to your inquiry shortly.</div>';
+            alertBox.style.display = 'flex';
+            form.reset();
+            if (counter) counter.textContent = '0 / 2000';
+          } else {
+            throw new Error(data.message || 'Submission failed');
+          }
         })
         .catch(() => {
           alertBox.className = 'form-status-alert error';

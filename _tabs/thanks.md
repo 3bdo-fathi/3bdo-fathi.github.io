@@ -614,8 +614,11 @@ hide_stats: true
       Know a standout research blog, offensive tool, cheatsheet, or peer who deserves recognition? Submit their details below; it will be emailed directly to me and added to the Curated Vault.
     </p>
 
-    <form id="suggest-resource-form" action="https://formspree.io/f/mqakgvby" method="POST">
+    <form id="suggest-resource-form" action="https://formsubmit.co/ajax/abdulrahmanmohamedfathi@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New Resource Recommendation for 0x3bdo Blog">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none">
 
       <div class="modal-form-group">
         <label for="s-name">Your Name / Handle *</label>
@@ -703,29 +706,38 @@ hide_stats: true
         e.preventDefault();
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<i class="fi fi-br-clock"></i> Sending...';
+        statusMsg.style.display = 'none';
+
+        const formData = new FormData(form);
+        const object = {};
+        formData.forEach((value, key) => { object[key] = value; });
 
         fetch(form.action, {
           method: 'POST',
-          body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(object)
         })
-        .then(res => {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res;
-        })
-        .then(() => {
-          statusMsg.className = 'modal-status-msg success';
-          statusMsg.innerHTML = '<i class="fi fi-br-check"></i> <strong>Thank you!</strong> Your recommendation has been emailed to Abdulrahman and will be reviewed shortly.';
-          statusMsg.style.display = 'block';
-          form.reset();
-          setTimeout(() => {
-            closeModal();
-            statusMsg.style.display = 'none';
-          }, 3000);
+        .then(res => res.json())
+        .then(data => {
+          if (data.success === 'true' || data.success === true) {
+            statusMsg.className = 'modal-status-msg success';
+            statusMsg.innerHTML = '<i class="fi fi-br-check"></i> <strong>Thank you!</strong> Your recommendation has been emailed to Abdulrahman and will be reviewed shortly.';
+            statusMsg.style.display = 'block';
+            form.reset();
+            setTimeout(() => {
+              closeModal();
+              statusMsg.style.display = 'none';
+            }, 3000);
+          } else {
+            throw new Error(data.message || 'Submission failed');
+          }
         })
         .catch(() => {
           statusMsg.className = 'modal-status-msg error';
-          statusMsg.innerHTML = '<i class="fi fi-br-cross-circle"></i> Failed to submit via web form. Please email directly to <a href=\"mailto:abdulrahmanmohamedfathi@gmail.com\" style=\"color: inherit; text-decoration: underline;\">abdulrahmanmohamedfathi@gmail.com</a>';
+          statusMsg.innerHTML = '<i class="fi fi-br-cross-circle"></i> Failed to submit via web form. Please email directly to <a href="mailto:abdulrahmanmohamedfathi@gmail.com" style="color: inherit; text-decoration: underline;">abdulrahmanmohamedfathi@gmail.com</a>';
           statusMsg.style.display = 'block';
         })
         .finally(() => {
