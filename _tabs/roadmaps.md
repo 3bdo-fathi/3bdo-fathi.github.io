@@ -1,1368 +1,1669 @@
 ---
-layout: page
 icon: fi fi-br-route
 order: 3
-title: Roadmaps
+title: Roadmaps & Resources
 permalink: /roadmaps/
+hide_stats: true
 ---
 
 <style>
-  .roadmaps-container {
-    margin: 0.5rem 0 3.5rem;
+  .hub-wrap {
+    max-width: 960px;
+    margin: 0.5rem auto 3.5rem;
   }
 
-  /* Header Title & Intro */
-  .roadmaps-header {
+  /* ── Header ── */
+  .hub-header {
+    text-align: center;
+    padding-bottom: 1.75rem;
     margin-bottom: 1.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  .roadmaps-page-title {
+  html[data-mode="light"] .hub-header,
+  html[data-bs-theme="light"] .hub-header {
+    border-bottom-color: rgba(0, 0, 0, 0.08);
+  }
+
+  .hub-title {
     font-size: 1.85rem;
     font-weight: 800;
-    letter-spacing: -0.02em;
-    color: #ffffff;
-    margin-bottom: 0.5rem;
-  }
-
-  html[data-mode="light"] .roadmaps-page-title,
-  html[data-bs-theme="light"] .roadmaps-page-title {
-    color: #1f2328 !important;
-  }
-
-  .roadmaps-page-subtitle {
-    font-size: 0.96rem;
-    color: #8b949e;
-    line-height: 1.6;
-    max-width: 820px;
-    margin-bottom: 1.25rem;
-  }
-
-  html[data-mode="light"] .roadmaps-page-subtitle,
-  html[data-bs-theme="light"] .roadmaps-page-subtitle {
-    color: #57606a !important;
-  }
-
-  /* Essential Disclaimer Callout */
-  .roadmap-disclaimer-card {
-    position: relative;
-    padding: 1.25rem 1.45rem;
-    border-radius: 10px;
-    background: rgba(88, 166, 255, 0.05);
-    border: 1px solid rgba(88, 166, 255, 0.22);
-    border-left: 4px solid #58a6ff;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
-    margin-bottom: 2rem;
-  }
-
-  html[data-mode="light"] .roadmap-disclaimer-card,
-  html[data-bs-theme="light"] .roadmap-disclaimer-card {
-    background: #f0f7ff !important;
-    border: 1px solid #c8e1ff !important;
-    border-left: 4px solid #0969da !important;
-    box-shadow: 0 2px 10px rgba(9, 105, 218, 0.06) !important;
-  }
-
-  .disclaimer-badge-row {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    margin-bottom: 0.55rem;
-  }
-
-  .disclaimer-badge {
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #58a6ff;
-    background: rgba(88, 166, 255, 0.12);
-    border: 1px solid rgba(88, 166, 255, 0.3);
-    padding: 0.18rem 0.55rem;
-    border-radius: 4px;
-  }
-
-  html[data-mode="light"] .disclaimer-badge,
-  html[data-bs-theme="light"] .disclaimer-badge {
-    color: #0969da !important;
-    background: #ddf4ff !important;
-    border-color: rgba(9, 105, 218, 0.3) !important;
-  }
-
-  .disclaimer-quote {
-    font-size: 0.94rem;
-    font-style: italic;
-    color: #e6edf3;
-    line-height: 1.65;
-    margin: 0;
-  }
-
-  html[data-mode="light"] .disclaimer-quote,
-  html[data-bs-theme="light"] .disclaimer-quote {
-    color: #1f2328 !important;
-    font-weight: 500;
-  }
-
-  .disclaimer-attribution {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-top: 0.65rem;
-    font-size: 0.78rem;
-    color: #8b949e;
-  }
-
-  html[data-mode="light"] .disclaimer-attribution,
-  html[data-bs-theme="light"] .disclaimer-attribution {
-    color: #57606a !important;
-  }
-
-  .disclaimer-attribution a {
-    color: #58a6ff;
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-  html[data-mode="light"] .disclaimer-attribution a,
-  html[data-bs-theme="light"] .disclaimer-attribution a {
-    color: #0969da !important;
-  }
-
-  /* Toolbar: Search & Categories */
-  .roadmap-toolbar {
-    display: flex;
-    flex-direction: column;
-    gap: 1.15rem;
-    margin-bottom: 2rem;
-  }
-
-  .roadmap-search-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-
-  .roadmap-search-input {
-    width: 100%;
-    max-width: 440px;
-    padding: 0.52rem 0.95rem;
-    font-size: 0.88rem;
-    border-radius: 8px;
-    background: #080808;
-    border: 1px solid rgba(255, 255, 255, 0.12);
     color: #f0f6fc;
-    outline: none;
-    transition: all 0.2s ease;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.45rem;
   }
 
-  .roadmap-search-input:focus {
-    border-color: #58a6ff;
-    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+  html[data-mode="light"] .hub-title,
+  html[data-bs-theme="light"] .hub-title {
+    color: #0f172a;
   }
 
-  html[data-mode="light"] .roadmap-search-input,
-  html[data-bs-theme="light"] .roadmap-search-input {
-    background: #ffffff !important;
-    border-color: #d0d7de !important;
-    color: #24292f !important;
+  .hub-subtitle {
+    font-size: 0.94rem;
+    color: #94a3b8;
+    max-width: 640px;
+    margin: 0 auto 1.1rem;
+    line-height: 1.6;
   }
 
-  .roadmap-counter-pill {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #8b949e;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 0.3rem 0.75rem;
-    border-radius: 20px;
+  html[data-mode="light"] .hub-subtitle,
+  html[data-bs-theme="light"] .hub-subtitle {
+    color: #475569;
   }
 
-  html[data-mode="light"] .roadmap-counter-pill,
-  html[data-bs-theme="light"] .roadmap-counter-pill {
-    background: #f6f8fa !important;
-    border-color: #d0d7de !important;
-    color: #57606a !important;
-  }
-
-  .roadmap-filter-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem 0.55rem;
-  }
-
-  .rm-filter-btn {
+  .hub-stats-row {
     display: inline-flex;
     align-items: center;
-    gap: 0.38rem;
-    padding: 0.35rem 0.8rem;
-    border-radius: 20px;
-    background: #0d0d0d;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #8b949e;
-    font-size: 0.78rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    user-select: none;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: #64748b;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
   }
 
-  .rm-filter-btn:hover {
-    color: #58a6ff;
-    border-color: rgba(88, 166, 255, 0.4);
-    background: #141414;
+  html[data-mode="light"] .hub-stats-row,
+  html[data-bs-theme="light"] .hub-stats-row {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #334155;
   }
 
-  .rm-filter-btn.active {
-    background: #58a6ff !important;
-    color: #000000 !important;
-    border-color: #58a6ff !important;
-    font-weight: 700 !important;
-    box-shadow: 0 2px 8px rgba(88, 166, 255, 0.3);
+  /* ── Type Segment Switcher ── */
+  .hub-segment-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    overflow-x: auto;
+    padding: 0.25rem 0.5rem;
+    scrollbar-width: none;
   }
 
-  .rm-filter-btn.btn-featured {
-    border-color: rgba(227, 179, 65, 0.4);
-    color: #e3b341;
+  .hub-segment-wrap::-webkit-scrollbar {
+    display: none;
   }
 
-  .rm-filter-btn.btn-featured.active {
-    background: #e3b341 !important;
-    color: #000000 !important;
-    border-color: #e3b341 !important;
-    box-shadow: 0 2px 8px rgba(227, 179, 65, 0.3);
-  }
-
-  html[data-mode="light"] .rm-filter-btn,
-  html[data-bs-theme="light"] .rm-filter-btn {
-    background: #f6f8fa !important;
-    border-color: #d0d7de !important;
-    color: #57606a !important;
-  }
-
-  html[data-mode="light"] .rm-filter-btn:hover,
-  html[data-bs-theme="light"] .rm-filter-btn:hover {
-    color: #0969da !important;
-    border-color: #0969da !important;
-    background: #ffffff !important;
-  }
-
-  html[data-mode="light"] .rm-filter-btn.active,
-  html[data-bs-theme="light"] .rm-filter-btn.active {
-    background: #0969da !important;
-    color: #ffffff !important;
-    border-color: #0969da !important;
-    box-shadow: 0 2px 8px rgba(9, 105, 218, 0.2);
-  }
-
-  html[data-mode="light"] .rm-filter-btn.btn-featured {
-    border-color: #d29922 !important;
-    color: #9a6700 !important;
-  }
-
-  html[data-mode="light"] .rm-filter-btn.btn-featured.active {
-    background: #d29922 !important;
-    color: #ffffff !important;
-  }
-
-  /* Grid Layout for Roadmap Cards */
-  .roadmaps-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-    gap: 1.25rem;
-  }
-
-  @media (max-width: 576px) {
-    .roadmaps-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 600px) {
+    .hub-segment-wrap {
+      justify-content: flex-start;
     }
   }
 
-  .roadmap-card {
+  .hub-segment {
+    display: inline-flex;
+    padding: 0.25rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    gap: 0.25rem;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 520px) {
+    .hub-seg-btn {
+      padding: 0.38rem 0.65rem !important;
+      font-size: 0.78rem !important;
+    }
+  }
+
+  html[data-mode="light"] .hub-segment,
+  html[data-bs-theme="light"] .hub-segment {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+  }
+
+  .hub-seg-btn {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #94a3b8;
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    transition: all 0.18s ease;
+  }
+
+  .hub-seg-btn:hover {
+    color: #ffffff;
+  }
+
+  html[data-mode="light"] .hub-seg-btn {
+    color: #64748b;
+  }
+
+  html[data-mode="light"] .hub-seg-btn:hover {
+    color: #0f172a;
+  }
+
+  .hub-seg-btn.active {
+    background: #0284c7;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
+  }
+
+  .hub-seg-count {
+    font-size: 0.74rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: inherit;
+  }
+
+  /* ── Search Input ── */
+  .hub-search-box {
+    position: relative;
+    margin-bottom: 1rem;
+  }
+
+  .hub-search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 0.95rem;
+    pointer-events: none;
+  }
+
+  .hub-search-input {
+    width: 100%;
+    padding: 0.65rem 2.5rem 0.65rem 2.6rem;
+    border-radius: 9px;
+    font-size: 0.92rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f1f5f9;
+    box-sizing: border-box;
+    transition: all 0.18s ease;
+  }
+
+  .hub-search-input:focus {
+    outline: none;
+    border-color: #38bdf8;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+  }
+
+  html[data-mode="light"] .hub-search-input,
+  html[data-bs-theme="light"] .hub-search-input {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+
+  html[data-mode="light"] .hub-search-input:focus,
+  html[data-bs-theme="light"] .hub-search-input:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+  }
+
+  .hub-search-clear {
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 1.25rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0.2rem 0.4rem;
+  }
+
+  .hub-search-clear:hover {
+    color: #f1f5f9;
+  }
+
+  /* ── Category Filters Scroll ── */
+  .hub-cats-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.4rem;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.25rem;
+    scrollbar-width: thin;
+  }
+
+  .hub-cat-pill {
+    white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+    color: #94a3b8;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.32rem 0.75rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  .hub-cat-pill:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #f1f5f9;
+  }
+
+  html[data-mode="light"] .hub-cat-pill {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    color: #475569;
+  }
+
+  html[data-mode="light"] .hub-cat-pill:hover {
+    border-color: #0284c7;
+    color: #0f172a;
+  }
+
+  .hub-cat-pill.active {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: #38bdf8;
+    color: #38bdf8 !important;
+    font-weight: 600;
+  }
+
+  html[data-mode="light"] .hub-cat-pill.active {
+    background: rgba(2, 132, 199, 0.1);
+    border-color: #0284c7;
+    color: #0284c7 !important;
+  }
+
+  /* ── Status Bar ── */
+  .hub-status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: #64748b;
+    margin-bottom: 1.25rem;
+    padding: 0 0.2rem;
+  }
+
+  .hub-reset-btn {
+    border: none;
+    background: transparent;
+    color: #38bdf8;
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-decoration: underline;
+    display: none;
+  }
+
+  /* ── Cards Grid ── */
+  .hub-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
+    margin-bottom: 2.5rem;
+  }
+
+  @media (min-width: 680px) {
+    .hub-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .hub-card {
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 1.15rem 1.25rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 1.35rem;
-    background: #080808;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+    box-sizing: border-box;
   }
 
-  .roadmap-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(88, 166, 255, 0.45);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  .hub-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.35);
   }
 
-  .roadmap-card.is-featured {
-    border-left: 3px solid #e3b341;
+  html[data-mode="light"] .hub-card,
+  html[data-bs-theme="light"] .hub-card {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   }
 
-  html[data-mode="light"] .roadmap-card,
-  html[data-bs-theme="light"] .roadmap-card {
-    background: #ffffff !important;
-    border: 1px solid #d0d7de !important;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+  html[data-mode="light"] .hub-card:hover,
+  html[data-bs-theme="light"] .hub-card:hover {
+    border-color: #0284c7;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.12);
   }
 
-  html[data-mode="light"] .roadmap-card:hover,
-  html[data-bs-theme="light"] .roadmap-card:hover {
-    border-color: #0969da !important;
-    box-shadow: 0 6px 18px rgba(9, 105, 218, 0.12) !important;
-  }
-
-  html[data-mode="light"] .roadmap-card.is-featured,
-  html[data-bs-theme="light"] .roadmap-card.is-featured {
-    border-left: 3px solid #d29922 !important;
-  }
-
-  .roadmap-card-top {
+  .hub-card-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 0.85rem;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
   }
 
-  .roadmap-icon-box {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.15rem;
-  }
-
-  .card-badges-wrap {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    flex-wrap: wrap;
-  }
-
-  .rm-badge {
-    font-size: 0.66rem;
+  .hub-type-badge {
+    font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .hub-type-roadmap {
+    background: rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+  }
+
+  .hub-type-resource {
+    background: rgba(52, 211, 153, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.25);
+  }
+
+  .hub-cat-badge {
+    font-size: 0.72rem;
+    color: #64748b;
+    background: rgba(255, 255, 255, 0.03);
     padding: 0.15rem 0.45rem;
     border-radius: 4px;
   }
 
-  .rm-badge-category {
-    color: #8b949e;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+  html[data-mode="light"] .hub-cat-badge {
+    background: #f1f5f9;
+    color: #475569;
   }
 
-  html[data-mode="light"] .rm-badge-category,
-  html[data-bs-theme="light"] .rm-badge-category {
-    color: #57606a !important;
-    background: #f6f8fa !important;
-    border-color: #d0d7de !important;
-  }
-
-  .rm-badge-source {
-    color: #58a6ff;
-    background: rgba(88, 166, 255, 0.1);
-    border: 1px solid rgba(88, 166, 255, 0.25);
-  }
-
-  html[data-mode="light"] .rm-badge-source,
-  html[data-bs-theme="light"] .rm-badge-source {
-    color: #0969da !important;
-    background: #ddf4ff !important;
-    border-color: rgba(9, 105, 218, 0.3) !important;
-  }
-
-  .rm-badge-featured {
-    color: #e3b341;
-    background: rgba(210, 153, 34, 0.12);
-    border: 1px solid rgba(210, 153, 34, 0.3);
-  }
-
-  html[data-mode="light"] .rm-badge-featured,
-  html[data-bs-theme="light"] .rm-badge-featured {
-    color: #9a6700 !important;
-    background: #fff8c5 !important;
-    border-color: rgba(154, 103, 0, 0.35) !important;
-  }
-
-  .roadmap-card-title {
-    font-size: 1.1rem;
+  .hub-card-title {
+    font-size: 1.02rem;
     font-weight: 700;
-    color: #f0f6fc;
-    margin-bottom: 0.45rem;
     line-height: 1.35;
+    margin: 0 0 0.45rem 0;
   }
 
-  html[data-mode="light"] .roadmap-card-title,
-  html[data-bs-theme="light"] .roadmap-card-title {
-    color: #1f2328 !important;
+  .hub-card-title a {
+    color: #f1f5f9 !important;
+    text-decoration: none !important;
   }
 
-  .roadmap-card-desc {
-    font-size: 0.84rem;
-    color: #8b949e;
-    line-height: 1.5;
-    margin-bottom: 1rem;
+  .hub-card-title a:hover {
+    color: #38bdf8 !important;
   }
 
-  html[data-mode="light"] .roadmap-card-desc,
-  html[data-bs-theme="light"] .roadmap-card-desc {
-    color: #57606a !important;
+  html[data-mode="light"] .hub-card-title a {
+    color: #0f172a !important;
   }
 
-  .roadmap-skills-wrap {
+  html[data-mode="light"] .hub-card-title a:hover {
+    color: #0284c7 !important;
+  }
+
+  .hub-card-desc {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #94a3b8;
+    margin-bottom: 0.85rem;
+    flex-grow: 1;
+  }
+
+  html[data-mode="light"] .hub-card-desc {
+    color: #57606a;
+  }
+
+  .hub-card-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.32rem;
-    margin-bottom: 1.35rem;
+    gap: 0.35rem;
+    margin-bottom: 0.95rem;
   }
 
-  .skill-pill {
-    font-size: 0.68rem;
-    font-family: ui-monospace, SFMono-Regular, monospace;
-    padding: 0.14rem 0.42rem;
+  .hub-tag {
+    font-size: 0.72rem;
+    padding: 0.12rem 0.45rem;
     border-radius: 4px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #c9d1d9;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #8b949e;
   }
 
-  html[data-mode="light"] .skill-pill,
-  html[data-bs-theme="light"] .skill-pill {
-    background: #f6f8fa !important;
-    border-color: #d0d7de !important;
-    color: #24292f !important;
+  html[data-mode="light"] .hub-tag {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #64748b;
   }
 
-  .roadmap-card-actions {
-    padding-top: 0.95rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  html[data-mode="light"] .roadmap-card-actions,
-  html[data-bs-theme="light"] .roadmap-card-actions {
-    border-top-color: #e1e4e8 !important;
-  }
-
-  .rm-external-link-btn {
+  .hub-card-footer {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    width: 100%;
-    padding: 0.48rem 1rem;
-    font-size: 0.82rem;
-    font-weight: 600;
+    gap: 0.5rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  html[data-mode="light"] .hub-card-footer {
+    border-top-color: #f1f5f9;
+  }
+
+  .hub-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.38rem 0.85rem;
     border-radius: 6px;
-    background: rgba(88, 166, 255, 0.1);
-    color: #58a6ff !important;
-    border: 1px solid rgba(88, 166, 255, 0.3);
+    font-size: 0.8rem;
+    font-weight: 600;
     text-decoration: none !important;
-    transition: all 0.2s ease;
+    transition: all 0.16s ease;
   }
 
-  .rm-external-link-btn:hover {
-    background: #58a6ff;
-    color: #000000 !important;
-    border-color: #58a6ff;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(88, 166, 255, 0.25);
+  .hub-btn-primary {
+    background: rgba(56, 189, 248, 0.1);
+    color: #38bdf8 !important;
+    border: 1px solid rgba(56, 189, 248, 0.25);
   }
 
-  html[data-mode="light"] .rm-external-link-btn,
-  html[data-bs-theme="light"] .rm-external-link-btn {
-    background: #ddf4ff !important;
-    color: #0969da !important;
-    border-color: rgba(9, 105, 218, 0.3) !important;
-  }
-
-  html[data-mode="light"] .rm-external-link-btn:hover,
-  html[data-bs-theme="light"] .rm-external-link-btn:hover {
-    background: #0969da !important;
+  .hub-btn-primary:hover {
+    background: #0284c7;
     color: #ffffff !important;
-    border-color: #0969da !important;
+    border-color: #0284c7;
   }
 
-  /* Empty state */
-  #roadmaps-empty {
-    display: none;
-    padding: 3rem 1rem;
+  .hub-btn-subtle {
+    background: transparent;
+    color: #64748b !important;
+    border: 1px solid transparent;
+  }
+
+  .hub-btn-subtle:hover {
+    color: #f1f5f9 !important;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  html[data-mode="light"] .hub-btn-subtle:hover {
+    color: #0f172a !important;
+    border-color: #cbd5e1;
+  }
+
+  /* ── Empty State ── */
+  .hub-empty-state {
     text-align: center;
+    padding: 3rem 1.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    display: none;
+  }
+
+  .hub-empty-icon {
+    font-size: 2rem;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── Suggestion Box ── */
+  .hub-suggest-card {
+    border-radius: 9px;
+    background: rgba(56, 189, 248, 0.03);
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    padding: 1.25rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 680px) {
+    .hub-suggest-card {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  .hub-suggest-text h4 {
+    margin: 0 0 0.25rem 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #f1f5f9;
+  }
+
+  html[data-mode="light"] .hub-suggest-text h4 {
+    color: #0f172a;
+  }
+
+  .hub-suggest-text p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #64748b;
   }
 </style>
 
-<div class="roadmaps-container">
-  <!-- Header Title -->
-  <div class="roadmaps-header">
-    <h1 class="roadmaps-page-title">Cybersecurity Learning Roadmaps</h1>
-    <p class="roadmaps-page-subtitle">
-      A curated index of community-driven, structured learning paths and skill matrices across offensive security, mobile pentesting, reverse engineering, cloud security, and defensive engineering.
-    </p>
+<div class="hub-wrap">
 
-    <!-- Essential Guiding Principle Disclaimer -->
-    <div class="roadmap-disclaimer-card">
-      <div class="disclaimer-badge-row">
-        <span class="disclaimer-badge">
-          <i class="fas fa-compass me-1"></i> Guiding Principle & Learning Purpose
-        </span>
+  <!-- Header -->
+  <header class="hub-header">
+    <h1 class="hub-title">Roadmaps &amp; Resources</h1>
+    <p class="hub-subtitle">
+      A unified directory of structured offensive security roadmaps, attack methodologies, cheatsheets, and verified laboratory walkthroughs.
+    </p>
+    <div class="hub-stats-row">
+      <span><i class="fi fi-br-layers"></i> 48 References</span>
+      <span>&bull;</span>
+      <span><i class="fi fi-br-route"></i> 21 Roadmaps</span>
+      <span>&bull;</span>
+      <span><i class="fi fi-br-boxes"></i> 27 Tools &amp; Methodologies</span>
+    </div>
+  </header>
+
+  <!-- Segment Switcher (All / Roadmaps / Resources) -->
+  <div class="hub-segment-wrap">
+    <div class="hub-segment" role="tablist">
+      <button type="button" class="hub-seg-btn active" data-type="all">
+        All References <span class="hub-seg-count" id="count-all">48</span>
+      </button>
+      <button type="button" class="hub-seg-btn" data-type="roadmap">
+        <i class="fi fi-br-route"></i> Roadmaps <span class="hub-seg-count" id="count-rm">21</span>
+      </button>
+      <button type="button" class="hub-seg-btn" data-type="resource">
+        <i class="fi fi-br-boxes"></i> Resources &amp; Tools <span class="hub-seg-count" id="count-res">27</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Box -->
+  <div class="hub-search-box">
+    <i class="fi fi-br-search hub-search-icon"></i>
+    <input type="text" id="hub-search-input" class="hub-search-input" placeholder="Search roadmaps, frameworks, tools, wordlists, commands..." autocomplete="off">
+    <button type="button" id="hub-search-clear" class="hub-search-clear" aria-label="Clear search" style="display: none;">&times;</button>
+  </div>
+
+  <!-- Category Pills (Horizontal Scroll) -->
+  <div class="hub-cats-scroll" id="hub-cats-scroll">
+    <button type="button" class="hub-cat-pill active" data-category="all">All Categories</button>
+    <button type="button" class="hub-cat-pill" data-category="web">🌐 Web &amp; API</button>
+    <button type="button" class="hub-cat-pill" data-category="mobile">📱 Mobile AppSec</button>
+    <button type="button" class="hub-cat-pill" data-category="network">🏢 Active Directory &amp; Network</button>
+    <button type="button" class="hub-cat-pill" data-category="privesc">⚡ PrivEsc &amp; Post-Exploit</button>
+    <button type="button" class="hub-cat-pill" data-category="reverse">⚙️ Reverse Engineering &amp; PWN</button>
+    <button type="button" class="hub-cat-pill" data-category="cloud">☁️ Cloud &amp; DevSecOps</button>
+    <button type="button" class="hub-cat-pill" data-category="osint">🔍 OSINT &amp; Recon</button>
+    <button type="button" class="hub-cat-pill" data-category="defensive">🛡️ DFIR &amp; Blue Team</button>
+    <button type="button" class="hub-cat-pill" data-category="foundations">🎯 Foundations</button>
+  </div>
+
+  <!-- Meta Status Bar -->
+  <div class="hub-status-bar">
+    <span>Showing <strong id="hub-visible-count">48</strong> items</span>
+    <button type="button" id="hub-reset-btn" class="hub-reset-btn">Reset Filters</button>
+  </div>
+
+  <!-- Empty State -->
+  <div class="hub-empty-state" id="hub-empty-state">
+    <div class="hub-empty-icon"><i class="fi fi-br-search"></i></div>
+    <h4>No matching roadmaps or resources found</h4>
+    <p style="color: #64748b; font-size: 0.85rem; margin-bottom: 0.75rem;">Try adjusting your search terms or clearing category filters.</p>
+    <button type="button" class="hub-btn hub-btn-primary" id="hub-empty-reset">Reset Filters</button>
+  </div>
+
+  <!-- Cards Grid -->
+  <div class="hub-grid" id="hub-cards-grid">
+    <article class="hub-card" data-type="roadmap" data-category="foundations" data-keywords="roadmap.sh cybersecurity engineer career path security operations networking protocols cryptosystem compliance cyber security engineer roadmap community-curated interactive career roadmap covering security architecture, offensive fundamentals, defense-in-depth, identity management, and governance standards.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Security Foundations</span>
       </div>
-      <p class="disclaimer-quote">
-        "These roadmaps are not intended to recommend specific courses. Their purpose is to guide you through the required topics and practical skills. You can study from any resources you prefer, but the roadmap helps you identify what you may be missing and what your next steps should be."
+      <h3 class="hub-card-title">
+        <a href="https://roadmap.sh/cyber-security" target="_blank" rel="noopener noreferrer">Cyber Security Engineer Roadmap</a>
+      </h3>
+      <p class="hub-card-desc">
+        Community-curated interactive career roadmap covering security architecture, offensive fundamentals, defense-in-depth, identity management, and governance standards.
       </p>
-      <div class="disclaimer-attribution">
-        <span>Curated with credit and appreciation to foundational platforms including</span>
-        <a href="https://fahemsec.com/roadmaps" target="_blank" rel="noopener noreferrer">FahemSec</a>,
-        <a href="https://roadmap.sh/cyber-security" target="_blank" rel="noopener noreferrer">roadmap.sh</a>,
-        <span>and</span>
-        <a href="https://owasp.org/" target="_blank" rel="noopener noreferrer">OWASP</a>.
+      
+      <div class="hub-card-footer">
+        <a href="https://roadmap.sh/cyber-security" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Roadmap on roadmap.sh <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
       </div>
-    </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="foundations" data-keywords="essentials foundations networking tcp ip linux cli bash windows internals dns osi security cybersecurity essentials roadmap the essential technical bedrock: computer networking (osi model, tcp/ip, dns, routing), linux command line &amp; permission models, windows os architecture, and python scripting.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Security Foundations</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://fahemsec.com/roadmaps/essentials" target="_blank" rel="noopener noreferrer">Cybersecurity Essentials Roadmap</a>
+      </h3>
+      <p class="hub-card-desc">
+        The essential technical bedrock: Computer networking (OSI model, TCP/IP, DNS, Routing), Linux command line &amp; permission models, Windows OS architecture, and Python scripting.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://fahemsec.com/roadmaps/essentials" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Roadmap on FahemSec <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="mobile" data-keywords="android security mobile penetration testing apk reversing smali frida hooking binder ipc masvs apktool jadx android security roadmap comprehensive pathway for android os internals, apk reverse engineering (smali &amp; jadx), binder ipc subsystem, deep link hijacking, frida dynamic hooking, and owasp masvs.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Mobile AppSec</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://fahemsec.com/roadmaps/android-security" target="_blank" rel="noopener noreferrer">Android Security Roadmap</a>
+      </h3>
+      <p class="hub-card-desc">
+        Comprehensive pathway for Android OS internals, APK reverse engineering (Smali &amp; Jadx), Binder IPC subsystem, Deep Link hijacking, Frida dynamic hooking, and OWASP MASVS.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://fahemsec.com/roadmaps/android-security" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Roadmap on FahemSec <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="network" data-keywords="active directory kerberos bloodhound mimikatz kerberoasting pass the ticket ad cs domain admin lateral movement active directory pentesting roadmap systematic mastery of enterprise windows environments: kerberos protocol internals (kerberoasting, as-rep roasting, delegation), bloodhound graph analysis, ad cs certificate abuse, and domain compromise.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Active Directory &amp; Network</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://fahemsec.com/roadmaps/active-directory" target="_blank" rel="noopener noreferrer">Active Directory Pentesting Roadmap</a>
+      </h3>
+      <p class="hub-card-desc">
+        Systematic mastery of enterprise Windows environments: Kerberos protocol internals (Kerberoasting, AS-REP Roasting, Delegation), BloodHound graph analysis, AD CS certificate abuse, and Domain compromise.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://fahemsec.com/roadmaps/active-directory" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Roadmap on FahemSec <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="network" data-keywords="hack the box htb academy cpts certified penetration testing specialist active directory privilege escalation web attacks command injection file transfers footprinting flags writeups htb cpts labs: complete 41-module solutions the definitive 41-part technical field guide covering the entire hack the box certified penetration testing specialist (cpts) and web exploitation syllabus: getting started, file transfers, web recon, footprinting, linux/windows privilege escalation, login brute forcing, broken authentication, command injections, file inclusion (lfi/rfi), attacking common services &amp; applications, active directory attacks, enterprise pivoting, web proxies, shells &amp; payloads, sqli fundamentals &amp; sqlmap, password attacks, server-side attacks, api exploitation, metasploit, crackmapexec, linux/windows x86 buffer overflows, wordpress cms hacking, file uploads, xss, web fuzzing, wsdl/soap attacks, and complete 802.11 / wep / wps wireless penetration testing. includes 700+ verified lab flags, exploit commands, and 3,600+ lab screenshots.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Active Directory &amp; Network</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="/posts/htb-academy-part-1-getting-started/">HTB CPTS Labs: Complete 41-Module Solutions</a>
+      </h3>
+      <p class="hub-card-desc">
+        The definitive 41-part technical field guide covering the entire Hack The Box Certified Penetration Testing Specialist (CPTS) and Web Exploitation syllabus: Getting Started, File Transfers, Web Recon, Footprinting, Linux/Windows Privilege Escalation, Login Brute Forcing, Broken Authentication, Command Injections, File Inclusion (LFI/RFI), Attacking Common Services &amp; Applications, Active Directory Attacks, Enterprise Pivoting, Web Proxies, Shells &amp; Payloads, SQLi Fundamentals &amp; SQLMap, Password Attacks, Server-Side Attacks, API Exploitation, Metasploit, CrackMapExec, Linux/Windows x86 Buffer Overflows, WordPress CMS Hacking, File Uploads, XSS, Web Fuzzing, WSDL/SOAP Attacks, and Complete 802.11 / WEP / WPS Wireless Penetration Testing. Includes 700+ verified lab flags, exploit commands, and 3,600+ lab screenshots.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="/posts/htb-academy-part-1-getting-started/" class="hub-btn hub-btn-primary">
+          Explore 41-Part HTB Academy Guide <i class="fi fi-br-arrow-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="network" data-keywords="ecppt ine certified professional penetration tester x86 assembly buffer overflow active directory pivoting c2 web pentesting client side powershell privilege escalation ecppt penetration testing masterclass an exhaustive, 10-part hands-on guide covering the entire ecppt syllabus: x86 assembly, stack-based &amp; seh buffer overflows, network attacks, active directory kerberos exploitation, privilege escalation, multi-tier pivoting (ligolo-ng), c2 infrastructure, web attacks, client-side weaponization, and powershell amsi evasion.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Active Directory &amp; Network</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="/posts/ecppt-v3-part-1-system-security-x86-assembly/">eCPPT Penetration Testing Masterclass</a>
+      </h3>
+      <p class="hub-card-desc">
+        An exhaustive, 10-part hands-on guide covering the entire eCPPT syllabus: x86 assembly, stack-based &amp; SEH buffer overflows, network attacks, Active Directory Kerberos exploitation, privilege escalation, multi-tier pivoting (Ligolo-ng), C2 infrastructure, web attacks, client-side weaponization, and PowerShell AMSI evasion.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="/posts/ecppt-v3-part-1-system-security-x86-assembly/" class="hub-btn hub-btn-primary">
+          Explore 10-Part eCPPT Guide <i class="fi fi-br-arrow-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="reverse" data-keywords="reverse engineering x86 x64 arm assembly ida pro ghidra windbg x64dbg kernel rootkits deobfuscation pe elf reverse engineering roadmap low-level binary analysis mastery: x86/x64 and arm assembly, calling conventions, pe/elf executable headers, ida pro and ghidra workflows, windbg kernel debugging, and rootkit internals.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Reverse Engineering &amp; PWN</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://fahemsec.com/roadmaps/reverse-engineering" target="_blank" rel="noopener noreferrer">Reverse Engineering Roadmap</a>
+      </h3>
+      <p class="hub-card-desc">
+        Low-level binary analysis mastery: x86/x64 and ARM assembly, calling conventions, PE/ELF executable headers, IDA Pro and Ghidra workflows, WinDbg kernel debugging, and rootkit internals.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://fahemsec.com/roadmaps/reverse-engineering" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Roadmap on FahemSec <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="web" data-keywords="red nexus methodology bug bounty web pentest reconnaissance attack surface subdomain enumeration nuclei injection idor race conditions graphql red nexus: bug bounty &amp; web pentest methodology interactive full-spectrum offensive testing methodology covering 8 modular phases: reconnaissance &amp; attack surface, authentication &amp; ato, server-side injections, business logic &amp; idor, client-side vectors, tech stack exploitation, and cloud storage audits.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Web &amp; API Security</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://rednexus.academy/ar/methodology" target="_blank" rel="noopener noreferrer">Red Nexus: Bug Bounty &amp; Web Pentest Methodology</a>
+      </h3>
+      <p class="hub-card-desc">
+        Interactive full-spectrum offensive testing methodology covering 8 modular phases: Reconnaissance &amp; Attack Surface, Authentication &amp; ATO, Server-Side Injections, Business Logic &amp; IDOR, Client-Side vectors, Tech Stack Exploitation, and Cloud Storage audits.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://rednexus.academy/ar/methodology" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Explore Methodology on Red Nexus <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="web" data-keywords="web security owasp top 10 burp suite sqli xss ssrf csrf idor auth bypass api testing web security roadmap web application penetration testing: http protocol mechanics, owasp top 10 vulnerabilities, burp suite mastery, sql injection, xss, ssrf, authorization bypass, and business logic flaws.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Web &amp; API Security</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://fahemsec.com/roadmaps/web-security" target="_blank" rel="noopener noreferrer">Web Security Roadmap</a>
+      </h3>
+      <p class="hub-card-desc">
+        Web application penetration testing: HTTP protocol mechanics, OWASP Top 10 vulnerabilities, Burp Suite mastery, SQL injection, XSS, SSRF, authorization bypass, and business logic flaws.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://fahemsec.com/roadmaps/web-security" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Roadmap on FahemSec <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="cloud" data-keywords="cloud security pentesting aws azure gcp iam privilege escalation s3 bucket misconfigurations serverless container security cloud pentesting roadmap offensive cloud engineering across aws, azure, and google cloud platform: iam privilege escalation paths, cloud storage misconfigurations, serverless function security, and posture assessment.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Cloud &amp; DevSecOps</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://fahemsec.com/roadmaps/cloud-security" target="_blank" rel="noopener noreferrer">Cloud Pentesting Roadmap</a>
+      </h3>
+      <p class="hub-card-desc">
+        Offensive cloud engineering across AWS, Azure, and Google Cloud Platform: IAM privilege escalation paths, cloud storage misconfigurations, serverless function security, and posture assessment.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://fahemsec.com/roadmaps/cloud-security" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Roadmap on FahemSec <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="cloud" data-keywords="devsecops roadmap.sh sast dast iast rasp sca ci cd pipeline security docker kubernetes secrets scanning devsecops &amp; pipeline security roadmap integrating security into continuous integration and delivery: sast, dast, sca dependency scanning, container image hardening (docker/kubernetes), and infrastructure as code (iac) checks.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Cloud &amp; DevSecOps</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://roadmap.sh/devops" target="_blank" rel="noopener noreferrer">DevSecOps &amp; Pipeline Security Roadmap</a>
+      </h3>
+      <p class="hub-card-desc">
+        Integrating security into continuous integration and delivery: SAST, DAST, SCA dependency scanning, container image hardening (Docker/Kubernetes), and infrastructure as code (IaC) checks.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://roadmap.sh/devops" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Roadmap on roadmap.sh <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="defensive" data-keywords="incident response dfir digital forensics memory forensics volatility event logs threat hunting blue team incident response &amp; dfir roadmap defensive security operations and forensic methodology: adversary tactics analysis, evidence acquisition, memory analysis (volatility), event log timeline correlation, and enterprise containment.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">DFIR &amp; Blue Team</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://fahemsec.com/roadmaps/incident-response" target="_blank" rel="noopener noreferrer">Incident Response &amp; DFIR Roadmap</a>
+      </h3>
+      <p class="hub-card-desc">
+        Defensive security operations and forensic methodology: adversary tactics analysis, evidence acquisition, memory analysis (Volatility), event log timeline correlation, and enterprise containment.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://fahemsec.com/roadmaps/incident-response" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Roadmap on FahemSec <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="foundations" data-keywords="cryptography aes rsa ecc hashing tls certificates math padding oracle public key cryptanalysis applied cryptography roadmap mathematical foundations and practical security applications of modern cryptography: symmetric block ciphers (aes), asymmetric key exchange (rsa, ecc), hashing algorithms, and tls protocols.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Security Foundations</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://fahemsec.com/roadmaps/cryptography" target="_blank" rel="noopener noreferrer">Applied Cryptography Roadmap</a>
+      </h3>
+      <p class="hub-card-desc">
+        Mathematical foundations and practical security applications of modern cryptography: symmetric block ciphers (AES), asymmetric key exchange (RSA, ECC), hashing algorithms, and TLS protocols.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://fahemsec.com/roadmaps/cryptography" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Roadmap on FahemSec <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="foundations" data-keywords="desktop application pentesting thick client dll search hijacking named pipes local memory tampering net c++ desktop app pentesting roadmap thick client application security: dll search-order hijacking, insecure ipc and named pipes, local memory tampering, reverse engineering .net/c++ desktop software, and privilege escalation.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Security Foundations</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://fahemsec.com/roadmaps/desktop-app-pentesting" target="_blank" rel="noopener noreferrer">Desktop App Pentesting Roadmap</a>
+      </h3>
+      <p class="hub-card-desc">
+        Thick client application security: DLL search-order hijacking, insecure IPC and named pipes, local memory tampering, reverse engineering .NET/C++ desktop software, and privilege escalation.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://fahemsec.com/roadmaps/desktop-app-pentesting" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Roadmap on FahemSec <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="mobile" data-keywords="owasp masvs mastg mobile appsec verification guide android ios testing standards owasp masvs &amp; mastg standards the authoritative industry standard for mobile app security verification (masvs) and comprehensive technical testing guide (mastg) covering android and ios platforms.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Mobile AppSec</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://mas.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP MASVS &amp; MASTG Standards</a>
+      </h3>
+      <p class="hub-card-desc">
+        The authoritative industry standard for mobile app security verification (MASVS) and comprehensive technical testing guide (MASTG) covering Android and iOS platforms.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://mas.owasp.org/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Guide on mas.owasp.org <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="mobile" data-keywords="ios security mobile pentesting jailbreak frida objection swift objective c keychain mach o secure enclave ios security &amp; reversing roadmap apple mobile platform security: mach-o binary dissection, objective-c/swift runtime manipulation, jailbreak mechanics, frida instrumentation, keychain storage, and secure enclave boundaries.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Mobile AppSec</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://fahemsec.com/roadmaps/ios-pentesting" target="_blank" rel="noopener noreferrer">iOS Security &amp; Reversing Roadmap</a>
+      </h3>
+      <p class="hub-card-desc">
+        Apple mobile platform security: Mach-O binary dissection, Objective-C/Swift runtime manipulation, jailbreak mechanics, Frida instrumentation, Keychain storage, and Secure Enclave boundaries.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://fahemsec.com/roadmaps/ios-pentesting" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Roadmap on FahemSec <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="network" data-keywords="network pentesting nmap wireshark port scanning vulnerability assessment pivoting lateral movement metasploit network pentesting roadmap internal and perimeter network assessment: host enumeration, port scanning with nmap, service vulnerability analysis, automated exploitation, pivoting techniques, and post-exploitation.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Active Directory &amp; Network</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://fahemsec.com/roadmaps/network-pentesting" target="_blank" rel="noopener noreferrer">Network Pentesting Roadmap</a>
+      </h3>
+      <p class="hub-card-desc">
+        Internal and perimeter network assessment: host enumeration, port scanning with Nmap, service vulnerability analysis, automated exploitation, pivoting techniques, and post-exploitation.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://fahemsec.com/roadmaps/network-pentesting" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Roadmap on FahemSec <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="osint" data-keywords="osint open source intelligence reconnaissance shodan dorking digital footprints metadata profiling attribution osint &amp; intelligence roadmap open source intelligence techniques: gathering and analyzing publicly available data, advanced search engine operators, shodan network intelligence, metadata extraction, and threat attribution.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">OSINT &amp; Intelligence</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://fahemsec.com/roadmaps/osint" target="_blank" rel="noopener noreferrer">OSINT &amp; Intelligence Roadmap</a>
+      </h3>
+      <p class="hub-card-desc">
+        Open Source Intelligence techniques: gathering and analyzing publicly available data, advanced search engine operators, Shodan network intelligence, metadata extraction, and threat attribution.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://fahemsec.com/roadmaps/osint" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Roadmap on FahemSec <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="osint" data-keywords="osint framework tools matrix intel techniques domain ip geolocation social records darknet osint framework knowledge base an exhaustive web-based taxonomy linking to open source intelligence resources, categorizing tools for username search, domain resolution, email verification, darknet, and geolocation.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">OSINT &amp; Intelligence</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://osintframework.com/" target="_blank" rel="noopener noreferrer">OSINT Framework Knowledge Base</a>
+      </h3>
+      <p class="hub-card-desc">
+        An exhaustive web-based taxonomy linking to open source intelligence resources, categorizing tools for username search, domain resolution, email verification, darknet, and geolocation.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://osintframework.com/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open OSINT Framework <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="reverse" data-keywords="binary exploitation pwn buffer overflow rop return oriented programming shellcoding gdb pwntools aslr dep binary exploitation (pwn) roadmap foundations of user-space exploit development: memory allocation mechanics, stack buffer overflows, rop gadget chaining, shellcoding, format string flaws, and modern mitigation bypasses.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Reverse Engineering &amp; PWN</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://fahemsec.com/roadmaps/exploitation" target="_blank" rel="noopener noreferrer">Binary Exploitation (PWN) Roadmap</a>
+      </h3>
+      <p class="hub-card-desc">
+        Foundations of user-space exploit development: memory allocation mechanics, stack buffer overflows, ROP gadget chaining, shellcoding, format string flaws, and modern mitigation bypasses.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://fahemsec.com/roadmaps/exploitation" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Roadmap on FahemSec <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="roadmap" data-category="web" data-keywords="owasp web api top 10 standard appsec vulnerabilities broken access control injection security misconfiguration owasp web &amp; api security standards the global consensus standard on the most critical security risks for web applications and modern api architectures, complete with risk models and mitigation controls.">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
+        <span class="hub-cat-badge">Web &amp; API Security</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer">OWASP Web &amp; API Security Standards</a>
+      </h3>
+      <p class="hub-card-desc">
+        The global consensus standard on the most critical security risks for web applications and modern API architectures, complete with risk models and mitigation controls.
+      </p>
+      
+      <div class="hub-card-footer">
+        <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Open Standards on OWASP.org <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="cloud" data-keywords="cloudfox bishop fox aws azure attack paths situational awareness iam privilege escalation enumeration cloudfox: situational awareness for cloud testers ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Cloud &amp; DevSecOps</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://github.com/BishopFox/cloudfox" target="_blank" rel="noopener noreferrer">CloudFox: Situational Awareness for Cloud Testers</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Cloud CLI</span><span class="hub-tag">CloudFox</span><span class="hub-tag">Bishop Fox</span></div>
+      <div class="hub-card-footer">
+        <a href="https://github.com/BishopFox/cloudfox" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          CloudFox: Situational Awareness for Cloud Testers <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://bishopfox.com" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Bishop Fox</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="cloud" data-keywords="hacking the cloud aws azure gcp cloud security iam escalation s3 bucket metadata service imds serverless lambda hacking the cloud (encyclopedia) ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Cloud &amp; DevSecOps</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://hackingthe.cloud/" target="_blank" rel="noopener noreferrer">Hacking the Cloud (Encyclopedia)</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Cloud Pentest</span><span class="hub-tag">Cloud Security</span><span class="hub-tag">AWS Pentest</span></div>
+      <div class="hub-card-footer">
+        <a href="https://hackingthe.cloud/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Hacking the Cloud (Encyclopedia) <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://twitter.com/Frichette_n" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Nick Frichette &amp; Community</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="cloud" data-keywords="scoutsuite ncc group multi cloud auditing compliance aws azure gcp alibaba cloud security posture scoutsuite: multi-cloud security auditing ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Cloud &amp; DevSecOps</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://github.com/nccgroup/ScoutSuite" target="_blank" rel="noopener noreferrer">ScoutSuite: Multi-Cloud Security Auditing</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Posture Audit</span><span class="hub-tag">ScoutSuite</span><span class="hub-tag">NCC Group</span></div>
+      <div class="hub-card-footer">
+        <a href="https://github.com/nccgroup/ScoutSuite" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          ScoutSuite: Multi-Cloud Security Auditing <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://nccgroup.com" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">NCC Group</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="foundations" data-keywords="0x7orvs tarek mostafa malware analysis reverse engineering threat intelligence ransomware nightspire akira triage ida x64dbg 0x70rvs research blog (tarek mostafa) ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Security Foundations</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://7orvs.github.io/" target="_blank" rel="noopener noreferrer">0x70RVS Research Blog (Tarek Mostafa)</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Threat Intel</span><span class="hub-tag">Malware Analysis</span><span class="hub-tag">Reverse Engineering</span></div>
+      <div class="hub-card-footer">
+        <a href="https://7orvs.github.io/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          0x70RVS Research Blog (Tarek Mostafa) <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/tarek-mostafa-277b911a4/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Tarek Mostafa (@0x7ORVS)</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="foundations" data-keywords="owasp api security top 10 bola bfla mass assignment ssrf broken auth rest graphql swagger owasp api security top 10 ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Security Foundations</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://owasp.org/www-project-api-security/" target="_blank" rel="noopener noreferrer">OWASP API Security Top 10</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">API Security</span><span class="hub-tag">API Top 10</span><span class="hub-tag">BOLA / IDOR</span></div>
+      <div class="hub-card-footer">
+        <a href="https://owasp.org/www-project-api-security/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          OWASP API Security Top 10 <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://owasp.org" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">OWASP API Project</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="mobile" data-keywords="awesome android security ashishb vulnerable apps decompilers smali jadx apktool dex2jar android internals awesome android security collection ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Mobile AppSec</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://github.com/ashishb/android-security-awesome" target="_blank" rel="noopener noreferrer">Awesome Android Security Collection</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Collection</span><span class="hub-tag">Awesome Android</span><span class="hub-tag">JADX / APKTool</span></div>
+      <div class="hub-card-footer">
+        <a href="https://github.com/ashishb/android-security-awesome" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Awesome Android Security Collection <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://github.com/ashishb" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Ashish Bhatia &amp; Contributors</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="mobile" data-keywords="frida dynamic instrumentation code hooking tls pinning bypass memory tampering android ios runtime frida: dynamic code instrumentation toolkit ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Mobile AppSec</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://frida.re/" target="_blank" rel="noopener noreferrer">Frida: Dynamic Code Instrumentation Toolkit</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Dynamic Hooking</span><span class="hub-tag">Frida</span><span class="hub-tag">TLS Pinning</span></div>
+      <div class="hub-card-footer">
+        <a href="https://frida.re/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Frida: Dynamic Code Instrumentation Toolkit <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://twitter.com/oleavr" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Ole André V. Ravnås &amp; Contributors</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="mobile" data-keywords="mobsf mobile security framework automated static dynamic analysis android apk ios ipa permissions secrets mobsf: mobile security framework ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Mobile AppSec</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://github.com/MobSF/Mobile-Security-Framework-MobSF" target="_blank" rel="noopener noreferrer">MobSF: Mobile Security Framework</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Automation</span><span class="hub-tag">MobSF</span><span class="hub-tag">Static Analysis</span></div>
+      <div class="hub-card-footer">
+        <a href="https://github.com/MobSF/Mobile-Security-Framework-MobSF" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          MobSF: Mobile Security Framework <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://github.com/ajinabraham" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Ajin Abraham &amp; Contributors</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="mobile" data-keywords="objection sensepost mobile exploration runtime frida keystore keychain ssl pinning jailbreak root detection objection: runtime mobile exploration ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Mobile AppSec</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://github.com/sensepost/objection" target="_blank" rel="noopener noreferrer">Objection: Runtime Mobile Exploration</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">CLI Toolkit</span><span class="hub-tag">Objection</span><span class="hub-tag">Root Bypass</span></div>
+      <div class="hub-card-footer">
+        <a href="https://github.com/sensepost/objection" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Objection: Runtime Mobile Exploration <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://sensepost.com" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">SensePost</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="network" data-keywords="bloodhound sharphound specterops active directory attack path graph theory domain admin lateral movement bloodhound community edition (specterops) ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Active Directory &amp; Network</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://github.com/SpecterOps/BloodHound" target="_blank" rel="noopener noreferrer">BloodHound Community Edition (SpecterOps)</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">AD Graph Analysis</span><span class="hub-tag">BloodHound</span><span class="hub-tag">SharpHound</span></div>
+      <div class="hub-card-footer">
+        <a href="https://github.com/SpecterOps/BloodHound" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          BloodHound Community Edition (SpecterOps) <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://specterops.io" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">SpecterOps</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="network" data-keywords="ad cs active directory certificate services specterops certified pre-owned esc1 esc8 esc13 pki certification authority certified pre-owned: ad cs exploitation whitepaper ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Active Directory &amp; Network</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf" target="_blank" rel="noopener noreferrer">Certified Pre-Owned: AD CS Exploitation Whitepaper</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Research</span><span class="hub-tag">AD CS</span><span class="hub-tag">ESC1-ESC8</span></div>
+      <div class="hub-card-footer">
+        <a href="https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Certified Pre-Owned: AD CS Exploitation Whitepaper <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://specterops.io" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Will Schroeder &amp; Lee Christensen</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="network" data-keywords="ligolo-ng tunneling pivoting tun interface lateral movement proxy socks5 multi-homed internal networks ligolo-ng: advanced pivoting &amp; tunneling ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Active Directory &amp; Network</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://github.com/nicocha30/ligolo-ng" target="_blank" rel="noopener noreferrer">Ligolo-ng: Advanced Pivoting &amp; Tunneling</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Pivoting</span><span class="hub-tag">Pivoting</span><span class="hub-tag">Ligolo-ng</span></div>
+      <div class="hub-card-footer">
+        <a href="https://github.com/nicocha30/ligolo-ng" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Ligolo-ng: Advanced Pivoting &amp; Tunneling <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://github.com/nicocha30" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Nicocha30</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="network" data-keywords="nmap network scanner nse scripts port scanning banner grabbing service enumeration gordon lyon fyodor nmap network scanning &amp; nse reference ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Active Directory &amp; Network</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://nmap.org/book/man.html" target="_blank" rel="noopener noreferrer">Nmap Network Scanning &amp; NSE Reference</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Network Recon</span><span class="hub-tag">Nmap</span><span class="hub-tag">NSE Scripts</span></div>
+      <div class="hub-card-footer">
+        <a href="https://nmap.org/book/man.html" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Nmap Network Scanning &amp; NSE Reference <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://insecure.org" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Gordon Lyon (Fyodor)</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="network" data-keywords="the hacker recipes chews active directory kerberos as-rep roasting kerberoasting ntlm relay coerce petitpotam ldap the hacker recipes (ad &amp; network attacks) ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Active Directory &amp; Network</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://www.thehacker.recipes/" target="_blank" rel="noopener noreferrer">The Hacker Recipes (AD &amp; Network Attacks)</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">AD Playbook</span><span class="hub-tag">Active Directory</span><span class="hub-tag">Kerberos</span></div>
+      <div class="hub-card-footer">
+        <a href="https://www.thehacker.recipes/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          The Hacker Recipes (AD &amp; Network Attacks) <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://twitter.com/LupinPwn" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Lupin (CHEWS) &amp; Contributors</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="osint" data-keywords="bellingcat investigation toolkit satellite imagery flight tracking digital verification open source research bellingcat online investigation toolkit ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">OSINT &amp; Intelligence</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://www.bellingcat.com/resources/how-tos/2021/04/09/investigating-the-internet-bellingcats-online-investigation-toolkit/" target="_blank" rel="noopener noreferrer">Bellingcat Online Investigation Toolkit</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Digital Forensics</span><span class="hub-tag">Bellingcat</span><span class="hub-tag">Geolocation</span></div>
+      <div class="hub-card-footer">
+        <a href="https://www.bellingcat.com/resources/how-tos/2021/04/09/investigating-the-internet-bellingcats-online-investigation-toolkit/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Bellingcat Online Investigation Toolkit <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://bellingcat.com" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Bellingcat Investigative Team</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="privesc" data-keywords="gtfobins unix linux binaries suid sudo capabilities privilege escalation reverse shells bypass escape gtfobins: unix binaries privesc catalog ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">PrivEsc &amp; Post-Exploit</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://gtfobins.github.io/" target="_blank" rel="noopener noreferrer">GTFOBins: Unix Binaries PrivEsc Catalog</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Linux PrivEsc</span><span class="hub-tag">GTFOBins</span><span class="hub-tag">SUID</span></div>
+      <div class="hub-card-footer">
+        <a href="https://gtfobins.github.io/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          GTFOBins: Unix Binaries PrivEsc Catalog <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://gtfobins.github.io" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Emilio Pinna &amp; Andrea Cardaci</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="privesc" data-keywords="hacktricks carlos polop privilege escalation network pivoting active directory cloud forensics pentesting wiki hacktricks knowledge base ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">PrivEsc &amp; Post-Exploit</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://book.hacktricks.xyz/" target="_blank" rel="noopener noreferrer">HackTricks Knowledge Base</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Encyclopedia</span><span class="hub-tag">Privilege Escalation</span><span class="hub-tag">Active Directory</span></div>
+      <div class="hub-card-footer">
+        <a href="https://book.hacktricks.xyz/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          HackTricks Knowledge Base <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://github.com/carlospolop" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Carlos Polop</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="privesc" data-keywords="lolbas windows binaries scripts lolbins living off the land certutil msiexec mshta rundll32 defense evasion persistence lolbas: living off the land binaries (windows) ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">PrivEsc &amp; Post-Exploit</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://lolbas-project.github.io/" target="_blank" rel="noopener noreferrer">LOLBAS: Living Off The Land Binaries (Windows)</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Windows PrivEsc</span><span class="hub-tag">LOLBAS</span><span class="hub-tag">LOLBins</span></div>
+      <div class="hub-card-footer">
+        <a href="https://lolbas-project.github.io/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          LOLBAS: Living Off The Land Binaries (Windows) <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://twitter.com/Oddvarmoe" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Oddvar Moe &amp; LOLBAS Community</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="privesc" data-keywords="peass-ng linpeas winpeas privilege escalation awesome scripts carloss polop automated audit unquoted service paths token abuse peass-ng: linpeas &amp; winpeas suite ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">PrivEsc &amp; Post-Exploit</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://github.com/peass-ng/PEASS-ng" target="_blank" rel="noopener noreferrer">PEASS-ng: LinPEAS &amp; WinPEAS Suite</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Audit Scripts</span><span class="hub-tag">LinPEAS</span><span class="hub-tag">WinPEAS</span></div>
+      <div class="hub-card-footer">
+        <a href="https://github.com/peass-ng/PEASS-ng" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          PEASS-ng: LinPEAS &amp; WinPEAS Suite <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://github.com/carlospolop" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Carlos Polop</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="reverse" data-keywords="ghidra nsa software reverse engineering disassembler decompiler byte code analysis plugins java ghidra sre framework (nsa) ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Reverse Engineering &amp; PWN</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://ghidra-sre.org/" target="_blank" rel="noopener noreferrer">Ghidra SRE Framework (NSA)</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">SRE Tool</span><span class="hub-tag">Ghidra</span><span class="hub-tag">Decompiler</span></div>
+      <div class="hub-card-footer">
+        <a href="https://ghidra-sre.org/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Ghidra SRE Framework (NSA) <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://nsa.gov" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">National Security Agency</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="reverse" data-keywords="malwarebazaar abuse ch malware samples sha256 hashes threat intelligence sandbox yara rules malwarebazaar (abuse.ch) ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Reverse Engineering &amp; PWN</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://bazaar.abuse.ch/" target="_blank" rel="noopener noreferrer">MalwareBazaar (abuse.ch)</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Threat Feeds</span><span class="hub-tag">MalwareBazaar</span><span class="hub-tag">Live Samples</span></div>
+      <div class="hub-card-footer">
+        <a href="https://bazaar.abuse.ch/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          MalwareBazaar (abuse.ch) <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://abuse.ch" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">abuse.ch Project</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="reverse" data-keywords="nightmare guyinatuxedo binary exploitation pwn stack buffer overflow rop return oriented programming format string ctf nightmare: hands-on binary exploitation ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Reverse Engineering &amp; PWN</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://guyinatuxedo.github.io/" target="_blank" rel="noopener noreferrer">Nightmare: Hands-On Binary Exploitation</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">PWN / Reversing</span><span class="hub-tag">Binary Exploitation</span><span class="hub-tag">ROP Chains</span></div>
+      <div class="hub-card-footer">
+        <a href="https://guyinatuxedo.github.io/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Nightmare: Hands-On Binary Exploitation <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://guyinatuxedo.github.io" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Guyinatuxedo</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="web" data-keywords="assetnote wordlists recon routing parameters content discovery fuzzing technology discovery assetnote automated wordlists ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Web &amp; API Security</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://wordlists.assetnote.io/" target="_blank" rel="noopener noreferrer">Assetnote Automated Wordlists</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Wordlists</span><span class="hub-tag">Wordlists</span><span class="hub-tag">Recon</span></div>
+      <div class="hub-card-footer">
+        <a href="https://wordlists.assetnote.io/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          Assetnote Automated Wordlists <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://assetnote.io" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Assetnote Research</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="web" data-keywords="owasp wstg web security testing guide standard checklist authorization input validation session crypto owasp web security testing guide (wstg v4.2) ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Web &amp; API Security</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener noreferrer">OWASP Web Security Testing Guide (WSTG v4.2)</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Standard</span><span class="hub-tag">OWASP Standard</span><span class="hub-tag">AppSec</span></div>
+      <div class="hub-card-footer">
+        <a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          OWASP Web Security Testing Guide (WSTG v4.2) <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://owasp.org" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">OWASP Foundation</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="web" data-keywords="payloadsallthethings swissky sqli xss rce ssti csrf lfi rfi bypass cheatsheet git payloads payloadsallthethings ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Web &amp; API Security</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://github.com/swisskyrepo/PayloadsAllTheThings" target="_blank" rel="noopener noreferrer">PayloadsAllTheThings</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Payloads</span><span class="hub-tag">Payloads</span><span class="hub-tag">Exploit Bypasses</span></div>
+      <div class="hub-card-footer">
+        <a href="https://github.com/swisskyrepo/PayloadsAllTheThings" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          PayloadsAllTheThings <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://github.com/swisskyrepo" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Swissky &amp; Community</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="web" data-keywords="portswigger web security academy burp suite labs sqli xss ssrf csrf cors oauth request smuggling business logic portswigger web security academy ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Web &amp; API Security</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Training</span><span class="hub-tag">Burp Suite</span><span class="hub-tag">Interactive Labs</span></div>
+      <div class="hub-card-footer">
+        <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          PortSwigger Web Security Academy <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://portswigger.net" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">PortSwigger (Burp Suite)</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="web" data-keywords="seclists daniel miessler fuzzing bruteforce usernames passwords common web directories patterns seclists repository ">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Web &amp; API Security</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://github.com/danielmiessler/SecLists" target="_blank" rel="noopener noreferrer">SecLists Repository</a>
+      </h3>
+      <p class="hub-card-desc">
+        
+      </p>
+      <div class="hub-card-tags"><span class="hub-tag">Wordlists</span><span class="hub-tag">SecLists</span><span class="hub-tag">Fuzzing</span></div>
+      <div class="hub-card-footer">
+        <a href="https://github.com/danielmiessler/SecLists" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          SecLists Repository <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+        <a href="https://danielmiessler.com" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Daniel Miessler &amp; Community</a>
+      </div>
+    </article>
   </div>
 
-  <!-- Filter & Search Toolbar -->
-  <div class="roadmap-toolbar">
-    <div class="roadmap-search-wrap">
-      <input
-        type="search"
-        id="roadmap-search"
-        class="roadmap-search-input"
-        placeholder="Filter by title, domain, or technology (e.g. Android, Kerberos, Ghidra)..."
-        autocomplete="off"
-      />
-      <span class="roadmap-counter-pill" id="roadmap-counter">Showing all 18 roadmaps</span>
+  <!-- Suggest Resource / Roadmap Banner -->
+  <div class="hub-suggest-card">
+    <div class="hub-suggest-text">
+      <h4>Have a roadmap or resource to suggest?</h4>
+      <p>Contributions, curated links, and community frameworks are always welcome.</p>
     </div>
-
-    <div class="roadmap-filter-pills" id="roadmap-filters">
-      <button type="button" class="rm-filter-btn active" data-category="all">
-        <i class="fas fa-border-all"></i> All (18)
-      </button>
-      <button type="button" class="rm-filter-btn btn-featured" data-category="featured">
-        <i class="fas fa-star"></i> Core Tracks (6)
-      </button>
-      <button type="button" class="rm-filter-btn" data-category="foundations">
-        <i class="fas fa-graduation-cap"></i> Foundations
-      </button>
-      <button type="button" class="rm-filter-btn" data-category="offensive">
-        <i class="fas fa-crosshairs"></i> Offensive Pentesting
-      </button>
-      <button type="button" class="rm-filter-btn" data-category="mobile">
-        <i class="fas fa-mobile-alt"></i> Mobile & AppSec
-      </button>
-      <button type="button" class="rm-filter-btn" data-category="reverse">
-        <i class="fas fa-microchip"></i> Reverse & Binary
-      </button>
-      <button type="button" class="rm-filter-btn" data-category="cloud">
-        <i class="fas fa-cloud"></i> Cloud & DevSecOps
-      </button>
-      <button type="button" class="rm-filter-btn" data-category="defensive">
-        <i class="fas fa-shield-alt"></i> Defensive & DFIR
-      </button>
-      <button type="button" class="rm-filter-btn" data-category="osint">
-        <i class="fas fa-search"></i> OSINT & Crypto
-      </button>
-    </div>
+    <a href="/contact-me/" class="hub-btn hub-btn-primary">
+      <i class="fi fi-br-paper-plane"></i> Suggest Resource
+    </a>
   </div>
 
-  <!-- Roadmaps Grid (100% English & External Direct Links Only) -->
-  <div class="roadmaps-grid" id="roadmaps-grid">
-
-    <!-- 0. Hack The Box Academy Masterclass & Flag Vault (Featured) -->
-    <div class="roadmap-card is-featured" data-category="offensive" data-featured="true" data-keywords="hack the box htb academy cpts certified penetration testing specialist active directory privilege escalation web attacks command injection file transfers footprinting flags writeups">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(159, 239, 0, 0.15); color: #9fef00; border: 1px solid rgba(159, 239, 0, 0.35);">
-            <i class="fas fa-cube"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-featured" style="background: rgba(159, 239, 0, 0.18); color: #9fef00; border-color: rgba(159, 239, 0, 0.4);"><i class="fas fa-flag"></i> 41-Part Series</span>
-            <span class="rm-badge rm-badge-category">HTB & CPTS</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">HTB CPTS Labs: Complete 41-Module Solutions</h2>
-        <p class="roadmap-card-desc">
-          The definitive 41-part technical field guide covering the entire Hack The Box Certified Penetration Testing Specialist (CPTS) and Web Exploitation syllabus: Getting Started, File Transfers, Web Recon, Footprinting, Linux/Windows Privilege Escalation, Login Brute Forcing, Broken Authentication, Command Injections, File Inclusion (LFI/RFI), Attacking Common Services & Applications, Active Directory Attacks, Enterprise Pivoting, Web Proxies, Shells & Payloads, SQLi Fundamentals & SQLMap, Password Attacks, Server-Side Attacks, API Exploitation, Metasploit, CrackMapExec, Linux/Windows x86 Buffer Overflows, WordPress CMS Hacking, File Uploads, XSS, Web Fuzzing, WSDL/SOAP Attacks, and Complete 802.11 / WEP / WPS Wireless Penetration Testing. Includes 700+ verified lab flags, exploit commands, and 3,600+ lab screenshots.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">HTB Academy & CPTS</span>
-          <span class="skill-pill">700+ Flags Solved</span>
-          <span class="skill-pill">Active Directory & Kerberos</span>
-          <span class="skill-pill">x86 Buffer Overflows</span>
-          <span class="skill-pill">Windows/Linux PrivEsc</span>
-          <span class="skill-pill">Enterprise Pivoting</span>
-          <span class="skill-pill">Web Exploitation & RCE</span>
-          <span class="skill-pill">Wireless Pentesting (WEP/WPS)</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="/posts/htb-academy-part-1-getting-started/" class="rm-external-link-btn" style="border-color: rgba(159, 239, 0, 0.4); color: #9fef00;">
-          <span>Explore 41-Part HTB Academy Guide</span>
-          <i class="fas fa-arrow-right small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 0. eCPPT Penetration Testing Masterclass (Featured) -->
-    <div class="roadmap-card is-featured" data-category="offensive" data-featured="true" data-keywords="ecppt ine certified professional penetration tester x86 assembly buffer overflow active directory pivoting c2 web pentesting client side powershell privilege escalation">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.35);">
-            <i class="fas fa-shield-alt"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-featured" style="background: rgba(239, 68, 68, 0.18); color: #ef4444; border-color: rgba(239, 68, 68, 0.4);"><i class="fas fa-certificate"></i> 10-Part Series</span>
-            <span class="rm-badge rm-badge-category">Offensive</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">eCPPT Penetration Testing Masterclass</h2>
-        <p class="roadmap-card-desc">
-          An exhaustive, 10-part hands-on guide covering the entire eCPPT syllabus: x86 assembly, stack-based & SEH buffer overflows, network attacks, Active Directory Kerberos exploitation, privilege escalation, multi-tier pivoting (Ligolo-ng), C2 infrastructure, web attacks, client-side weaponization, and PowerShell AMSI evasion.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">x86 & Buffer Overflows</span>
-          <span class="skill-pill">Active Directory & Kerberos</span>
-          <span class="skill-pill">Multi-Tier Pivoting</span>
-          <span class="skill-pill">C2 & Starkiller</span>
-          <span class="skill-pill">Privilege Escalation</span>
-          <span class="skill-pill">AMSI Memory Patching</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="/posts/ecppt-v3-part-1-system-security-x86-assembly/" class="rm-external-link-btn" style="border-color: rgba(239, 68, 68, 0.4); color: #ef4444;">
-          <span>Explore 10-Part eCPPT Guide</span>
-          <i class="fas fa-arrow-right small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 1. Cybersecurity Essentials Roadmap (Featured) -->
-    <div class="roadmap-card is-featured" data-category="foundations" data-featured="true" data-keywords="essentials foundations networking tcp ip linux cli bash windows internals dns osi security">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(88, 166, 255, 0.12); color: #58a6ff; border: 1px solid rgba(88, 166, 255, 0.25);">
-            <i class="fas fa-graduation-cap"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-featured"><i class="fas fa-star"></i> Core</span>
-            <span class="rm-badge rm-badge-source">FahemSec</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">Cybersecurity Essentials Roadmap</h2>
-        <p class="roadmap-card-desc">
-          The essential technical bedrock: Computer networking (OSI model, TCP/IP, DNS, Routing), Linux command line & permission models, Windows OS architecture, and Python scripting.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">OSI & TCP/IP</span>
-          <span class="skill-pill">Linux Permissions</span>
-          <span class="skill-pill">Windows Internals</span>
-          <span class="skill-pill">Python Automation</span>
-          <span class="skill-pill">CIA Triad</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://fahemsec.com/roadmaps/essentials" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Roadmap on FahemSec</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 2. Cyber Security Engineer Roadmap (Featured) -->
-    <div class="roadmap-card is-featured" data-category="foundations" data-featured="true" data-keywords="roadmap.sh cybersecurity engineer career path security operations networking protocols cryptosystem compliance">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(88, 166, 255, 0.12); color: #58a6ff; border: 1px solid rgba(88, 166, 255, 0.25);">
-            <i class="fas fa-project-diagram"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-featured"><i class="fas fa-star"></i> Core</span>
-            <span class="rm-badge rm-badge-source">roadmap.sh</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">Cyber Security Engineer Roadmap</h2>
-        <p class="roadmap-card-desc">
-          Community-curated interactive career roadmap covering security architecture, offensive fundamentals, defense-in-depth, identity management, and governance standards.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">Security Architecture</span>
-          <span class="skill-pill">Threat Modeling</span>
-          <span class="skill-pill">Zero Trust</span>
-          <span class="skill-pill">Network Security</span>
-          <span class="skill-pill">IAM</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://roadmap.sh/cyber-security" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Roadmap on roadmap.sh</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 3. Android Security Roadmap (Featured) -->
-    <div class="roadmap-card is-featured" data-category="mobile" data-featured="true" data-keywords="android security mobile penetration testing apk reversing smali frida hooking binder ipc masvs apktool jadx">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(63, 185, 80, 0.12); color: #3fb950; border: 1px solid rgba(63, 185, 80, 0.25);">
-            <i class="fab fa-android"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-featured"><i class="fas fa-star"></i> Core</span>
-            <span class="rm-badge rm-badge-source">FahemSec</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">Android Security Roadmap</h2>
-        <p class="roadmap-card-desc">
-          Comprehensive pathway for Android OS internals, APK reverse engineering (Smali & Jadx), Binder IPC subsystem, Deep Link hijacking, Frida dynamic hooking, and OWASP MASVS.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">Binder IPC</span>
-          <span class="skill-pill">Smali Patching</span>
-          <span class="skill-pill">Frida Hooking</span>
-          <span class="skill-pill">Deep Link Hijack</span>
-          <span class="skill-pill">OWASP MASVS</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://fahemsec.com/roadmaps/android-security" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Roadmap on FahemSec</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 4. Active Directory Pentesting Roadmap (Featured) -->
-    <div class="roadmap-card is-featured" data-category="offensive" data-featured="true" data-keywords="active directory kerberos bloodhound mimikatz kerberoasting pass the ticket ad cs domain admin lateral movement">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(240, 136, 62, 0.12); color: #f0883e; border: 1px solid rgba(240, 136, 62, 0.25);">
-            <i class="fas fa-sitemap"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-featured"><i class="fas fa-star"></i> Core</span>
-            <span class="rm-badge rm-badge-source">FahemSec</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">Active Directory Pentesting Roadmap</h2>
-        <p class="roadmap-card-desc">
-          Systematic mastery of enterprise Windows environments: Kerberos protocol internals (Kerberoasting, AS-REP Roasting, Delegation), BloodHound graph analysis, AD CS certificate abuse, and Domain compromise.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">Kerberos Attacks</span>
-          <span class="skill-pill">BloodHound Graphs</span>
-          <span class="skill-pill">AD CS Exploitation</span>
-          <span class="skill-pill">Kerberoasting</span>
-          <span class="skill-pill">Lateral Movement</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://fahemsec.com/roadmaps/active-directory" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Roadmap on FahemSec</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 5. Reverse Engineering Roadmap (Featured) -->
-    <div class="roadmap-card is-featured" data-category="reverse" data-featured="true" data-keywords="reverse engineering x86 x64 arm assembly ida pro ghidra windbg x64dbg kernel rootkits deobfuscation pe elf">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(163, 113, 247, 0.12); color: #a371f7; border: 1px solid rgba(163, 113, 247, 0.25);">
-            <i class="fas fa-microchip"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-featured"><i class="fas fa-star"></i> Core</span>
-            <span class="rm-badge rm-badge-source">FahemSec</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">Reverse Engineering Roadmap</h2>
-        <p class="roadmap-card-desc">
-          Low-level binary analysis mastery: x86/x64 and ARM assembly, calling conventions, PE/ELF executable headers, IDA Pro and Ghidra workflows, WinDbg kernel debugging, and rootkit internals.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">x86/x64 Assembly</span>
-          <span class="skill-pill">ARM Architecture</span>
-          <span class="skill-pill">IDA Pro & Ghidra</span>
-          <span class="skill-pill">WinDbg Kernel</span>
-          <span class="skill-pill">Deobfuscation</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://fahemsec.com/roadmaps/reverse-engineering" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Roadmap on FahemSec</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 6. Web Security Roadmap (Featured) -->
-    <div class="roadmap-card is-featured" data-category="offensive" data-featured="true" data-keywords="web security owasp top 10 burp suite sqli xss ssrf csrf idor auth bypass api testing">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(248, 81, 73, 0.12); color: #ff7b72; border: 1px solid rgba(248, 81, 73, 0.25);">
-            <i class="fas fa-globe"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-featured"><i class="fas fa-star"></i> Core</span>
-            <span class="rm-badge rm-badge-source">FahemSec</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">Web Security Roadmap</h2>
-        <p class="roadmap-card-desc">
-          Web application penetration testing: HTTP protocol mechanics, OWASP Top 10 vulnerabilities, Burp Suite mastery, SQL injection, XSS, SSRF, authorization bypass, and business logic flaws.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">Burp Suite Pro</span>
-          <span class="skill-pill">OWASP Top 10</span>
-          <span class="skill-pill">SQLi / XSS / SSRF</span>
-          <span class="skill-pill">IDOR Flaws</span>
-          <span class="skill-pill">REST / GraphQL</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://fahemsec.com/roadmaps/web-security" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Roadmap on FahemSec</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- Red Nexus: Bug Bounty & Web Pentest Methodology -->
-    <div class="roadmap-card is-featured" data-category="offensive" data-featured="true" data-keywords="red nexus methodology bug bounty web pentest reconnaissance attack surface subdomain enumeration nuclei injection idor race conditions graphql">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.25);">
-            <i class="fi fi-br-bullseye"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-featured"><i class="fas fa-star"></i> Featured</span>
-            <span class="rm-badge rm-badge-source">Red Nexus</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">Red Nexus: Bug Bounty &amp; Web Pentest Methodology</h2>
-        <p class="roadmap-card-desc">
-          Interactive full-spectrum offensive testing methodology covering 8 modular phases: Reconnaissance &amp; Attack Surface, Authentication &amp; ATO, Server-Side Injections, Business Logic &amp; IDOR, Client-Side vectors, Tech Stack Exploitation, and Cloud Storage audits.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">Recon &amp; OSINT</span>
-          <span class="skill-pill">Nuclei / Burp Suite</span>
-          <span class="skill-pill">Injection &amp; SSRF</span>
-          <span class="skill-pill">IDOR &amp; Logic Flaws</span>
-          <span class="skill-pill">OAuth / JWT / ATO</span>
-          <span class="skill-pill">GraphQL &amp; APIs</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://rednexus.academy/ar/methodology" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Explore Methodology on Red Nexus</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 7. OWASP Web & API Top 10 Standard -->
-    <div class="roadmap-card" data-category="offensive" data-keywords="owasp web api top 10 standard appsec vulnerabilities broken access control injection security misconfiguration">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(248, 81, 73, 0.12); color: #ff7b72; border: 1px solid rgba(248, 81, 73, 0.25);">
-            <i class="fas fa-shield-virus"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-category">Web & API</span>
-            <span class="rm-badge rm-badge-source">OWASP</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">OWASP Web & API Security Standards</h2>
-        <p class="roadmap-card-desc">
-          The global consensus standard on the most critical security risks for web applications and modern API architectures, complete with risk models and mitigation controls.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">Broken Access Control</span>
-          <span class="skill-pill">Cryptographic Failures</span>
-          <span class="skill-pill">API Security Top 10</span>
-          <span class="skill-pill">Insecure Design</span>
-          <span class="skill-pill">Security Logging</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Standards on OWASP.org</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 8. OWASP Mobile Application Security (MASVS & MASTG) -->
-    <div class="roadmap-card" data-category="mobile" data-keywords="owasp masvs mastg mobile appsec verification guide android ios testing standards">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(63, 185, 80, 0.12); color: #3fb950; border: 1px solid rgba(63, 185, 80, 0.25);">
-            <i class="fas fa-mobile"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-category">Mobile</span>
-            <span class="rm-badge rm-badge-source">OWASP</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">OWASP MASVS & MASTG Standards</h2>
-        <p class="roadmap-card-desc">
-          The authoritative industry standard for mobile app security verification (MASVS) and comprehensive technical testing guide (MASTG) covering Android and iOS platforms.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">MASVS Storage</span>
-          <span class="skill-pill">MASVS Crypto</span>
-          <span class="skill-pill">Network Security</span>
-          <span class="skill-pill">Resilience Testing</span>
-          <span class="skill-pill">IPC Security</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://mas.owasp.org/" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Guide on mas.owasp.org</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 9. Binary Exploitation Roadmap -->
-    <div class="roadmap-card" data-category="reverse" data-keywords="binary exploitation pwn buffer overflow rop return oriented programming shellcoding gdb pwntools aslr dep">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(248, 81, 73, 0.12); color: #ff7b72; border: 1px solid rgba(248, 81, 73, 0.25);">
-            <i class="fas fa-bomb"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-category">Exploit Dev</span>
-            <span class="rm-badge rm-badge-source">FahemSec</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">Binary Exploitation (PWN) Roadmap</h2>
-        <p class="roadmap-card-desc">
-          Foundations of user-space exploit development: memory allocation mechanics, stack buffer overflows, ROP gadget chaining, shellcoding, format string flaws, and modern mitigation bypasses.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">Stack Overflows</span>
-          <span class="skill-pill">ROP Chaining</span>
-          <span class="skill-pill">ASLR / DEP Bypass</span>
-          <span class="skill-pill">Pwntools & GDB</span>
-          <span class="skill-pill">Shellcoding</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://fahemsec.com/roadmaps/exploitation" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Roadmap on FahemSec</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 10. iOS Security Roadmap -->
-    <div class="roadmap-card" data-category="mobile" data-keywords="ios security mobile pentesting jailbreak frida objection swift objective c keychain mach o secure enclave">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(200, 200, 200, 0.12); color: #e6edf3; border: 1px solid rgba(200, 200, 200, 0.25);">
-            <i class="fab fa-apple"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-category">Mobile</span>
-            <span class="rm-badge rm-badge-source">FahemSec</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">iOS Security & Reversing Roadmap</h2>
-        <p class="roadmap-card-desc">
-          Apple mobile platform security: Mach-O binary dissection, Objective-C/Swift runtime manipulation, jailbreak mechanics, Frida instrumentation, Keychain storage, and Secure Enclave boundaries.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">Mach-O Binaries</span>
-          <span class="skill-pill">Swift / Obj-C Runtime</span>
-          <span class="skill-pill">Keychain Security</span>
-          <span class="skill-pill">Jailbreak Detection</span>
-          <span class="skill-pill">Frida Hooking</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://fahemsec.com/roadmaps/ios-pentesting" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Roadmap on FahemSec</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 11. Network Pentesting Roadmap -->
-    <div class="roadmap-card" data-category="offensive" data-keywords="network pentesting nmap wireshark port scanning vulnerability assessment pivoting lateral movement metasploit">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(88, 166, 255, 0.12); color: #58a6ff; border: 1px solid rgba(88, 166, 255, 0.25);">
-            <i class="fas fa-network-wired"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-category">Network</span>
-            <span class="rm-badge rm-badge-source">FahemSec</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">Network Pentesting Roadmap</h2>
-        <p class="roadmap-card-desc">
-          Internal and perimeter network assessment: host enumeration, port scanning with Nmap, service vulnerability analysis, automated exploitation, pivoting techniques, and post-exploitation.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">Nmap Scripting Engine</span>
-          <span class="skill-pill">Wireshark Analysis</span>
-          <span class="skill-pill">Network Pivoting</span>
-          <span class="skill-pill">Metasploit</span>
-          <span class="skill-pill">Privilege Escalation</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://fahemsec.com/roadmaps/network-pentesting" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Roadmap on FahemSec</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 12. Cloud Security & Pentesting Roadmap -->
-    <div class="roadmap-card" data-category="cloud" data-keywords="cloud security pentesting aws azure gcp iam privilege escalation s3 bucket misconfigurations serverless container security">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(88, 166, 255, 0.12); color: #58a6ff; border: 1px solid rgba(88, 166, 255, 0.25);">
-            <i class="fas fa-cloud"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-category">Cloud</span>
-            <span class="rm-badge rm-badge-source">FahemSec</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">Cloud Pentesting Roadmap</h2>
-        <p class="roadmap-card-desc">
-          Offensive cloud engineering across AWS, Azure, and Google Cloud Platform: IAM privilege escalation paths, cloud storage misconfigurations, serverless function security, and posture assessment.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">AWS / Azure / GCP</span>
-          <span class="skill-pill">IAM Escalation</span>
-          <span class="skill-pill">Storage Buckets</span>
-          <span class="skill-pill">Serverless Pentesting</span>
-          <span class="skill-pill">CSPM Assessment</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://fahemsec.com/roadmaps/cloud-security" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Roadmap on FahemSec</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 13. DevSecOps Roadmap (roadmap.sh) -->
-    <div class="roadmap-card" data-category="cloud" data-keywords="devsecops roadmap.sh sast dast iast rasp sca ci cd pipeline security docker kubernetes secrets scanning">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(63, 185, 80, 0.12); color: #3fb950; border: 1px solid rgba(63, 185, 80, 0.25);">
-            <i class="fas fa-code-branch"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-category">DevSecOps</span>
-            <span class="rm-badge rm-badge-source">roadmap.sh</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">DevSecOps & Pipeline Security Roadmap</h2>
-        <p class="roadmap-card-desc">
-          Integrating security into continuous integration and delivery: SAST, DAST, SCA dependency scanning, container image hardening (Docker/Kubernetes), and infrastructure as code (IaC) checks.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">CI/CD Security</span>
-          <span class="skill-pill">SAST / DAST / SCA</span>
-          <span class="skill-pill">Container Security</span>
-          <span class="skill-pill">IaC Scanning</span>
-          <span class="skill-pill">Secrets Management</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://roadmap.sh/devops" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Roadmap on roadmap.sh</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 14. Incident Response & DFIR Roadmap -->
-    <div class="roadmap-card" data-category="defensive" data-keywords="incident response dfir digital forensics memory forensics volatility event logs threat hunting blue team">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(63, 185, 80, 0.12); color: #3fb950; border: 1px solid rgba(63, 185, 80, 0.25);">
-            <i class="fas fa-user-shield"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-category">Defensive</span>
-            <span class="rm-badge rm-badge-source">FahemSec</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">Incident Response & DFIR Roadmap</h2>
-        <p class="roadmap-card-desc">
-          Defensive security operations and forensic methodology: adversary tactics analysis, evidence acquisition, memory analysis (Volatility), event log timeline correlation, and enterprise containment.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">Memory Forensics</span>
-          <span class="skill-pill">Volatility Engine</span>
-          <span class="skill-pill">Log Correlation</span>
-          <span class="skill-pill">Threat Hunting</span>
-          <span class="skill-pill">Incident Triage</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://fahemsec.com/roadmaps/incident-response" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Roadmap on FahemSec</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 15. OSINT Roadmap -->
-    <div class="roadmap-card" data-category="osint" data-keywords="osint open source intelligence reconnaissance shodan dorking digital footprints metadata profiling attribution">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(227, 179, 65, 0.12); color: #e3b341; border: 1px solid rgba(227, 179, 65, 0.25);">
-            <i class="fas fa-search-location"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-category">Intelligence</span>
-            <span class="rm-badge rm-badge-source">FahemSec</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">OSINT & Intelligence Roadmap</h2>
-        <p class="roadmap-card-desc">
-          Open Source Intelligence techniques: gathering and analyzing publicly available data, advanced search engine operators, Shodan network intelligence, metadata extraction, and threat attribution.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">Search Dorking</span>
-          <span class="skill-pill">Shodan Recon</span>
-          <span class="skill-pill">Digital Footprinting</span>
-          <span class="skill-pill">Metadata Analysis</span>
-          <span class="skill-pill">Threat Attribution</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://fahemsec.com/roadmaps/osint" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Roadmap on FahemSec</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 16. OSINT Framework Matrix -->
-    <div class="roadmap-card" data-category="osint" data-keywords="osint framework tools matrix intel techniques domain ip geolocation social records darknet">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(227, 179, 65, 0.12); color: #e3b341; border: 1px solid rgba(227, 179, 65, 0.25);">
-            <i class="fas fa-project-diagram"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-category">Intelligence</span>
-            <span class="rm-badge rm-badge-source">OSINT Framework</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">OSINT Framework Knowledge Base</h2>
-        <p class="roadmap-card-desc">
-          An exhaustive web-based taxonomy linking to open source intelligence resources, categorizing tools for username search, domain resolution, email verification, darknet, and geolocation.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">Domain Resolution</span>
-          <span class="skill-pill">IP Geolocation</span>
-          <span class="skill-pill">Email Verification</span>
-          <span class="skill-pill">Public Records</span>
-          <span class="skill-pill">Darknet Search</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://osintframework.com/" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open OSINT Framework</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 17. Cryptography Roadmap -->
-    <div class="roadmap-card" data-category="osint" data-keywords="cryptography aes rsa ecc hashing tls certificates math padding oracle public key cryptanalysis">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(163, 113, 247, 0.12); color: #a371f7; border: 1px solid rgba(163, 113, 247, 0.25);">
-            <i class="fas fa-key"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-category">Crypto</span>
-            <span class="rm-badge rm-badge-source">FahemSec</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">Applied Cryptography Roadmap</h2>
-        <p class="roadmap-card-desc">
-          Mathematical foundations and practical security applications of modern cryptography: symmetric block ciphers (AES), asymmetric key exchange (RSA, ECC), hashing algorithms, and TLS protocols.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">AES & ChaCha20</span>
-          <span class="skill-pill">RSA & Elliptic Curves</span>
-          <span class="skill-pill">Cryptographic Hashes</span>
-          <span class="skill-pill">TLS / PKI</span>
-          <span class="skill-pill">Padding Oracles</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://fahemsec.com/roadmaps/cryptography" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Roadmap on FahemSec</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- 18. Desktop Application Pentesting Roadmap -->
-    <div class="roadmap-card" data-category="offensive" data-keywords="desktop application pentesting thick client dll search hijacking named pipes local memory tampering net c++">
-      <div>
-        <div class="roadmap-card-top">
-          <div class="roadmap-icon-box" style="background: rgba(88, 166, 255, 0.12); color: #58a6ff; border: 1px solid rgba(88, 166, 255, 0.25);">
-            <i class="fas fa-desktop"></i>
-          </div>
-          <div class="card-badges-wrap">
-            <span class="rm-badge rm-badge-category">Thick Client</span>
-            <span class="rm-badge rm-badge-source">FahemSec</span>
-          </div>
-        </div>
-        <h2 class="roadmap-card-title">Desktop App Pentesting Roadmap</h2>
-        <p class="roadmap-card-desc">
-          Thick client application security: DLL search-order hijacking, insecure IPC and named pipes, local memory tampering, reverse engineering .NET/C++ desktop software, and privilege escalation.
-        </p>
-        <div class="roadmap-skills-wrap">
-          <span class="skill-pill">Thick Client Architecture</span>
-          <span class="skill-pill">DLL Hijacking</span>
-          <span class="skill-pill">Insecure IPC</span>
-          <span class="skill-pill">Process Memory Tamper</span>
-          <span class="skill-pill">.NET & C++ Reversing</span>
-        </div>
-      </div>
-      <div class="roadmap-card-actions">
-        <a href="https://fahemsec.com/roadmaps/desktop-app-pentesting" target="_blank" rel="noopener noreferrer" class="rm-external-link-btn">
-          <span>Open Roadmap on FahemSec</span>
-          <i class="fas fa-external-link-alt small"></i>
-        </a>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Empty Search Results -->
-  <div id="roadmaps-empty">
-    <p class="text-muted mb-2">
-      <i class="fas fa-search me-1"></i> No learning roadmaps found matching your query.
-    </p>
-    <button type="button" class="btn btn-sm btn-outline-primary mt-2" id="reset-roadmap-filter">
-      Reset Filters & Show All (18)
-    </button>
-  </div>
 </div>
 
 <script>
   (function () {
-    function initRoadmaps() {
-      var filterBtns = document.querySelectorAll('.rm-filter-btn');
-      var searchInput = document.getElementById('roadmap-search');
-      var cards = Array.from(document.querySelectorAll('.roadmap-card'));
-      var counter = document.getElementById('roadmap-counter');
-      var emptyNotice = document.getElementById('roadmaps-empty');
-      var resetBtn = document.getElementById('reset-roadmap-filter');
+    var activeType = 'all';
+    var activeCategory = 'all';
+    var searchQuery = '';
 
-      if (!cards.length) return;
+    var segButtons = document.querySelectorAll('.hub-seg-btn');
+    var catButtons = document.querySelectorAll('.hub-cat-pill');
+    var searchInput = document.getElementById('hub-search-input');
+    var searchClear = document.getElementById('hub-search-clear');
+    var visibleCountEl = document.getElementById('hub-visible-count');
+    var resetBtn = document.getElementById('hub-reset-btn');
+    var emptyState = document.getElementById('hub-empty-state');
+    var emptyReset = document.getElementById('hub-empty-reset');
+    var cards = document.querySelectorAll('.hub-card');
 
-      var currentCategory = 'all';
-      var currentSearch = '';
+    function applyFilters() {
+      var visible = 0;
+      var q = searchQuery.toLowerCase().trim();
 
-      function applyFilter() {
-        var visibleCount = 0;
+      cards.forEach(function (card) {
+        var cardType = card.getAttribute('data-type');
+        var cardCat = card.getAttribute('data-category');
+        var cardKw = card.getAttribute('data-keywords') || '';
 
-        cards.forEach(function (card) {
-          var cardCategory = (card.getAttribute('data-category') || '').toLowerCase();
-          var isFeatured = card.getAttribute('data-featured') === 'true';
-          var cardKeywords = (card.getAttribute('data-keywords') || '').toLowerCase();
-          var cardText = (card.textContent || '').toLowerCase();
+        var matchType = (activeType === 'all') || (cardType === activeType);
+        var matchCat = (activeCategory === 'all') || (cardCat === activeCategory);
+        var matchSearch = (!q) || (cardKw.indexOf(q) !== -1);
 
-          var matchesCategory = false;
-          if (currentCategory === 'all') {
-            matchesCategory = true;
-          } else if (currentCategory === 'featured') {
-            matchesCategory = isFeatured;
-          } else {
-            matchesCategory = (cardCategory === currentCategory);
-          }
-
-          var matchesSearch = true;
-          if (currentSearch.length > 0) {
-            var fullSearchPool = cardKeywords + ' ' + cardText;
-            matchesSearch = fullSearchPool.indexOf(currentSearch) !== -1;
-          }
-
-          if (matchesCategory && matchesSearch) {
-            card.style.display = 'flex';
-            visibleCount++;
-          } else {
-            card.style.display = 'none';
-          }
-        });
-
-        if (counter) {
-          if (visibleCount === cards.length) {
-            counter.textContent = 'Showing all ' + visibleCount + ' roadmaps';
-          } else {
-            counter.textContent = 'Showing ' + visibleCount + ' of ' + cards.length + ' roadmaps';
-          }
+        if (matchType && matchCat && matchSearch) {
+          card.style.display = 'flex';
+          visible++;
+        } else {
+          card.style.display = 'none';
         }
-
-        if (emptyNotice) {
-          if (visibleCount === 0) {
-            emptyNotice.style.display = 'block';
-          } else {
-            emptyNotice.style.display = 'none';
-          }
-        }
-      }
-
-      filterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          filterBtns.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          currentCategory = (btn.getAttribute('data-category') || 'all').toLowerCase();
-          applyFilter();
-        });
       });
 
-      if (searchInput) {
-        searchInput.addEventListener('input', function () {
-          currentSearch = searchInput.value.trim().toLowerCase();
-          applyFilter();
-        });
+      if (visibleCountEl) visibleCountEl.textContent = visible;
+
+      if (emptyState) {
+        emptyState.style.display = (visible === 0) ? 'block' : 'none';
       }
 
-      if (resetBtn) {
-        resetBtn.addEventListener('click', function () {
-          currentCategory = 'all';
-          currentSearch = '';
-          if (searchInput) searchInput.value = '';
-          filterBtns.forEach(function (b) {
-            if (b.getAttribute('data-category') === 'all') {
-              b.classList.add('active');
-            } else {
-              b.classList.remove('active');
-            }
-          });
-          applyFilter();
-        });
-      }
+      var isFiltered = (activeType !== 'all') || (activeCategory !== 'all') || (searchQuery.length > 0);
+      if (resetBtn) resetBtn.style.display = isFiltered ? 'inline' : 'none';
     }
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initRoadmaps);
-    } else {
-      initRoadmaps();
+    function resetAllFilters() {
+      activeType = 'all';
+      activeCategory = 'all';
+      searchQuery = '';
+      if (searchInput) searchInput.value = '';
+      if (searchClear) searchClear.style.display = 'none';
+
+      segButtons.forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-type') === 'all');
+      });
+
+      catButtons.forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-category') === 'all');
+      });
+
+      applyFilters();
+    }
+
+    // Segment Buttons
+    segButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        segButtons.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        activeType = btn.getAttribute('data-type');
+        applyFilters();
+      });
+    });
+
+    // Category Buttons
+    catButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        catButtons.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        activeCategory = btn.getAttribute('data-category');
+        applyFilters();
+      });
+    });
+
+    // Search Input
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        searchQuery = searchInput.value;
+        if (searchClear) {
+          searchClear.style.display = searchQuery.length > 0 ? 'block' : 'none';
+        }
+        applyFilters();
+      });
+    }
+
+    if (searchClear) {
+      searchClear.addEventListener('click', function () {
+        if (searchInput) searchInput.value = '';
+        searchQuery = '';
+        searchClear.style.display = 'none';
+        applyFilters();
+        if (searchInput) searchInput.focus();
+      });
+    }
+
+    if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
+    if (emptyReset) emptyReset.addEventListener('click', resetAllFilters);
+
+    // Initial URL Hash / Query Parameter check
+    var urlParams = new URLSearchParams(window.location.search);
+    var typeParam = urlParams.get('type') || window.location.hash.replace('#', '');
+    if (typeParam === 'resources' || typeParam === 'resource') {
+      var resBtn = document.querySelector('.hub-seg-btn[data-type="resource"]');
+      if (resBtn) resBtn.click();
+    } else if (typeParam === 'roadmaps' || typeParam === 'roadmap') {
+      var rmBtn = document.querySelector('.hub-seg-btn[data-type="roadmap"]');
+      if (rmBtn) rmBtn.click();
     }
   })();
 </script>
