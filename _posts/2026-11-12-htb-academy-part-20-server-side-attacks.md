@@ -1,13 +1,13 @@
 ---
-title: "HTB CPTS Labs: Part 20 - Server-side Attacks - Full Solutions"
+title: "HTB Labs: Part 20 - Server-side Attacks - Full Solutions"
 date: 2026-11-12 20:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, server-side-attacks, ssrf, ssti, xxe, template-injection, xml-external-entity, cloud-metadata, flags]
 description: "Advanced server-side vulnerability exploitation: Server-Side Request Forgery (SSRF) against cloud metadata, Server-Side Template Injection (SSTI) in Jinja2/Twig to RCE, XML External Entity (XXE) data exfiltration, and lab solutions."
 image:
   path: /assets/images/posts/htb-academy/server-side-attacks-cover.png
-  alt: "HTB CPTS Labs: Part 20 - Server-side Attacks - Full Solutions"
-series: "HTB CPTS Labs"
+  alt: "HTB Labs: Part 20 - Server-side Attacks - Full Solutions"
+series: "HTB Labs"
 toc: true
 schema:
   type: Article

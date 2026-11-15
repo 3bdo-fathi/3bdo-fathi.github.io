@@ -1,13 +1,13 @@
 ---
-title: "HTB CPTS Labs: Part 3 - Information Gathering (Web Edition) - Full Solutions"
+title: "HTB Labs: Part 3 - Information Gathering (Web Edition) - Full Solutions"
 date: 2026-11-12 03:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, information-gathering, cpts, osint, dns-enumeration, vhost-fuzzing, ffuf, subdomain-discovery, flags]
 description: "Comprehensive technical breakdown of web reconnaissance: passive OSINT, WHOIS registries, DNS zone transfers (AXFR), subdomain enumeration, virtual host fuzzing with ffuf, certificate transparency logs, and all lab flags."
 image:
   path: /assets/images/posts/htb-academy/information-gathering-web-edition-cover.png
-  alt: "HTB CPTS Labs: Part 3 - Information Gathering (Web Edition) - Full Solutions"
-series: "HTB CPTS Labs"
+  alt: "HTB Labs: Part 3 - Information Gathering (Web Edition) - Full Solutions"
+series: "HTB Labs"
 toc: true
 schema:
   type: Article

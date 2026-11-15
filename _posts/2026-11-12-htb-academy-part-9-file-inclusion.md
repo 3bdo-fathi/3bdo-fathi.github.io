@@ -1,13 +1,13 @@
 ---
-title: "HTB CPTS Labs: Part 9 - File Inclusion - Full Solutions"
+title: "HTB Labs: Part 9 - File Inclusion - Full Solutions"
 date: 2026-11-12 09:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, file-inclusion, cpts, lfi, rfi, php-wrappers, log-poisoning, session-poisoning, flags]
 description: "Exploiting Local and Remote File Inclusion: directory traversal filter evasion, PHP wrappers (filter, input, data), Remote File Inclusion (RFI) to reverse shell, log poisoning (Apache & SSH), PHP session poisoning, and full module flags."
 image:
   path: /assets/images/posts/htb-academy/file-inclusion-cover.png
-  alt: "HTB CPTS Labs: Part 9 - File Inclusion - Full Solutions"
-series: "HTB CPTS Labs"
+  alt: "HTB Labs: Part 9 - File Inclusion - Full Solutions"
+series: "HTB Labs"
 toc: true
 schema:
   type: Article

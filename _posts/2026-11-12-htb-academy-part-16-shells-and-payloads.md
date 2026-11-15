@@ -1,13 +1,13 @@
 ---
-title: "HTB CPTS Labs: Part 16 - Shells & Payloads - Full Solutions"
+title: "HTB Labs: Part 16 - Shells & Payloads - Full Solutions"
 date: 2026-11-12 16:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, shells-and-payloads, reverse-shells, bind-shells, msfvenom, web-shells, socat, netcat, flags]
 description: "Definitive guide to offensive shells and payload delivery: reverse shells, bind shells, TTY stabilization, MSFvenom staged/unstaged payloads, multi-handler setups, PHP/ASPX web shells, Socat encrypted relays, and lab flags."
 image:
   path: /assets/images/posts/htb-academy/shells-and-payloads-cover.png
-  alt: "HTB CPTS Labs: Part 16 - Shells & Payloads - Full Solutions"
-series: "HTB CPTS Labs"
+  alt: "HTB Labs: Part 16 - Shells & Payloads - Full Solutions"
+series: "HTB Labs"
 toc: true
 schema:
   type: Article

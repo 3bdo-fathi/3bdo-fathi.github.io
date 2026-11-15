@@ -1,13 +1,13 @@
 ---
-title: "HTB CPTS Labs: Part 37 - Attacking Wi-Fi Protected Setup (WPS) - Full Solutions"
+title: "HTB Labs: Part 37 - Attacking Wi-Fi Protected Setup (WPS) - Full Solutions"
 date: 2026-11-13 17:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, wireless-pentesting, cpts, wps-attacks, pixie-dust, reaver, aircrack-ng, flags]
 description: "Wireless penetration testing and WPS attack vectors: monitor mode configuration with Airmon-ng, Airodump-ng reconnaissance, Pixie-Dust offline attack (Pixiewps), Reaver PIN brute-forcing, and full lab flags."
 image:
   path: /assets/images/posts/htb-academy/attacking-wifi-protected-setup-wps-cover.png
-  alt: "HTB CPTS Labs: Part 37 - Attacking Wi-Fi Protected Setup (WPS) - Full Solutions"
-series: "HTB CPTS Labs"
+  alt: "HTB Labs: Part 37 - Attacking Wi-Fi Protected Setup (WPS) - Full Solutions"
+series: "HTB Labs"
 toc: true
 schema:
   type: Article

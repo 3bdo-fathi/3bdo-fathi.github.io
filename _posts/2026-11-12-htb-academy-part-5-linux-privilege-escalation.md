@@ -1,13 +1,13 @@
 ---
-title: "HTB CPTS Labs: Part 5 - Linux Privilege Escalation - Full Solutions"
+title: "HTB Labs: Part 5 - Linux Privilege Escalation - Full Solutions"
 date: 2026-11-12 05:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, linux-privesc, cpts, suid-exploitation, gtfobins, capabilities, docker-escape, pwnkit, logrotate-exploit, flags]
 description: "Field engineering playbook for local Linux privilege escalation: PATH hijacking, SUID/SGID binaries, Linux capabilities (cap_setuid), vulnerable services (Screen exploit, Logrotate race), Docker container escapes, Kernel exploits (PwnKit), and all 5 Skills Assessment flags."
 image:
   path: /assets/images/posts/htb-academy/linux-privilege-escalation-cover.png
-  alt: "HTB CPTS Labs: Part 5 - Linux Privilege Escalation - Full Solutions"
-series: "HTB CPTS Labs"
+  alt: "HTB Labs: Part 5 - Linux Privilege Escalation - Full Solutions"
+series: "HTB Labs"
 toc: true
 schema:
   type: Article

@@ -1,13 +1,13 @@
 ---
-title: "HTB CPTS Labs: Part 13 - Attacking Enterprise Networks - Full Solutions"
+title: "HTB Labs: Part 13 - Attacking Enterprise Networks - Full Solutions"
 date: 2026-11-12 13:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, attacking-enterprise-networks, cpts, pivoting, chisel, ligolo-ng, multi-homed-networks, enterprise-compromise, flags]
 description: "End-to-end Enterprise Red Team capstone: external perimeter exploitation, multi-tiered pivoting with Chisel and Ligolo-ng, routing through dual-homed subnets, internal AD exploitation, cross-forest trust abuse, and the definitive CPTS enterprise compromise writeup."
 image:
   path: /assets/images/posts/htb-academy/attacking-enterprise-networks-cover.png
-  alt: "HTB CPTS Labs: Part 13 - Attacking Enterprise Networks - Full Solutions"
-series: "HTB CPTS Labs"
+  alt: "HTB Labs: Part 13 - Attacking Enterprise Networks - Full Solutions"
+series: "HTB Labs"
 toc: true
 schema:
   type: Article

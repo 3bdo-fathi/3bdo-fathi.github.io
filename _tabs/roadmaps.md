@@ -609,7 +609,7 @@ hide_stats: true
           <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
           <span class="card-cat-pill">Active Directory &amp; Network</span>
           <h3 class="clean-card-title">
-            <a href="/posts/htb-academy-part-1-getting-started/">HTB CPTS Labs: Complete 41-Module Solutions</a>
+            <a href="/posts/htb-academy-part-1-getting-started/">HTB Labs: Complete 41-Module Solutions</a>
           </h3>
         </div>
         <p class="clean-card-desc">Complete write-ups, terminal commands, and verified flags for 41 HTB Academy modules.</p>

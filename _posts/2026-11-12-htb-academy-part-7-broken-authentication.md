@@ -1,13 +1,13 @@
 ---
-title: "HTB CPTS Labs: Part 7 - Broken Authentication - Full Solutions"
+title: "HTB Labs: Part 7 - Broken Authentication - Full Solutions"
 date: 2026-11-12 07:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, broken-authentication, cpts, jwt-attacks, session-hijacking, 2fa-bypass, cookie-tampering, web-security, flags]
 description: "Exploiting authentication and session mechanisms: cookie manipulation, session hijacking, JWT vulnerabilities (none algorithm, secret cracking, key confusion), 2FA/MFA bypasses, password reset poisoning, and Skills Assessment solutions."
 image:
   path: /assets/images/posts/htb-academy/broken-authentication-cover.png
-  alt: "HTB CPTS Labs: Part 7 - Broken Authentication - Full Solutions"
-series: "HTB CPTS Labs"
+  alt: "HTB Labs: Part 7 - Broken Authentication - Full Solutions"
+series: "HTB Labs"
 toc: true
 schema:
   type: Article

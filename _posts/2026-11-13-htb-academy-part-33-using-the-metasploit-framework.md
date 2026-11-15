@@ -1,13 +1,13 @@
 ---
-title: "HTB CPTS Labs: Part 33 - Using the Metasploit Framework - Full Solutions"
+title: "HTB Labs: Part 33 - Using the Metasploit Framework - Full Solutions"
 date: 2026-11-13 13:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, metasploit, cpts, msfconsole, meterpreter, multi-handler, payloads, flags]
 description: "Operational mastery of Metasploit Framework: msfconsole architecture, module selection (exploits, auxiliary, post), multi-handler configuration, staged vs non-staged payloads, and lab flags."
 image:
   path: /assets/images/posts/htb-academy/using-the-metasploit-framework-cover.png
-  alt: "HTB CPTS Labs: Part 33 - Using the Metasploit Framework - Full Solutions"
-series: "HTB CPTS Labs"
+  alt: "HTB Labs: Part 33 - Using the Metasploit Framework - Full Solutions"
+series: "HTB Labs"
 toc: true
 schema:
   type: Article

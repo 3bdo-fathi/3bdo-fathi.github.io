@@ -1,13 +1,13 @@
 ---
-title: "HTB CPTS Labs: Part 1 - Getting Started - Full Solutions"
+title: "HTB Labs: Part 1 - Getting Started - Full Solutions"
 date: 2026-11-12 01:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, getting-started, cpts, penetration-testing, nmap, nibbles, metasploit, privilege-escalation, flags, walkthrough]
 description: "An exhaustive walkthrough of the Hack The Box Academy Getting Started module: penetration testing fundamentals, Nmap reconnaissance, web application exploitation (Nibbles RCE), Metasploit basics, Linux/Windows privilege escalation, and full lab flags."
 image:
   path: /assets/images/posts/htb-academy/getting-started-cover.png
-  alt: "HTB CPTS Labs: Part 1 - Getting Started - Full Solutions"
-series: "HTB CPTS Labs"
+  alt: "HTB Labs: Part 1 - Getting Started - Full Solutions"
+series: "HTB Labs"
 toc: true
 schema:
   type: Article

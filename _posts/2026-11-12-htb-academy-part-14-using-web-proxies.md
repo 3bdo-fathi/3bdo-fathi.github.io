@@ -1,13 +1,13 @@
 ---
-title: "HTB CPTS Labs: Part 14 - Using Web Proxies - Full Solutions"
+title: "HTB Labs: Part 14 - Using Web Proxies - Full Solutions"
 date: 2026-11-12 14:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, web-proxies, burp-suite, zap, repeater, intruder, proxy-chains, flags, web-security]
 description: "Comprehensive masterclass on using web proxies for penetration testing: Burp Suite & OWASP ZAP proxy configuration, request interception, Repeater analysis, Intruder attacks, target scope definitions, and full lab flags."
 image:
   path: /assets/images/posts/htb-academy/using-web-proxies-cover.png
-  alt: "HTB CPTS Labs: Part 14 - Using Web Proxies - Full Solutions"
-series: "HTB CPTS Labs"
+  alt: "HTB Labs: Part 14 - Using Web Proxies - Full Solutions"
+series: "HTB Labs"
 toc: true
 schema:
   type: Article

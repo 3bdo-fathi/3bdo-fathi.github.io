@@ -1,13 +1,13 @@
 ---
-title: "HTB CPTS Labs: Part 39 - Web Service & API Attacks - Full Solutions"
+title: "HTB Labs: Part 39 - Web Service & API Attacks - Full Solutions"
 date: 2026-11-13 19:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, api-attacks, cpts, wsdl, soap-injection, rest-api, idor, xml-attacks, flags]
 description: "Auditing web services and enterprise APIs: WSDL service mapping, SOAPAction header tampering, XML injection, REST API authentication bypasses, IDOR, and all verified lab flags."
 image:
   path: /assets/images/posts/htb-academy/web-service-and-api-attacks-cover.png
-  alt: "HTB CPTS Labs: Part 39 - Web Service & API Attacks - Full Solutions"
-series: "HTB CPTS Labs"
+  alt: "HTB Labs: Part 39 - Web Service & API Attacks - Full Solutions"
+series: "HTB Labs"
 toc: true
 schema:
   type: Article

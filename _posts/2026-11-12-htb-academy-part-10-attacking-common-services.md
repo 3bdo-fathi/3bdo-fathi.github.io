@@ -1,13 +1,13 @@
 ---
-title: "HTB CPTS Labs: Part 10 - Attacking Common Services - Full Solutions"
+title: "HTB Labs: Part 10 - Attacking Common Services - Full Solutions"
 date: 2026-11-12 10:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, attacking-common-services, cpts, smb-exploitation, mssql-rce, mysql-exploitation, ssh-attacks, rdp-hijacking, flags]
 description: "Penetration testing common enterprise services: anonymous SMB share exploitation, FTP bounce and credential attacks, SSH configuration hijacking, MSSQL xp_cmdshell command execution, MySQL UDF exploitation, and full lab flags."
 image:
   path: /assets/images/posts/htb-academy/attacking-common-services-cover.png
-  alt: "HTB CPTS Labs: Part 10 - Attacking Common Services - Full Solutions"
-series: "HTB CPTS Labs"
+  alt: "HTB Labs: Part 10 - Attacking Common Services - Full Solutions"
+series: "HTB Labs"
 toc: true
 schema:
   type: Article

@@ -1,13 +1,13 @@
 ---
-title: "HTB CPTS Labs: Part 17 - SQL Injection Fundamentals - Full Solutions"
+title: "HTB Labs: Part 17 - SQL Injection Fundamentals - Full Solutions"
 date: 2026-11-12 17:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, sql-injection, sqli, union-based-sqli, error-based-sqli, blind-sqli, database-dumping, flags]
 description: "In-depth breakdown of SQL Injection mechanics: UNION-based injection, determining column counts, database schema mapping, reading arbitrary files via LOAD_FILE(), writing web shells with INTO OUTFILE, and full lab flags."
 image:
   path: /assets/images/posts/htb-academy/sql-injection-fundamentals-cover.png
-  alt: "HTB CPTS Labs: Part 17 - SQL Injection Fundamentals - Full Solutions"
-series: "HTB CPTS Labs"
+  alt: "HTB Labs: Part 17 - SQL Injection Fundamentals - Full Solutions"
+series: "HTB Labs"
 toc: true
 schema:
   type: Article

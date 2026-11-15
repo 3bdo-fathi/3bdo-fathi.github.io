@@ -1,13 +1,13 @@
 ---
-title: "HTB CPTS Labs: Part 26 - Attacking Web Applications with Ffuf - Full Solutions"
+title: "HTB Labs: Part 26 - Attacking Web Applications with Ffuf - Full Solutions"
 date: 2026-11-13 06:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, ffuf, cpts, web-fuzzing, directory-bruteforce, vhost-discovery, parameter-fuzzing, flags]
 description: "High-speed web fuzzing with ffuf: directory & file discovery, extension filtering, virtual host routing, GET/POST parameter fuzzing, recursion, and full lab flags."
 image:
   path: /assets/images/posts/htb-academy/attacking-web-applications-with-ffuf-cover.png
-  alt: "HTB CPTS Labs: Part 26 - Attacking Web Applications with Ffuf - Full Solutions"
-series: "HTB CPTS Labs"
+  alt: "HTB Labs: Part 26 - Attacking Web Applications with Ffuf - Full Solutions"
+series: "HTB Labs"
 toc: true
 schema:
   type: Article
