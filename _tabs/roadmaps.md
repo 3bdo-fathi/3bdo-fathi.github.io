@@ -559,11 +559,11 @@ hide_stats: true
       A unified directory of structured offensive security roadmaps, attack methodologies, cheatsheets, and verified laboratory walkthroughs.
     </p>
     <div class="hub-stats-row">
-      <span><i class="fi fi-br-layers"></i> 48 References</span>
+      <span><i class="fi fi-br-layers"></i> 51 References</span>
       <span>&bull;</span>
       <span><i class="fi fi-br-route"></i> 21 Roadmaps</span>
       <span>&bull;</span>
-      <span><i class="fi fi-br-boxes"></i> 27 Tools &amp; Methodologies</span>
+      <span><i class="fi fi-br-boxes"></i> 30 Tools &amp; Methodologies</span>
     </div>
   </header>
 
@@ -571,13 +571,13 @@ hide_stats: true
   <div class="hub-segment-wrap">
     <div class="hub-segment" role="tablist">
       <button type="button" class="hub-seg-btn active" data-type="all">
-        All References <span class="hub-seg-count" id="count-all">48</span>
+        All References <span class="hub-seg-count" id="count-all">51</span>
       </button>
       <button type="button" class="hub-seg-btn" data-type="roadmap">
         <i class="fi fi-br-route"></i> Roadmaps <span class="hub-seg-count" id="count-rm">21</span>
       </button>
       <button type="button" class="hub-seg-btn" data-type="resource">
-        <i class="fi fi-br-boxes"></i> Resources &amp; Tools <span class="hub-seg-count" id="count-res">27</span>
+        <i class="fi fi-br-boxes"></i> Resources &amp; Tools <span class="hub-seg-count" id="count-res">30</span>
       </button>
     </div>
   </div>
@@ -605,7 +605,7 @@ hide_stats: true
 
   <!-- Meta Status Bar -->
   <div class="hub-status-bar">
-    <span>Showing <strong id="hub-visible-count">48</strong> items</span>
+    <span>Showing <strong id="hub-visible-count">51</strong> items</span>
     <button type="button" id="hub-reset-btn" class="hub-reset-btn">Reset Filters</button>
   </div>
 
@@ -1195,6 +1195,50 @@ hide_stats: true
         <a href="https://sensepost.com" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">SensePost</a>
       </div>
     </article>
+    <article class="hub-card" data-type="resource" data-category="mobile" data-keywords="droidhunter hexsecteam android security assessment framework adb device management apk analysis network checks vulnerability scanning remote control tools">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Mobile AppSec</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://github.com/hexsecteam/DroidHunter" target="_blank" rel="noopener noreferrer">DroidHunter: Android Security Assessment Framework</a>
+      </h3>
+      <p class="hub-card-desc">
+        A versatile CLI-based Android security assessment framework featuring ADB device management, static and dynamic APK analysis, network checks, vulnerability scanning, and remote diagnostics.
+      </p>
+      <div class="hub-card-tags">
+        <span class="hub-tag">Android Pentest</span>
+        <span class="hub-tag">ADB Management</span>
+        <span class="hub-tag">APK Scanner</span>
+      </div>
+      <div class="hub-card-footer">
+        <a href="https://github.com/hexsecteam/DroidHunter" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          View on GitHub <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="mobile" data-keywords="selimdroid selimwdev automated android dynamic security scanner runtime auditing mobile pentest apk instrumentation">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Mobile AppSec</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://github.com/selimwdev/SelimDroid" target="_blank" rel="noopener noreferrer">SelimDroid: Automated Android Dynamic Scanner</a>
+      </h3>
+      <p class="hub-card-desc">
+        An automated Android dynamic security scanner built for runtime vulnerability analysis, component exploitation checks, and streamlined mobile application auditing.
+      </p>
+      <div class="hub-card-tags">
+        <span class="hub-tag">Dynamic Analysis</span>
+        <span class="hub-tag">Android Scanner</span>
+        <span class="hub-tag">Automation</span>
+      </div>
+      <div class="hub-card-footer">
+        <a href="https://github.com/selimwdev/SelimDroid" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          View on GitHub <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
     <article class="hub-card" data-type="resource" data-category="network" data-keywords="bloodhound sharphound specterops active directory attack path graph theory domain admin lateral movement bloodhound community edition (specterops) ">
       <div class="hub-card-top">
         <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
@@ -1440,6 +1484,28 @@ hide_stats: true
           Nightmare: Hands-On Binary Exploitation <i class="fi fi-br-arrow-up-right"></i>
         </a>
         <a href="https://guyinatuxedo.github.io" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">Guyinatuxedo</a>
+      </div>
+    </article>
+    <article class="hub-card" data-type="resource" data-category="web" data-keywords="bvxbuster ixzodiak web fuzzing vulnerability discovery bug bounty penetration testing ctf directory fuzzing parameter discovery">
+      <div class="hub-card-top">
+        <span class="hub-type-badge hub-type-resource"><i class="fi fi-br-boxes"></i> Resource</span>
+        <span class="hub-cat-badge">Web &amp; API Security</span>
+      </div>
+      <h3 class="hub-card-title">
+        <a href="https://github.com/ixZODiAK/BVxBuster" target="_blank" rel="noopener noreferrer">BVxBuster: Web Fuzzing &amp; Vulnerability Discovery</a>
+      </h3>
+      <p class="hub-card-desc">
+        All-in-one high-performance web fuzzing and vulnerability discovery framework designed for Bug Bounty hunters, pentesters, and CTF players with advanced directory and parameter detection.
+      </p>
+      <div class="hub-card-tags">
+        <span class="hub-tag">Web Fuzzing</span>
+        <span class="hub-tag">Bug Bounty</span>
+        <span class="hub-tag">Reconnaissance</span>
+      </div>
+      <div class="hub-card-footer">
+        <a href="https://github.com/ixZODiAK/BVxBuster" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
+          View on GitHub <i class="fi fi-br-arrow-up-right"></i>
+        </a>
       </div>
     </article>
     <article class="hub-card" data-type="resource" data-category="web" data-keywords="assetnote wordlists recon routing parameters content discovery fuzzing technology discovery assetnote automated wordlists ">
