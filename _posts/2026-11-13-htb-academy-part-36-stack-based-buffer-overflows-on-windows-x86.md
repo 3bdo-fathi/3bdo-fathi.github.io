@@ -1,13 +1,13 @@
 ---
-title: "HTB Academy Deep-Dive: Part 36 - Stack-Based Buffer Overflows on Windows x86"
+title: "HTB CPTS Labs: Part 36 - Stack-Based Buffer Overflows on Windows x86 - Full Solutions"
 date: 2026-11-13 16:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, buffer-overflow, cpts, windows-x86, immunity-debugger, mona-py, shellcode, pwn, flags]
 description: "Windows x86 binary exploitation: Immunity Debugger & Mona.py, fuzzing network services, calculating precise EIP offsets, eliminating bad characters, finding ASLR/DEP-free JMP ESP instructions, and weaponized exploit delivery."
 image:
   path: /assets/images/posts/htb-academy/stack-based-buffer-overflows-on-windows-x86-cover.png
-  alt: "HTB Academy Deep-Dive: Part 36 - Stack-Based Buffer Overflows on Windows x86"
-series: "Hack The Box Academy"
+  alt: "HTB CPTS Labs: Part 36 - Stack-Based Buffer Overflows on Windows x86 - Full Solutions"
+series: "HTB CPTS Labs"
 toc: true
 schema:
   type: Article

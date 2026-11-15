@@ -584,7 +584,7 @@ permalink: /roadmaps/
             <span class="rm-badge rm-badge-category">HTB & CPTS</span>
           </div>
         </div>
-        <h2 class="roadmap-card-title">Hack The Box Academy Masterclass & Flag Vault</h2>
+        <h2 class="roadmap-card-title">HTB CPTS Labs: Complete 41-Module Solutions</h2>
         <p class="roadmap-card-desc">
           The definitive 41-part technical field guide covering the entire Hack The Box Certified Penetration Testing Specialist (CPTS) and Web Exploitation syllabus: Getting Started, File Transfers, Web Recon, Footprinting, Linux/Windows Privilege Escalation, Login Brute Forcing, Broken Authentication, Command Injections, File Inclusion (LFI/RFI), Attacking Common Services & Applications, Active Directory Attacks, Enterprise Pivoting, Web Proxies, Shells & Payloads, SQLi Fundamentals & SQLMap, Password Attacks, Server-Side Attacks, API Exploitation, Metasploit, CrackMapExec, Linux/Windows x86 Buffer Overflows, WordPress CMS Hacking, File Uploads, XSS, Web Fuzzing, WSDL/SOAP Attacks, and Complete 802.11 / WEP / WPS Wireless Penetration Testing. Includes 700+ verified lab flags, exploit commands, and 3,600+ lab screenshots.
         </p>

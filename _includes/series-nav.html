@@ -314,7 +314,11 @@
     <div class="series-banner-card">
       <div class="series-title-row">
         <span class="series-badge">
-          <i class="fas fa-layer-group"></i> Research Series
+          {% if page.series contains "Lab" or page.series contains "HTB" or page.series contains "CPTS" %}
+            <i class="fas fa-cube"></i> Lab Solutions Series
+          {% else %}
+            <i class="fas fa-layer-group"></i> Research Series
+          {% endif %}
         </span>
         <span class="series-progress-pill">
           Part {{ current_idx }} of {{ total_count }}
@@ -322,7 +326,7 @@
       </div>
       <div class="series-name">{{ page.series }}</div>
       <div class="text-muted mb-3" style="font-size: 0.82rem;">
-        This article is part of an ongoing in-depth series. Follow along or explore other chapters in the syllabus below.
+        This article is part of our comprehensive hands-on lab solutions series. Follow along or explore other modules in the syllabus below.
       </div>
 
       <!-- Quick Part Navigation (Top) -->

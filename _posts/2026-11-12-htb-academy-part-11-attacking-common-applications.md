@@ -1,13 +1,13 @@
 ---
-title: "HTB Academy Deep-Dive: Part 11 - Attacking Common Applications (Tomcat, Jenkins, Splunk)"
+title: "HTB CPTS Labs: Part 11 - Attacking Common Applications - Full Solutions"
 date: 2026-11-12 11:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, attacking-common-applications, cpts, tomcat-war-deploy, jenkins-rce, splunk-exploitation, gitlab-cve-2021-22205, wordpress-pentesting, flags]
 description: "Enterprise application exploitation: Apache Tomcat Manager WAR upload RCE, Jenkins Groovy script console code execution, Splunk malicious app packaging, GitLab CVE-2021-22205 RCE, WordPress CMS exploitation, and complete Skills Assessment solutions."
 image:
   path: /assets/images/posts/htb-academy/attacking-common-applications-cover.png
-  alt: "HTB Academy Deep-Dive: Part 11 - Attacking Common Applications (Tomcat, Jenkins, Splunk)"
-series: "Hack The Box Academy"
+  alt: "HTB CPTS Labs: Part 11 - Attacking Common Applications - Full Solutions"
+series: "HTB CPTS Labs"
 toc: true
 schema:
   type: Article

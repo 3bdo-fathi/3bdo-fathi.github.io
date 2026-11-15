@@ -1,13 +1,13 @@
 ---
-title: "HTB Academy Deep-Dive: Part 23 - Web Service & API Attacks (REST, GraphQL & SOAP)"
+title: "HTB CPTS Labs: Part 23 - API Attacks - Full Solutions"
 date: 2026-11-13 03:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, api-attacks, rest-api, graphql, soap, idor, mass-assignment, token-tampering, flags]
 description: "Penetration testing web services and APIs: REST API reconnaissance, GraphQL schema introspection and batching attacks, SOAP XML injection, Insecure Direct Object References (IDOR), mass assignment privilege escalation, and full lab flags."
 image:
   path: /assets/images/posts/htb-academy/api-attacks-cover.png
-  alt: "HTB Academy Deep-Dive: Part 23 - Web Service & API Attacks (REST, GraphQL & SOAP)"
-series: "Hack The Box Academy"
+  alt: "HTB CPTS Labs: Part 23 - API Attacks - Full Solutions"
+series: "HTB CPTS Labs"
 toc: true
 schema:
   type: Article

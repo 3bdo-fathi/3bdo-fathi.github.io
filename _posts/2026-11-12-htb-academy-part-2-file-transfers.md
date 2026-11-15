@@ -1,13 +1,13 @@
 ---
-title: "HTB Academy Deep-Dive: Part 2 - File Transfers Field Playbook & Solutions"
+title: "HTB CPTS Labs: Part 2 - File Transfers - Full Solutions"
 date: 2026-11-12 02:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, file-transfers, cpts, living-off-the-land, powershell, bits-admin, rdp-drive-mount, python-http-server, flags]
 description: "The definitive field guide for offensive file delivery across Linux and Windows: PowerShell WebClient, Invoke-WebRequest, BITS, Certutil, Python HTTP/FTP daemons, cURL, Wget, RDP drive redirection, and full lab solutions."
 image:
   path: /assets/images/posts/htb-academy/file-transfers-cover.png
-  alt: "HTB Academy Deep-Dive: Part 2 - File Transfers Field Playbook & Solutions"
-series: "Hack The Box Academy"
+  alt: "HTB CPTS Labs: Part 2 - File Transfers - Full Solutions"
+series: "HTB CPTS Labs"
 toc: true
 schema:
   type: Article

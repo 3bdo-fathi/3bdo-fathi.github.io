@@ -1,13 +1,13 @@
 ---
-title: "HTB Academy Deep-Dive: Part 22 - Pivoting, Tunneling & Port Forwarding Masterclass"
+title: "HTB CPTS Labs: Part 22 - Pivoting, Tunneling, and Port Forwarding - Full Solutions"
 date: 2026-11-13 02:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, pivoting, tunneling, port-forwarding, chisel, ligolo-ng, ssh-tunneling, proxychains, socat, flags]
 description: "The ultimate guide to enterprise pivoting and network tunneling: SSH local/remote port forwarding, dynamic SOCKS proxies with Proxychains, multi-tiered pivoting with Chisel and Ligolo-ng, Socat port relays, and lab flags."
 image:
   path: /assets/images/posts/htb-academy/pivoting-tunneling-and-port-forwarding-cover.png
-  alt: "HTB Academy Deep-Dive: Part 22 - Pivoting, Tunneling & Port Forwarding Masterclass"
-series: "Hack The Box Academy"
+  alt: "HTB CPTS Labs: Part 22 - Pivoting, Tunneling, and Port Forwarding - Full Solutions"
+series: "HTB CPTS Labs"
 toc: true
 schema:
   type: Article

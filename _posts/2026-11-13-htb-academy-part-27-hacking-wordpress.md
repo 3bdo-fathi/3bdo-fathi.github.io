@@ -1,13 +1,13 @@
 ---
-title: "HTB Academy Deep-Dive: Part 27 - Hacking WordPress (WPScan to Remote Code Execution)"
+title: "HTB CPTS Labs: Part 27 - Hacking WordPress - Full Solutions"
 date: 2026-11-13 07:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, wordpress, cpts, wpscan, cms-exploitation, web-shells, rce, flags]
 description: "Auditing and compromising WordPress CMS: WPScan enumeration, user harvesting, vulnerable plugin/theme exploitation, credential brute-forcing, malicious plugin upload RCE, and lab solutions."
 image:
   path: /assets/images/posts/htb-academy/hacking-wordpress-cover.png
-  alt: "HTB Academy Deep-Dive: Part 27 - Hacking WordPress (WPScan to Remote Code Execution)"
-series: "Hack The Box Academy"
+  alt: "HTB CPTS Labs: Part 27 - Hacking WordPress - Full Solutions"
+series: "HTB CPTS Labs"
 toc: true
 schema:
   type: Article

@@ -1,13 +1,13 @@
 ---
-title: "HTB Academy Deep-Dive: Part 40 - Wi-Fi Penetration Testing Basics & 802.11 Analysis"
+title: "HTB CPTS Labs: Part 40 - Wi-Fi Penetration Testing Basics - Full Solutions"
 date: 2026-11-13 20:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, wireless-pentesting, cpts, 802-11, aircrack-ng, deauth-attacks, wpa2-handshake, flags]
 description: "802.11 wireless frame dissection and radio reconnaissance: monitor mode setup, beacon & probe request capture, deauthentication frames with aireplay-ng, capturing 4-way WPA/WPA2 handshakes, and lab flags."
 image:
   path: /assets/images/posts/htb-academy/wifi-penetration-testing-basics-cover.png
-  alt: "HTB Academy Deep-Dive: Part 40 - Wi-Fi Penetration Testing Basics & 802.11 Analysis"
-series: "Hack The Box Academy"
+  alt: "HTB CPTS Labs: Part 40 - Wi-Fi Penetration Testing Basics - Full Solutions"
+series: "HTB CPTS Labs"
 toc: true
 schema:
   type: Article

@@ -1,13 +1,13 @@
 ---
-title: "HTB Academy Deep-Dive: Part 25 - Network Enumeration with Nmap Playbook"
+title: "HTB CPTS Labs: Part 25 - Network Enumeration with Nmap - Full Solutions"
 date: 2026-11-13 05:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, nmap, cpts, network-enumeration, nse-scripts, port-scanning, firewall-evasion, flags]
 description: "Mastering network reconnaissance with Nmap: TCP SYN/Connect scans, UDP enumeration, version detection, NSE scripting engine categories, firewall/IDS evasion techniques, and all lab flags."
 image:
   path: /assets/images/posts/htb-academy/network-enumeration-with-nmap-cover.png
-  alt: "HTB Academy Deep-Dive: Part 25 - Network Enumeration with Nmap Playbook"
-series: "Hack The Box Academy"
+  alt: "HTB CPTS Labs: Part 25 - Network Enumeration with Nmap - Full Solutions"
+series: "HTB CPTS Labs"
 toc: true
 schema:
   type: Article

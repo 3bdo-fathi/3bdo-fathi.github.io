@@ -1,13 +1,13 @@
 ---
-title: "HTB Academy Deep-Dive: Part 28 - Cross-Site Scripting (XSS) Exploitation Playbook"
+title: "HTB CPTS Labs: Part 28 - Cross-Site Scripting (XSS) - Full Solutions"
 date: 2026-11-13 08:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, xss, cpts, stored-xss, reflected-xss, dom-xss, session-hijacking, web-security, flags]
 description: "Comprehensive Cross-Site Scripting exploitation: Stored, Reflected, and DOM-based XSS, session hijacking, credential harvesting with Netcat, context-aware payload crafting, and all lab flags."
 image:
   path: /assets/images/posts/htb-academy/cross-site-scripting-xss-cover.png
-  alt: "HTB Academy Deep-Dive: Part 28 - Cross-Site Scripting (XSS) Exploitation Playbook"
-series: "Hack The Box Academy"
+  alt: "HTB CPTS Labs: Part 28 - Cross-Site Scripting (XSS) - Full Solutions"
+series: "HTB CPTS Labs"
 toc: true
 schema:
   type: Article

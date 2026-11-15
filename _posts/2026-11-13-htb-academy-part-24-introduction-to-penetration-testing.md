@@ -1,13 +1,13 @@
 ---
-title: "HTB Academy Deep-Dive: Part 24 - Introduction to Penetration Testing & Standards"
+title: "HTB CPTS Labs: Part 24 - Introduction to Penetration Testing - Full Solutions"
 date: 2026-11-13 04:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, intro-to-pentesting, cpts, methodology, ptes, legal-standards, ethics, flags]
 description: "Core professional penetration testing fundamentals: testing methodologies (PTES, OSSTMM, NIST), rules of engagement (RoE), legal frameworks, vulnerability scoring, and comprehensive lab solutions."
 image:
   path: /assets/images/posts/htb-academy/introduction-to-penetration-testing-cover.png
-  alt: "HTB Academy Deep-Dive: Part 24 - Introduction to Penetration Testing & Standards"
-series: "Hack The Box Academy"
+  alt: "HTB CPTS Labs: Part 24 - Introduction to Penetration Testing - Full Solutions"
+series: "HTB CPTS Labs"
 toc: true
 schema:
   type: Article

@@ -1,13 +1,13 @@
 ---
-title: "HTB Academy Deep-Dive: Part 4 - Footprinting External Infrastructure & Services"
+title: "HTB CPTS Labs: Part 4 - Footprinting - Full Solutions"
 date: 2026-11-12 04:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, footprinting, cpts, service-enumeration, smbclient, snmpwalk, rpcclient, nfs-enumeration, flags]
 description: "Deep-dive into service footprinting and daemon enumeration: FTP, SMB, NFS, DNS, SMTP, IMAP/POP3, SNMP, MySQL, MSSQL, Oracle TNS, IPMI, and complete step-by-step solutions for every lab question."
 image:
   path: /assets/images/posts/htb-academy/footprinting-cover.png
-  alt: "HTB Academy Deep-Dive: Part 4 - Footprinting External Infrastructure & Services"
-series: "Hack The Box Academy"
+  alt: "HTB CPTS Labs: Part 4 - Footprinting - Full Solutions"
+series: "HTB CPTS Labs"
 toc: true
 schema:
   type: Article

@@ -1,13 +1,13 @@
 ---
-title: "HTB Academy Deep-Dive: Part 31 - Session Security & Token Manipulation"
+title: "HTB CPTS Labs: Part 31 - Session Security - Full Solutions"
 date: 2026-11-13 11:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, session-security, cpts, session-fixation, cookie-flags, csrf, session-hijacking, flags]
 description: "Exploiting session state and management: session fixation, predictable session IDs, cross-site request forgery (CSRF), cookie flag security (Secure, HttpOnly, SameSite), and all flags."
 image:
   path: /assets/images/posts/htb-academy/session-security-cover.png
-  alt: "HTB Academy Deep-Dive: Part 31 - Session Security & Token Manipulation"
-series: "Hack The Box Academy"
+  alt: "HTB CPTS Labs: Part 31 - Session Security - Full Solutions"
+series: "HTB CPTS Labs"
 toc: true
 schema:
   type: Article
