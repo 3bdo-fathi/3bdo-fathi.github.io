@@ -24,17 +24,17 @@ hide_stats: true
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.75rem;
+    gap: 2rem;
     padding-bottom: 2.25rem;
     margin-bottom: 2rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  @media (min-width: 720px) {
+  @media (min-width: 768px) {
     .profile-header {
       flex-direction: row;
-      align-items: center;
-      gap: 2.25rem;
+      align-items: flex-start;
+      gap: 2.5rem;
     }
   }
 
@@ -43,16 +43,24 @@ hide_stats: true
     border-bottom-color: rgba(0, 0, 0, 0.08);
   }
 
-  /* Full Complete Photo */
-  .profile-photo-box {
+  /* Photo & Contact Column */
+  .profile-photo-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.95rem;
     width: 100%;
     max-width: 320px;
-    border-radius: 14px;
+    flex-shrink: 0;
+  }
+
+  .profile-photo-box {
+    width: 100%;
+    border-radius: 16px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     background: #000000;
-    flex-shrink: 0;
   }
 
   html[data-mode="light"] .profile-photo-box,
@@ -75,12 +83,78 @@ hide_stats: true
     transform: scale(1.02);
   }
 
+  .profile-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.18s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    color: #cbd5e1 !important;
+    flex: 1 1 calc(50% - 0.5rem);
+    min-width: 110px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .profile-btn-full {
+    flex: 1 1 100%;
+  }
+
+  .profile-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff !important;
+    transform: translateY(-1px);
+  }
+
+  html[data-mode="light"] .profile-btn,
+  html[data-bs-theme="light"] .profile-btn {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #334155 !important;
+  }
+
+  html[data-mode="light"] .profile-btn:hover,
+  html[data-bs-theme="light"] .profile-btn:hover {
+    background: #ffffff;
+    border-color: #94a3b8;
+    color: #0f172a !important;
+  }
+
+  .profile-btn-primary {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff !important;
+  }
+
+  .profile-btn-primary:hover {
+    background: #0369a1;
+    border-color: #0369a1;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+  }
+
   .profile-details {
     flex-grow: 1;
     text-align: center;
   }
 
-  @media (min-width: 720px) {
+  @media (min-width: 768px) {
     .profile-details {
       text-align: left;
     }
@@ -95,7 +169,7 @@ hide_stats: true
     margin-bottom: 0.4rem;
   }
 
-  @media (min-width: 720px) {
+  @media (min-width: 768px) {
     .profile-name-row {
       justify-content: flex-start;
     }
@@ -148,7 +222,7 @@ hide_stats: true
     margin-bottom: 1.25rem;
   }
 
-  @media (min-width: 720px) {
+  @media (min-width: 768px) {
     .profile-meta {
       justify-content: flex-start;
     }
@@ -158,68 +232,6 @@ hide_stats: true
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-  }
-
-  .profile-links {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-  }
-
-  @media (min-width: 720px) {
-    .profile-links {
-      justify-content: flex-start;
-    }
-  }
-
-  .profile-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.42rem 0.95rem;
-    border-radius: 8px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    text-decoration: none !important;
-    transition: all 0.18s ease;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.03);
-    color: #cbd5e1 !important;
-  }
-
-  .profile-btn:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.22);
-    color: #ffffff !important;
-    transform: translateY(-1px);
-  }
-
-  html[data-mode="light"] .profile-btn,
-  html[data-bs-theme="light"] .profile-btn {
-    background: #f8fafc;
-    border-color: #e2e8f0;
-    color: #334155 !important;
-  }
-
-  html[data-mode="light"] .profile-btn:hover,
-  html[data-bs-theme="light"] .profile-btn:hover {
-    background: #ffffff;
-    border-color: #94a3b8;
-    color: #0f172a !important;
-  }
-
-  .profile-btn-primary {
-    background: #0284c7;
-    border-color: #0284c7;
-    color: #ffffff !important;
-  }
-
-  .profile-btn-primary:hover {
-    background: #0369a1;
-    border-color: #0369a1;
-    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
   }
 
   /* ── Section Titles ── */
@@ -460,10 +472,29 @@ hide_stats: true
 
 <div class="about-wrap">
 
-  <!-- Profile Header (Full Prominent Photo & Executive Bio) -->
+  <!-- Profile Header (Responsive Photo with Contact Underneath & Executive Bio) -->
   <header class="profile-header">
-    <div class="profile-photo-box">
-      <img src="/assets/images/site/preview.jpg" alt="Abdulrahman M. Fathi" class="profile-photo-img">
+    <div class="profile-photo-col">
+      <div class="profile-photo-box">
+        <img src="/assets/images/site/preview.jpg" alt="Abdulrahman M. Fathi" class="profile-photo-img" loading="eager">
+      </div>
+      <div class="profile-links">
+        <a href="https://www.linkedin.com/in/3bdo-fathi" target="_blank" rel="noopener noreferrer" class="profile-btn profile-btn-primary">
+          <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
+        <a href="https://github.com/3bdo-fathi" target="_blank" rel="noopener noreferrer" class="profile-btn">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+        <a href="https://t.me/abdofathii" target="_blank" rel="noopener noreferrer" class="profile-btn">
+          <i class="fab fa-telegram"></i> Telegram
+        </a>
+        <a href="mailto:abdulrahmanmohamedfathi@gmail.com" class="profile-btn">
+          <i class="fi fi-br-envelope"></i> Email
+        </a>
+        <a href="/contact-me/" class="profile-btn profile-btn-full">
+          <i class="fi fi-br-paper-plane"></i> Contact Form
+        </a>
+      </div>
     </div>
     
     <div class="profile-details">
@@ -482,37 +513,14 @@ hide_stats: true
         <span><i class="fi fi-br-globe"></i> English &amp; Arabic</span>
       </div>
 
-      <div class="profile-links">
-        <a href="https://www.linkedin.com/in/3bdo-fathi" target="_blank" rel="noopener noreferrer" class="profile-btn profile-btn-primary">
-          <i class="fab fa-linkedin"></i> LinkedIn
-        </a>
-        <a href="https://github.com/3bdo-fathi" target="_blank" rel="noopener noreferrer" class="profile-btn">
-          <i class="fab fa-github"></i> GitHub
-        </a>
-        <a href="https://t.me/abdofathii" target="_blank" rel="noopener noreferrer" class="profile-btn">
-          <i class="fab fa-telegram"></i> Telegram
-        </a>
-        <a href="mailto:abdulrahmanmohamedfathi@gmail.com" class="profile-btn">
-          <i class="fi fi-br-envelope"></i> Email
-        </a>
-        <a href="/contact-me/" class="profile-btn">
-          <i class="fi fi-br-paper-plane"></i> Contact Form
-        </a>
-      </div>
+      <p class="bio-text">
+        Offensive security engineer and penetration tester focused on securing modern enterprise environments, web applications, mobile ecosystems, and networked infrastructure. Experienced in identifying complex attack chains, simulating real-world adversary tactics, and delivering actionable, engineering-focused remediation guidance.
+      </p>
+      <p class="bio-text" style="margin-bottom: 0;">
+        Active in vulnerability research, responsible disclosure bug bounty programs, and technical authoring, with a passion for decomposing complex systems through in-depth architectural breakdowns and practical exploit analyses.
+      </p>
     </div>
   </header>
-
-  <!-- Summary Bio -->
-  <div class="section-heading">
-    <i class="fi fi-br-user"></i>
-    <span>About</span>
-  </div>
-  <p class="bio-text">
-    Offensive security engineer and penetration tester focused on securing modern enterprise environments, web applications, mobile ecosystems, and networked infrastructure. Experienced in identifying complex attack chains, simulating real-world adversary tactics, and delivering actionable, engineering-focused remediation guidance.
-  </p>
-  <p class="bio-text">
-    Active in vulnerability research, responsible disclosure bug bounty programs, and technical authoring, with a passion for decomposing complex systems through in-depth architectural breakdowns and practical exploit analyses.
-  </p>
 
   <!-- Technical Focus: Web, Mobile, Network -->
   <div class="section-heading">
