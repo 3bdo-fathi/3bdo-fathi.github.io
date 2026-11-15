@@ -567,7 +567,7 @@ hide_stats: true
       </div>
     </article>
 
-    <!-- 3. Red Nexus Academy -->
+    <!-- 3. Red Nexus Academy & Hossam Shady -->
     <article class="honor-card">
       <div class="honor-top">
         <div class="honor-profile">
@@ -575,29 +575,36 @@ hide_stats: true
             <i class="fi fi-br-bullseye"></i>
           </div>
           <div class="honor-name-col">
-            <h2>Red Nexus Academy</h2>
+            <h2>Hossam Shady &bull; Red Nexus Academy</h2>
             <div class="honor-role-row">
-              Offensive Security Platform &bull; <a href="https://rednexus.academy/" target="_blank" rel="noopener noreferrer">rednexus.academy</a>
+              Founder, <a href="https://rednexus.academy/" target="_blank" rel="noopener noreferrer">Red Nexus Academy</a> &bull; <a href="https://www.linkedin.com/in/hossam-shady-123330193/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> Hossam Shady</a>
             </div>
           </div>
         </div>
         <span class="honor-pill" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3);">
-          Methodology
+          Platform &amp; Methodology
         </span>
       </div>
       <p class="honor-quote">
-        Recognition for publishing the modular 8-phase interactive Bug Bounty and Web Pentest Methodology, empowering ethical hackers with structured reconnaissance and vulnerability validation workflows.
+        Deep gratitude to <strong>Hossam Shady</strong> and <strong>Red Nexus Academy</strong> for architecting and publishing the modular 8-phase interactive Bug Bounty and Web Pentest Methodology, empowering ethical hackers with structured reconnaissance and vulnerability validation workflows.
       </p>
       <div class="honor-bottom-row">
         <div class="honor-tags">
+          <span class="honor-tag">Hossam Shady</span>
           <span class="honor-tag">Bug Bounty</span>
           <span class="honor-tag">Web Methodology</span>
-          <span class="honor-tag">Offensive Workflow</span>
+          <span class="honor-tag">Red Nexus</span>
         </div>
-        <a href="https://rednexus.academy/ar/methodology" target="_blank" rel="noopener noreferrer" class="honor-link-btn">
-          <span>View Methodology</span>
-          <i class="fi fi-br-arrow-up-right"></i>
-        </a>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <a href="https://www.linkedin.com/in/hossam-shady-123330193/" target="_blank" rel="noopener noreferrer" class="honor-link-btn" style="background: rgba(10, 102, 194, 0.15); color: #38bdf8; border-color: rgba(10, 102, 194, 0.35);">
+            <i class="fab fa-linkedin"></i>
+            <span>Hossam Shady</span>
+          </a>
+          <a href="https://rednexus.academy/ar/methodology" target="_blank" rel="noopener noreferrer" class="honor-link-btn">
+            <span>View Methodology</span>
+            <i class="fi fi-br-arrow-up-right"></i>
+          </a>
+        </div>
       </div>
     </article>
 

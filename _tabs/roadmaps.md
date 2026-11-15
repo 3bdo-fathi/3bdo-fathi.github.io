@@ -752,7 +752,7 @@ hide_stats: true
         
       </div>
     </article>
-    <article class="hub-card" data-type="roadmap" data-category="web" data-keywords="red nexus methodology bug bounty web pentest reconnaissance attack surface subdomain enumeration nuclei injection idor race conditions graphql red nexus: bug bounty &amp; web pentest methodology interactive full-spectrum offensive testing methodology covering 8 modular phases: reconnaissance &amp; attack surface, authentication &amp; ato, server-side injections, business logic &amp; idor, client-side vectors, tech stack exploitation, and cloud storage audits.">
+    <article class="hub-card" data-type="roadmap" data-category="web" data-keywords="hossam shady red nexus methodology bug bounty web pentest reconnaissance attack surface subdomain enumeration nuclei injection idor race conditions graphql red nexus: bug bounty &amp; web pentest methodology interactive full-spectrum offensive testing methodology covering 8 modular phases: reconnaissance &amp; attack surface, authentication &amp; ato, server-side injections, business logic &amp; idor, client-side vectors, tech stack exploitation, and cloud storage audits.">
       <div class="hub-card-top">
         <span class="hub-type-badge hub-type-roadmap"><i class="fi fi-br-route"></i> Roadmap</span>
         <span class="hub-cat-badge">Web &amp; API Security</span>
@@ -761,14 +761,20 @@ hide_stats: true
         <a href="https://rednexus.academy/ar/methodology" target="_blank" rel="noopener noreferrer">Red Nexus: Bug Bounty &amp; Web Pentest Methodology</a>
       </h3>
       <p class="hub-card-desc">
-        Interactive full-spectrum offensive testing methodology covering 8 modular phases: Reconnaissance &amp; Attack Surface, Authentication &amp; ATO, Server-Side Injections, Business Logic &amp; IDOR, Client-Side vectors, Tech Stack Exploitation, and Cloud Storage audits.
+        Architected by Hossam Shady (Red Nexus Academy). An interactive 8-phase offensive methodology: Reconnaissance &amp; Attack Surface, Authentication &amp; ATO, Server-Side Injections, Business Logic &amp; IDOR, Client-Side vectors, Tech Stack Exploitation, and Cloud Storage audits.
       </p>
-      
+      <div class="hub-card-tags">
+        <span class="hub-tag">Hossam Shady</span>
+        <span class="hub-tag">Red Nexus</span>
+        <span class="hub-tag">Bug Bounty</span>
+      </div>
       <div class="hub-card-footer">
         <a href="https://rednexus.academy/ar/methodology" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-primary">
-          Explore Methodology on Red Nexus <i class="fi fi-br-arrow-up-right"></i>
+          Explore Methodology <i class="fi fi-br-arrow-up-right"></i>
         </a>
-        
+        <a href="https://www.linkedin.com/in/hossam-shady-123330193/" target="_blank" rel="noopener noreferrer" class="hub-btn hub-btn-subtle">
+          <i class="fab fa-linkedin"></i> Hossam Shady
+        </a>
       </div>
     </article>
     <article class="hub-card" data-type="roadmap" data-category="web" data-keywords="web security owasp top 10 burp suite sqli xss ssrf csrf idor auth bypass api testing web security roadmap web application penetration testing: http protocol mechanics, owasp top 10 vulnerabilities, burp suite mastery, sql injection, xss, ssrf, authorization bypass, and business logic flaws.">

@@ -3,6 +3,24 @@
 # Add any researcher or guest author who publishes or collaborates on this blog.
 # ==============================================================================
 
+- id: "hossam-shady"
+  name: "Hossam Shady"
+  handle: "@hossam-shady"
+  role: "Founder & Lead Instructor at Red Nexus Academy"
+  badge: "Platform Founder"
+  badge_color: "#ef4444"
+  avatar: ""
+  featured: true
+  message: "خالص الشكر والتقدير للمهندس حسام شادي، مؤسس Red Nexus Academy، على جهوده الرائدة في إثراء المحتوى الأمني العربي ومشاركته لمنهجية صيد الثغرات واختبار اختراق الويب الشاملة."
+  message_en: "Deep appreciation and gratitude to Hossam Shady, Founder of Red Nexus Academy, for architecting the comprehensive modular Bug Bounty & Web Pentest Methodology and empowering the Arab cybersecurity community."
+  contributions:
+    - title: "Red Nexus: Bug Bounty & Web Pentest Methodology"
+      url: "https://rednexus.academy/ar/methodology"
+      date: "Nov 2026"
+  social:
+    linkedin: "https://www.linkedin.com/in/hossam-shady-123330193/"
+    website: "https://rednexus.academy/"
+
 - id: "tarek-mostafa"
   name: "Tarek Mostafa"
   handle: "@0x7ORVS"
