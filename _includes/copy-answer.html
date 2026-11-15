@@ -1,149 +1,171 @@
 <!-- Click-to-Copy for HTB / Lab Solutions Answers & Flags -->
 <style>
-  /* Modern Answer Box Container */
+  /* ========================================================
+     Executive Lab Answer & Flag Copy Component (English Only)
+     ======================================================== */
   .copyable-answer-box {
     position: relative !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.65rem !important;
-    padding: 0.22rem 0.35rem 0.22rem 0.85rem !important;
-    margin: 0.2rem 0.25rem !important;
-    border-radius: 8px !important;
-    font-family: 'Source Code Pro', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, monospace !important;
+    gap: 0.55rem !important;
+    padding: 0.28rem 0.75rem !important;
+    margin: 0.15rem 0.25rem !important;
+    border-radius: 6px !important;
+    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, Menlo, Monaco, Consolas, monospace !important;
     font-size: 0.92rem !important;
     line-height: 1.4 !important;
     vertical-align: middle !important;
     cursor: pointer !important;
     user-select: all !important;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
     box-sizing: border-box !important;
     text-decoration: none !important;
+    border: 1px solid transparent !important;
   }
 
-  /* Answer Text Span */
+  /* Answer Value Text */
   .copyable-answer-box .answer-text {
     font-weight: 700 !important;
     letter-spacing: 0.025em !important;
     word-break: break-all !important;
   }
 
-  /* Dedicated Copy Button Pill */
-  .copyable-answer-box .answer-copy-btn {
+  /* Integrated Action / Copy Badge */
+  .copyable-answer-box .answer-action {
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.35rem !important;
-    padding: 0.24rem 0.6rem !important;
-    border-radius: 6px !important;
+    gap: 0.32rem !important;
+    padding-left: 0.45rem !important;
+    border-left: 1px solid currentColor !important;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 0.74rem !important;
-    font-weight: 700 !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.05em !important;
-    cursor: pointer !important;
-    outline: none !important;
-    border: none !important;
-    transition: all 0.18s ease !important;
-    pointer-events: none !important; /* Entire box is clickable */
-    white-space: nowrap !important;
-  }
-
-  .copyable-answer-box .answer-copy-btn i {
-    font-size: 0.78rem !important;
+    letter-spacing: 0.04em !important;
     line-height: 1 !important;
+    opacity: 0.8 !important;
+    pointer-events: none !important;
+    white-space: nowrap !important;
+    transition: all 0.18s ease !important;
   }
 
-  /* Dark Mode (OLED Pitch Black & Precision Cyan/Blue Accent) */
+  .copyable-answer-box .answer-action svg {
+    display: inline-block !important;
+    vertical-align: middle !important;
+    flex-shrink: 0 !important;
+  }
+
+  .copyable-answer-box .icon-check {
+    display: none !important;
+  }
+
+  /* Dark Mode Default State */
   html:not([data-mode="light"]):not([data-bs-theme="light"]) .copyable-answer-box,
   html[data-mode="dark"] .copyable-answer-box,
   html[data-bs-theme="dark"] .copyable-answer-box {
-    background: #0d1117 !important;
-    border: 1px solid #30363d !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+    background: rgba(29, 155, 240, 0.08) !important;
+    border-color: rgba(56, 189, 248, 0.32) !important;
+    color: #38bdf8 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4) !important;
   }
 
   html:not([data-mode="light"]):not([data-bs-theme="light"]) .copyable-answer-box .answer-text,
   html[data-mode="dark"] .copyable-answer-box .answer-text,
   html[data-bs-theme="dark"] .copyable-answer-box .answer-text {
-    color: #e6edf3 !important;
+    color: #7dd3fc !important;
   }
 
-  html:not([data-mode="light"]):not([data-bs-theme="light"]) .copyable-answer-box .answer-copy-btn,
-  html[data-mode="dark"] .copyable-answer-box .answer-copy-btn,
-  html[data-bs-theme="dark"] .copyable-answer-box .answer-copy-btn {
-    background: rgba(56, 189, 248, 0.12) !important;
-    border: 1px solid rgba(56, 189, 248, 0.3) !important;
+  html:not([data-mode="light"]):not([data-bs-theme="light"]) .copyable-answer-box .answer-action,
+  html[data-mode="dark"] .copyable-answer-box .answer-action,
+  html[data-bs-theme="dark"] .copyable-answer-box .answer-action {
+    border-left-color: rgba(56, 189, 248, 0.25) !important;
     color: #38bdf8 !important;
   }
 
-  /* Hover State Dark */
+  /* Dark Mode Hover State */
   html:not([data-mode="light"]):not([data-bs-theme="light"]) .copyable-answer-box:hover,
   html[data-mode="dark"] .copyable-answer-box:hover,
   html[data-bs-theme="dark"] .copyable-answer-box:hover {
+    background: rgba(29, 155, 240, 0.16) !important;
     border-color: #38bdf8 !important;
-    transform: translateY(-1.5px) !important;
-    box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25) !important;
   }
 
-  html:not([data-mode="light"]):not([data-bs-theme="light"]) .copyable-answer-box:hover .answer-copy-btn,
-  html[data-mode="dark"] .copyable-answer-box:hover .answer-copy-btn,
-  html[data-bs-theme="dark"] .copyable-answer-box:hover .answer-copy-btn {
-    background: #38bdf8 !important;
-    border-color: #38bdf8 !important;
-    color: #0d1117 !important;
+  html:not([data-mode="light"]):not([data-bs-theme="light"]) .copyable-answer-box:hover .answer-action,
+  html[data-mode="dark"] .copyable-answer-box:hover .answer-action,
+  html[data-bs-theme="dark"] .copyable-answer-box:hover .answer-action {
+    opacity: 1 !important;
+    color: #ffffff !important;
   }
 
-  /* Light Mode (Crisp Clean White on Slate) */
+  /* Light Mode Default State */
   html[data-mode="light"] .copyable-answer-box,
   html[data-bs-theme="light"] .copyable-answer-box {
-    background: #f6f8fa !important;
-    border: 1px solid #d0d7de !important;
-    box-shadow: 0 1px 4px rgba(140, 149, 159, 0.12) !important;
+    background: rgba(9, 105, 218, 0.06) !important;
+    border-color: rgba(9, 105, 218, 0.28) !important;
+    color: #0969da !important;
+    box-shadow: 0 1px 3px rgba(140, 149, 159, 0.15) !important;
   }
 
   html[data-mode="light"] .copyable-answer-box .answer-text,
   html[data-bs-theme="light"] .copyable-answer-box .answer-text {
-    color: #1f2328 !important;
-  }
-
-  html[data-mode="light"] .copyable-answer-box .answer-copy-btn,
-  html[data-bs-theme="light"] .copyable-answer-box .answer-copy-btn {
-    background: rgba(9, 105, 218, 0.08) !important;
-    border: 1px solid rgba(9, 105, 218, 0.25) !important;
     color: #0969da !important;
   }
 
-  /* Hover State Light */
+  html[data-mode="light"] .copyable-answer-box .answer-action,
+  html[data-bs-theme="light"] .copyable-answer-box .answer-action {
+    border-left-color: rgba(9, 105, 218, 0.22) !important;
+    color: #0969da !important;
+  }
+
+  /* Light Mode Hover State */
   html[data-mode="light"] .copyable-answer-box:hover,
   html[data-bs-theme="light"] .copyable-answer-box:hover {
-    background: #ffffff !important;
+    background: rgba(9, 105, 218, 0.12) !important;
     border-color: #0969da !important;
-    transform: translateY(-1.5px) !important;
-    box-shadow: 0 3px 12px rgba(9, 105, 218, 0.18) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 3px 10px rgba(9, 105, 218, 0.18) !important;
   }
 
-  html[data-mode="light"] .copyable-answer-box:hover .answer-copy-btn,
-  html[data-bs-theme="light"] .copyable-answer-box:hover .answer-copy-btn {
-    background: #0969da !important;
-    border-color: #0969da !important;
-    color: #ffffff !important;
+  html[data-mode="light"] .copyable-answer-box:hover .answer-action,
+  html[data-bs-theme="light"] .copyable-answer-box:hover .answer-action {
+    opacity: 1 !important;
+    color: #054da7 !important;
   }
 
-  /* Active Copied State */
+  /* Active / Copied State (Smooth Emerald Green Confirmation) */
   .copyable-answer-box.is-copied {
     border-color: #2ea043 !important;
+    background: rgba(46, 160, 67, 0.15) !important;
   }
 
-  .copyable-answer-box.is-copied .answer-copy-btn {
-    background: rgba(46, 160, 67, 0.2) !important;
-    border-color: #2ea043 !important;
+  .copyable-answer-box.is-copied .answer-text {
     color: #3fb950 !important;
   }
 
-  html[data-mode="light"] .copyable-answer-box.is-copied .answer-copy-btn,
-  html[data-bs-theme="light"] .copyable-answer-box.is-copied .answer-copy-btn {
-    background: #dcfce7 !important;
-    border-color: #16a34a !important;
-    color: #15803d !important;
+  .copyable-answer-box.is-copied .answer-action {
+    border-left-color: rgba(46, 160, 67, 0.35) !important;
+    color: #3fb950 !important;
+    opacity: 1 !important;
+  }
+
+  .copyable-answer-box.is-copied .icon-copy {
+    display: none !important;
+  }
+
+  .copyable-answer-box.is-copied .icon-check {
+    display: inline-block !important;
+  }
+
+  html[data-mode="light"] .copyable-answer-box.is-copied {
+    border-color: #1a7f37 !important;
+    background: #dafbe1 !important;
+  }
+
+  html[data-mode="light"] .copyable-answer-box.is-copied .answer-text,
+  html[data-mode="light"] .copyable-answer-box.is-copied .answer-action {
+    color: #1a7f37 !important;
   }
 
   /* Floating Toast Notification (English Only) */
@@ -243,7 +265,7 @@
       if (!toast) {
         toast = document.createElement('div');
         toast.id = 'answer-copy-toast';
-        toast.innerHTML = '<i class="fas fa-check-circle"></i> <span class="toast-msg">Copied to clipboard!</span>';
+        toast.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> <span class="toast-msg">Copied to clipboard!</span>';
         document.body.appendChild(toast);
       }
 
@@ -265,38 +287,62 @@
         if (!cleanVal) return;
 
         el.classList.add('copyable-answer-box', 'copyable-answer-init');
-        el.setAttribute('title', 'Copy to clipboard');
+        el.setAttribute('title', 'Click to copy');
         el.setAttribute('data-answer', cleanVal);
 
-        // Inject structured value + dedicated Copy button
-        el.innerHTML = '<span class="answer-text">' + cleanVal + '</span><span class="answer-copy-btn"><i class="far fa-copy"></i> <span class="btn-label">Copy</span></span>';
+        // Inject structured value + sleek inline SVG copy/check action
+        el.innerHTML = '<span class="answer-text">' + cleanVal + '</span>' +
+          '<span class="answer-action">' +
+            '<svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>' +
+            '<svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+            '<span class="action-label">Copy</span>' +
+          '</span>';
 
+        let revertTimer = null;
         el.addEventListener('click', function(e) {
           e.preventDefault();
           e.stopPropagation();
           const value = el.getAttribute('data-answer') || cleanVal;
 
-          copyTextToClipboard(value, function() {
-            el.classList.add('is-copied');
-            const btn = el.querySelector('.answer-copy-btn');
-            if (btn) {
-              btn.innerHTML = '<i class="fas fa-check"></i> <span class="btn-label">Copied!</span>';
-            }
-            showToast(value);
+          // Instant tactile UI feedback
+          el.classList.add('is-copied');
+          const label = el.querySelector('.action-label');
+          if (label) label.textContent = 'Copied!';
+          showToast(value);
 
-            setTimeout(function() {
-              el.classList.remove('is-copied');
-              if (btn) {
-                btn.innerHTML = '<i class="far fa-copy"></i> <span class="btn-label">Copy</span>';
-              }
-            }, 1500);
-          });
+          // Copy to clipboard
+          copyTextToClipboard(value);
+
+          if (revertTimer) clearTimeout(revertTimer);
+          revertTimer = setTimeout(function() {
+            el.classList.remove('is-copied');
+            if (label) label.textContent = 'Copy';
+          }, 1800);
         });
       }
 
-      // 1. Process <strong>Flag / Answer</strong>: <code>...</code> or <strong>Answer</strong>: <code>...</code>
-      const strongs = article.querySelectorAll('strong');
+      // Clean up stray colon nodes after Flag / Answer strong tag
+      const strongs = article.querySelectorAll('blockquote.prompt-info p strong, .prompt-info p strong');
       strongs.forEach(function(st) {
+        const stText = st.textContent.trim().toLowerCase();
+        if (stText.includes('flag / answer') || stText === 'flag' || stText === 'answer') {
+          // If followed by text node with ":"
+          let next = st.nextSibling;
+          if (next && next.nodeType === 3) {
+            const nextVal = next.textContent.trim();
+            if (nextVal === ':' || nextVal.startsWith(':')) {
+              next.textContent = next.textContent.replace(/^\s*:\s*/, ' ');
+              if (!st.textContent.trim().endsWith(':')) {
+                st.textContent = st.textContent.trim() + ':';
+              }
+            }
+          }
+        }
+      });
+
+      // 1. Process strong tags labeled "Flag / Answer" or "Flag"
+      const strongElements = article.querySelectorAll('strong');
+      strongElements.forEach(function(st) {
         const txt = st.textContent.trim().toLowerCase();
         if (txt.includes('flag / answer') || txt.includes('flag') || txt === 'answer:' || txt === 'answer') {
           const parent = st.parentElement;
@@ -337,7 +383,7 @@
             if (!trimmed || trimmed.toLowerCase().startsWith('http') || trimmed.length > 80) {
               return match;
             }
-            return '<strong>' + prefix + '</strong><code class="copyable-answer-box" data-answer="' + trimmed.replace(/"/g, '&quot;') + '"><span class="answer-text">' + trimmed + '</span><span class="answer-copy-btn"><i class="far fa-copy"></i> <span class="btn-label">Copy</span></span></code>';
+            return '<strong>' + prefix + '</strong><code class="copyable-answer-box" data-answer="' + trimmed.replace(/"/g, '&quot;') + '"><span class="answer-text">' + trimmed + '</span><span class="answer-action"><svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="action-label">Copy</span></span></code>';
           });
 
           p.querySelectorAll('.copyable-answer-box:not(.copyable-answer-init)').forEach(function(cd) {
