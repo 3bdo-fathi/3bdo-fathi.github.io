@@ -42,7 +42,7 @@
       </li>
       <!-- the real tabs -->
       {% for tab in site.tabs %}
-        {% if tab.url contains '/tags' or tab.name == 'tags' %}{% continue %}{% endif %}
+        {% if tab.url contains '/tags' or tab.name == 'tags' or tab.url contains '/categories' or tab.name == 'categories' %}{% continue %}{% endif %}
         <li class="nav-item{% if tab.url == page.url %} active{% endif %}">
           <a href="{{ tab.url | relative_url }}" class="nav-link nav-{{ tab.name | default: tab.title | slugify }}">
             <i class="fa-fw {{ tab.icon }}"></i>
