@@ -9,608 +9,730 @@ hide_stats: true
 
 <style>
   .thanks-container {
-    max-width: 860px;
-    margin: 0.25rem auto 3rem;
+    max-width: 880px;
+    margin: 0.5rem auto 3.5rem;
   }
 
-  /* ── Header Banner ── */
+  /* ── Header Hero ── */
   .thanks-hero {
     position: relative;
-    padding: 1.6rem 1.75rem;
-    border-radius: 12px;
+    padding: 2rem 2.2rem;
+    border-radius: 14px;
     background: #000000;
     border: 1px solid #2f3336;
-    box-shadow: 0 4px 18px rgba(1, 4, 9, 0.4);
-    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 20px rgba(1, 4, 9, 0.45);
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .thanks-hero {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
   }
 
   html[data-mode="light"] .thanks-hero,
   html[data-bs-theme="light"] .thanks-hero {
     background: #ffffff;
     border-color: #d0d7de;
-    box-shadow: 0 2px 10px rgba(140, 149, 159, 0.15);
+    box-shadow: 0 2px 12px rgba(140, 149, 159, 0.15);
   }
 
-  .thanks-motto {
-    font-size: 1.05rem;
+  .thanks-hero-left {
+    max-width: 540px;
+  }
+
+  .thanks-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.28rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.74rem;
     font-weight: 700;
-    color: #58a6ff;
-    line-height: 1.5;
-    margin-bottom: 0.5rem;
-    text-align: center;
-    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: rgba(251, 113, 133, 0.12);
+    color: #fb7185;
+    border: 1px solid rgba(251, 113, 133, 0.25);
+    margin-bottom: 0.85rem;
   }
 
-  html[data-mode="light"] .thanks-motto,
-  html[data-bs-theme="light"] .thanks-motto {
-    color: #0969da;
+  .thanks-title {
+    font-size: 1.95rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #f0f6fc;
+    margin-bottom: 0.55rem;
+    line-height: 1.25;
+  }
+
+  html[data-mode="light"] .thanks-title,
+  html[data-bs-theme="light"] .thanks-title {
+    color: #1f2328 !important;
   }
 
   .thanks-desc {
-    font-size: 0.88rem;
-    line-height: 1.65;
-    color: var(--text-color, #c9d1d9);
-    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #8b949e;
     margin: 0;
   }
 
-  /* ── Pillars Grid ── */
-  .pillars-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.85rem;
-    margin-bottom: 2rem;
+  html[data-mode="light"] .thanks-desc,
+  html[data-bs-theme="light"] .thanks-desc {
+    color: #57606a !important;
   }
 
-  @media (max-width: 768px) {
-    .pillars-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .pillar-card {
-    padding: 1rem 1.1rem;
-    border-radius: 10px;
-    background: #000000;
-    border: 1px solid #2f3336;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-  }
-
-  .pillar-card:hover {
-    transform: translateY(-2px);
-    border-color: #58a6ff;
-  }
-
-  html[data-mode="light"] .pillar-card,
-  html[data-bs-theme="light"] .pillar-card {
-    background: #ffffff;
-    border-color: #d0d7de;
-  }
-
-  html[data-mode="light"] .pillar-card:hover,
-  html[data-bs-theme="light"] .pillar-card:hover {
-    border-color: #0969da;
-  }
-
-  .pillar-icon {
-    width: 32px;
-    height: 32px;
+  .thanks-suggest-btn {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    border-radius: 6px;
-    background: rgba(56, 189, 248, 0.1);
-    color: #58a6ff;
-    font-size: 0.95rem;
-    margin-bottom: 0.5rem;
-  }
-
-  html[data-mode="light"] .pillar-icon,
-  html[data-bs-theme="light"] .pillar-icon {
-    background: rgba(9, 105, 218, 0.08);
-    color: #0969da;
-  }
-
-  .pillar-title {
-    font-size: 0.92rem;
-    font-weight: 700;
-    margin-bottom: 0.3rem;
-    color: var(--heading-color, #f0f6fc);
-  }
-
-  .pillar-desc {
-    font-size: 0.78rem;
-    color: var(--text-muted-color, #8b949e);
-    line-height: 1.5;
-    margin: 0;
-  }
-
-  /* ── Section Headers ── */
-  .thanks-section-header {
-    margin: 2rem 0 1rem;
-  }
-
-  .thanks-section-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--heading-color, #f0f6fc);
-    margin-bottom: 0.25rem;
-    display: flex;
-    align-items: center;
     gap: 0.5rem;
+    padding: 0.75rem 1.45rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+    border: 1px solid rgba(251, 113, 133, 0.3);
+    cursor: pointer;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 16px rgba(225, 29, 72, 0.35);
   }
 
-  .thanks-section-subtitle {
-    font-size: 0.82rem;
-    color: var(--text-muted-color, #8b949e);
+  .thanks-suggest-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(225, 29, 72, 0.5);
+    background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
   }
 
-  /* ── Compact Multi-Item Resources Grid ── */
-  .resources-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(370px, 1fr));
-    gap: 1rem;
+  /* ── Compact Recognition Grid ── */
+  .honors-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
     margin-bottom: 2rem;
   }
 
-  @media (max-width: 600px) {
-    .resources-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .resource-card {
-    padding: 1.15rem 1.25rem;
-    border-radius: 10px;
+  .honor-card {
+    border-radius: 12px;
     background: #000000;
     border: 1px solid #2f3336;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    padding: 1.35rem 1.6rem;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    box-sizing: border-box;
   }
 
-  .resource-card:hover {
+  .honor-card:hover {
     transform: translateY(-2px);
-    border-color: #58a6ff;
-    box-shadow: 0 6px 20px rgba(1, 4, 9, 0.6);
+    border-color: #fb7185;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
   }
 
-  html[data-mode="light"] .resource-card,
-  html[data-bs-theme="light"] .resource-card {
+  html[data-mode="light"] .honor-card,
+  html[data-bs-theme="light"] .honor-card {
     background: #ffffff;
     border-color: #d0d7de;
-    box-shadow: 0 1px 4px rgba(140, 149, 159, 0.12);
+    box-shadow: 0 2px 8px rgba(140, 149, 159, 0.1);
   }
 
-  html[data-mode="light"] .resource-card:hover,
-  html[data-bs-theme="light"] .resource-card:hover {
-    border-color: #0969da;
-    box-shadow: 0 6px 16px rgba(140, 149, 159, 0.2);
+  html[data-mode="light"] .honor-card:hover,
+  html[data-bs-theme="light"] .honor-card:hover {
+    border-color: #e11d48;
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.15);
   }
 
-  .resource-card-top {
+  .honor-top {
     display: flex;
     align-items: flex-start;
-    gap: 0.75rem;
-    margin-bottom: 0.75rem;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.65rem;
   }
 
-  .resource-icon-wrapper {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    background: rgba(56, 189, 248, 0.1);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    color: #58a6ff;
-    font-size: 1.15rem;
+  .honor-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .honor-icon-box {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
+    font-size: 1.15rem;
   }
 
-  html[data-mode="light"] .resource-icon-wrapper,
-  html[data-bs-theme="light"] .resource-icon-wrapper {
-    background: rgba(9, 105, 218, 0.08);
-    border-color: rgba(9, 105, 218, 0.2);
-    color: #0969da;
+  .honor-name-col h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #f0f6fc;
+    margin: 0;
+    line-height: 1.3;
   }
 
-  .resource-meta {
-    flex: 1;
-    min-width: 0;
+  html[data-mode="light"] .honor-name-col h2 {
+    color: #1f2328;
   }
 
-  .resource-title-row {
+  .honor-role-row {
+    font-size: 0.82rem;
+    color: #8b949e;
+  }
+
+  .honor-role-row a {
+    color: #58a6ff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .honor-role-row a:hover {
+    text-decoration: underline;
+  }
+
+  .honor-pill {
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .honor-quote {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #c9d1d9;
+    margin: 0 0 0.85rem 0;
+  }
+
+  html[data-mode="light"] .honor-quote,
+  html[data-bs-theme="light"] .honor-quote {
+    color: #475569;
+  }
+
+  .honor-bottom-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.2rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
   }
 
-  .resource-title {
-    font-size: 0.98rem;
-    font-weight: 700;
-    margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  html[data-mode="light"] .honor-bottom-row,
+  html[data-bs-theme="light"] .honor-bottom-row {
+    border-top-color: #d0d7de;
   }
 
-  .resource-title a {
-    color: var(--heading-color, #f0f6fc) !important;
-    text-decoration: none !important;
+  .honor-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
   }
 
-  .resource-title a:hover {
-    color: #58a6ff !important;
+  .honor-tag {
+    font-size: 0.72rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #8b949e;
+    border: 1px solid rgba(255, 255, 255, 0.06);
   }
 
-  html[data-mode="light"] .resource-title a:hover,
-  html[data-bs-theme="light"] .resource-title a:hover {
-    color: #0969da !important;
+  html[data-mode="light"] .honor-tag,
+  html[data-bs-theme="light"] .honor-tag {
+    background: #f6f8fa;
+    color: #57606a;
+    border-color: #d0d7de;
   }
 
-  .resource-badge {
-    background: rgba(46, 160, 67, 0.15);
-    color: #3fb950;
-    border: 1px solid rgba(46, 160, 67, 0.3);
-    font-size: 0.68rem;
-    font-weight: 600;
-    padding: 0.1rem 0.45rem;
-    border-radius: 12px;
-    white-space: nowrap;
-  }
-
-  html[data-mode="light"] .resource-badge,
-  html[data-bs-theme="light"] .resource-badge {
-    background: rgba(31, 136, 61, 0.1);
-    color: #1a7f37;
-    border-color: rgba(31, 136, 61, 0.25);
-  }
-
-  .resource-author {
+  .honor-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
     font-size: 0.8rem;
-    color: var(--text-muted-color, #8b949e);
-  }
-
-  .resource-author a {
-    color: #58a6ff !important;
-    text-decoration: none !important;
     font-weight: 600;
+    text-decoration: none !important;
+    background: rgba(251, 113, 133, 0.1);
+    color: #fb7185;
+    border: 1px solid rgba(251, 113, 133, 0.25);
+    transition: all 0.18s ease;
   }
 
-  html[data-mode="light"] .resource-author a,
-  html[data-bs-theme="light"] .resource-author a {
-    color: #0969da !important;
+  .honor-link-btn:hover {
+    background: #fb7185;
+    color: #ffffff;
+    transform: translateY(-1px);
   }
 
-  .resource-desc {
-    font-size: 0.82rem;
+  html[data-mode="light"] .honor-link-btn,
+  html[data-bs-theme="light"] .honor-link-btn {
+    background: rgba(225, 29, 72, 0.08);
+    color: #e11d48;
+    border-color: rgba(225, 29, 72, 0.25);
+  }
+
+  html[data-mode="light"] .honor-link-btn:hover,
+  html[data-bs-theme="light"] .honor-link-btn:hover {
+    background: #e11d48;
+    color: #ffffff;
+  }
+
+  /* ── Interactive Suggestion Modal ── */
+  .suggest-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    box-sizing: border-box;
+  }
+
+  .suggest-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    border-radius: 14px;
+    background: #000000;
+    border: 1px solid #2f3336;
+    padding: 2rem 2.2rem;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8);
+    box-sizing: border-box;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  html[data-mode="light"] .suggest-modal-card,
+  html[data-bs-theme="light"] .suggest-modal-card {
+    background: #ffffff;
+    border-color: #d0d7de;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .modal-close-btn {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #30363d;
+    background: #161b22;
+    color: #8b949e;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.18s ease;
+  }
+
+  .modal-close-btn:hover {
+    color: #ffffff;
+    border-color: #f87171;
+    background: rgba(239, 68, 68, 0.2);
+  }
+
+  html[data-mode="light"] .modal-close-btn {
+    background: #f6f8fa;
+    border-color: #d0d7de;
+    color: #57606a;
+  }
+
+  .modal-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #f0f6fc;
+    margin: 0 0 0.4rem 0;
+  }
+
+  html[data-mode="light"] .modal-title {
+    color: #1f2328;
+  }
+
+  .modal-desc {
+    font-size: 0.85rem;
+    color: #8b949e;
+    margin-bottom: 1.4rem;
     line-height: 1.55;
-    color: var(--text-color, #c9d1d9);
-    margin: 0 0 0.65rem;
   }
 
-  .resource-quote {
-    background: rgba(88, 166, 255, 0.04);
-    border-left: 2px solid #58a6ff;
-    padding: 0.45rem 0.75rem;
-    border-radius: 2px 6px 6px 2px;
-    font-size: 0.78rem;
-    color: var(--text-color, #c9d1d9);
-    margin: 0 0 0.75rem;
-    font-style: italic;
-    line-height: 1.5;
+  .modal-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
   }
 
-  html[data-mode="light"] .resource-quote,
-  html[data-bs-theme="light"] .resource-quote {
-    background: rgba(9, 105, 218, 0.04);
-    border-color: #0969da;
+  .modal-form-group label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #c9d1d9;
+  }
+
+  html[data-mode="light"] .modal-form-group label {
     color: #24292f;
   }
 
-  .resource-card-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding-top: 0.5rem;
-    border-top: 1px solid #2f3336;
-    flex-wrap: wrap;
-  }
-
-  html[data-mode="light"] .resource-card-bottom,
-  html[data-bs-theme="light"] .resource-card-bottom {
-    border-top-color: #eaeef2;
-  }
-
-  .resource-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-  }
-
-  .rtag {
-    display: inline-block;
-    padding: 0.12rem 0.45rem;
-    border-radius: 4px;
-    font-size: 0.68rem;
-    font-weight: 500;
-    background: rgba(110, 118, 129, 0.12);
-    color: var(--text-muted-color, #8b949e);
-    border: 1px solid rgba(110, 118, 129, 0.18);
-  }
-
-  .resource-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.35rem 0.75rem;
-    border-radius: 6px;
-    background: #16181c;
-    border: 1px solid #2f3336;
-    color: #f0f6fc !important;
-    font-size: 0.76rem;
-    font-weight: 600;
-    text-decoration: none !important;
+  .modal-input,
+  .modal-select,
+  .modal-textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    color: #f0f6fc;
+    font-size: 0.88rem;
+    font-family: inherit;
+    box-sizing: border-box;
     transition: all 0.2s ease;
   }
 
-  .resource-btn:hover {
-    background: #2f3336;
-    color: #ffffff !important;
-    border-color: #8b949e;
+  .modal-input:focus,
+  .modal-select:focus,
+  .modal-textarea:focus {
+    outline: none;
+    border-color: #fb7185;
+    box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.2);
+    background: #161b22;
   }
 
-  html[data-mode="light"] .resource-btn,
-  html[data-bs-theme="light"] .resource-btn {
-    background: #f6f8fa;
+  html[data-mode="light"] .modal-input,
+  html[data-mode="light"] .modal-select,
+  html[data-mode="light"] .modal-textarea {
+    background: #ffffff;
     border-color: #d0d7de;
-    color: #24292f !important;
+    color: #1f2328;
   }
 
-  html[data-mode="light"] .resource-btn:hover,
-  html[data-bs-theme="light"] .resource-btn:hover {
-    background: #eaeef2;
-    color: #0969da !important;
-  }
-
-  /* ── Companion Placeholder Slot ── */
-  .resource-card-placeholder {
-    padding: 1.15rem 1.25rem;
-    border-radius: 10px;
-    border: 1px dashed #2f3336;
-    background: rgba(22, 27, 34, 0.4);
+  .modal-submit-btn {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 8px;
+    background: #e11d48;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    min-height: 190px;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
   }
 
-  html[data-mode="light"] .resource-card-placeholder,
-  html[data-bs-theme="light"] .resource-card-placeholder {
-    border-color: #d0d7de;
-    background: #fafbfc;
+  .modal-submit-btn:hover {
+    background: #be123c;
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.4);
   }
 
-  .resource-card-placeholder i {
-    font-size: 1.5rem;
-    color: #8b949e;
-    margin-bottom: 0.5rem;
-    opacity: 0.6;
+  .modal-status-msg {
+    display: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    font-size: 0.84rem;
+    line-height: 1.5;
   }
 
-  .resource-card-placeholder h4 {
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-    color: var(--heading-color, #f0f6fc);
+  .modal-status-msg.success {
+    display: block;
+    background: rgba(34, 197, 94, 0.12);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
   }
 
-  .resource-card-placeholder p {
-    font-size: 0.78rem;
-    color: var(--text-muted-color, #8b949e);
-    margin: 0;
-    max-width: 280px;
-    line-height: 1.45;
+  .modal-status-msg.error {
+    display: block;
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
   }
 </style>
 
 <div class="thanks-container">
-  <!-- Hero Section -->
-  <div class="thanks-hero">
-    <div class="thanks-motto">
-      "He who does not thank people does not thank Allah."
-    </div>
-    <p class="thanks-desc">
-      Offensive security engineering and security research are community-driven disciplines. This dedicated wall honors the teachers, colleagues, and open-source creators whose contributions and shared knowledge continue to elevate our industry.
-    </p>
-  </div>
-
-  <!-- Pillars of Recognition -->
-  <div class="pillars-grid">
-    <!-- Mentors -->
-    <div class="pillar-card">
-      <div class="pillar-icon">
-        <i class="fas fa-graduation-cap"></i>
+  <!-- Concise Honorable Hero -->
+  <header class="thanks-hero">
+    <div class="thanks-hero-left">
+      <div class="thanks-hero-badge">
+        <i class="fi fi-br-award"></i>
+        <span>Community &amp; Recognition</span>
       </div>
-      <div class="pillar-title">Mentors &amp; Instructors</div>
-      <p class="pillar-desc">
-        Those who established rigorous foundational methodologies and inspired an engineering-first offensive mindset.
+      <h1 class="thanks-title">Special Thanks</h1>
+      <p class="thanks-desc">
+        Offensive security thrives on shared knowledge. This space honors mentors, outstanding researchers, and peers whose contributions directly inspire and advance our community.
       </p>
     </div>
 
-    <!-- Peer Reviewers & Collaborators -->
-    <div class="pillar-card">
-      <div class="pillar-icon">
-        <i class="fas fa-user-shield"></i>
-      </div>
-      <div class="pillar-title">Peers &amp; Collaborators</div>
-      <p class="pillar-desc">
-        Colleagues who shared intensive lab breakdowns, reviewed exploit architectures, and pressure-tested playbooks.
-      </p>
+    <div>
+      <button type="button" class="thanks-suggest-btn" id="open-suggest-modal-btn">
+        <i class="fi fi-br-plus"></i>
+        <span>Suggest Resource / Contributor</span>
+      </button>
     </div>
+  </header>
 
-    <!-- InfoSec Community -->
-    <div class="pillar-card">
-      <div class="pillar-icon">
-        <i class="fas fa-globe-americas"></i>
-      </div>
-      <div class="pillar-title">InfoSec Community</div>
-      <p class="pillar-desc">
-        Open-source educators whose tools, writeups, and curriculum guides elevate practitioner standards worldwide.
-      </p>
-    </div>
-  </div>
+  <!-- Focused Honors List -->
+  <section class="honors-grid">
 
-  <!-- Featured Community Resources & References -->
-  <div class="thanks-section-header">
-    <div class="thanks-section-title">
-      <i class="fas fa-bookmark"></i>
-      <span>Featured Community References</span>
-    </div>
-    <div class="thanks-section-subtitle">
-      Essential open-source curriculums, repositories, and technical resources curated for the community.
-    </div>
-  </div>
-
-  <div class="resources-grid">
-    <!-- Muhab Nasser - CPTS Arabic Explanation -->
-    <div class="resource-card">
-      <div>
-        <div class="resource-card-top">
-          <div class="resource-icon-wrapper">
-            <i class="fab fa-github"></i>
+    <!-- 1. Tarek Mostafa (@0x7ORVS) -->
+    <article class="honor-card">
+      <div class="honor-top">
+        <div class="honor-profile">
+          <div class="honor-icon-box" style="background: rgba(168, 85, 247, 0.12); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.25);">
+            <i class="fi fi-br-shield-check"></i>
           </div>
-          <div class="resource-meta">
-            <div class="resource-title-row">
-              <h3 class="resource-title">
-                <a href="https://github.com/Muhabzz/CPTS-Arabic-Explanation" target="_blank" rel="noopener noreferrer">
-                  CPTS Arabic Explanation
-                </a>
-              </h3>
-              <span class="resource-badge">HTB CPTS</span>
-            </div>
-            <div class="resource-author">
-              By <a href="https://github.com/Muhabzz" target="_blank" rel="noopener noreferrer">Muhab Nasser (@Muhabzz)</a>
+          <div class="honor-name-col">
+            <h2>Tarek Mostafa (@0x7ORVS)</h2>
+            <div class="honor-role-row">
+              Malware Analyst &amp; Security Researcher &bull; <a href="https://7orvs.github.io/" target="_blank" rel="noopener noreferrer">0x70RVS Research Blog</a>
             </div>
           </div>
         </div>
-        <p class="resource-desc">
-          An exhaustive, community-driven breakdown of the Hack The Box Certified Penetration Tester Specialist (CPTS) curriculum, bridging Active Directory exploitation, pivoting, and reporting.
-        </p>
-        <div class="resource-quote">
-          Special recognition to <strong>Muhab Nasser</strong> for authoring this essential work and giving back to the offensive security community.
-        </div>
-      </div>
-      <div class="resource-card-bottom">
-        <div class="resource-tags">
-          <span class="rtag">Hack The Box</span>
-          <span class="rtag">CPTS</span>
-          <span class="rtag">Active Directory</span>
-        </div>
-        <a href="https://github.com/Muhabzz/CPTS-Arabic-Explanation" target="_blank" rel="noopener noreferrer" class="resource-btn">
-          <i class="fab fa-github"></i>
-          <span>Repository</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Youssef El3anany - HTB Academy Lab Flag Solutions -->
-    <div class="resource-card">
-      <div>
-        <div class="resource-card-top">
-          <div class="resource-icon-wrapper">
-            <i class="fas fa-flag-checkered"></i>
-          </div>
-          <div class="resource-meta">
-            <div class="resource-title-row">
-              <h3 class="resource-title">
-                HTB Academy Lab Solutions &amp; Flags
-              </h3>
-              <span class="resource-badge">Lab Solver</span>
-            </div>
-            <div class="resource-author">
-              By <strong>Youssef El3anany (@YoussefEl3anany)</strong>
-            </div>
-          </div>
-        </div>
-        <p class="resource-desc">
-          The brilliant security researcher behind deciphering, solving, and validating the complex hands-on lab challenges and flags across the 41 Hack The Box Academy modules featured on this platform.
-        </p>
-        <div class="resource-quote">
-          Deepest gratitude and special recognition to <strong>Youssef El3anany</strong> for his technical dedication, relentless problem-solving, and verified flag captures that powered this entire masterclass series.
-        </div>
-      </div>
-      <div class="resource-card-bottom">
-        <div class="resource-tags">
-          <span class="rtag">Hack The Box</span>
-          <span class="rtag">Flag Verification</span>
-          <span class="rtag">CPTS</span>
-          <span class="rtag">Lab Master</span>
-        </div>
-        <span class="resource-btn" style="cursor: default;">
-          <i class="fas fa-award"></i>
-          <span>Core Contributor</span>
+        <span class="honor-pill" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3);">
+          Malware &amp; RE
         </span>
       </div>
-    </div>
-
-    <!-- Tarek Mostafa - 0x70RVS Malware Analysis & Threat Profiling -->
-    <div class="resource-card">
-      <div>
-        <div class="resource-card-top">
-          <div class="resource-icon-wrapper" style="background: rgba(168, 85, 247, 0.12); color: #c084fc; border-color: rgba(168, 85, 247, 0.25);">
-            <i class="fas fa-biohazard"></i>
-          </div>
-          <div class="resource-meta">
-            <div class="resource-title-row">
-              <h3 class="resource-title">
-                <a href="https://7orvs.github.io/" target="_blank" rel="noopener noreferrer">
-                  0x70RVS Research Blog
-                </a>
-              </h3>
-              <span class="resource-badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border-color: rgba(168, 85, 247, 0.3);">Malware &amp; RE</span>
-            </div>
-            <div class="resource-author">
-              By <a href="https://www.linkedin.com/in/tarek-mostafa-277b911a4/" target="_blank" rel="noopener noreferrer">Tarek Mostafa (@0x7ORVS)</a>
-            </div>
-          </div>
+      <p class="honor-quote">
+        Deepest gratitude and special recognition for exceptional security research in malware analysis, ransomware group dissections (NightSpire, Akira), and continuous dedication to elevating the offensive and reverse engineering community.
+      </p>
+      <div class="honor-bottom-row">
+        <div class="honor-tags">
+          <span class="honor-tag">Malware Analysis</span>
+          <span class="honor-tag">Ransomware</span>
+          <span class="honor-tag">Reverse Engineering</span>
         </div>
-        <p class="resource-desc">
-          High-caliber offensive and defensive security research focusing on advanced threat actor profiling (NightSpire, Akira), ransomware group dissections, and reverse engineering methodology.
-        </p>
-        <div class="resource-quote">
-          Deepest gratitude and special recognition to <strong>Tarek Mostafa (@0x7ORVS)</strong> for his exceptional security research in malware analysis, ransomware group profiling, and continuous dedication to elevating the offensive security community.
-        </div>
-      </div>
-      <div class="resource-card-bottom">
-        <div class="resource-tags">
-          <span class="rtag">Malware Analysis</span>
-          <span class="rtag">Reverse Engineering</span>
-          <span class="rtag">Threat Intel</span>
-          <span class="rtag">Ransomware</span>
-        </div>
-        <a href="https://7orvs.github.io/" target="_blank" rel="noopener noreferrer" class="resource-btn">
-          <i class="fas fa-external-link-alt"></i>
-          <span>Visit Blog</span>
+        <a href="https://7orvs.github.io/" target="_blank" rel="noopener noreferrer" class="honor-link-btn">
+          <span>Visit Research</span>
+          <i class="fi fi-br-arrow-up-right"></i>
         </a>
       </div>
-    </div>
+    </article>
 
-    <!-- Slot ready for next resource -->
-    <div class="resource-card-placeholder">
-      <i class="fas fa-plus-circle"></i>
-      <h4>Curating Community References</h4>
-      <p>
-        Additional high-impact tools, research papers, and educational repositories are being actively compiled here.
+    <!-- 2. Muhab Nasser (@Muhabzz) -->
+    <article class="honor-card">
+      <div class="honor-top">
+        <div class="honor-profile">
+          <div class="honor-icon-box" style="background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.25);">
+            <i class="fi fi-br-cube"></i>
+          </div>
+          <div class="honor-name-col">
+            <h2>Muhab Nasser (@Muhabzz)</h2>
+            <div class="honor-role-row">
+              Security Researcher &bull; <a href="https://github.com/Muhabzz/CPTS-Arabic-Explanation" target="_blank" rel="noopener noreferrer">CPTS Arabic Explanation</a>
+            </div>
+          </div>
+        </div>
+        <span class="honor-pill" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);">
+          HTB CPTS
+        </span>
+      </div>
+      <p class="honor-quote">
+        Tremendous appreciation for building the Arabic community guide for HackTheBox CPTS modules, breaking down complex pivoting, active directory concepts, and inspiring hundreds of aspiring penetration testers.
       </p>
-    </div>
+      <div class="honor-bottom-row">
+        <div class="honor-tags">
+          <span class="honor-tag">CPTS Curriculum</span>
+          <span class="honor-tag">Open Source</span>
+          <span class="honor-tag">Community Guide</span>
+        </div>
+        <a href="https://github.com/Muhabzz/CPTS-Arabic-Explanation" target="_blank" rel="noopener noreferrer" class="honor-link-btn">
+          <span>View GitHub</span>
+          <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+
+    <!-- 3. Red Nexus Academy -->
+    <article class="honor-card">
+      <div class="honor-top">
+        <div class="honor-profile">
+          <div class="honor-icon-box" style="background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.25);">
+            <i class="fi fi-br-bullseye"></i>
+          </div>
+          <div class="honor-name-col">
+            <h2>Red Nexus Academy</h2>
+            <div class="honor-role-row">
+              Offensive Security Platform &bull; <a href="https://rednexus.academy/" target="_blank" rel="noopener noreferrer">rednexus.academy</a>
+            </div>
+          </div>
+        </div>
+        <span class="honor-pill" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3);">
+          Methodology
+        </span>
+      </div>
+      <p class="honor-quote">
+        Recognition for publishing the modular 8-phase interactive Bug Bounty and Web Pentest Methodology, empowering ethical hackers with structured reconnaissance and vulnerability validation workflows.
+      </p>
+      <div class="honor-bottom-row">
+        <div class="honor-tags">
+          <span class="honor-tag">Bug Bounty</span>
+          <span class="honor-tag">Web Methodology</span>
+          <span class="honor-tag">Offensive Workflow</span>
+        </div>
+        <a href="https://rednexus.academy/ar/methodology" target="_blank" rel="noopener noreferrer" class="honor-link-btn">
+          <span>View Methodology</span>
+          <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+
+  </section>
+</div>
+
+<!-- Interactive Suggestion Modal -->
+<div id="suggest-modal-backdrop" class="suggest-modal-backdrop">
+  <div class="suggest-modal-card">
+    <button type="button" class="modal-close-btn" id="close-suggest-modal-btn" aria-label="Close modal">&times;</button>
+    
+    <h3 class="modal-title">Recommend a Resource or Contributor</h3>
+    <p class="modal-desc">
+      Know a standout research blog, offensive tool, cheatsheet, or peer who deserves recognition? Submit their details below; it will be emailed directly to me and added to the Curated Vault.
+    </p>
+
+    <form id="suggest-resource-form" action="https://formspree.io/f/mqakgvby" method="POST">
+      <input type="hidden" name="_subject" value="New Resource Recommendation for 0x3bdo Blog">
+
+      <div class="modal-form-group">
+        <label for="s-name">Your Name / Handle *</label>
+        <input type="text" id="s-name" name="submitted_by" class="modal-input" placeholder="e.g. 0xHacker / Anonymous" required>
+      </div>
+
+      <div class="modal-form-group">
+        <label for="s-title">Resource or Researcher Name *</label>
+        <input type="text" id="s-title" name="resource_title" class="modal-input" placeholder="e.g. Frida Scripts Vault / Researcher Name" required>
+      </div>
+
+      <div class="modal-form-group">
+        <label for="s-url">Link / URL *</label>
+        <input type="url" id="s-url" name="resource_url" class="modal-input" placeholder="https://github.com/... or https://..." required>
+      </div>
+
+      <div class="modal-form-group">
+        <label for="s-cat">Category *</label>
+        <select id="s-cat" name="resource_category" class="modal-select" required>
+          <option value="Web & API Security">Web &amp; API Security</option>
+          <option value="Android & Mobile">Android &amp; Mobile</option>
+          <option value="Network & Active Directory">Network &amp; Active Directory</option>
+          <option value="Privilege Escalation">Privilege Escalation</option>
+          <option value="Malware & RE">Malware Analysis &amp; RE</option>
+          <option value="Other">Other Community Reference</option>
+        </select>
+      </div>
+
+      <div class="modal-form-group">
+        <label for="s-notes">Why do you recommend it? (Short note)</label>
+        <textarea id="s-notes" name="notes" class="modal-textarea" rows="3" placeholder="Briefly describe what makes this reference valuable..."></textarea>
+      </div>
+
+      <button type="submit" id="s-submit-btn" class="modal-submit-btn">
+        <i class="fi fi-br-paper-plane"></i>
+        <span>Send Recommendation</span>
+      </button>
+
+      <div id="modal-status-msg" class="modal-status-msg"></div>
+    </form>
   </div>
 </div>
+
+<script>
+  (function () {
+    const openBtn = document.getElementById('open-suggest-modal-btn');
+    const closeBtn = document.getElementById('close-suggest-modal-btn');
+    const backdrop = document.getElementById('suggest-modal-backdrop');
+    const form = document.getElementById('suggest-resource-form');
+    const submitBtn = document.getElementById('s-submit-btn');
+    const statusMsg = document.getElementById('modal-status-msg');
+
+    function openModal() {
+      if (backdrop) {
+        backdrop.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal() {
+      if (backdrop) {
+        backdrop.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (openBtn) openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+    if (backdrop) {
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) closeModal();
+      });
+    }
+
+    // Escape key closes modal
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && backdrop && backdrop.style.display === 'flex') {
+        closeModal();
+      }
+    });
+
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fi fi-br-clock"></i> Sending...';
+
+        fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        })
+        .then(res => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res;
+        })
+        .then(() => {
+          statusMsg.className = 'modal-status-msg success';
+          statusMsg.innerHTML = '<i class="fi fi-br-check"></i> <strong>Thank you!</strong> Your recommendation has been emailed to Abdulrahman and will be reviewed shortly.';
+          statusMsg.style.display = 'block';
+          form.reset();
+          setTimeout(() => {
+            closeModal();
+            statusMsg.style.display = 'none';
+          }, 3000);
+        })
+        .catch(() => {
+          statusMsg.className = 'modal-status-msg error';
+          statusMsg.innerHTML = '<i class="fi fi-br-cross-circle"></i> Failed to submit via web form. Please email directly to <a href=\"mailto:abdulrahmanmohamedfathi@gmail.com\" style=\"color: inherit; text-decoration: underline;\">abdulrahmanmohamedfathi@gmail.com</a>';
+          statusMsg.style.display = 'block';
+        })
+        .finally(() => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fi fi-br-paper-plane"></i> Send Recommendation';
+        });
+      });
+    }
+  })();
+</script>
