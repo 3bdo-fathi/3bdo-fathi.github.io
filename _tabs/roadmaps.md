@@ -515,15 +515,15 @@ hide_stats: true
     <!-- Category Pills -->
     <div class="hub-cats">
       <button type="button" class="hub-cat-btn active" data-category="all">All</button>
-      <button type="button" class="hub-cat-btn" data-category="web">🌐 Web &amp; API</button>
-      <button type="button" class="hub-cat-btn" data-category="mobile">📱 Mobile AppSec</button>
-      <button type="button" class="hub-cat-btn" data-category="network">🏢 Active Directory &amp; Network</button>
-      <button type="button" class="hub-cat-btn" data-category="privesc">⚡ PrivEsc</button>
-      <button type="button" class="hub-cat-btn" data-category="reverse">⚙️ Reverse Engineering</button>
-      <button type="button" class="hub-cat-btn" data-category="cloud">☁️ Cloud &amp; DevSecOps</button>
-      <button type="button" class="hub-cat-btn" data-category="osint">🔍 OSINT</button>
-      <button type="button" class="hub-cat-btn" data-category="defensive">🛡️ DFIR</button>
-      <button type="button" class="hub-cat-btn" data-category="foundations">🎯 Foundations</button>
+      <button type="button" class="hub-cat-btn" data-category="web">Web &amp; API</button>
+      <button type="button" class="hub-cat-btn" data-category="mobile">Mobile AppSec</button>
+      <button type="button" class="hub-cat-btn" data-category="network">Active Directory &amp; Network</button>
+      <button type="button" class="hub-cat-btn" data-category="privesc">PrivEsc</button>
+      <button type="button" class="hub-cat-btn" data-category="reverse">Reverse Engineering</button>
+      <button type="button" class="hub-cat-btn" data-category="cloud">Cloud &amp; DevSecOps</button>
+      <button type="button" class="hub-cat-btn" data-category="osint">OSINT</button>
+      <button type="button" class="hub-cat-btn" data-category="defensive">DFIR</button>
+      <button type="button" class="hub-cat-btn" data-category="foundations">Foundations</button>
     </div>
   </div>
 
