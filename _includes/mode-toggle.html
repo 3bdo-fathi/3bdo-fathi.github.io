@@ -880,6 +880,224 @@
     padding-top: 0.35rem !important;
     margin-top: 0.35rem !important;
   }
+  /* ========================================================
+     Executive Unified Blog-Wide Icon System
+     ======================================================== */
+  i.fa, i.fas, i.far, i.fab, .fa-fw {
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
+  }
+
+  /* Post Card Meta Icons (Home & Archives Post Lists) */
+  .post-meta i,
+  header .post-meta i {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    vertical-align: middle !important;
+    font-size: 0.88em !important;
+    margin-right: 0.35rem !important;
+    transition: transform 0.18s ease, color 0.18s ease !important;
+  }
+
+  /* Date / Calendar Icon */
+  .post-meta i.fa-calendar,
+  .post-meta i.fa-calendar-alt,
+  header .post-meta i.fa-calendar,
+  header .post-meta i.fa-calendar-alt {
+    color: #38bdf8 !important;
+  }
+
+  /* Category Folder Icon */
+  .post-meta i.fa-folder,
+  .post-meta i.fa-folder-open,
+  header .post-meta i.fa-folder,
+  header .post-meta i.fa-folder-open {
+    color: #fbbf24 !important;
+  }
+
+  /* Reading Time / Clock Icon */
+  .post-meta i.fa-clock,
+  header .post-meta i.fa-clock {
+    color: #34d399 !important;
+  }
+
+  /* Tags / Hashtag Icon */
+  .post-meta i.fa-tags,
+  .post-meta i.fa-tag,
+  .post-meta i.fa-hashtag,
+  header .post-meta i.fa-tags,
+  header .post-meta i.fa-tag,
+  header .post-meta i.fa-hashtag {
+    color: #c084fc !important;
+  }
+
+  /* Post Card Meta Hover Lift */
+  .card-wrapper:hover .post-meta i {
+    transform: scale(1.1) !important;
+  }
+
+  /* Post Reading Stats Bar Icons */
+  .post-stats-bar {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 0.65rem !important;
+    margin: 1.25rem 0 !important;
+  }
+
+  .post-stats-bar .post-stat {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+    padding: 0.35rem 0.75rem !important;
+    border-radius: 8px !important;
+    font-size: 0.82rem !important;
+    font-weight: 500 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    color: #c9d1d9 !important;
+    transition: all 0.2s ease !important;
+  }
+
+  html[data-mode="light"] .post-stats-bar .post-stat,
+  html[data-bs-theme="light"] .post-stats-bar .post-stat {
+    border-color: rgba(0, 0, 0, 0.08) !important;
+    background: rgba(0, 0, 0, 0.02) !important;
+    color: #24292f !important;
+  }
+
+  .post-stats-bar .post-stat:hover {
+    transform: translateY(-1px) !important;
+    border-color: rgba(56, 189, 248, 0.35) !important;
+  }
+
+  .post-stats-bar .post-stat-read i {
+    color: #38bdf8 !important;
+  }
+
+  .post-stats-bar .post-stat-views i {
+    color: #34d399 !important;
+  }
+
+  .post-stats-bar .post-stat-visits i {
+    color: #c084fc !important;
+  }
+
+  /* Topbar Search & Action Icons */
+  #topbar button#search-trigger i,
+  #topbar-title .search-icon {
+    color: #38bdf8 !important;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+
+  #topbar button#search-trigger:hover i {
+    transform: scale(1.15) !important;
+  }
+
+  #topbar #sidebar-trigger i {
+    color: #e7e9ea !important;
+    transition: transform 0.2s ease !important;
+  }
+
+  #topbar #sidebar-trigger:hover i {
+    color: #38bdf8 !important;
+    transform: scale(1.08) !important;
+  }
+
+  /* Taxonomy & Statistics Page Icons */
+  .taxonomy-stat {
+    transition: all 0.2s ease !important;
+  }
+
+  .taxonomy-stat:hover {
+    border-color: #38bdf8 !important;
+    transform: translateY(-1px) !important;
+  }
+
+  .taxonomy-stat i.fa-file-alt {
+    color: #38bdf8 !important;
+  }
+
+  .taxonomy-stat i.fa-folder {
+    color: #fbbf24 !important;
+  }
+
+  .taxonomy-stat i.fa-tags,
+  .taxonomy-stat i.fa-hashtag {
+    color: #c084fc !important;
+  }
+
+  /* Social Dock Buttons at Bottom of Sidebar */
+  #sidebar .sidebar-bottom {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.4rem !important;
+    width: 100% !important;
+  }
+
+  #sidebar .dock-btn,
+  #sidebar #mode-toggle {
+    width: 35px !important;
+    height: 35px !important;
+    min-width: 35px !important;
+    min-height: 35px !important;
+    border-radius: 9px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    color: #94a3b8 !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-sizing: border-box !important;
+  }
+
+  #sidebar .dock-btn:hover,
+  #sidebar #mode-toggle:hover {
+    transform: translateY(-2px) scale(1.08) !important;
+  }
+
+  /* Social Dock Brand Authenticity Hover Colors */
+  #sidebar a.dock-btn[aria-label="github"]:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(255, 255, 255, 0.25) !important;
+  }
+
+  #sidebar a.dock-btn[aria-label="twitter"]:hover,
+  #sidebar a.dock-btn[aria-label="x"]:hover {
+    background: rgba(29, 155, 240, 0.16) !important;
+    border-color: #1d9bf0 !important;
+    color: #1d9bf0 !important;
+    box-shadow: 0 4px 14px rgba(29, 155, 240, 0.35) !important;
+  }
+
+  #sidebar a.dock-btn[aria-label="linkedin"]:hover {
+    background: rgba(10, 102, 194, 0.2) !important;
+    border-color: #0a66c2 !important;
+    color: #0a66c2 !important;
+    box-shadow: 0 4px 14px rgba(10, 102, 194, 0.35) !important;
+  }
+
+  #sidebar a.dock-btn[aria-label="telegram"]:hover {
+    background: rgba(36, 161, 222, 0.2) !important;
+    border-color: #24a1de !important;
+    color: #24a1de !important;
+    box-shadow: 0 4px 14px rgba(36, 161, 222, 0.35) !important;
+  }
+
+  #sidebar #mode-toggle:hover {
+    background: rgba(250, 204, 21, 0.16) !important;
+    border-color: #facc15 !important;
+    color: #facc15 !important;
+    box-shadow: 0 4px 14px rgba(250, 204, 21, 0.35) !important;
+  }
   </style>
 
 <script type="text/javascript">

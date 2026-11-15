@@ -35,7 +35,7 @@
     <ul class="nav">
       <!-- home -->
       <li class="nav-item{% if page.layout == 'home' %} active{% endif %}">
-        <a href="{{ '/' | relative_url }}" class="nav-link">
+        <a href="{{ '/' | relative_url }}" class="nav-link nav-home">
           <i class="fa-fw fas fa-house"></i>
           <span>{{ site.data.locales[lang].tabs.home | default: 'Home' }}</span>
         </a>
@@ -44,7 +44,7 @@
       {% for tab in site.tabs %}
         {% if tab.url contains '/tags' or tab.name == 'tags' %}{% continue %}{% endif %}
         <li class="nav-item{% if tab.url == page.url %} active{% endif %}">
-          <a href="{{ tab.url | relative_url }}" class="nav-link">
+          <a href="{{ tab.url | relative_url }}" class="nav-link nav-{{ tab.name | default: tab.title | slugify }}">
             <i class="fa-fw {{ tab.icon }}"></i>
             {%- assign tab_key = tab.title | default: tab.name | downcase -%}
             <span>{{ site.data.locales[lang].tabs[tab_key] | default: tab.title | default: tab.name }}</span>
@@ -231,32 +231,141 @@
       transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease !important;
     }
 
-    /* 4. Sleek Modern Minimalist Icons (No Clunky Squircle Boxes) */
+    /* 4. Executive Icon Badges System (Optically Balanced & Curated Theme Accents) */
     #sidebar ul li.nav-item a.nav-link i,
     #sidebar nav .nav-link i {
-      width: 22px !important;
-      min-width: 22px !important;
-      max-width: 22px !important;
-      height: 22px !important;
-      background: transparent !important;
-      border: none !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
+      width: 28px !important;
+      min-width: 28px !important;
+      max-width: 28px !important;
+      height: 28px !important;
+      min-height: 28px !important;
+      border-radius: 7px !important;
+      box-sizing: border-box !important;
       text-align: center !important;
       margin: 0 12px 0 0 !important;
-      font-size: 16px !important;
-      line-height: 22px !important;
-      color: #71767b !important;
+      font-size: 13.5px !important;
+      line-height: 26px !important;
       flex-shrink: 0 !important;
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
-      transition: all 180ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+      color: #94a3b8 !important;
+    }
+
+    /* Tab Semantic Identity Accents (Dark Mode Default) */
+    /* Home - Electric Azure */
+    #sidebar .nav-link.nav-home i {
+      color: #38bdf8 !important;
+      background: rgba(56, 189, 248, 0.1) !important;
+      border-color: rgba(56, 189, 248, 0.25) !important;
+    }
+    #sidebar .nav-link.nav-home:hover i,
+    #sidebar .nav-item.active .nav-link.nav-home i {
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45) !important;
+      border-color: #38bdf8 !important;
+      color: #ffffff !important;
+      background: rgba(56, 189, 248, 0.22) !important;
+    }
+
+    /* Categories - Royal Violet */
+    #sidebar .nav-link.nav-categories i {
+      color: #c084fc !important;
+      background: rgba(192, 132, 252, 0.1) !important;
+      border-color: rgba(192, 132, 252, 0.25) !important;
+    }
+    #sidebar .nav-link.nav-categories:hover i,
+    #sidebar .nav-item.active .nav-link.nav-categories i {
+      box-shadow: 0 0 14px rgba(192, 132, 252, 0.45) !important;
+      border-color: #c084fc !important;
+      color: #ffffff !important;
+      background: rgba(192, 132, 252, 0.22) !important;
+    }
+
+    /* Roadmaps - Emerald Guide */
+    #sidebar .nav-link.nav-roadmaps i {
+      color: #34d399 !important;
+      background: rgba(52, 211, 153, 0.1) !important;
+      border-color: rgba(52, 211, 153, 0.25) !important;
+    }
+    #sidebar .nav-link.nav-roadmaps:hover i,
+    #sidebar .nav-item.active .nav-link.nav-roadmaps i {
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.45) !important;
+      border-color: #34d399 !important;
+      color: #ffffff !important;
+      background: rgba(52, 211, 153, 0.22) !important;
+    }
+
+    /* Archives - Amber Vault */
+    #sidebar .nav-link.nav-archives i {
+      color: #fbbf24 !important;
+      background: rgba(251, 191, 36, 0.1) !important;
+      border-color: rgba(251, 191, 36, 0.25) !important;
+    }
+    #sidebar .nav-link.nav-archives:hover i,
+    #sidebar .nav-item.active .nav-link.nav-archives i {
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.45) !important;
+      border-color: #fbbf24 !important;
+      color: #ffffff !important;
+      background: rgba(251, 191, 36, 0.22) !important;
+    }
+
+    /* About Me - Shield Cyan */
+    #sidebar .nav-link.nav-about-me i,
+    #sidebar .nav-link.nav-about i {
+      color: #22d3ee !important;
+      background: rgba(34, 211, 238, 0.1) !important;
+      border-color: rgba(34, 211, 238, 0.25) !important;
+    }
+    #sidebar .nav-link.nav-about-me:hover i,
+    #sidebar .nav-link.nav-about:hover i,
+    #sidebar .nav-item.active .nav-link.nav-about-me i,
+    #sidebar .nav-item.active .nav-link.nav-about i {
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.45) !important;
+      border-color: #22d3ee !important;
+      color: #ffffff !important;
+      background: rgba(34, 211, 238, 0.22) !important;
+    }
+
+    /* Thanks & Recognition - Rose Appreciation */
+    #sidebar .nav-link.nav-thanks-recognition i,
+    #sidebar .nav-link.nav-thanks i {
+      color: #fb7185 !important;
+      background: rgba(251, 113, 133, 0.1) !important;
+      border-color: rgba(251, 113, 133, 0.25) !important;
+    }
+    #sidebar .nav-link.nav-thanks-recognition:hover i,
+    #sidebar .nav-link.nav-thanks:hover i,
+    #sidebar .nav-item.active .nav-link.nav-thanks-recognition i,
+    #sidebar .nav-item.active .nav-link.nav-thanks i {
+      box-shadow: 0 0 14px rgba(251, 113, 133, 0.45) !important;
+      border-color: #fb7185 !important;
+      color: #ffffff !important;
+      background: rgba(251, 113, 133, 0.22) !important;
+    }
+
+    /* Contact Me - Sky Indigo */
+    #sidebar .nav-link.nav-contact-me i,
+    #sidebar .nav-link.nav-contact i {
+      color: #a5b4fc !important;
+      background: rgba(165, 180, 252, 0.1) !important;
+      border-color: rgba(165, 180, 252, 0.25) !important;
+    }
+    #sidebar .nav-link.nav-contact-me:hover i,
+    #sidebar .nav-link.nav-contact:hover i,
+    #sidebar .nav-item.active .nav-link.nav-contact-me i,
+    #sidebar .nav-item.active .nav-link.nav-contact i {
+      box-shadow: 0 0 14px rgba(165, 180, 252, 0.45) !important;
+      border-color: #a5b4fc !important;
+      color: #ffffff !important;
+      background: rgba(165, 180, 252, 0.22) !important;
     }
 
     #sidebar ul li.nav-item a.nav-link span,
     #sidebar nav .nav-link span {
-      font-size: 15px !important;
+      font-size: 14.5px !important;
       font-weight: 500 !important;
       line-height: 1 !important;
       letter-spacing: 0.01em !important;
@@ -277,9 +386,7 @@
 
     #sidebar ul li.nav-item a.nav-link:hover i,
     #sidebar nav .nav-link:hover i {
-      color: #1d9bf0 !important;
-      opacity: 1 !important;
-      transform: scale(1.08) !important;
+      transform: scale(1.08) translateY(-1px) !important;
     }
 
     #sidebar ul li.nav-item a.nav-link:hover span,
@@ -287,7 +394,7 @@
       color: #ffffff !important;
     }
 
-    /* 6. Active State (Home / Active Page): 10-12% accent bg, 3px left accent bar, accent text & icon */
+    /* 6. Active State */
     #sidebar ul li.nav-item.active a.nav-link,
     #sidebar nav .nav-item.active .nav-link {
       background: rgba(88, 166, 255, 0.11) !important;
@@ -299,13 +406,12 @@
 
     #sidebar ul li.nav-item.active a.nav-link i,
     #sidebar nav .nav-item.active .nav-link i {
-      color: #1d9bf0 !important;
-      opacity: 1 !important;
+      transform: scale(1.04) !important;
     }
 
     #sidebar ul li.nav-item.active a.nav-link span,
     #sidebar nav .nav-item.active .nav-link span {
-      color: #1d9bf0 !important;
+      color: #ffffff !important;
       font-weight: 600 !important;
     }
 
@@ -441,9 +547,63 @@
     }
     html[data-mode="light"] #sidebar ul li.nav-item a.nav-link i,
     html[data-mode="light"] #sidebar nav .nav-link i,
+    /* Light Mode Icon Badges */
+    html[data-mode="light"] #sidebar ul li.nav-item a.nav-link i,
+    html[data-mode="light"] #sidebar nav .nav-link i,
     html[data-bs-theme="light"] #sidebar ul li.nav-item a.nav-link i,
     html[data-bs-theme="light"] #sidebar nav .nav-link i {
-      color: #656d76 !important;
+      border: 1px solid rgba(0, 0, 0, 0.08) !important;
+      background: rgba(0, 0, 0, 0.03) !important;
+      color: #57606a !important;
+    }
+
+    html[data-mode="light"] #sidebar .nav-link.nav-home i,
+    html[data-bs-theme="light"] #sidebar .nav-link.nav-home i {
+      color: #0284c7 !important;
+      background: rgba(2, 132, 199, 0.08) !important;
+      border-color: rgba(2, 132, 199, 0.2) !important;
+    }
+    html[data-mode="light"] #sidebar .nav-link.nav-categories i,
+    html[data-bs-theme="light"] #sidebar .nav-link.nav-categories i {
+      color: #7c3aed !important;
+      background: rgba(124, 58, 237, 0.08) !important;
+      border-color: rgba(124, 58, 237, 0.2) !important;
+    }
+    html[data-mode="light"] #sidebar .nav-link.nav-roadmaps i,
+    html[data-bs-theme="light"] #sidebar .nav-link.nav-roadmaps i {
+      color: #059669 !important;
+      background: rgba(5, 150, 105, 0.08) !important;
+      border-color: rgba(5, 150, 105, 0.2) !important;
+    }
+    html[data-mode="light"] #sidebar .nav-link.nav-archives i,
+    html[data-bs-theme="light"] #sidebar .nav-link.nav-archives i {
+      color: #d97706 !important;
+      background: rgba(217, 119, 6, 0.08) !important;
+      border-color: rgba(217, 119, 6, 0.2) !important;
+    }
+    html[data-mode="light"] #sidebar .nav-link.nav-about-me i,
+    html[data-mode="light"] #sidebar .nav-link.nav-about i,
+    html[data-bs-theme="light"] #sidebar .nav-link.nav-about-me i,
+    html[data-bs-theme="light"] #sidebar .nav-link.nav-about i {
+      color: #0891b2 !important;
+      background: rgba(8, 145, 178, 0.08) !important;
+      border-color: rgba(8, 145, 178, 0.2) !important;
+    }
+    html[data-mode="light"] #sidebar .nav-link.nav-thanks-recognition i,
+    html[data-mode="light"] #sidebar .nav-link.nav-thanks i,
+    html[data-bs-theme="light"] #sidebar .nav-link.nav-thanks-recognition i,
+    html[data-bs-theme="light"] #sidebar .nav-link.nav-thanks i {
+      color: #e11d48 !important;
+      background: rgba(225, 29, 72, 0.08) !important;
+      border-color: rgba(225, 29, 72, 0.2) !important;
+    }
+    html[data-mode="light"] #sidebar .nav-link.nav-contact-me i,
+    html[data-mode="light"] #sidebar .nav-link.nav-contact i,
+    html[data-bs-theme="light"] #sidebar .nav-link.nav-contact-me i,
+    html[data-bs-theme="light"] #sidebar .nav-link.nav-contact i {
+      color: #4f46e5 !important;
+      background: rgba(79, 70, 229, 0.08) !important;
+      border-color: rgba(79, 70, 229, 0.2) !important;
     }
 
     html[data-mode="light"] #sidebar ul li.nav-item a.nav-link:hover,
@@ -452,12 +612,6 @@
     html[data-bs-theme="light"] #sidebar nav .nav-link:hover {
       color: #0969da !important;
       background: rgba(9, 105, 218, 0.06) !important;
-    }
-    html[data-mode="light"] #sidebar ul li.nav-item a.nav-link:hover i,
-    html[data-mode="light"] #sidebar nav .nav-link:hover i,
-    html[data-bs-theme="light"] #sidebar ul li.nav-item a.nav-link:hover i,
-    html[data-bs-theme="light"] #sidebar nav .nav-link:hover i {
-      color: #0969da !important;
     }
     html[data-mode="light"] #sidebar ul li.nav-item a.nav-link:hover span,
     html[data-mode="light"] #sidebar nav .nav-link:hover span,
