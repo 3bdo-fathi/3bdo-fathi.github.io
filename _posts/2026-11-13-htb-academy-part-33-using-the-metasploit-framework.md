@@ -15,9 +15,9 @@ schema:
 mermaid: true
 ---
 
-Welcome to **Part 33** of our comprehensive, production-grade masterclass covering the **Hack The Box (HTB) Academy Certified Penetration Testing Specialist (CPTS)** curriculum. Rather than providing superficial slide summaries, this series deconstructs offensive tradecraft from foundational network discovery and vulnerability verification to complex lateral movement, active directory exploitation, and post-exploitation tradecraft — complete with terminal command flows, verified lab flags, and defensive engineering countermeasures.
+Welcome to **Part 33** of our hands-on walkthrough series covering the **Hack The Box (HTB) Academy Certified Penetration Testing Specialist (CPTS)** track. This series breaks down offensive tradecraft from initial enumeration to privilege escalation, network pivoting, and Active Directory exploitation, focused on underlying mechanics and practical remediation.
 
-In this installment, we conduct an exhaustive technical deep-dive into **Using the Metasploit Framework** (Tier I • Easy • Offensive). We break down the underlying mechanics of Metasploit Framework architecture, msfconsole navigation, auxiliary scanner modules, exploit execution, Meterpreter post-exploitation, and database workspace management, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
+In this installment, we conduct an exhaustive technical deep-dive into **Using the Metasploit Framework** (Tier I • Easy • Offensive). We break down the underlying mechanics of Metasploit Framework architecture, msfconsole navigation, auxiliary scanner modules, exploit execution, Meterpreter post-exploitation, and database workspace management, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through the lab exercises step-by-step with practical methodology notes.
 
 ## Module Specifications & Target Architecture
 
@@ -28,7 +28,7 @@ In this installment, we conduct an exhaustive technical deep-dive into **Using t
 | **Curriculum Tier & Difficulty** | `Tier I` • `Easy` |
 | **Certification Pathway** | `HTB Certified Penetration Testing Specialist (CPTS)` (Part 33 of 41) |
 | **Author & Technical Attribution** | `Abdulrahman M. Fathi (0x3bdo)` |
-| **Lab Flag Verification** | `100% Fully Solved & Validated` |
+| **Content Focus** | `Hands-on Walkthrough & Remediation` |
 
 ## Key Technical Takeaways
 
@@ -46,7 +46,7 @@ In this module, we conduct a structured technical walkthrough of Metasploit. We 
 
 ---
 
-## Comprehensive Lab Walkthrough & Flag Solutions
+## Hands-on Lab Walkthrough & Methodology
 
 
 ### Using the Metasploit Framework

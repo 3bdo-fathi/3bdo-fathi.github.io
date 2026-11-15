@@ -15,9 +15,9 @@ schema:
 mermaid: true
 ---
 
-Welcome to **Part 31** of our comprehensive, production-grade masterclass covering the **Hack The Box (HTB) Academy Certified Penetration Testing Specialist (CPTS)** curriculum. Rather than providing superficial slide summaries, this series deconstructs offensive tradecraft from foundational network discovery and vulnerability verification to complex lateral movement, active directory exploitation, and post-exploitation tradecraft — complete with terminal command flows, verified lab flags, and defensive engineering countermeasures.
+Welcome to **Part 31** of our hands-on walkthrough series covering the **Hack The Box (HTB) Academy Certified Penetration Testing Specialist (CPTS)** track. This series breaks down offensive tradecraft from initial enumeration to privilege escalation, network pivoting, and Active Directory exploitation, focused on underlying mechanics and practical remediation.
 
-In this installment, we conduct an exhaustive technical deep-dive into **Session Security** (Tier I • Easy • General). We break down the underlying mechanics of web session management, cookie attributes (Secure, HttpOnly, SameSite), session fixation, session hijacking, predictable tokens, and token lifecycle management, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
+In this installment, we conduct an exhaustive technical deep-dive into **Session Security** (Tier I • Easy • General). We break down the underlying mechanics of web session management, cookie attributes (Secure, HttpOnly, SameSite), session fixation, session hijacking, predictable tokens, and token lifecycle management, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through the lab exercises step-by-step with practical methodology notes.
 
 ## Module Specifications & Target Architecture
 
@@ -28,7 +28,7 @@ In this installment, we conduct an exhaustive technical deep-dive into **Session
 | **Curriculum Tier & Difficulty** | `Tier I` • `Easy` |
 | **Certification Pathway** | `HTB Certified Penetration Testing Specialist (CPTS)` (Part 31 of 41) |
 | **Author & Technical Attribution** | `Abdulrahman M. Fathi (0x3bdo)` |
-| **Lab Flag Verification** | `100% Fully Solved & Validated` |
+| **Content Focus** | `Hands-on Walkthrough & Remediation` |
 
 ## Key Technical Takeaways
 
@@ -46,7 +46,7 @@ In this module, we examine web session security architectures. We audit cookie s
 
 ---
 
-## Comprehensive Lab Walkthrough & Flag Solutions
+## Hands-on Lab Walkthrough & Methodology
 
 
 ### Session Security

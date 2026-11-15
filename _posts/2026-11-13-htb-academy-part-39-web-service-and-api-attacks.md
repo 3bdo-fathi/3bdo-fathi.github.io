@@ -3,7 +3,7 @@ title: "HTB Labs: Part 39 - Web Service & API Attacks - Full Solutions"
 date: 2026-11-13 19:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, api-attacks, cpts, wsdl, soap-injection, rest-api, idor, xml-attacks, flags]
-description: "Auditing web services and enterprise APIs: WSDL service mapping, SOAPAction header tampering, XML injection, REST API authentication bypasses, IDOR, and all verified lab flags."
+description: "Auditing web services and enterprise APIs: WSDL service mapping, SOAPAction header tampering, XML injection, REST API authentication bypasses, and IDOR."
 image:
   path: /assets/images/posts/htb-academy/web-service-and-api-attacks-cover.png
   alt: "HTB Labs: Part 39 - Web Service & API Attacks - Full Solutions"
@@ -15,9 +15,9 @@ schema:
 mermaid: true
 ---
 
-Welcome to **Part 39** of our comprehensive, production-grade masterclass covering the **Hack The Box (HTB) Academy Certified Penetration Testing Specialist (CPTS)** curriculum. Rather than providing superficial slide summaries, this series deconstructs offensive tradecraft from foundational network discovery and vulnerability verification to complex lateral movement, active directory exploitation, and post-exploitation tradecraft — complete with terminal command flows, verified lab flags, and defensive engineering countermeasures.
+Welcome to **Part 39** of our hands-on walkthrough series covering the **Hack The Box (HTB) Academy Certified Penetration Testing Specialist (CPTS)** track. This series breaks down offensive tradecraft from initial enumeration to privilege escalation, network pivoting, and Active Directory exploitation, focused on underlying mechanics and practical remediation.
 
-In this installment, we conduct an exhaustive technical deep-dive into **Web Service & API Attacks** (Tier II • Medium • Offensive). We break down the underlying mechanics of SOAP web services, REST APIs, WSDL enumeration, XML signature wrapping, XXE injection in web services, command injection, and API authorization flaws, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
+In this installment, we conduct an exhaustive technical deep-dive into **Web Service & API Attacks** (Tier II • Medium • Offensive). We break down the underlying mechanics of SOAP web services, REST APIs, WSDL enumeration, XML signature wrapping, XXE injection in web services, command injection, and API authorization flaws, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through the lab exercises step-by-step with practical methodology notes.
 
 ## Module Specifications & Target Architecture
 
@@ -28,7 +28,7 @@ In this installment, we conduct an exhaustive technical deep-dive into **Web Ser
 | **Curriculum Tier & Difficulty** | `Tier II` • `Medium` |
 | **Certification Pathway** | `HTB Certified Penetration Testing Specialist (CPTS)` (Part 39 of 41) |
 | **Author & Technical Attribution** | `Abdulrahman M. Fathi (0x3bdo)` |
-| **Lab Flag Verification** | `100% Fully Solved & Validated` |
+| **Content Focus** | `Hands-on Walkthrough & Remediation` |
 
 ## Key Technical Takeaways
 
@@ -46,7 +46,7 @@ In this module, we conduct an exhaustive study of web service and API attacks. W
 
 ---
 
-## Comprehensive Lab Walkthrough & Flag Solutions
+## Hands-on Lab Walkthrough & Methodology
 
 
 ### Web Service & API Attacks

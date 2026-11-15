@@ -603,16 +603,16 @@ hide_stats: true
         </a>
       </div>
     </article>
-    <article class="clean-card" data-type="roadmap" data-category="network" data-keywords="hack the box htb academy cpts certified penetration testing specialist active directory privilege escalation web attacks command injection file transfers footprinting flags writeups htb cpts labs: complete 41-module solutions the definitive 41-part technical field guide covering the entire hack the box certified penetration testing specialist (cpts) and web exploitation syllabus: getting started, file transfers, web recon, footprinting, linux/windows privilege escalation, login brute forcing, broken authentication, command injections, file inclusion (lfi/rfi), attacking common services &amp; applications, active directory attacks, enterprise pivoting, web proxies, shells &amp; payloads, sqli fundamentals &amp; sqlmap, password attacks, server-side attacks, api exploitation, metasploit, crackmapexec, linux/windows x86 buffer overflows, wordpress cms hacking, file uploads, xss, web fuzzing, wsdl/soap attacks, and complete 802.11 / wep / wps wireless penetration testing. includes 700+ verified lab flags, exploit commands, and 3,600+ lab screenshots. htb cpts labs: complete 41-module solutions complete write-ups, terminal commands, and verified flags for 41 htb academy modules.">
+    <article class="clean-card" data-type="roadmap" data-category="network" data-keywords="hack the box htb academy cpts certified penetration testing specialist active directory privilege escalation web attacks command injection file transfers footprinting writeups htb academy 41-module walkthroughs the definitive 41-part technical field guide covering the hack the box certified penetration testing specialist (cpts) and web exploitation syllabus: getting started, file transfers, web recon, footprinting, linux/windows privilege escalation, login brute forcing, broken authentication, command injections, file inclusion (lfi/rfi), attacking common services &amp; applications, active directory attacks, enterprise pivoting, web proxies, shells &amp; payloads, sqli fundamentals &amp; sqlmap, password attacks, server-side attacks, api exploitation, metasploit, crackmapexec, linux/windows x86 buffer overflows, wordpress cms hacking, file uploads, xss, web fuzzing, wsdl/soap attacks, and 802.11 wireless penetration testing. htb academy 41-module walkthroughs step-by-step walkthroughs, terminal commands, and methodology notes for 41 htb academy modules.">
       <div class="clean-row-main">
         <div class="clean-row-header">
           <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
           <span class="card-cat-pill">Active Directory &amp; Network</span>
           <h3 class="clean-card-title">
-            <a href="/posts/htb-academy-part-1-getting-started/">HTB Labs: Complete 41-Module Solutions</a>
+            <a href="/posts/htb-academy-part-1-getting-started/">HTB Academy: 41-Module Walkthroughs</a>
           </h3>
         </div>
-        <p class="clean-card-desc">Complete write-ups, terminal commands, and verified flags for 41 HTB Academy modules.</p>
+        <p class="clean-card-desc">Step-by-step walkthroughs, terminal commands, and methodology notes for 41 HTB Academy modules.</p>
       </div>
       <div class="clean-card-action">
         <a href="/posts/htb-academy-part-1-getting-started/" class="clean-btn">
@@ -620,16 +620,16 @@ hide_stats: true
         </a>
       </div>
     </article>
-    <article class="clean-card" data-type="roadmap" data-category="network" data-keywords="ecppt ine certified professional penetration tester x86 assembly buffer overflow active directory pivoting c2 web pentesting client side powershell privilege escalation ecppt penetration testing masterclass an exhaustive, 10-part hands-on guide covering the entire ecppt syllabus: x86 assembly, stack-based &amp; seh buffer overflows, network attacks, active directory kerberos exploitation, privilege escalation, multi-tier pivoting (ligolo-ng), c2 infrastructure, web attacks, client-side weaponization, and powershell amsi evasion. ecppt penetration testing masterclass production-grade series: buffer overflows, active directory, ligolo-ng pivoting, and c2.">
+    <article class="clean-card" data-type="roadmap" data-category="network" data-keywords="ecppt ine certified professional penetration tester x86 assembly buffer overflow active directory pivoting c2 web pentesting client side powershell privilege escalation ecppt penetration testing guide a 10-part hands-on guide covering the ecppt syllabus: x86 assembly, stack-based &amp; seh buffer overflows, network attacks, active directory kerberos exploitation, privilege escalation, multi-tier pivoting (ligolo-ng), c2 infrastructure, web attacks, client-side weaponization, and powershell amsi evasion. ecppt penetration testing guide hands-on series: buffer overflows, active directory, ligolo-ng pivoting, and c2.">
       <div class="clean-row-main">
         <div class="clean-row-header">
           <span class="card-type-pill type-rm"><i class="fi fi-br-route"></i> Roadmap</span>
           <span class="card-cat-pill">Active Directory &amp; Network</span>
           <h3 class="clean-card-title">
-            <a href="/posts/ecppt-v3-part-1-system-security-x86-assembly/">eCPPT Penetration Testing Masterclass</a>
+            <a href="/posts/ecppt-v3-part-1-system-security-x86-assembly/">eCPPT Penetration Testing Guide</a>
           </h3>
         </div>
-        <p class="clean-card-desc">Production-grade series: buffer overflows, Active Directory, Ligolo-ng pivoting, and C2.</p>
+        <p class="clean-card-desc">Hands-on series: buffer overflows, Active Directory, Ligolo-ng pivoting, and C2 concepts.</p>
       </div>
       <div class="clean-card-action">
         <a href="/posts/ecppt-v3-part-1-system-security-x86-assembly/" class="clean-btn">

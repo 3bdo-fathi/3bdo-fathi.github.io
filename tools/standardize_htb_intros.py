@@ -16,7 +16,7 @@ MODULE_META = {
             "**Nmap Network Discovery**: Leverages TCP SYN scans (`-sS`), default scripts (`-sC`), and version detection (`-sV`) to uncover open services and attack surfaces without crashing target daemons.",
             "**Web Application Exploitation**: Identifies exposed management interfaces and executes arbitrary PHP file uploads via vulnerable plugins (Nibblesblog CVE-2015-6967) to establish reverse shell access.",
             "**Privilege Escalation Fundamentals**: Inspects user sudo privileges (`sudo -l`) and abuses writeable shell scripts executed as root to escalate from `nibbler` to `root`.",
-            "**Lab Flag Verification**: Provides verified terminal commands, interactive bash prompts, and complete flag extractions across all sections."
+            "**Lab Flag Verification**: Practical terminal command execution, interactive shell workflows, and defensive takeaways across all sections."
         ],
         "exec_summary": """The **Getting Started** module serves as the operational baseline for the entire Hack The Box CPTS curriculum. The engagement begins with target host reconnaissance using Nmap, cataloging active network ports (HTTP port 80 and SSH port 22) and analyzing exposed application banners.
 
@@ -831,9 +831,9 @@ for pf in post_files:
     takeaways_formatted = "\n".join([f"* {t}" for t in meta["takeaways"]])
 
     # Build standardized introduction block
-    standardized_intro = f"""{frontmatter_block}Welcome to **Part {part_num}** of our comprehensive, production-grade masterclass covering the **Hack The Box (HTB) Academy Certified Penetration Testing Specialist (CPTS)** curriculum. Rather than providing superficial slide summaries, this series deconstructs offensive tradecraft from foundational network discovery and vulnerability verification to complex lateral movement, active directory exploitation, and post-exploitation tradecraft — complete with terminal command flows, verified lab flags, and defensive engineering countermeasures.
+    standardized_intro = f"""{frontmatter_block}Welcome to **Part {part_num}** of our hands-on walkthrough series covering the **Hack The Box (HTB) Academy Certified Penetration Testing Specialist (CPTS)** curriculum. This series breaks down offensive tradecraft from initial enumeration to privilege escalation, network pivoting, and Active Directory exploitation, focused on underlying mechanics and practical remediation.
 
-In this installment, we conduct an exhaustive technical deep-dive into **{meta['clean_name']}** ({meta['tier']} • {meta['diff']} • {meta['cat']}). We break down the underlying mechanics of {meta['core_topic']}, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
+In this installment, we examine **{meta['clean_name']}** ({meta['tier']} • {meta['diff']} • {meta['cat']}). We break down the mechanics of {meta['core_topic']}, demonstrate attack techniques in the lab environment, and explain the defensive steps needed to mitigate them.
 
 {series_nav}
 
@@ -846,7 +846,7 @@ In this installment, we conduct an exhaustive technical deep-dive into **{meta['
 | **Curriculum Tier & Difficulty** | `{meta['tier']}` • `{meta['diff']}` |
 | **Certification Pathway** | `HTB Certified Penetration Testing Specialist (CPTS)` (Part {part_num} of 41) |
 | **Author & Technical Attribution** | `Abdulrahman M. Fathi (0x3bdo)` |
-| **Lab Flag Verification** | `100% Fully Solved & Validated` |
+| **Content Focus** | `Hands-on Walkthrough & Remediation` |
 
 ## Key Technical Takeaways
 

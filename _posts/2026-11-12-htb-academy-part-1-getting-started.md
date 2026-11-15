@@ -15,9 +15,9 @@ schema:
 mermaid: true
 ---
 
-Welcome to **Part 1** of our comprehensive, production-grade masterclass covering the **Hack The Box (HTB) Academy Certified Penetration Testing Specialist (CPTS)** curriculum. Rather than providing superficial slide summaries, this series deconstructs offensive tradecraft from foundational network discovery and vulnerability verification to complex lateral movement, active directory exploitation, and post-exploitation tradecraft — complete with terminal command flows, verified lab flags, and defensive engineering countermeasures.
+Welcome to **Part 1** of our hands-on walkthrough series covering the **Hack The Box (HTB) Academy Certified Penetration Testing Specialist (CPTS)** track. This series breaks down offensive tradecraft from initial enumeration to privilege escalation, network pivoting, and Active Directory exploitation, focused on underlying mechanics and practical remediation.
 
-In this installment, we conduct an exhaustive technical deep-dive into **Getting Started** (Tier 0 • Fundamental • Fundamental). We break down the underlying mechanics of penetration testing fundamentals, network reconnaissance with Nmap, public-facing CMS vulnerability exploitation (Nibblesblog), Metasploit fundamentals, and privilege escalation on both Linux and Windows systems, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through every exercise step-by-step with 100% verified solutions.
+In this installment, we conduct an exhaustive technical deep-dive into **Getting Started** (Tier 0 • Fundamental • Fundamental). We break down the underlying mechanics of penetration testing fundamentals, network reconnaissance with Nmap, public-facing CMS vulnerability exploitation (Nibblesblog), Metasploit fundamentals, and privilege escalation on both Linux and Windows systems, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through the lab exercises step-by-step with practical methodology notes.
 
 ## Module Specifications & Target Architecture
 
@@ -28,7 +28,7 @@ In this installment, we conduct an exhaustive technical deep-dive into **Getting
 | **Curriculum Tier & Difficulty** | `Tier 0` • `Fundamental` |
 | **Certification Pathway** | `HTB Certified Penetration Testing Specialist (CPTS)` (Part 1 of 41) |
 | **Author & Technical Attribution** | `Abdulrahman M. Fathi (0x3bdo)` |
-| **Lab Flag Verification** | `100% Fully Solved & Validated` |
+| **Content Focus** | `Hands-on Walkthrough & Remediation` |
 
 ## Key Technical Takeaways
 
@@ -36,7 +36,7 @@ In this installment, we conduct an exhaustive technical deep-dive into **Getting
 * **Nmap Network Discovery**: Leverages TCP SYN scans (`-sS`), default scripts (`-sC`), and version detection (`-sV`) to uncover open services and attack surfaces without crashing target daemons.
 * **Web Application Exploitation**: Identifies exposed management interfaces and executes arbitrary PHP file uploads via vulnerable plugins (Nibblesblog CVE-2015-6967) to establish reverse shell access.
 * **Privilege Escalation Fundamentals**: Inspects user sudo privileges (`sudo -l`) and abuses writeable shell scripts executed as root to escalate from `nibbler` to `root`.
-* **Lab Flag Verification**: Provides verified terminal commands, interactive bash prompts, and complete flag extractions across all sections.
+* **Hands-on Methodology**: Practical terminal command execution, interactive shell workflows, and defensive takeaways across all sections.
 
 ## Executive Summary & Assessment Scope
 
@@ -46,7 +46,7 @@ Upon fingerprinting the target web server, we discover a Nibbles blogging platfo
 
 ---
 
-## Comprehensive Lab Walkthrough & Flag Solutions
+## Hands-on Lab Walkthrough & Methodology
 
 
 ### Getting Started

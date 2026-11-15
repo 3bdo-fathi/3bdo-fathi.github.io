@@ -490,11 +490,8 @@ hide_stats: true
 
     <!-- Description (الوصف المهني) -->
     <div class="profile-bio-block">
-      <p class="bio-text">
-        Offensive security engineer and penetration tester focused on securing modern enterprise environments, web applications, mobile ecosystems, and networked infrastructure. Experienced in identifying complex attack chains, simulating real-world adversary tactics, and delivering actionable, engineering-focused remediation guidance.
-      </p>
       <p class="bio-text" style="margin-bottom: 0;">
-        Active in vulnerability research, responsible disclosure bug bounty programs, and technical authoring, with a passion for decomposing complex systems through in-depth architectural breakdowns and practical exploit analyses.
+        Offensive security engineer based in Cairo, focused on web and API security, mobile applications, and Active Directory. I write practical, step-by-step breakdowns of how attacks work and how to fix them.
       </p>
     </div>
   </header>
@@ -571,16 +568,16 @@ hide_stats: true
   <div class="series-list">
     <a href="/categories/hack-the-box/" class="series-link-card">
       <div class="series-card-left">
-        <span class="series-card-title">Hack The Box Academy: 41 Modules Solved</span>
-        <span class="series-card-sub">Comprehensive step-by-step solutions, command workflows, and verified lab flags.</span>
+        <span class="series-card-title">Hack The Box Academy Walkthroughs (41 Modules)</span>
+        <span class="series-card-sub">Step-by-step walkthroughs, terminal commands, and methodology notes.</span>
       </div>
       <i class="fi fi-br-arrow-right"></i>
     </a>
 
     <a href="/categories/penetration-testing/" class="series-link-card">
       <div class="series-card-left">
-        <span class="series-card-title">eCPPTv3 Pentesting Masterclass (10 Parts)</span>
-        <span class="series-card-sub">In-depth coverage of buffer overflows, AD attack paths, pivoting with Ligolo-ng, and C2 setup.</span>
+        <span class="series-card-title">eCPPTv3 Pentesting Guide (10 Parts)</span>
+        <span class="series-card-sub">Buffer overflows, Active Directory attack paths, pivoting with Ligolo-ng, and C2 concepts.</span>
       </div>
       <i class="fi fi-br-arrow-right"></i>
     </a>
@@ -588,7 +585,7 @@ hide_stats: true
     <a href="/categories/android-security/" class="series-link-card">
       <div class="series-card-left">
         <span class="series-card-title">Android Security Internals (13 Chapters)</span>
-        <span class="series-card-sub">Complete architectural dissection of kernel sandboxing, Binder IPC, SELinux, and KeyStore.</span>
+        <span class="series-card-sub">Breakdowns of kernel sandboxing, Binder IPC mechanisms, SELinux policies, and KeyStore storage.</span>
       </div>
       <i class="fi fi-br-arrow-right"></i>
     </a>
@@ -596,7 +593,7 @@ hide_stats: true
     <a href="/categories/reverse-engineering/" class="series-link-card">
       <div class="series-card-left">
         <span class="series-card-title">Practical Reverse Engineering</span>
-        <span class="series-card-sub">Disassembly, Windows kernel mechanics, WinDbg debugging, and anti-reversing analysis.</span>
+        <span class="series-card-sub">Disassembly workflows, Windows kernel mechanics, WinDbg debugging, and anti-reversing analysis.</span>
       </div>
       <i class="fi fi-br-arrow-right"></i>
     </a>

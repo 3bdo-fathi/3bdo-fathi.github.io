@@ -15,7 +15,7 @@ schema:
 mermaid: true
 ---
 
-Welcome to the inaugural article of our comprehensive, production-grade masterclass covering the **eCPPT (eLearnSecurity Certified Professional Penetration Tester)** curriculum by **INE Security**. Rather than providing superficial slide summaries, this series deconstructs offensive tradecraft from the lowest architectural layers of computer hardware to advanced enterprise Active Directory attacks, multi-tier pivoting, and evasive command-and-control operations.
+Welcome to Part 1 of our hands-on series covering the **eCPPT (eLearnSecurity Certified Professional Penetration Tester)** curriculum by **INE Security**. This series covers offensive security tradecraft from low-level system mechanics to Active Directory attacks, network pivoting, and command-and-control setup.
 
 In this first installment, we dissect the foundational pillars of **System Security and x86 Assembly Language**. Mastering the execution cycle of the central processing unit (CPU), memory virtualization, stack frame mechanics, and compiler calling conventions is an absolute prerequisite for binary exploitation, custom exploit development, and bypassing modern operating system mitigations.
 
