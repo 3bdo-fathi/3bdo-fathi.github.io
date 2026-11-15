@@ -728,7 +728,7 @@ layout: default
     position: relative;
     width: 100%;
     max-width: 100%;
-    min-height: 195px;
+    min-height: 145px;
     border-radius: 16px;
     background: #090d14;
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -793,10 +793,11 @@ layout: default
   .hero-card-body {
     position: relative;
     z-index: 3;
-    padding: 1.85rem 2.2rem;
+    padding: 1.4rem 2rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    gap: 0.5rem;
     max-width: 64%;
     box-sizing: border-box;
   }
@@ -805,7 +806,6 @@ layout: default
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    margin-bottom: 0.65rem;
   }
 
   .hero-pill {
@@ -862,7 +862,7 @@ layout: default
     font-size: 1.45rem;
     font-weight: 800;
     color: #ffffff;
-    margin: 0 0 0.45rem 0;
+    margin: 0;
     letter-spacing: -0.01em;
     line-height: 1.25;
     transition: color 0.18s ease;
@@ -870,13 +870,6 @@ layout: default
 
   .folder-row:hover .folder-title {
     color: #ffffff;
-  }
-
-  .hero-desc {
-    font-size: 0.88rem;
-    color: #94a3b8;
-    margin: 0 0 1.15rem 0;
-    line-height: 1.45;
   }
 
   .folder-action {
@@ -887,6 +880,7 @@ layout: default
     font-weight: 700;
     color: var(--accent, #38bdf8);
     transition: all 0.2s ease;
+    margin-top: 0.2rem;
   }
 
   .folder-action i {
@@ -923,10 +917,6 @@ layout: default
     color: #0f172a;
   }
 
-  html[data-mode="light"] .hero-desc {
-    color: #64748b;
-  }
-
   html[data-mode="light"] .hero-count {
     color: #64748b;
   }
@@ -952,10 +942,6 @@ layout: default
     }
     .folder-title {
       font-size: 1.25rem;
-    }
-    .hero-desc {
-      font-size: 0.82rem;
-      margin-bottom: 0.9rem;
     }
   }
 
@@ -1061,7 +1047,6 @@ layout: default
         <span class="hero-author"><i class="fi fi-br-shield-check"></i> Abdulrahman M. Fathi</span>
       </div>
       <h3 class="folder-title">Hack The Box</h3>
-      <p class="hero-desc">Complete solutions covering Active Directory, privilege escalation, enterprise pivoting, and binary exploitation.</p>
       <div class="folder-action">
         <span>Open Folder (41 Writeups)</span>
         <i class="fi fi-br-arrow-right"></i>
@@ -1082,7 +1067,6 @@ layout: default
         <span class="hero-author"><i class="fi fi-br-shield-check"></i> Abdulrahman M. Fathi</span>
       </div>
       <h3 class="folder-title">Android Security &amp; Mobile Pentesting</h3>
-      <p class="hero-desc">Binder IPC internals, permission enforcement, hardware keystore, APK reverse engineering, and Knox defense.</p>
       <div class="folder-action">
         <span>Open Folder (17 Chapters)</span>
         <i class="fi fi-br-arrow-right"></i>
@@ -1103,7 +1087,6 @@ layout: default
         <span class="hero-author"><i class="fi fi-br-shield-check"></i> Abdulrahman M. Fathi</span>
       </div>
       <h3 class="folder-title">eCPPTv3 Penetration Testing Masterclass</h3>
-      <p class="hero-desc">System security, network pivoting, active directory attacks, web app exploitation, and professional reporting.</p>
       <div class="folder-action">
         <span>Open Folder (10 Guides)</span>
         <i class="fi fi-br-arrow-right"></i>
@@ -1124,7 +1107,6 @@ layout: default
         <span class="hero-author"><i class="fi fi-br-shield-check"></i> Abdulrahman M. Fathi</span>
       </div>
       <h3 class="folder-title">Social Engineering: Human Hacking</h3>
-      <p class="hero-desc">Psychological elicitation, human buffer overflows, pretexting models, influence mechanics, and defense blueprints.</p>
       <div class="folder-action">
         <span>Open Folder (9 Chapters)</span>
         <i class="fi fi-br-arrow-right"></i>
@@ -1145,7 +1127,6 @@ layout: default
         <span class="hero-author"><i class="fi fi-br-shield-check"></i> Abdulrahman M. Fathi</span>
       </div>
       <h3 class="folder-title">Reverse Engineering &amp; Exploit Dev</h3>
-      <p class="hero-desc">x86 assembly architecture, register mechanics, stack buffer overflows, shellcoding, and binary analysis.</p>
       <div class="folder-action">
         <span>Open Folder (5 Chapters)</span>
         <i class="fi fi-br-arrow-right"></i>
@@ -1166,7 +1147,6 @@ layout: default
         <span class="hero-author"><i class="fi fi-br-shield-check"></i> Abdulrahman M. Fathi</span>
       </div>
       <h3 class="folder-title">Network Security &amp; Enterprise Auditing</h3>
-      <p class="hero-desc">Packet inspection, enterprise firewall topologies, threat surface auditing, and protocol defense.</p>
       <div class="folder-action">
         <span>Open Folder (2 Guides)</span>
         <i class="fi fi-br-arrow-right"></i>
@@ -1187,7 +1167,6 @@ layout: default
         <span class="hero-author"><i class="fi fi-br-shield-check"></i> Abdulrahman M. Fathi</span>
       </div>
       <h3 class="folder-title">Application Security &amp; Architecture</h3>
-      <p class="hero-desc">Secure SDLC architecture, SAST, DAST, RASP telemetry, and edge Cloudflare defense.</p>
       <div class="folder-action">
         <span>Open Folder (1 Guide)</span>
         <i class="fi fi-br-arrow-right"></i>
@@ -1208,7 +1187,6 @@ layout: default
         <span class="hero-author"><i class="fi fi-br-shield-check"></i> Abdulrahman M. Fathi</span>
       </div>
       <h3 class="folder-title">Offensive Automation &amp; Tooling</h3>
-      <p class="hero-desc">Automated DNS reconnaissance frameworks, defensive auditing keyloggers, and operational tooling.</p>
       <div class="folder-action">
         <span>Open Folder (2 Tools)</span>
         <i class="fi fi-br-arrow-right"></i>
