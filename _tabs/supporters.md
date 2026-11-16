@@ -1079,7 +1079,7 @@ hide_stats: true
     </h3>
 
     <p class="form-subtitle" dir="rtl" style="font-family: 'Cairo', system-ui, sans-serif; text-align: right;">
-      إذا قمت بالتحويل عبر إنستاباي، يُرجى ملء هذا النموذج لتصلنا رسالة بتفاصيل مساهمتك ونتمكن من إضافة اسمك ودعائك إلى لوحة الشرف. بإمكانك دائماً اختيار الظهور باسم <strong>فاعل خير</strong> لمن يرغب في إبقاء المساهمة في الخفاء.
+      إذا قمت بالتحويل عبر إنستاباي، يُرجى تسجيل بيانات التحويل وتزويدنا باسم المستخدم على إنستاباي (IPA) أو رقم الهاتف المُحوّل منه لتأكيد وصول المساهمة في التطبيق، وإضافة اسمك ودعائك إلى لوحة الشرف. بإمكانك دائماً اختيار الظهور باسم <strong>فاعل خير</strong> لمن يرغب في إبقاء المساهمة في الخفاء.
     </p>
 
     <form id="supporter-confirm-form" action="https://formsubmit.co/ajax/abdulrahmanmohamedfathi@gmail.com" method="POST">
@@ -1093,19 +1093,19 @@ hide_stats: true
         <!-- Supporter Name -->
         <div class="form-field">
           <label for="s-name" class="form-label">
-            <span>الاسم أو اللقب</span>
+            <span>الاسم أو اللقب *</span>
             <span class="form-label-hint">(أو اكتب فاعل خير)</span>
           </label>
           <input type="text" id="s-name" name="supporter_name" class="form-input" placeholder="مثال: أحمد محمود أو فاعل خير" required>
         </div>
 
-        <!-- Contact (Email or Telegram) -->
+        <!-- InstaPay Username or Phone -->
         <div class="form-field">
-          <label for="s-contact" class="form-label">
-            <span>البريد الإلكتروني أو تليجرام</span>
-            <span class="form-label-hint">(اختياري للشكر والتواصل)</span>
+          <label for="s-instapay-id" class="form-label">
+            <span>يوزر إنستاباي (IPA) أو رقم الهاتف *</span>
+            <span class="form-label-hint">(لتأكيد وصول التحويل)</span>
           </label>
-          <input type="text" id="s-contact" name="supporter_contact" class="form-input" placeholder="email@domain.com أو @username">
+          <input type="text" id="s-instapay-id" name="instapay_ipa_or_phone" class="form-input" placeholder="username@instapay أو 01xxxxxxxxx" required>
         </div>
       </div>
 
@@ -1122,14 +1122,23 @@ hide_stats: true
           </select>
         </div>
 
-        <!-- Transfer Reference / Date -->
+        <!-- Optional Contact (Email or Telegram) -->
         <div class="form-field">
-          <label for="s-reference" class="form-label">
-            <span>رقم التحويل أو التاريخ والوقت التقريبي</span>
-            <span class="form-label-hint">(اختياري لتأكيد العملية)</span>
+          <label for="s-contact" class="form-label">
+            <span>البريد الإلكتروني أو تليجرام</span>
+            <span class="form-label-hint">(اختياري للشكر والتواصل)</span>
           </label>
-          <input type="text" id="s-reference" name="transfer_reference" class="form-input" placeholder="مثال: تحويل اليوم الساعة 4 م">
+          <input type="text" id="s-contact" name="supporter_contact" class="form-input" placeholder="email@domain.com أو @username">
         </div>
+      </div>
+
+      <!-- Transfer Details (Optional) -->
+      <div class="form-field">
+        <label for="s-reference" class="form-label">
+          <span>التاريخ والوقت التقريبي أو تفاصيل إضافية</span>
+          <span class="form-label-hint">(اختياري)</span>
+        </label>
+        <input type="text" id="s-reference" name="transfer_reference" class="form-input" placeholder="مثال: تحويل اليوم الساعة 4:30 مساءً">
       </div>
 
       <!-- Message / Prayer -->
