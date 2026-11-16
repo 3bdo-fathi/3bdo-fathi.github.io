@@ -875,8 +875,8 @@
         {% if url %}
           <a
             href="{{ url | strip }}"
-            aria-label="{{ entry.type }}"
-            title="{{ entry.type | capitalize }}"
+            aria-label="{{ entry.title | default: entry.type }}"
+            title="{{ entry.title | default: entry.type | capitalize }}"
             class="dock-btn"
             {% assign link_types = '' %}
             {% unless entry.noblank %}

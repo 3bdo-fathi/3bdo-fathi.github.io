@@ -12,6 +12,11 @@
   icon: "fa-brands fa-telegram"
   url: "https://t.me/abdofathii"
 
+- type: instapay
+  title: "InstaPay"
+  icon: "fi fi-br-wallet"
+  url: "https://ipn.eg/S/abduuulrahmanmhamed/instapay/3MSMqx"
+
 - type: facebook
   icon: "fa-brands fa-facebook-f"
   url: "https://www.facebook.com/3bdo.fathi"

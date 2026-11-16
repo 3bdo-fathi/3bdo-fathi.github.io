@@ -180,6 +180,34 @@ hide_stats: true
     box-shadow: 0 6px 18px rgba(2, 132, 199, 0.4);
   }
 
+  .profile-btn-instapay {
+    background: rgba(168, 85, 247, 0.08) !important;
+    border-color: rgba(168, 85, 247, 0.35) !important;
+    color: #c084fc !important;
+  }
+
+  .profile-btn-instapay:hover {
+    background: #8b267d !important;
+    border-color: #a82b9b !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 16px rgba(139, 38, 125, 0.4) !important;
+  }
+
+  html[data-mode="light"] .profile-btn-instapay,
+  html[data-bs-theme="light"] .profile-btn-instapay {
+    background: rgba(120, 32, 108, 0.06) !important;
+    border-color: rgba(120, 32, 108, 0.28) !important;
+    color: #78206c !important;
+  }
+
+  html[data-mode="light"] .profile-btn-instapay:hover,
+  html[data-bs-theme="light"] .profile-btn-instapay:hover {
+    background: #78206c !important;
+    border-color: #78206c !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 16px rgba(120, 32, 108, 0.25) !important;
+  }
+
   html[data-mode="light"] .profile-btn {
     background: #f8fafc;
     border-color: #e2e8f0;
@@ -487,6 +515,9 @@ hide_stats: true
       </a>
       <a href="/contact-me/" class="profile-btn">
         <i class="fi fi-br-paper-plane"></i> Contact Form
+      </a>
+      <a href="https://ipn.eg/S/abduuulrahmanmhamed/instapay/3MSMqx" target="_blank" rel="noopener noreferrer" class="profile-btn profile-btn-instapay" title="Support via InstaPay (abduuulrahmanmhamed@instapay)">
+        <i class="fi fi-br-wallet"></i> InstaPay
       </a>
     </div>
 
