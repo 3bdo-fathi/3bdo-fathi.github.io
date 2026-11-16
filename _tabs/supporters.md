@@ -43,16 +43,15 @@ hide_stats: true
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.28rem 0.8rem;
+    padding: 0.22rem 0.75rem;
     border-radius: 20px;
-    font-size: 0.74rem;
-    font-weight: 750;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    background: rgba(168, 85, 247, 0.12);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    background: rgba(168, 85, 247, 0.1);
     color: #c084fc;
-    border: 1px solid rgba(168, 85, 247, 0.3);
-    margin-bottom: 0.85rem;
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    margin-bottom: 1.15rem;
   }
 
   html[data-mode="light"] .supporters-hero-badge,
@@ -77,24 +76,24 @@ hide_stats: true
   }
 
   .supporters-desc-ar {
-    font-size: 1.05rem;
+    font-size: 1.18rem;
     line-height: 1.9;
-    color: #e2e8f0;
-    margin-bottom: 0.95rem;
+    color: #f1f5f9;
+    margin-bottom: 0.85rem;
     font-family: 'Cairo', 'Noto Sans Arabic', system-ui, sans-serif;
-    font-weight: 500;
+    font-weight: 700;
     text-align: right;
     direction: rtl;
   }
 
   html[data-mode="light"] .supporters-desc-ar,
   html[data-bs-theme="light"] .supporters-desc-ar {
-    color: #1e293b;
+    color: #0f172a;
   }
 
   .supporters-desc-en {
-    font-size: 0.9rem;
-    line-height: 1.65;
+    font-size: 0.95rem;
+    line-height: 1.6;
     color: #94a3b8;
     margin: 0;
   }
@@ -104,101 +103,109 @@ hide_stats: true
     color: #64748b;
   }
 
-  /* ── 3-Column Pillars of Support ── */
-  .pillars-grid {
+  /* ── 3-Column Pillars / Support Covers ── */
+  .support-covers-title {
+    font-size: 1.1rem;
+    font-weight: 750;
+    color: #f1f5f9;
+    margin: 2rem 0 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  html[data-mode="light"] .support-covers-title,
+  html[data-bs-theme="light"] .support-covers-title {
+    color: #0f172a;
+  }
+
+  .support-covers-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.15rem;
-    margin-bottom: 2.5rem;
   }
 
   @media (min-width: 768px) {
-    .pillars-grid {
+    .support-covers-grid {
       grid-template-columns: repeat(3, 1fr);
     }
   }
 
-  .pillar-card {
-    padding: 1.35rem 1.3rem;
-    border-radius: 12px;
+  .support-cover-card {
+    padding: 1.35rem 1.4rem;
+    border-radius: 14px;
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    justify-content: flex-start;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .pillar-card:hover {
+  .support-cover-card:hover {
     transform: translateY(-2px);
-    border-color: rgba(168, 85, 247, 0.4);
+    border-color: rgba(168, 85, 247, 0.35);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   }
 
-  html[data-mode="light"] .pillar-card,
-  html[data-bs-theme="light"] .pillar-card {
-    background: #ffffff;
-    border-color: #e2e8f0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  html[data-mode="light"] .support-cover-card,
+  html[data-bs-theme="light"] .support-cover-card {
+    background: #fcfaff;
+    border-color: #e9d5ff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
   }
 
-  html[data-mode="light"] .pillar-card:hover,
-  html[data-bs-theme="light"] .pillar-card:hover {
+  html[data-mode="light"] .support-cover-card:hover,
+  html[data-bs-theme="light"] .support-cover-card:hover {
     border-color: #78206c;
     box-shadow: 0 4px 14px rgba(120, 32, 108, 0.1);
   }
 
-  .pillar-icon-box {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
+  .support-cover-icon-box {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     margin-bottom: 0.85rem;
   }
 
-  .pillar-icon-free {
-    background: rgba(34, 197, 94, 0.12);
-    color: #4ade80;
-    border: 1px solid rgba(34, 197, 94, 0.3);
+  html[data-mode="light"] .support-cover-icon-box,
+  html[data-bs-theme="light"] .support-cover-icon-box {
+    background: #f3e8ff;
+    border-color: #d8b4fe;
+    color: #78206c;
   }
 
-  .pillar-icon-infra {
-    background: rgba(56, 189, 248, 0.12);
-    color: #38bdf8;
-    border: 1px solid rgba(56, 189, 248, 0.3);
-  }
-
-  .pillar-icon-charity {
-    background: rgba(245, 158, 11, 0.12);
-    color: #fbbf24;
-    border: 1px solid rgba(245, 158, 11, 0.3);
-  }
-
-  .pillar-title {
+  .support-cover-title {
     font-size: 1.02rem;
     font-weight: 750;
     color: #f1f5f9;
-    margin-bottom: 0.45rem;
+    margin: 0 0 0.35rem 0;
     line-height: 1.35;
   }
 
-  html[data-mode="light"] .pillar-title,
-  html[data-bs-theme="light"] .pillar-title {
+  html[data-mode="light"] .support-cover-title,
+  html[data-bs-theme="light"] .support-cover-title {
     color: #0f172a;
   }
 
-  .pillar-text {
-    font-size: 0.86rem;
+  .support-cover-desc {
+    font-size: 0.85rem;
     color: #94a3b8;
-    line-height: 1.6;
+    line-height: 1.55;
     margin: 0;
+    font-family: 'Cairo', system-ui, sans-serif;
   }
 
-  html[data-mode="light"] .pillar-text,
-  html[data-bs-theme="light"] .pillar-text {
-    color: #475569;
+  html[data-mode="light"] .support-cover-desc,
+  html[data-bs-theme="light"] .support-cover-desc {
+    color: #64748b;
   }
 
   /* ── Interactive InstaPay Box ── */
@@ -890,65 +897,64 @@ hide_stats: true
 
 <div class="supporters-wrap">
 
-  <!-- Header Hero -->
+  <!-- Header Hero Showcase -->
   <header class="supporters-hero">
     <div class="supporters-hero-badge">
-      <i class="fi fi-br-hand-heart"></i>
-      <span>شراكة الأجر والصدقة الجارية</span>
+      <span>مجاني دائماً · Free forever</span>
     </div>
 
-    <h1 class="supporters-title">داعمو المدونة ولوحة الشرف</h1>
-
     <div class="supporters-desc-ar">
-      المدونة قائمة بالكامل كجهد شخصي لوجه الله تعالى لنشر العلم النافع في مجالات الأمن السيبراني واختبار الاختراق؛ كل الشروحات والمقالات والسكربتات كانت وستظل <strong>مجانية 100% ومتاحة للجميع</strong> دون أي اشتراك أو جدار دفع. دعم المدونة يمثل <strong>صدقة جارية وشراكة في الأجر</strong>، حيث يُوجّه بالكامل لتغطية تكاليف الخوادم وتجارب الثغرات الحقيقية (Cloud VPS)، وتجديد اشتراكات المعامل المتقدمة (Hack The Box ProLabs)، واستمرارية صيانة المنصة لخدمة كل باحث وطالب علم.
+      المدونة قائمة بالكامل كجهد شخصي لوجه الله، لنشر العلم النافع في الأمن السيبراني واختبار الاختراق. كل الشروحات والمقالات والسكربتات مجانية، ومتاحة للجميع دون أي اشتراك أو جدار دفع.
     </div>
 
     <p class="supporters-desc-en">
-      Everything on this blog is 100% free, public, and open to all security researchers. Community contributions directly support server hosting, laboratory infrastructure, and testbeds — shared as an ongoing pursuit of beneficial knowledge.
+      Written for the sake of Allah. Every write-up, article, and script is and will remain free, with no subscription or paywall.
     </p>
-  </header>
 
-  <!-- 3-Column Pillars of Support -->
-  <div class="pillars-grid">
-    <!-- Pillar 1: 100% Free Forever -->
-    <div class="pillar-card">
-      <div>
-        <div class="pillar-icon-box pillar-icon-free">
-          <i class="fi fi-br-unlock"></i>
-        </div>
-        <h3 class="pillar-title">100% Free Knowledge</h3>
-        <p class="pillar-text">
-          No paywalls, no sponsored gates, and no restricted writeups. All breakdowns and security tools are freely accessible to every researcher.
-        </p>
-      </div>
+    <!-- Support Covers Header -->
+    <div class="support-covers-title">
+      <span>الدعم بيغطي · What support covers</span>
     </div>
 
-    <!-- Pillar 2: Infrastructure & Labs -->
-    <div class="pillar-card">
-      <div>
-        <div class="pillar-icon-box pillar-icon-infra">
+    <!-- 4 Support Coverage Cards -->
+    <div class="support-covers-grid">
+      <!-- Card 1: Servers -->
+      <div class="support-cover-card">
+        <div class="support-cover-icon-box">
           <i class="fi fi-br-server"></i>
         </div>
-        <h3 class="pillar-title">Lab &amp; Compute Upkeep</h3>
-        <p class="pillar-text">
-          Funding VPS servers, test environments, domain renewals, and platform lab tiers (Hack The Box ProLabs &amp; CPTS tracks).
-        </p>
+        <h3 class="support-cover-title">الخوادم · Servers</h3>
+        <p class="support-cover-desc">استضافة المدونة وأدواتها</p>
       </div>
-    </div>
 
-    <!-- Pillar 3: Ongoing Charity -->
-    <div class="pillar-card">
-      <div>
-        <div class="pillar-icon-box pillar-icon-charity">
-          <i class="fi fi-br-heart"></i>
+      <!-- Card 2: Cloud VPS -->
+      <div class="support-cover-card">
+        <div class="support-cover-icon-box">
+          <i class="fi fi-br-cloud"></i>
         </div>
-        <h3 class="pillar-title">صدقة جارية وأجر ممتد</h3>
-        <p class="pillar-text" dir="rtl" style="font-family: 'Cairo', system-ui, sans-serif; text-align: right;">
-          شراكة في أجر كل معلومة، وشرح، ولاب ينتفع به مهندس أو طالب، بنية الصدقة الجارية لوجه الله تعالى.
-        </p>
+        <h3 class="support-cover-title">Cloud VPS</h3>
+        <p class="support-cover-desc">تجارب الثغرات الحقيقية</p>
+      </div>
+
+      <!-- Card 3: HTB ProLabs -->
+      <div class="support-cover-card">
+        <div class="support-cover-icon-box">
+          <i class="fi fi-br-shield-check"></i>
+        </div>
+        <h3 class="support-cover-title">HTB ProLabs</h3>
+        <p class="support-cover-desc">تجديد اشتراكات المعامل المتقدمة</p>
+      </div>
+
+      <!-- Card 4: Upkeep -->
+      <div class="support-cover-card">
+        <div class="support-cover-icon-box">
+          <i class="fi fi-br-wrench-alt"></i>
+        </div>
+        <h3 class="support-cover-title">الصيانة · Upkeep</h3>
+        <p class="support-cover-desc">خدمة كل باحث وطالب علم</p>
       </div>
     </div>
-  </div>
+  </header>
 
   <!-- Interactive InstaPay Transfer Hub -->
   <section class="instapay-hub-card" aria-label="Support via InstaPay">
