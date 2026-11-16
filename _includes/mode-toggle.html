@@ -82,23 +82,35 @@
   .post-content img:not(.avatar):not(.contributor-avatar):not(#avatar img) {
     max-width: 100%;
     height: auto;
-    border-radius: 8px !important;
+    border-radius: 10px !important;
     display: block;
-    margin: 1.5rem auto;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    margin: 1.75rem auto;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.22s ease,
+                filter 0.22s ease !important;
   }
 
-  /* Image Presentation in Dark Mode */
-  html:not([data-mode="light"]):not([data-bs-theme="light"]) .content img:not(.avatar):not(.contributor-avatar):not(#avatar img),
-  html:not([data-mode="light"]):not([data-bs-theme="light"]) article .content img:not(.avatar):not(.contributor-avatar):not(#avatar img),
-  html[data-mode="dark"] .content img:not(.avatar):not(.contributor-avatar):not(#avatar img),
-  html[data-mode="dark"] article .content img:not(.avatar):not(.contributor-avatar):not(#avatar img),
-  html[data-bs-theme="dark"] .content img:not(.avatar):not(.contributor-avatar):not(#avatar img),
-  html[data-bs-theme="dark"] article .content img:not(.avatar):not(.contributor-avatar):not(#avatar img) {
+  /* Image Presentation in Dark Mode (Gentle Glare Reduction & Deep Elevation) */
+  html:not([data-mode="light"]):not([data-bs-theme="light"]) .content img:not(.avatar):not(.contributor-avatar):not(#avatar img):not(.no-filter),
+  html:not([data-mode="light"]):not([data-bs-theme="light"]) article .content img:not(.avatar):not(.contributor-avatar):not(#avatar img):not(.no-filter),
+  html[data-mode="dark"] .content img:not(.avatar):not(.contributor-avatar):not(#avatar img):not(.no-filter),
+  html[data-mode="dark"] article .content img:not(.avatar):not(.contributor-avatar):not(#avatar img):not(.no-filter),
+  html[data-bs-theme="dark"] .content img:not(.avatar):not(.contributor-avatar):not(#avatar img):not(.no-filter),
+  html[data-bs-theme="dark"] article .content img:not(.avatar):not(.contributor-avatar):not(#avatar img):not(.no-filter) {
     border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6) !important;
-    background: #000000 !important;
-    border: 1px solid #2f3336 !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04) !important;
+    background: #0d1117 !important;
+    filter: brightness(0.9) contrast(1.04);
+  }
+
+  html:not([data-mode="light"]):not([data-bs-theme="light"]) .content img:not(.avatar):not(.contributor-avatar):not(#avatar img):hover,
+  html[data-mode="dark"] .content img:not(.avatar):not(.contributor-avatar):not(#avatar img):hover,
+  html[data-bs-theme="dark"] .content img:not(.avatar):not(.contributor-avatar):not(#avatar img):hover {
+    filter: brightness(1) contrast(1) !important;
+    transform: scale(1.012);
+    border-color: rgba(56, 189, 248, 0.45) !important;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.8), 0 0 18px rgba(56, 189, 248, 0.16) !important;
   }
 
   /* Image Presentation in Light Mode (Crisp Editorial Framing & Soft Shadow) */
@@ -109,11 +121,28 @@
     border: 1px solid #d0d7de !important;
     box-shadow: 0 4px 16px rgba(140, 149, 159, 0.18), 0 1px 3px rgba(31, 35, 40, 0.08) !important;
     background: #ffffff !important;
+    filter: none !important;
   }
 
-  .content img:not(.avatar):not(.contributor-avatar):not(#avatar img):hover,
-  article .content img:not(.avatar):not(.contributor-avatar):not(#avatar img):hover {
-    transform: scale(1.008);
+  html[data-mode="light"] .content img:not(.avatar):not(.contributor-avatar):not(#avatar img):hover,
+  html[data-bs-theme="light"] .content img:not(.avatar):not(.contributor-avatar):not(#avatar img):hover,
+  html[data-mode="light"] article .content img:not(.avatar):not(.contributor-avatar):not(#avatar img):hover,
+  html[data-bs-theme="light"] article .content img:not(.avatar):not(.contributor-avatar):not(#avatar img):hover {
+    transform: scale(1.012);
+    border-color: #0969da !important;
+    box-shadow: 0 8px 24px rgba(9, 105, 218, 0.15) !important;
+  }
+
+  /* Dual-Theme Image Support (.light / .dark) */
+  html:not([data-mode="light"]):not([data-bs-theme="light"]) .light,
+  html[data-mode="dark"] .light,
+  html[data-bs-theme="dark"] .light {
+    display: none !important;
+  }
+
+  html[data-mode="light"] .dark,
+  html[data-bs-theme="light"] .dark {
+    display: none !important;
   }
 
   /* Smooth theme transitions */
@@ -766,14 +795,14 @@
     -webkit-backdrop-filter: blur(14px) !important;
   }
 
-  /* ── Card thumbnail images (home page) — fill container cleanly ── */
+  /* ── Card thumbnail images (home page) — fill container cleanly & preserve proportions ── */
   .post-preview img,
   .preview-img img,
   img.preview-img {
     border-radius: 8px !important;
     width: 100% !important;
     height: 100% !important;
-    object-fit: fill !important;
+    object-fit: cover !important;
     object-position: center !important;
   }
 
@@ -781,8 +810,12 @@
   .post-cover-wrapper {
     display: block !important;
     width: 100% !important;
-    border-radius: 10px !important;
+    border-radius: 12px !important;
     overflow: hidden !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6) !important;
+    background: #090d14 !important;
+    margin: 1.5rem auto 2.25rem !important;
   }
 
   /* Override Chirpy's aspect-ratio lock on .preview-img when it's a post cover */
@@ -791,6 +824,7 @@
     aspect-ratio: unset !important;
     height: auto !important;
     overflow: visible !important;
+    background: transparent !important;
   }
 
   .post-cover-wrapper img,
@@ -800,11 +834,17 @@
     height: auto !important;         /* respect natural aspect ratio */
     max-height: none !important;
     object-fit: unset !important;    /* full image, no cropping */
-    border-radius: 10px !important;
+    border-radius: 11px !important;
   }
 
   .preview-img {
-    background: #000000 !important;
+    background: #090d14 !important;
+  }
+
+  html[data-mode="light"] .post-cover-wrapper {
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08) !important;
   }
 
   html[data-mode="light"] .preview-img,
