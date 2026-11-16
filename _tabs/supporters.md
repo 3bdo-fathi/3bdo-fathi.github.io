@@ -894,10 +894,10 @@ hide_stats: true
   <header class="supporters-hero">
     <div class="supporters-hero-badge">
       <i class="fi fi-br-hand-heart"></i>
-      <span>Community &amp; Ongoing Charity</span>
+      <span>شراكة الأجر والصدقة الجارية</span>
     </div>
 
-    <h1 class="supporters-title">Supporters &amp; Wall of Honor</h1>
+    <h1 class="supporters-title">داعمو المدونة ولوحة الشرف</h1>
 
     <div class="supporters-desc-ar">
       المدونة قائمة بالكامل كجهد شخصي لوجه الله تعالى لنشر العلم النافع في مجالات الأمن السيبراني واختبار الاختراق؛ كل الشروحات والمقالات والسكربتات كانت وستظل <strong>مجانية 100% ومتاحة للجميع</strong> دون أي اشتراك أو جدار دفع. دعم المدونة يمثل <strong>صدقة جارية وشراكة في الأجر</strong>، حيث يُوجّه بالكامل لتغطية تكاليف الخوادم وتجارب الثغرات الحقيقية (Cloud VPS)، وتجديد اشتراكات المعامل المتقدمة (Hack The Box ProLabs)، واستمرارية صيانة المنصة لخدمة كل باحث وطالب علم.
@@ -988,7 +988,7 @@ hide_stats: true
   <div class="section-title-wrap">
     <h2 class="section-title">
       <i class="fi fi-br-award"></i>
-      <span>Wall of Honor</span>
+      <span>لوحة الشرف</span>
     </h2>
 
     <a href="#supporter-confirm-card" class="scroll-to-form-btn">
