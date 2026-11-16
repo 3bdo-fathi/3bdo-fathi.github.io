@@ -1,0 +1,26 @@
+# ==============================================================================
+# Blog Supporters & Patrons (لوحة شرف داعمي المدونة)
+# Add new supporters here to display them automatically on /supporters/
+# Attributes:
+#   name: Display Name or Alias (or "فاعل خير" / "Anonymous Benefactor")
+#   anonymous: true/false (if true, displays with an anonymous shield badge)
+#   role: Short title/role or affiliation (optional)
+#   date: "Month Year" (e.g. "Nov 2026")
+#   tier: "Supporter" / "Backer" / "Champion"
+#   message: Custom quote, prayer, or note
+#   link: Personal link/profile (optional)
+# ==============================================================================
+
+- name: "Anonymous Benefactor"
+  anonymous: true
+  role: "Community Backer"
+  date: "Nov 2026"
+  tier: "Benefactor"
+  message: "صدقة جارية لوجه الله تعالى عن كل من ينتفع بهذا العلم"
+
+- name: "Offensive Security Learner"
+  anonymous: true
+  role: "Lab Student"
+  date: "Nov 2026"
+  tier: "Supporter"
+  message: "In support of free, production-grade cybersecurity education."

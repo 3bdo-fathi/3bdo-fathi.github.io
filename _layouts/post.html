@@ -292,6 +292,28 @@ tail_includes:
       box-shadow: 0 6px 18px rgba(120, 32, 108, 0.45);
       color: #ffffff !important;
     }
+    .btn-supporters-wall {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      color: #c084fc !important;
+      text-decoration: none !important;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+    .btn-supporters-wall:hover {
+      background: #8b267d;
+      border-color: #a82b9b;
+      color: #ffffff !important;
+      transform: translateY(-1px);
+    }
     /* Light Mode */
     html[data-mode="light"] .post-support-card,
     html[data-bs-theme="light"] .post-support-card {
@@ -334,6 +356,17 @@ tail_includes:
     html[data-mode="light"] .btn-instapay-link:hover,
     html[data-bs-theme="light"] .btn-instapay-link:hover {
       background: #611856;
+      color: #ffffff !important;
+    }
+    html[data-mode="light"] .btn-supporters-wall,
+    html[data-bs-theme="light"] .btn-supporters-wall {
+      background: #f3e8ff;
+      border-color: #d8b4fe;
+      color: #78206c !important;
+    }
+    html[data-mode="light"] .btn-supporters-wall:hover,
+    html[data-bs-theme="light"] .btn-supporters-wall:hover {
+      background: #78206c;
       color: #ffffff !important;
     }
   </style>
@@ -417,7 +450,7 @@ tail_includes:
         <div class="support-card-info">
           <h4 class="support-card-title">Support My Independent Security Research</h4>
           <p class="support-card-desc">
-            If this writeup or breakdown helped in your learning journey, you can support future research via InstaPay.
+            100% free content. Any contribution supports lab servers and compute as ongoing charity (صدقة جارية).
           </p>
         </div>
       </div>
@@ -429,6 +462,10 @@ tail_includes:
         <a href="https://ipn.eg/S/abduuulrahmanmhamed/instapay/3MSMqx" target="_blank" rel="noopener noreferrer" class="btn-instapay-link" title="Open InstaPay Direct Link">
           <i class="fi fi-br-arrow-up-right"></i>
           <span>Pay via App</span>
+        </a>
+        <a href="{{ '/supporters/' | relative_url }}" class="btn-supporters-wall" title="View Wall of Honor &amp; Supporters">
+          <i class="fi fi-br-hand-heart"></i>
+          <span>Wall of Honor</span>
         </a>
       </div>
     </div>
