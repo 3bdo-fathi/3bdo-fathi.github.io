@@ -67,7 +67,7 @@ hide_stats: true
     font-weight: 800;
     letter-spacing: -0.025em;
     color: #f0f6fc;
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.75rem;
     line-height: 1.25;
   }
 
@@ -78,9 +78,9 @@ hide_stats: true
 
   .supporters-desc-ar {
     font-size: 1.05rem;
-    line-height: 1.85;
+    line-height: 1.9;
     color: #e2e8f0;
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.95rem;
     font-family: 'Cairo', 'Noto Sans Arabic', system-ui, sans-serif;
     font-weight: 500;
     text-align: right;
@@ -94,7 +94,7 @@ hide_stats: true
 
   .supporters-desc-en {
     font-size: 0.9rem;
-    line-height: 1.6;
+    line-height: 1.65;
     color: #94a3b8;
     margin: 0;
   }
@@ -375,15 +375,18 @@ hide_stats: true
   }
 
   .instapay-hub-note {
-    font-size: 0.82rem;
-    color: #94a3b8;
-    line-height: 1.55;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    line-height: 1.6;
     margin: 0;
+    direction: rtl;
+    text-align: right;
+    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   html[data-mode="light"] .instapay-hub-note,
   html[data-bs-theme="light"] .instapay-hub-note {
-    color: #64748b;
+    color: #475569;
   }
 
   /* ── Section Title ── */
@@ -423,32 +426,39 @@ hide_stats: true
     font-size: 1.15rem;
   }
 
-  .submit-name-btn {
+  .scroll-to-form-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.35rem 0.85rem;
-    border-radius: 7px;
-    font-size: 0.8rem;
+    gap: 0.45rem;
+    padding: 0.4rem 0.95rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
     font-weight: 600;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #94a3b8 !important;
+    background: rgba(168, 85, 247, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    color: #c084fc !important;
     text-decoration: none !important;
     transition: all 0.18s ease;
   }
 
-  .submit-name-btn:hover {
-    background: rgba(255, 255, 255, 0.08);
+  .scroll-to-form-btn:hover {
+    background: #78206c;
+    border-color: #78206c;
     color: #ffffff !important;
-    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
   }
 
-  html[data-mode="light"] .submit-name-btn,
-  html[data-bs-theme="light"] .submit-name-btn {
-    background: #f1f5f9;
-    border-color: #cbd5e1;
-    color: #334155 !important;
+  html[data-mode="light"] .scroll-to-form-btn,
+  html[data-bs-theme="light"] .scroll-to-form-btn {
+    background: #f3e8ff;
+    border-color: #d8b4fe;
+    color: #78206c !important;
+  }
+
+  html[data-mode="light"] .scroll-to-form-btn:hover,
+  html[data-bs-theme="light"] .scroll-to-form-btn:hover {
+    background: #78206c;
+    color: #ffffff !important;
   }
 
   /* ── Wall of Supporters Grid ── */
@@ -574,11 +584,13 @@ hide_stats: true
   }
 
   .supporter-message {
-    font-size: 0.85rem;
-    line-height: 1.55;
+    font-size: 0.86rem;
+    line-height: 1.6;
     color: #cbd5e1;
-    margin: 0.35rem 0 0.85rem 0;
-    font-style: italic;
+    margin: 0.45rem 0 0.85rem 0;
+    direction: rtl;
+    text-align: right;
+    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   html[data-mode="light"] .supporter-message,
@@ -601,6 +613,250 @@ hide_stats: true
     border-top-color: #e2e8f0;
   }
 
+  /* ── Interactive Supporter Confirmation Form Card ── */
+  .confirm-form-card {
+    border-radius: 16px;
+    background: #090d14;
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    padding: 2rem 2.2rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    scroll-margin-top: 2rem;
+  }
+
+  html[data-mode="light"] .confirm-form-card,
+  html[data-bs-theme="light"] .confirm-form-card {
+    background: #ffffff;
+    border-color: #e9d5ff;
+    box-shadow: 0 4px 18px rgba(120, 32, 108, 0.06);
+  }
+
+  .form-header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.22rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(168, 85, 247, 0.12);
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    margin-bottom: 0.65rem;
+  }
+
+  html[data-mode="light"] .form-header-badge,
+  html[data-bs-theme="light"] .form-header-badge {
+    background: #f3e8ff;
+    color: #78206c;
+    border-color: #d8b4fe;
+  }
+
+  .form-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #f1f5f9;
+    margin: 0 0 0.45rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  html[data-mode="light"] .form-title,
+  html[data-bs-theme="light"] .form-title {
+    color: #0f172a;
+  }
+
+  .form-title i {
+    color: #c084fc;
+    font-size: 1.15rem;
+  }
+
+  .form-subtitle {
+    font-size: 0.88rem;
+    color: #94a3b8;
+    margin: 0 0 1.6rem 0;
+    line-height: 1.6;
+  }
+
+  html[data-mode="light"] .form-subtitle,
+  html[data-bs-theme="light"] .form-subtitle {
+    color: #64748b;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+    margin-bottom: 1.15rem;
+  }
+
+  @media (min-width: 640px) {
+    .form-row-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .form-label {
+    font-size: 0.84rem;
+    font-weight: 650;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  html[data-mode="light"] .form-label {
+    color: #334155;
+  }
+
+  .form-label-hint {
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: #94a3b8;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    width: 100%;
+    border-radius: 9px;
+    padding: 0.7rem 0.95rem;
+    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f1f5f9;
+    box-sizing: border-box;
+    transition: all 0.18s ease;
+    font-family: inherit;
+  }
+
+  html[data-mode="light"] .form-input,
+  html[data-mode="light"] .form-select,
+  html[data-mode="light"] .form-textarea {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+
+  .form-input:focus,
+  .form-select:focus,
+  .form-textarea:focus {
+    outline: none;
+    border-color: #c084fc;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+  }
+
+  html[data-mode="light"] .form-input:focus,
+  html[data-mode="light"] .form-select:focus,
+  html[data-mode="light"] .form-textarea:focus {
+    border-color: #78206c;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(120, 32, 108, 0.15);
+  }
+
+  .form-select {
+    cursor: pointer;
+  }
+
+  .form-select option {
+    background: #0d1117;
+    color: #f1f5f9;
+  }
+
+  html[data-mode="light"] .form-select option {
+    background: #ffffff;
+    color: #0f172a;
+  }
+
+  .form-textarea {
+    min-height: 95px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  .form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.35rem;
+  }
+
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 1.45rem;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    background: #78206c;
+    border: 1px solid #78206c;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    box-shadow: 0 4px 14px rgba(120, 32, 108, 0.35);
+  }
+
+  .submit-btn:hover {
+    background: #8b267d;
+    border-color: #8b267d;
+    box-shadow: 0 6px 18px rgba(120, 32, 108, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  .privacy-reassurance {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+
+  .privacy-reassurance i {
+    color: #22c55e;
+  }
+
+  /* Status Alert */
+  .status-alert {
+    padding: 0.95rem 1.25rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-top: 1.35rem;
+    display: none;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .status-alert.success {
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    color: #4ade80;
+  }
+
+  .status-alert.error {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #f87171;
+  }
+
   /* ── Dedication Box ── */
   .supporters-dedication {
     border-radius: 12px;
@@ -612,8 +868,8 @@ hide_stats: true
   }
 
   .supporters-dedication .ar-dua {
-    font-size: 1rem;
-    line-height: 1.85;
+    font-size: 1.05rem;
+    line-height: 1.9;
     color: #f1f5f9;
     margin-bottom: 0.5rem;
     font-family: 'Cairo', 'Noto Sans Arabic', system-ui, sans-serif;
@@ -644,11 +900,11 @@ hide_stats: true
     <h1 class="supporters-title">Supporters &amp; Wall of Honor</h1>
 
     <div class="supporters-desc-ar">
-      جميع المقالات، والشروحات، والسكربتات المنشورة على هذه المدونة مجانية بالكامل ومتاحة للجميع دون أي مقابل. المساهمة في دعم المدونة تُمثل <strong>صدقة جارية وشراكة في الأجر</strong>، حيث تُخصص بالكامل لتغطية تكاليف صيانة البنية التحتية، وخوادم الاختبار، وتجديد اشتراكات المعامل التقنية (مثل منصات Hack The Box و Cloud VPS) لخدمة كل طالب علم وباحث أمني.
+      المدونة قائمة بالكامل كجهد شخصي لوجه الله تعالى لنشر العلم النافع في مجالات الأمن السيبراني واختبار الاختراق؛ كل الشروحات والمقالات والسكربتات كانت وستظل <strong>مجانية 100% ومتاحة للجميع</strong> دون أي اشتراك أو جدار دفع. دعم المدونة يمثل <strong>صدقة جارية وشراكة في الأجر</strong>، حيث يُوجّه بالكامل لتغطية تكاليف الخوادم وتجارب الثغرات الحقيقية (Cloud VPS)، وتجديد اشتراكات المعامل المتقدمة (Hack The Box ProLabs)، واستمرارية صيانة المنصة لخدمة كل باحث وطالب علم.
     </div>
 
     <p class="supporters-desc-en">
-      Everything on this blog is 100% free, public, and open. Supporting the infrastructure directly funds virtual lab environments, cloud testing nodes, and maintenance — fueling independent research as ongoing knowledge sharing.
+      Everything on this blog is 100% free, public, and open to all security researchers. Community contributions directly support server hosting, laboratory infrastructure, and testbeds — shared as an ongoing pursuit of beneficial knowledge.
     </p>
   </header>
 
@@ -724,7 +980,7 @@ hide_stats: true
     </div>
 
     <p class="instapay-hub-note">
-      يمكنك التحويل عبر فتح الرابط المباشر في تطبيق إنستاباي، أو تحويل أي مساهمة يدوياً إلى عنوان الـ IPA الموضح أعلاه.
+      يمكنك التحويل عبر فتح الرابط المباشر في تطبيق إنستاباي، أو إرسال أي مساهمة إلى عنوان الـ IPA الموضح أعلاه. بعد إتمام التحويل، يُسعدنا تسجيل بياناتك عبر النموذج أدناه لتخليد اسمك أو دعائك في لوحة الشرف.
     </p>
   </section>
 
@@ -735,9 +991,9 @@ hide_stats: true
       <span>Wall of Honor</span>
     </h2>
 
-    <a href="https://t.me/abdofathii" target="_blank" rel="noopener noreferrer" class="submit-name-btn" title="Message on Telegram to feature your name or prayer">
-      <i class="fab fa-telegram"></i>
-      <span>Submit Name / Anonymous Note</span>
+    <a href="#supporter-confirm-card" class="scroll-to-form-btn">
+      <i class="fi fi-br-paper-plane"></i>
+      <span>تأكيد التحويل والانضمام للوحة الشرف</span>
     </a>
   </div>
 
@@ -780,7 +1036,7 @@ hide_stats: true
           </div>
 
           <div class="supporter-card-footer">
-            <span>{{ s.date | default: "2026" }}</span>
+            <span>{{ s.date | default: "Nov 2026" }}</span>
             <span><i class="fi fi-br-check-circle" style="color: #22c55e;"></i> Verified</span>
           </div>
         </div>
@@ -794,13 +1050,13 @@ hide_stats: true
                 <i class="fi fi-br-shield-check"></i>
               </div>
               <div class="supporter-name-col">
-                <h3 class="supporter-name">فاعل خير (Anonymous Benefactor)</h3>
-                <span class="supporter-role">Community Backer</span>
+                <h3 class="supporter-name">مهاب ناصر</h3>
+                <span class="supporter-role">Early Supporter &amp; Colleague</span>
               </div>
             </div>
-            <span class="supporter-tier-pill">Benefactor</span>
+            <span class="supporter-tier-pill">Champion</span>
           </div>
-          <p class="supporter-message">"صدقة جارية لوجه الله تعالى عن كل من ينتفع بهذا العلم"</p>
+          <p class="supporter-message">"كل الدعم لاستمرار هذا المحتوى القيم ونشر العلم النافع ومساندة المعامل والمحتوى المجاني."</p>
         </div>
         <div class="supporter-card-footer">
           <span>Nov 2026</span>
@@ -810,21 +1066,113 @@ hide_stats: true
     {% endif %}
   </div>
 
+  <!-- Interactive Supporter Confirmation Form -->
+  <section class="confirm-form-card" id="supporter-confirm-card" aria-label="Confirm Support Form">
+    <div class="form-header-badge">
+      <i class="fi fi-br-shield-check"></i>
+      <span>Supporter Recognition &amp; Notification</span>
+    </div>
+
+    <h3 class="form-title">
+      <i class="fi fi-br-paper-plane"></i>
+      <span>تأكيد المساهمة والانضمام للوحة الشرف</span>
+    </h3>
+
+    <p class="form-subtitle" dir="rtl" style="font-family: 'Cairo', system-ui, sans-serif; text-align: right;">
+      إذا قمت بالتحويل عبر إنستاباي، يُرجى ملء هذا النموذج لتصلنا رسالة بتفاصيل مساهمتك ونتمكن من إضافة اسمك ودعائك إلى لوحة الشرف. بإمكانك دائماً اختيار الظهور باسم <strong>فاعل خير</strong> لمن يرغب في إبقاء المساهمة في الخفاء.
+    </p>
+
+    <form id="supporter-confirm-form" action="https://formsubmit.co/ajax/abdulrahmanmohamedfathi@gmail.com" method="POST">
+      <!-- FormSubmit Configuration Fields -->
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_subject" value="[0x3bdo Blog] New Supporter Confirmation (InstaPay)">
+      <input type="text" name="_honey" style="display:none">
+
+      <div class="form-row-2">
+        <!-- Supporter Name -->
+        <div class="form-field">
+          <label for="s-name" class="form-label">
+            <span>الاسم أو اللقب</span>
+            <span class="form-label-hint">(أو اكتب فاعل خير)</span>
+          </label>
+          <input type="text" id="s-name" name="supporter_name" class="form-input" placeholder="مثال: أحمد محمود أو فاعل خير" required>
+        </div>
+
+        <!-- Contact (Email or Telegram) -->
+        <div class="form-field">
+          <label for="s-contact" class="form-label">
+            <span>البريد الإلكتروني أو تليجرام</span>
+            <span class="form-label-hint">(اختياري للشكر والتواصل)</span>
+          </label>
+          <input type="text" id="s-contact" name="supporter_contact" class="form-input" placeholder="email@domain.com أو @username">
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <!-- Visibility Preference -->
+        <div class="form-field">
+          <label for="s-visibility" class="form-label">
+            <span>طريقة الظهور في لوحة الشرف</span>
+          </label>
+          <select id="s-visibility" name="visibility_preference" class="form-select">
+            <option value="public_name_and_message">إظهار اسمي ورسالتي في لوحة الشرف (علناً)</option>
+            <option value="anonymous_with_message">فاعل خير (إظهار الرسالة أو الدعاء فقط بدون ذكر الاسم)</option>
+            <option value="completely_silent">دعم خالص في الخفاء (عدم النشر في لوحة الشرف)</option>
+          </select>
+        </div>
+
+        <!-- Transfer Reference / Date -->
+        <div class="form-field">
+          <label for="s-reference" class="form-label">
+            <span>رقم التحويل أو التاريخ والوقت التقريبي</span>
+            <span class="form-label-hint">(اختياري لتأكيد العملية)</span>
+          </label>
+          <input type="text" id="s-reference" name="transfer_reference" class="form-input" placeholder="مثال: تحويل اليوم الساعة 4 م">
+        </div>
+      </div>
+
+      <!-- Message / Prayer -->
+      <div class="form-field">
+        <label for="s-message" class="form-label">
+          <span>رسالة أو دعاء للوحة الشرف</span>
+          <span class="form-label-hint">(اختياري)</span>
+        </label>
+        <textarea id="s-message" name="supporter_note" class="form-textarea" placeholder="دعاء، كلمة طيبة، أو رسالة ترغب في ظهورها بجانب اسمك..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" id="s-submit-btn" class="submit-btn">
+          <i class="fi fi-br-paper-plane"></i>
+          <span>إرسال التأكيد</span>
+        </button>
+
+        <div class="privacy-reassurance">
+          <i class="fi fi-br-shield-check"></i>
+          <span>البيانات تُرسل مباشرة عبر البريد المشفر لتأكيد الإضافة.</span>
+        </div>
+      </div>
+
+      <div id="s-status-alert" class="status-alert"></div>
+    </form>
+  </section>
+
   <!-- Dedication & Dua Box -->
   <div class="supporters-dedication">
     <div class="ar-dua">
-      اللهم اجعل كل من ساند وشارك في دعم نشر هذا العلم شريكاً في الأجر والثواب، واكتبها له صدقةً جارية مقبولة، وبارك له في رزقه وأهله وصحته.
+      اللهم اجعل كل من ساند وشارك في دعم استمرار هذا المحتوى ونشره شريكاً في الأجر والثواب، واكتبها له صدقةً جارية مقبولة في صحيفته، وبارك له في رزقه وأهله وعلمه.
     </div>
     <div class="en-dua">
-      May Allah bless, protect, and reward every contributor who supports the spread of beneficial technical knowledge.
+      May Allah reward, bless, and elevate everyone who contributes to sustaining and sharing beneficial technical knowledge.
     </div>
   </div>
 
 </div>
 
-<!-- 1-Click IPA Copy Script -->
+<!-- Interactive Scripts: 1-Click IPA Copy & FormSubmit AJAX -->
 <script>
   (function () {
+    /* 1. Copy IPA Script */
     var copyBtn = document.getElementById('supporters-copy-ipa-btn');
     var copyText = document.getElementById('supporters-copy-ipa-text');
     var ipaVal = document.getElementById('supporters-ipa-val');
@@ -865,6 +1213,57 @@ hide_stats: true
           } catch (e) {}
           document.body.removeChild(ta);
         }
+      });
+    }
+
+    /* 2. Supporter Confirmation Form AJAX Handler */
+    var form = document.getElementById('supporter-confirm-form');
+    var submitBtn = document.getElementById('s-submit-btn');
+    var alertBox = document.getElementById('s-status-alert');
+
+    if (form && submitBtn && alertBox) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fi fi-br-clock"></i> جاري الإرسال...';
+        alertBox.style.display = 'none';
+
+        var formData = new FormData(form);
+        var object = {};
+        formData.forEach(function (value, key) {
+          object[key] = value;
+        });
+
+        fetch(form.action, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(object)
+        })
+        .then(function (res) {
+          return res.json();
+        })
+        .then(function (data) {
+          if (data.success === 'true' || data.success === true) {
+            alertBox.className = 'status-alert success';
+            alertBox.innerHTML = '<i class="fi fi-br-check-circle" style="font-size: 1.25rem;"></i> <div dir="rtl" style="text-align: right; width: 100%;"><strong>تم إرسال التأكيد بنجاح!</strong><br>جزاك الله خيراً وبارك فيك، سيصلنا إشعار على البريد الإلكتروني وستتم مراجعة البيانات وإضافتك إلى لوحة الشرف في أقرب وقت إن شاء الله.</div>';
+            alertBox.style.display = 'flex';
+            form.reset();
+          } else {
+            throw new Error(data.message || 'Submission failed');
+          }
+        })
+        .catch(function () {
+          alertBox.className = 'status-alert error';
+          alertBox.innerHTML = '<i class="fi fi-br-cross-circle" style="font-size: 1.25rem;"></i> <div dir="rtl" style="text-align: right; width: 100%;">تعذر الإرسال عبر النموذج تلقائياً. بإمكانك إرسال رسالة مباشرة إلى <a href="mailto:abdulrahmanmohamedfathi@gmail.com" style="color: inherit; text-decoration: underline;">abdulrahmanmohamedfathi@gmail.com</a> أو مراسلتي عبر <a href="https://t.me/abdofathii" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">تليجرام</a>.</div>';
+          alertBox.style.display = 'flex';
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fi fi-br-paper-plane"></i> <span>إرسال التأكيد</span>';
+        });
       });
     }
   })();
