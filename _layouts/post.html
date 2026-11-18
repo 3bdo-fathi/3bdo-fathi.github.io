@@ -185,81 +185,156 @@ tail_includes:
       color: #ffffff !important;
     }
 
-    /* Post Support Notice */
-    .post-support-notice {
-      padding: 0.9rem 1.25rem;
+    /* ── Post Support & Initiative Card (Cyber Minimalist) ── */
+    .post-support-card {
+      margin: 2.25rem 0 1.5rem 0;
+      padding: 1.25rem 1.45rem;
       border-radius: 12px;
-      background: rgba(168, 85, 247, 0.05);
-      border: 1px solid rgba(168, 85, 247, 0.2);
-      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .post-support-notice:hover {
-      border-color: rgba(168, 85, 247, 0.35);
-      background: rgba(168, 85, 247, 0.08);
+    .post-support-card:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(255, 255, 255, 0.035);
     }
-    .post-support-notice-inner {
+    .psc-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-    .post-support-notice-left {
-      display: flex;
-      align-items: center;
       gap: 0.65rem;
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      font-weight: 500;
+      margin-bottom: 0.85rem;
     }
-    .post-support-notice-left i {
-      color: #c084fc;
-      font-size: 1.15rem;
+    .psc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+    .psc-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
       flex-shrink: 0;
     }
-    .post-support-notice-btn {
+    .psc-sadaqah-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+    .psc-content-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    .psc-message {
+      flex: 1;
+      min-width: 260px;
+    }
+    .psc-headline {
+      font-size: 0.98rem;
+      font-weight: 750;
+      color: #f1f5f9;
+      margin: 0 0 0.35rem 0;
+      letter-spacing: -0.015em;
+    }
+    .psc-subtext {
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: #94a3b8;
+      margin: 0;
+    }
+    .psc-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.45rem 1.1rem;
+      padding: 0.58rem 1.25rem;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
-      background: #78206c;
-      color: #ffffff !important;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #38bdf8 !important;
       text-decoration: none !important;
       white-space: nowrap;
       transition: all 0.18s ease;
-      box-shadow: 0 2px 10px rgba(120, 32, 108, 0.25);
+      flex-shrink: 0;
     }
-    .post-support-notice-btn:hover {
-      background: #8b267d;
+    .psc-btn:hover {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff !important;
       transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(120, 32, 108, 0.4);
-      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
     }
+    .psc-arrow-icon {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.18s ease;
+    }
+    .psc-btn:hover .psc-arrow-icon {
+      transform: translateX(2px) translateY(-1px);
+    }
+
     /* Light Mode */
-    html[data-mode="light"] .post-support-notice,
-    html[data-bs-theme="light"] .post-support-notice {
-      background: #faf5ff;
-      border-color: #e9d5ff;
+    html[data-mode="light"] .post-support-card,
+    html[data-bs-theme="light"] .post-support-card {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
     }
-    html[data-mode="light"] .post-support-notice-left,
-    html[data-bs-theme="light"] .post-support-notice-left {
-      color: #334155;
+    html[data-mode="light"] .post-support-card:hover,
+    html[data-bs-theme="light"] .post-support-card:hover {
+      border-color: #cbd5e1;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
     }
-    html[data-mode="light"] .post-support-notice-left i,
-    html[data-bs-theme="light"] .post-support-notice-left i {
-      color: #78206c;
+    html[data-mode="light"] .psc-headline,
+    html[data-bs-theme="light"] .psc-headline {
+      color: #0f172a;
     }
-    html[data-mode="light"] .post-support-notice-btn,
-    html[data-bs-theme="light"] .post-support-notice-btn {
-      background: #78206c;
+    html[data-mode="light"] .psc-subtext,
+    html[data-bs-theme="light"] .psc-subtext {
+      color: #475569;
+    }
+    html[data-mode="light"] .psc-badge,
+    html[data-bs-theme="light"] .psc-badge {
+      color: #0284c7;
+    }
+    html[data-mode="light"] .psc-sadaqah-pill,
+    html[data-bs-theme="light"] .psc-sadaqah-pill {
+      color: #047857;
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+    html[data-mode="light"] .psc-btn,
+    html[data-bs-theme="light"] .psc-btn {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+      color: #0284c7 !important;
+    }
+    html[data-mode="light"] .psc-btn:hover,
+    html[data-bs-theme="light"] .psc-btn:hover {
+      background: #0284c7;
+      border-color: #0284c7;
       color: #ffffff !important;
-    }
-    html[data-mode="light"] .post-support-notice-btn:hover,
-    html[data-bs-theme="light"] .post-support-notice-btn:hover {
-      background: #611856;
     }
   </style>
 
@@ -319,16 +394,30 @@ tail_includes:
       })();
     </script>
 
-    <!-- Post Support Notice Message -->
-    <div class="post-support-notice my-4">
-      <div class="post-support-notice-inner">
-        <div class="post-support-notice-left">
-          <i class="fas fa-hand-holding-heart"></i>
-          <span>Support the continuity of this free content &amp; lab development (Ongoing Charity - صدقة جارية):</span>
+    <!-- Post Support & Initiative Card (Cyber Minimalist) -->
+    <div class="post-support-card my-4" aria-label="Support Platform and Wall of Honor">
+      <div class="psc-header">
+        <div class="psc-badge">
+          <span class="psc-pulse-dot"></span>
+          <span>Open Research &amp; Community Labs</span>
         </div>
-        <a href="{{ '/thanks/#financial-support' | relative_url }}" class="post-support-notice-btn" title="Support Details &amp; Wall of Honor">
+        <span class="psc-sadaqah-pill">صدقة جارية &bull; Ongoing Charity</span>
+      </div>
+
+      <div class="psc-content-row">
+        <div class="psc-message">
+          <p class="psc-headline">Empowering the Cybersecurity Community</p>
+          <p class="psc-subtext">
+            All research, lab walkthroughs, and technical series on this platform remain 100% free. You can support server hosting, research environments, and lab infrastructure.
+          </p>
+        </div>
+
+        <a href="{{ '/thanks/#financial-support' | relative_url }}" class="psc-btn" title="Support Platform &amp; View Wall of Honor">
           <span>Support &amp; Wall of Honor</span>
-          <i class="fas fa-arrow-up-right-from-square"></i>
+          <svg class="psc-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
         </a>
       </div>
     </div>
