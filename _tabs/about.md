@@ -493,13 +493,19 @@ hide_stats: true
     <!-- Description (الوصف المهني) -->
     <div class="profile-bio-block">
       <p class="bio-text">
-        I am an Offensive Security Practitioner, Penetration Tester, and Security Researcher based in Cairo, Egypt. My focus revolves around evaluating real-world attack surfaces across enterprise infrastructures, modern web applications, native mobile architectures, and Active Directory environments. I approach offensive security through an adversarial engineering lens—understanding not just how to compromise a target, but analyzing the fundamental mechanics behind every vulnerability to design resilient defensive mitigations.
+        I am an Offensive Security Practitioner, Penetration Tester, and Security Researcher based in Cairo, Egypt, passionate about cybersecurity, technology, and understanding how systems work beneath the surface.
       </p>
       <p class="bio-text">
-        My technical work emphasizes practical hands-on tradecraft: dissecting complex business logic and authorization flaws (BOLA/IDOR), auditing native mobile binaries with dynamic instrumentation (Frida), mapping enterprise Active Directory attack vectors with BloodHound, and exploring low-level mechanics through reverse engineering and binary analysis.
+        My work and interests revolve around identifying security weaknesses, understanding potential risks, and exploring how systems can be tested, challenged, and improved. I believe effective security research goes beyond finding vulnerabilities; it requires curiosity, critical thinking, continuous learning, and a deep understanding of the technologies we work with.
+      </p>
+      <p class="bio-text">
+        I am constantly exploring new concepts, developing my technical skills, and expanding my knowledge across different areas of cybersecurity. I also enjoy sharing knowledge, documenting my learning journey, and contributing to the cybersecurity community.
+      </p>
+      <p class="bio-text">
+        This blog is my personal space for sharing technical articles, research, practical experiences, and lessons learned along the way.
       </p>
       <p class="bio-text" style="margin-bottom: 0;">
-        This platform serves as an open-access technical archive and knowledge base. Every article, methodology guide, and lab writeup published here is forged through actual offensive engagements, practical lab research, and continuous experimentation—offered freely as a contribution to the community and dedicated as an ongoing charity (Sadaqah Jariyah).
+        My goal is to make knowledge accessible, help others learn, and leave something meaningful behind. I hope every piece of content shared here can be useful to someone and become a form of Sadaqah Jariyah.
       </p>
     </div>
   </header>
