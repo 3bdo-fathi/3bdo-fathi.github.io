@@ -119,7 +119,7 @@ hide_stats: true
   }
 
   .unified-manifesto-box {
-    padding: 1.35rem 1.65rem;
+    padding: 1.45rem 1.65rem;
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.025);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -132,32 +132,35 @@ hide_stats: true
     border-color: #e9d5ff;
   }
 
-  .unified-desc-ar {
-    font-size: 1.15rem;
-    line-height: 1.95;
-    color: #f1f5f9;
-    margin-bottom: 0.75rem;
-    font-family: 'Cairo', 'Noto Sans Arabic', system-ui, sans-serif;
-    font-weight: 700;
-    text-align: right;
-    direction: rtl;
-  }
-
-  html[data-mode="light"] .unified-desc-ar,
-  html[data-bs-theme="light"] .unified-desc-ar {
-    color: #0f172a;
-  }
-
   .unified-desc-en {
-    font-size: 0.92rem;
-    line-height: 1.65;
-    color: #94a3b8;
-    margin: 0;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #f1f5f9;
+    margin: 0 0 0.85rem 0;
+    font-weight: 500;
   }
 
   html[data-mode="light"] .unified-desc-en,
   html[data-bs-theme="light"] .unified-desc-en {
-    color: #64748b;
+    color: #0f172a;
+  }
+
+  .unified-desc-ar {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: #cbd5e1;
+    margin: 0;
+    font-family: 'Cairo', 'Noto Sans Arabic', system-ui, sans-serif;
+    text-align: right;
+    direction: rtl;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 0.85rem;
+  }
+
+  html[data-mode="light"] .unified-desc-ar,
+  html[data-bs-theme="light"] .unified-desc-ar {
+    color: #475569;
+    border-top-color: #e2e8f0;
   }
 
   /* Quick Navigation Jump Pills */
@@ -177,17 +180,16 @@ hide_stats: true
   .hero-nav-pill-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.5rem 1.15rem;
+    gap: 0.5rem;
+    padding: 0.55rem 1.2rem;
     border-radius: 9px;
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     font-weight: 650;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.12);
     color: #cbd5e1 !important;
     text-decoration: none !important;
     transition: all 0.18s ease;
-    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   .hero-nav-pill-btn:hover {
@@ -259,7 +261,6 @@ hide_stats: true
     color: #f1f5f9;
     margin: 0;
     line-height: 1.25;
-    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   html[data-mode="light"] .pillar-title-text,
@@ -435,16 +436,17 @@ hide_stats: true
   .knowledge-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.4rem 0.9rem;
+    gap: 0.45rem;
+    padding: 0.45rem 0.95rem;
     border-radius: 8px;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 700;
     background: rgba(168, 85, 247, 0.12);
     border: 1px solid rgba(168, 85, 247, 0.3);
     color: #c084fc !important;
     text-decoration: none !important;
     transition: all 0.18s ease;
+    cursor: pointer;
   }
 
   .knowledge-btn:hover {
@@ -461,7 +463,6 @@ hide_stats: true
   }
 
   /* ── 3. Track 2: Financial & Lab Support ── */
-  /* 4-Card Grid */
   .covers-grid-4 {
     display: grid;
     grid-template-columns: 1fr;
@@ -533,21 +534,20 @@ hide_stats: true
     color: #78206c;
   }
 
-  .cover-card-h-ar {
+  .cover-card-h-en {
     font-size: 1.05rem;
     font-weight: 750;
     color: #f1f5f9;
-    margin: 0 0 0.15rem 0;
-    font-family: 'Cairo', system-ui, sans-serif;
+    margin: 0 0 0.2rem 0;
     line-height: 1.35;
   }
 
-  html[data-mode="light"] .cover-card-h-ar,
-  html[data-bs-theme="light"] .cover-card-h-ar {
+  html[data-mode="light"] .cover-card-h-en,
+  html[data-bs-theme="light"] .cover-card-h-en {
     color: #0f172a;
   }
 
-  .cover-card-h-en {
+  .cover-card-h-sub {
     font-size: 0.76rem;
     font-weight: 650;
     color: #94a3b8;
@@ -556,8 +556,8 @@ hide_stats: true
     margin: 0 0 0.75rem 0;
   }
 
-  html[data-mode="light"] .cover-card-h-en,
-  html[data-bs-theme="light"] .cover-card-h-en {
+  html[data-mode="light"] .cover-card-h-sub,
+  html[data-bs-theme="light"] .cover-card-h-sub {
     color: #64748b;
   }
 
@@ -566,9 +566,6 @@ hide_stats: true
     line-height: 1.6;
     color: #cbd5e1;
     margin: 0;
-    font-family: 'Cairo', system-ui, sans-serif;
-    direction: rtl;
-    text-align: right;
   }
 
   html[data-mode="light"] .cover-card-text,
@@ -641,7 +638,6 @@ hide_stats: true
     color: #c084fc;
     font-weight: 600;
     margin: 0;
-    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   html[data-mode="light"] .instapay-brand-sub,
@@ -663,7 +659,6 @@ hide_stats: true
     white-space: nowrap;
     transition: all 0.2s ease;
     box-shadow: 0 4px 16px rgba(120, 32, 108, 0.4);
-    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   .instapay-direct-btn:hover {
@@ -699,10 +694,9 @@ hide_stats: true
   }
 
   .ipa-label {
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     font-weight: 700;
     color: #cbd5e1;
-    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   html[data-mode="light"] .ipa-label,
@@ -742,7 +736,6 @@ hide_stats: true
     color: #c084fc;
     cursor: pointer;
     transition: all 0.18s ease;
-    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   .ipa-copy-action-btn:hover {
@@ -766,12 +759,9 @@ hide_stats: true
 
   .instapay-hub-note {
     font-size: 0.92rem;
-    line-height: 1.8;
+    line-height: 1.75;
     color: #cbd5e1;
     margin: 0;
-    direction: rtl;
-    text-align: right;
-    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   html[data-mode="light"] .instapay-hub-note,
@@ -861,7 +851,6 @@ hide_stats: true
     color: #f1f5f9;
     margin: 0;
     line-height: 1.3;
-    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   html[data-mode="light"] .supporter-name,
@@ -898,10 +887,10 @@ hide_stats: true
     font-size: 0.94rem;
     line-height: 1.8;
     color: #cbd5e1;
-    font-family: 'Cairo', system-ui, sans-serif;
     margin: 0 0 1.25rem 0;
     direction: rtl;
     text-align: right;
+    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   html[data-mode="light"] .supporter-message,
@@ -979,7 +968,6 @@ hide_stats: true
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   html[data-mode="light"] .form-title,
@@ -989,12 +977,9 @@ hide_stats: true
 
   .form-subtitle {
     font-size: 0.94rem;
-    line-height: 1.85;
+    line-height: 1.75;
     color: #cbd5e1;
     margin-bottom: 1.75rem;
-    font-family: 'Cairo', system-ui, sans-serif;
-    text-align: right;
-    direction: rtl;
   }
 
   html[data-mode="light"] .form-subtitle,
@@ -1028,7 +1013,6 @@ hide_stats: true
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   html[data-mode="light"] .form-label {
@@ -1053,7 +1037,6 @@ hide_stats: true
     color: #f1f5f9;
     box-sizing: border-box;
     transition: all 0.18s ease;
-    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   html[data-mode="light"] .form-input,
@@ -1124,7 +1107,6 @@ hide_stats: true
     cursor: pointer;
     transition: all 0.18s ease;
     box-shadow: 0 4px 16px rgba(120, 32, 108, 0.35);
-    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   .submit-btn:hover {
@@ -1146,7 +1128,6 @@ hide_stats: true
     gap: 0.45rem;
     font-size: 0.82rem;
     color: #94a3b8;
-    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   .privacy-reassurance svg {
@@ -1162,9 +1143,6 @@ hide_stats: true
     display: none;
     align-items: flex-start;
     gap: 0.75rem;
-    font-family: 'Cairo', system-ui, sans-serif;
-    direction: rtl;
-    text-align: right;
   }
 
   .status-alert.success {
@@ -1243,7 +1221,6 @@ hide_stats: true
     font-weight: 800;
     color: #f1f5f9;
     margin: 0 0 0.5rem 0;
-    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   html[data-mode="light"] .modal-title {
@@ -1255,7 +1232,6 @@ hide_stats: true
     color: #94a3b8;
     line-height: 1.6;
     margin-bottom: 1.5rem;
-    font-family: 'Cairo', system-ui, sans-serif;
   }
 
   /* ── 6. Dedication & Dua Footer ── */
@@ -1283,9 +1259,10 @@ hide_stats: true
   }
 
   .supporters-dedication .en-dua {
-    font-size: 0.86rem;
+    font-size: 0.88rem;
     color: #8b949e;
     margin: 0;
+    line-height: 1.6;
   }
 </style>
 
@@ -1295,36 +1272,36 @@ hide_stats: true
   <header class="unified-hero-card">
     <div class="unified-hero-badge">
       <svg class="u-icon u-icon-sm" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-      <span>لوحة الشرف وردّ الجميل · Thanks &amp; Supporters</span>
+      <span>Special Thanks &amp; Wall of Honor</span>
     </div>
 
-    <h1 class="unified-hero-title">لوحة الشرف والاعتراف بالفضل</h1>
-    <div class="unified-hero-sub">Special Thanks &amp; Dedicated Supporters</div>
+    <h1 class="unified-hero-title">Special Thanks &amp; Dedicated Supporters</h1>
+    <div class="unified-hero-sub">Honoring Technical Mentors, Security Researchers &amp; Lab Backers</div>
 
     <div class="unified-manifesto-box">
-      <div class="unified-desc-ar">
-        هذه الصفحة مخصصة لرد الجميل وتخليد أثر كل من ساهم في بناء هذه المدونة ودعم استمرارها، سواء بالمشاركة العلمية والتوجيه التقني المخلص، أو بمساندة استضافة الخوادم وتوفير المعامل المتقدمة. كل ما يُقدم هنا هو لوجه الله تعالى وصدقة جارية ينتفع بها الجميع مجاناً دون أي قيود.
-      </div>
       <p class="unified-desc-en">
-        Dedicated to honoring those who shaped this blog and fueled its mission: mentors and peers who shared their technical wisdom, and supporters who sustain our servers and hands-on labs. Everything here is and will remain free for the sake of Allah.
+        This platform is built as an independent, ongoing technical effort dedicated for the sake of Allah to share authentic, hands-on Cybersecurity and Penetration Testing knowledge. Everything here is and will remain free for the global research community with zero paywalls or subscriptions. This page honors the mentors who shared their wisdom and the supporters who sustain our offensive infrastructure.
       </p>
+      <div class="unified-desc-ar">
+        المدونة قائمة بالكامل كجهد شخصي وتطوعي لوجه الله تعالى لنشر العلم النافع في الـ Cybersecurity والـ Penetration Testing مجاناً دون أي اشتراكات أو قيود. هذا القسم مخصص لرد الجميل لكل من ساهم في إثراء المحتوى أو دعم تكاليف الـ Servers والمعامل (صدقة جارية).
+      </div>
     </div>
 
     <!-- Quick Navigation Jump Pills -->
     <div class="hero-nav-pills">
       <a href="#knowledge-contributors" class="hero-nav-pill-btn">
         <svg class="u-icon u-icon-sm" viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
-        <span>شركاء العلم والمعرفة</span>
+        <span>Knowledge &amp; Technical Contributors</span>
       </a>
 
       <a href="#financial-support" class="hero-nav-pill-btn">
         <svg class="u-icon u-icon-sm" viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
-        <span>داعمو المعامل والخوادم</span>
+        <span>Lab &amp; Infrastructure Support</span>
       </a>
 
       <a href="#supporter-confirm-card" class="hero-nav-pill-btn">
         <svg class="u-icon u-icon-sm" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-        <span>تأكيد التحويل والانضمام للوحة الشرف</span>
+        <span>Confirm InstaPay Support</span>
       </a>
     </div>
   </header>
@@ -1337,14 +1314,14 @@ hide_stats: true
           <svg class="u-icon" viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9z"/></svg>
         </div>
         <div>
-          <h2 class="pillar-title-text">المساهمون بالعلم والتوجيه التقني</h2>
+          <h2 class="pillar-title-text">Technical &amp; Knowledge Contributors</h2>
           <span class="pillar-sub-text">Mentorship, Research Dissections &amp; Technical Collaboration</span>
         </div>
       </div>
 
       <button type="button" class="knowledge-btn" id="open-suggest-modal-btn">
         <svg class="u-icon u-icon-sm" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-        <span>اقتراح مساهم أو مصدر علمي</span>
+        <span>Recommend a Contributor</span>
       </button>
     </div>
 
@@ -1370,7 +1347,7 @@ hide_stats: true
           </div>
 
           <p class="knowledge-quote">
-            خالص الشكر والتقدير لأبحاثه الاستثنائية في تحليل البرمجيات الخبيثة وتفكيك مجموعات الفدية (NightSpire, Akira)، وتفانيه المستمر في إثراء مجتمع الهندسة العكسية والاختراق المتقدم.
+            Deepest gratitude and special recognition for exceptional security research in Malware Analysis, Ransomware group dissections (NightSpire, Akira), and continuous dedication to elevating the offensive and Reverse Engineering community.
           </p>
         </div>
 
@@ -1408,7 +1385,7 @@ hide_stats: true
           </div>
 
           <p class="knowledge-quote">
-            كل الامتنان لمبادرته في بناء الدليل العربي الشامل لمنهج شهادة HackTheBox CPTS، وتبسيط مفاهيم الـ Pivoting والـ Active Directory، وإلهام مئات الباحثين في اختبار الاختراق.
+            Tremendous appreciation for building the comprehensive community guide for Hack The Box CPTS modules, breaking down complex Pivoting and Active Directory concepts, and inspiring hundreds of aspiring penetration testers.
           </p>
         </div>
 
@@ -1416,6 +1393,7 @@ hide_stats: true
           <div class="knowledge-tags-group">
             <span class="knowledge-tag">CPTS Curriculum</span>
             <span class="knowledge-tag">Active Directory</span>
+            <span class="knowledge-tag">Pivoting</span>
             <span class="knowledge-tag">Community Guide</span>
           </div>
           <a href="https://github.com/Muhabzz/CPTS-Arabic-Explanation" target="_blank" rel="noopener noreferrer" class="knowledge-btn">
@@ -1446,7 +1424,7 @@ hide_stats: true
           </div>
 
           <p class="knowledge-quote">
-            تقدير كبير للأخ <strong>حسام شادي</strong> وأكاديمية <strong>Red Nexus</strong> على بناء ونشر منهجية اختبار الويب وصيد الثغرات التفاعلية المكونة من 8 مراحل، وتمكين مختبري الاختراق من مسارات فحص منظمة وموثوقة.
+            Deep gratitude to <strong>Hossam Shady</strong> and <strong>Red Nexus Academy</strong> for architecting and publishing the modular 8-phase interactive Bug Bounty and Web Pentest Methodology, empowering ethical hackers with structured reconnaissance and vulnerability validation workflows.
           </p>
         </div>
 
@@ -1479,14 +1457,14 @@ hide_stats: true
           <svg class="u-icon" viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
         </div>
         <div>
-          <h2 class="pillar-title-text">دعم البنية التحتية وصيانة المعامل</h2>
-          <span class="pillar-sub-text">Servers, Cloud VPS, ProLabs &amp; Continuous Upkeep</span>
+          <h2 class="pillar-title-text">Lab &amp; Infrastructure Support</h2>
+          <span class="pillar-sub-text">Servers, Cloud VPS, HTB ProLabs &amp; Continuous Upkeep</span>
         </div>
       </div>
 
       <a href="#supporter-confirm-card" class="hero-nav-pill-btn">
         <svg class="u-icon u-icon-sm" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-        <span>تأكيد المساهمة</span>
+        <span>Confirm Support</span>
       </a>
     </div>
 
@@ -1497,9 +1475,9 @@ hide_stats: true
         <div class="cover-card-icon-wrap">
           <svg class="u-icon u-icon-lg" viewBox="0 0 24 24"><path d="M4 3h16c.55 0 1 .45 1 1v4c0 .55-.45 1-1 1H4c-.55 0-1-.45-1-1V4c0-.55.45-1 1-1zm1 3h2v1H5V6zm4 0h2v1H9V6zm10 0h-2v1h2V6zM4 10h16c.55 0 1 .45 1 1v4c0 .55-.45 1-1 1H4c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1zm1 3h2v1H5v-1zm4 0h2v1H9v-1zm10 0h-2v1h2v-1zM4 17h16c.55 0 1 .45 1 1v4c0 .55-.45 1-1 1H4c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1zm1 3h2v1H5v-1zm4 0h2v1H9v-1zm10 0h-2v1h2v-1z"/></svg>
         </div>
-        <div class="cover-card-h-ar">الخوادم والاستضافة</div>
-        <div class="cover-card-h-en">Servers &amp; Domain</div>
-        <p class="cover-card-text">استضافة المدونة، حجز النطاق، وسرعة استجابة المحتوى عالمياً.</p>
+        <div class="cover-card-h-en">Servers &amp; Hosting</div>
+        <div class="cover-card-h-sub">Domain, CDN &amp; High Availability</div>
+        <p class="cover-card-text">Annual server hosting, domain reservation, and global CDN caching to ensure ultra-fast content delivery.</p>
       </div>
 
       <!-- Card 2: Cloud VPS -->
@@ -1507,9 +1485,9 @@ hide_stats: true
         <div class="cover-card-icon-wrap">
           <svg class="u-icon u-icon-lg" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM10 17l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
         </div>
-        <div class="cover-card-h-ar">سيرفرات الاختبار</div>
         <div class="cover-card-h-en">Cloud VPS &amp; Labs</div>
-        <p class="cover-card-text">خوادم سحابية مخصصة لتجربة الثغرات الحقيقية في بيئات معزولة وآمنة.</p>
+        <div class="cover-card-h-sub">Exploit Testing &amp; Simulations</div>
+        <p class="cover-card-text">Dedicated cloud instances for live vulnerability simulations, automated fuzzing, and isolated malware lab environments.</p>
       </div>
 
       <!-- Card 3: HTB ProLabs -->
@@ -1517,9 +1495,9 @@ hide_stats: true
         <div class="cover-card-icon-wrap">
           <svg class="u-icon u-icon-lg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
         </div>
-        <div class="cover-card-h-ar">معامل الاختراق</div>
         <div class="cover-card-h-en">HTB ProLabs &amp; Exams</div>
-        <p class="cover-card-text">تجديد اشتراكات المنصات الاحترافية لتقديم شروحات حصرية مفصلة.</p>
+        <div class="cover-card-h-sub">Advanced Offensive Labs</div>
+        <p class="cover-card-text">Renewing professional platform subscriptions (Hack The Box ProLabs, specialized red-team tiers) for comprehensive walkthroughs.</p>
       </div>
 
       <!-- Card 4: Upkeep -->
@@ -1527,9 +1505,9 @@ hide_stats: true
         <div class="cover-card-icon-wrap">
           <svg class="u-icon u-icon-lg" viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
         </div>
-        <div class="cover-card-h-ar">الصيانة والتطوير</div>
-        <div class="cover-card-h-en">Upkeep &amp; Continuous Dev</div>
-        <p class="cover-card-text">تحديث المقالات باستمرار وتوفير أدوات فنية تخدم كل طالب علم وباحث.</p>
+        <div class="cover-card-h-en">Continuous Upkeep</div>
+        <div class="cover-card-h-sub">Tooling &amp; Article Updates</div>
+        <p class="cover-card-text">Regular research updates, CVE intelligence feeds, and automated scripts engineered to support students and offensive researchers.</p>
       </div>
     </div>
 
@@ -1542,37 +1520,37 @@ hide_stats: true
           </div>
           <div>
             <h3 class="instapay-brand-title">Support via InstaPay</h3>
-            <span class="instapay-brand-sub">شبكة المدفوعات اللحظية (مصر · IPN)</span>
+            <span class="instapay-brand-sub">Instant Payment Network (Egypt &bull; IPN)</span>
           </div>
         </div>
 
         <a href="https://ipn.eg/S/abduuulrahmanmhamed/instapay/3MSMqx" target="_blank" rel="noopener noreferrer" class="instapay-direct-btn">
           <svg class="u-icon u-icon-sm" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
-          <span>التحويل عبر رابط إنستاباي المباشر</span>
+          <span>Pay via InstaPay App Link</span>
         </a>
       </div>
 
       <!-- 1-Click Copy Box -->
       <div class="ipa-copy-container">
         <div class="ipa-info-group">
-          <span class="ipa-label">عنوان الدفع اللحظي (IPA):</span>
+          <span class="ipa-label">InstaPay Address (IPA):</span>
           <code class="ipa-code" id="supporters-ipa-val">abduuulrahmanmhamed@instapay</code>
         </div>
         <button type="button" class="ipa-copy-action-btn" id="supporters-copy-ipa-btn" title="Click to copy IPA address">
           <svg class="u-icon u-icon-sm" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-          <span id="supporters-copy-ipa-text">نسخ الـ IPA</span>
+          <span id="supporters-copy-ipa-text">Copy IPA</span>
         </button>
       </div>
 
       <p class="instapay-hub-note">
-        يمكنك التحويل عبر فتح الرابط المباشر في تطبيق إنستاباي، أو إرسال أي مساهمة إلى عنوان الـ IPA الموضح أعلاه. بعد إتمام التحويل، يُسعدنا تسجيل بياناتك عبر النموذج أدناه لإضافة اسمك ودعائك إلى لوحة الشرف.
+        You can contribute directly by opening the app link on your mobile, or sending via your banking app to the IPA address above. After completing your transfer, please register your details via the form below so we can verify the transaction and honor your name or prayer on the Wall of Honor.
       </p>
     </div>
 
     <!-- Wall of Supporters -->
     <h3 class="pillar-title-text" style="font-size: 1.25rem; margin-bottom: 1.15rem; display: flex; align-items: center; gap: 0.5rem;">
       <svg class="u-icon" viewBox="0 0 24 24" style="color: #f59e0b;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-      <span>لوحة شرف داعمي المعامل</span>
+      <span>Supporters &amp; Wall of Honor</span>
     </h3>
 
     <div class="supporters-wall-grid">
@@ -1633,11 +1611,11 @@ hide_stats: true
 
       <h3 class="form-title">
         <svg class="u-icon" viewBox="0 0 24 24" style="color: #c084fc;"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-        <span>تأكيد المساهمة والانضمام للوحة الشرف</span>
+        <span>Confirm Contribution &amp; Join Wall of Honor</span>
       </h3>
 
       <p class="form-subtitle">
-        إذا قمت بالتحويل عبر إنستاباي، يُرجى تسجيل بيانات التحويل وتزويدنا باسم المستخدم على إنستاباي (IPA) أو رقم الهاتف المُحوّل منه لنتمكن من مطابقة العملية في التطبيق، وإضافة اسمك أو دعائك إلى لوحة الشرف. يمكنك دائماً اختيار الظهور باسم <strong>فاعل خير</strong> إذا أردت إبقاء المساهمة في الخفاء.
+        If you transferred via InstaPay, please provide your InstaPay IPA username or mobile phone number so we can verify the transaction against our incoming records. You can always choose to be listed publicly or anonymously as <strong>Anonymous Benefactor (فاعل خير)</strong>.
       </p>
 
       <form id="supporter-confirm-form" action="https://formsubmit.co/ajax/abdulrahmanmohamedfathi@gmail.com" method="POST">
@@ -1650,19 +1628,19 @@ hide_stats: true
           <!-- Supporter Name -->
           <div class="form-field">
             <label class="form-label" for="supporter-name-input">
-              <span>الاسم أو اللقب</span>
-              <span class="form-label-hint">الاسم المراد عرضه في لوحة الشرف</span>
+              <span>Name / Public Alias</span>
+              <span class="form-label-hint">Display name on Wall of Honor</span>
             </label>
-            <input type="text" id="supporter-name-input" name="supporter_name" class="form-input" placeholder="مثال: مهاب ناصر أو فاعل خير" required>
+            <input type="text" id="supporter-name-input" name="supporter_name" class="form-input" placeholder="e.g. Muhab Nasser or Anonymous Benefactor" required>
           </div>
 
           <!-- InstaPay Username or Mobile Number (Required) -->
           <div class="form-field">
             <label class="form-label" for="supporter-instapay-input">
-              <span>اسم المستخدم في إنستاباي أو رقم الهاتف</span>
-              <span class="form-label-hint">مطلوب لمطابقة التحويل في التطبيق</span>
+              <span>InstaPay Username (IPA) or Phone *</span>
+              <span class="form-label-hint">Required to match transfer in app</span>
             </label>
-            <input type="text" id="supporter-instapay-input" name="instapay_ipa_or_phone" class="form-input" placeholder="مثال: username@instapay أو 010xxxxxxxx" required>
+            <input type="text" id="supporter-instapay-input" name="instapay_ipa_or_phone" class="form-input" placeholder="e.g. username@instapay or 010xxxxxxxx" required>
           </div>
         </div>
 
@@ -1670,54 +1648,54 @@ hide_stats: true
           <!-- Visibility Preference -->
           <div class="form-field">
             <label class="form-label" for="visibility-preference-select">
-              <span>طريقة الظهور في لوحة الشرف</span>
-              <span class="form-label-hint">خصوصيتك مضمونة بالكامل</span>
+              <span>Wall of Honor Visibility</span>
+              <span class="form-label-hint">Your privacy is respected</span>
             </label>
             <select id="visibility-preference-select" name="visibility_preference" class="form-select">
-              <option value="public_name" selected>إظهار اسمي الحقيقي أو اللقب</option>
-              <option value="anonymous">الظهور باسم "فاعل خير" فقط (مخفي)</option>
-              <option value="private">دعم خاص بدون ذكر في لوحة الشرف</option>
+              <option value="public_name" selected>Display my public name / alias</option>
+              <option value="anonymous">Display as "Anonymous Benefactor" (فاعل خير)</option>
+              <option value="private">Private support (do not list on Wall of Honor)</option>
             </select>
           </div>
 
           <!-- Contact Method -->
           <div class="form-field">
             <label class="form-label" for="supporter-contact-input">
-              <span>وسيلة التواصل</span>
-              <span class="form-label-hint">البريد الإلكتروني أو حساب لينكدإن / تيليجرام</span>
+              <span>Contact Method</span>
+              <span class="form-label-hint">Email or LinkedIn / Telegram handle</span>
             </label>
-            <input type="text" id="supporter-contact-input" name="supporter_contact" class="form-input" placeholder="example@email.com أو @handle" required>
+            <input type="text" id="supporter-contact-input" name="supporter_contact" class="form-input" placeholder="example@email.com or @handle" required>
           </div>
         </div>
 
         <!-- Transaction Reference / Date -->
         <div class="form-field">
           <label class="form-label" for="transfer-ref-input">
-            <span>الرقم المرجعي للتحويل أو وقت العملية (اختياري)</span>
-            <span class="form-label-hint">Reference ID أو تاريخ ووقت التحويل التقريبي</span>
+            <span>Transaction Reference ID or Time (Optional)</span>
+            <span class="form-label-hint">Reference ID or approximate transfer timestamp</span>
           </label>
-          <input type="text" id="transfer-ref-input" name="transfer_reference" class="form-input" placeholder="مثال: Ref #12345678 أو تم التحويل اليوم الساعة 4 مساءً">
+          <input type="text" id="transfer-ref-input" name="transfer_reference" class="form-input" placeholder="e.g. Ref #12345678 or Nov 18, 2026 at 4:00 PM">
         </div>
 
         <!-- Message / Prayer Note -->
         <div class="form-field">
           <label class="form-label" for="supporter-note-input">
-            <span>دعاء أو كلمة للمدونة وزوارها (اختياري)</span>
-            <span class="form-label-hint">ستظهر كرسالة في لوحة الشرف</span>
+            <span>Message, Feedback or Prayer Note (Optional)</span>
+            <span class="form-label-hint">Displayed alongside your entry</span>
           </label>
-          <textarea id="supporter-note-input" name="supporter_note" class="form-textarea" placeholder="اكتب دعاءً أو رسالة قصيرة تود تخليدها بجانب اسمك..."></textarea>
+          <textarea id="supporter-note-input" name="supporter_note" class="form-textarea" placeholder="Write a message, feedback, or prayer to be displayed alongside your name..."></textarea>
         </div>
 
         <!-- Actions -->
         <div class="form-actions">
           <button type="submit" class="submit-btn" id="supporter-submit-btn">
             <svg class="u-icon u-icon-sm" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-            <span id="submit-btn-text">إرسال وتأكيد المساهمة</span>
+            <span id="submit-btn-text">Submit Confirmation</span>
           </button>
 
           <span class="privacy-reassurance">
             <svg class="u-icon u-icon-sm" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
-            <span>بياناتك محمية ومحفوظة، ولا نشارك أي تفاصيل مالية إطلاقاً.</span>
+            <span>Your data is confidential. We never disclose financial records.</span>
           </span>
         </div>
 
@@ -1732,9 +1710,9 @@ hide_stats: true
     <div class="suggest-modal-card">
       <button type="button" class="modal-close-btn" id="close-suggest-modal-btn" aria-label="Close modal">&times;</button>
       
-      <h3 class="modal-title">ترشيح مساهم أو مصدر علمي</h3>
+      <h3 class="modal-title">Recommend a Contributor or Technical Resource</h3>
       <p class="modal-desc">
-        هل تعرف مدونة أمنية متميزة، أداة مفتوحة المصدر، أو زميلاً يستحق التكريم في لوحة الشرف؟ أرسل بياناته وسيتم مراجعتها وإضافتها:
+        Know a standout research blog, offensive tool, cheatsheet, or peer who deserves recognition? Submit their details below; it will be emailed directly to me and reviewed for addition to the Wall of Honor.
       </p>
 
       <form id="suggest-resource-form" action="https://formsubmit.co/ajax/abdulrahmanmohamedfathi@gmail.com" method="POST">
@@ -1744,29 +1722,29 @@ hide_stats: true
         <input type="text" name="_honey" style="display:none">
 
         <div class="form-field">
-          <label class="form-label" for="s-name">اسمك أو اللقب *</label>
-          <input type="text" id="s-name" name="submitted_by" class="form-input" placeholder="مثال: 0xHacker أو فاعل خير" required>
+          <label class="form-label" for="s-name">Your Name / Handle *</label>
+          <input type="text" id="s-name" name="submitted_by" class="form-input" placeholder="e.g. 0xHacker or Anonymous" required>
         </div>
 
         <div class="form-field">
-          <label class="form-label" for="s-title">اسم الباحث أو المصدر المقترح *</label>
-          <input type="text" id="s-title" name="resource_title" class="form-input" placeholder="مثال: اسم الباحث أو اسم الأداة / المدونة" required>
+          <label class="form-label" for="s-title">Researcher or Resource Name *</label>
+          <input type="text" id="s-title" name="resource_title" class="form-input" placeholder="e.g. Frida Scripts Vault / Researcher Name" required>
         </div>
 
         <div class="form-field">
-          <label class="form-label" for="s-url">الرابط أو الحساب (URL) *</label>
-          <input type="url" id="s-url" name="resource_url" class="form-input" placeholder="https://github.com/... أو https://..." required>
+          <label class="form-label" for="s-url">Link / URL *</label>
+          <input type="url" id="s-url" name="resource_url" class="form-input" placeholder="https://github.com/... or https://..." required>
         </div>
 
         <div class="form-field">
-          <label class="form-label" for="s-notes">ملاحظات أو نبذة عن المساهمة</label>
-          <textarea id="s-notes" name="notes" class="form-textarea" placeholder="لماذا يستحق التكريم في لوحة الشرف؟"></textarea>
+          <label class="form-label" for="s-notes">Notes / Why they should be recognized</label>
+          <textarea id="s-notes" name="notes" class="form-textarea" placeholder="Brief context on their work or research impact..."></textarea>
         </div>
 
         <div class="form-actions">
           <button type="submit" class="submit-btn" id="suggest-submit-btn">
             <svg class="u-icon u-icon-sm" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-            <span id="suggest-btn-text">إرسال الترشيح</span>
+            <span id="suggest-btn-text">Submit Recommendation</span>
           </button>
         </div>
 
@@ -1781,7 +1759,7 @@ hide_stats: true
       اللهم اجعل هذا العمل علماً نافعاً وصدقة جارية لكل من ساهم ودعم وتعلّم ونشر، واكتب لنا به الأجر والقبول في الدنيا والآخرة.
     </div>
     <p class="en-dua">
-      "When a person dies, all their deeds end except three: an ongoing charity, beneficial knowledge, or a righteous child who prays for them." (Hadith)
+      "When a person dies, all their deeds end except three: an ongoing charity, beneficial knowledge, or a righteous child who prays for them." (Prophetic Tradition)
     </p>
   </div>
 
@@ -1811,7 +1789,7 @@ hide_stats: true
 
     function showCopied() {
       var original = copyText.textContent;
-      copyText.textContent = 'تم النسخ بنجاح!';
+      copyText.textContent = 'Copied!';
       copyBtn.style.background = 'rgba(34, 197, 94, 0.25)';
       copyBtn.style.borderColor = '#22c55e';
       copyBtn.style.color = '#4ade80';
@@ -1852,7 +1830,7 @@ hide_stats: true
 
         submitBtn.disabled = true;
         var originalBtnHtml = btnText.innerHTML;
-        btnText.innerHTML = 'جاري الإرسال والتسجيل...';
+        btnText.innerHTML = 'Sending Confirmation...';
         status.style.display = 'none';
         status.className = 'status-alert';
 
@@ -1870,13 +1848,13 @@ hide_stats: true
         .then(function() {
           status.className = 'status-alert success';
           status.style.display = 'flex';
-          status.innerHTML = '<div><strong>جزاك الله خيراً!</strong> تم إرسال بياناتك بنجاح. سنقوم بمطابقة التحويل في إنستاباي وإضافة اسمك ودعائك إلى لوحة الشرف قريباً إن شاء الله.</div>';
+          status.innerHTML = '<div><strong>Thank you! جزاك الله خيراً</strong> Your confirmation was received successfully. We will verify the InstaPay transaction and update the Wall of Honor soon.</div>';
           form.reset();
         })
         .catch(function() {
           status.className = 'status-alert error';
           status.style.display = 'flex';
-          status.innerHTML = '<div><strong>عذراً، حدث خطأ أثناء الإرسال!</strong> يُرجى التأكد من اتصال الإنترنت أو مراسلتي عبر البريد: abdulrahmanmohamedfathi@gmail.com</div>';
+          status.innerHTML = '<div><strong>Submission Error:</strong> Unable to deliver confirmation. Please verify your connection or email me directly at: abdulrahmanmohamedfathi@gmail.com</div>';
         })
         .finally(function() {
           submitBtn.disabled = false;
@@ -1922,7 +1900,7 @@ hide_stats: true
 
         submitBtn.disabled = true;
         var originalBtnHtml = btnText.innerHTML;
-        btnText.innerHTML = 'جاري إرسال الترشيح...';
+        btnText.innerHTML = 'Submitting Recommendation...';
         status.style.display = 'none';
 
         var formData = new FormData(form);
@@ -1939,7 +1917,7 @@ hide_stats: true
         .then(function() {
           status.className = 'status-alert success';
           status.style.display = 'flex';
-          status.innerHTML = '<div><strong>شكراً جزيلاً!</strong> تم استلام ترشيحك بنجاح، وستتم مراجعته وإضافته للوحة الشرف.</div>';
+          status.innerHTML = '<div><strong>Thank you!</strong> Your recommendation was received and will be reviewed for the Wall of Honor.</div>';
           form.reset();
           setTimeout(function() {
             modal.classList.remove('active');
@@ -1949,7 +1927,7 @@ hide_stats: true
         .catch(function() {
           status.className = 'status-alert error';
           status.style.display = 'flex';
-          status.innerHTML = '<div><strong>عذراً!</strong> تعذر إرسال الترشيح، يرجى المحاولة لاحقاً.</div>';
+          status.innerHTML = '<div><strong>Error:</strong> Unable to send recommendation. Please try again later.</div>';
         })
         .finally(function() {
           submitBtn.disabled = false;
