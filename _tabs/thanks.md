@@ -564,171 +564,67 @@ hide_stats: true
     color: #475569;
   }
 
-  /* ── 6. Section 02: Infrastructure & Transparency (Unified & Responsive) ── */
-  .infra-grid-3 {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
-    margin-bottom: 1.5rem;
-  }
-
-  @media (min-width: 540px) {
-    .infra-grid-3 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (min-width: 760px) {
-    .infra-grid-3 {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .infra-tile {
-    border-radius: 6px;
+  /* ── 6. Section 02: Infrastructure & Research Support (Single Unified Card) ── */
+  .infra-unified-card {
+    border-radius: 10px;
     background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 0.85rem 1rem;
-  }
-
-  html[data-mode="light"] .infra-tile,
-  html[data-bs-theme="light"] .infra-tile {
-    background: #ffffff;
-    border-color: rgba(0, 0, 0, 0.08);
-  }
-
-  .infra-tile-title {
-    font-size: 0.88rem;
-    font-weight: 800;
-    color: #f1f5f9;
-    margin: 0 0 0.15rem 0;
-  }
-
-  html[data-mode="light"] .infra-tile-title {
-    color: #0f172a;
-  }
-
-  .infra-tile-sub {
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: #c084fc;
-    margin-bottom: 0.35rem;
-  }
-
-  html[data-mode="light"] .infra-tile-sub {
-    color: #78206c;
-  }
-
-  .infra-tile-desc {
-    font-size: 0.78rem;
-    line-height: 1.45;
-    color: #94a3b8;
-    margin: 0;
-  }
-
-  html[data-mode="light"] .infra-tile-desc {
-    color: #475569;
-  }
-
-  /* Transparency Hub (Responsive & Clean) */
-  .transparency-card {
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 1.25rem 1.35rem;
-    margin-bottom: 1.5rem;
-  }
-
-  html[data-mode="light"] .transparency-card,
-  html[data-bs-theme="light"] .transparency-card {
-    background: #ffffff;
-    border-color: rgba(0, 0, 0, 0.08);
-  }
-
-  .qna-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-    margin-bottom: 1.25rem;
-  }
-
-  @media (min-width: 600px) {
-    .qna-list {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  .qna-item-clean {
-    font-size: 0.8rem;
-    line-height: 1.5;
-    color: #94a3b8;
-  }
-
-  .qna-item-clean strong {
-    color: #f1f5f9;
-    display: block;
-    margin-bottom: 0.15rem;
-  }
-
-  html[data-mode="light"] .qna-item-clean strong {
-    color: #0f172a;
-  }
-
-  html[data-mode="light"] .qna-item-clean {
-    color: #475569;
-  }
-
-  /* Responsive Expenses Table (No overflow) */
-  .table-responsive-box {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    margin: 0;
-  }
-
-  .exp-table {
-    width: 100%;
-    min-width: 480px;
-    border-collapse: collapse;
-    font-size: 0.8rem;
-  }
-
-  .exp-table th {
-    text-align: left;
-    padding: 0.55rem 0.65rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    color: #94a3b8;
-    font-weight: 700;
-    font-size: 0.72rem;
-  }
-
-  html[data-mode="light"] .exp-table th {
-    border-bottom-color: rgba(0, 0, 0, 0.08);
-    color: #64748b;
-  }
-
-  .exp-table td {
-    padding: 0.55rem 0.65rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-    color: #cbd5e1;
-  }
-
-  html[data-mode="light"] .exp-table td {
-    border-bottom-color: rgba(0, 0, 0, 0.04);
-    color: #334155;
-  }
-
-  /* InstaPay Strip Card (Fully Responsive, Wrap-Safe) */
-  .instapay-box {
-    border-radius: 8px;
-    background: rgba(120, 32, 108, 0.1);
-    border: 1px solid rgba(168, 85, 247, 0.28);
-    padding: 1.15rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 1.35rem 1.45rem;
     margin-bottom: 2rem;
   }
 
-  html[data-mode="light"] .instapay-box,
-  html[data-bs-theme="light"] .instapay-box {
+  html[data-mode="light"] .infra-unified-card,
+  html[data-bs-theme="light"] .infra-unified-card {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  }
+
+  .infra-pillars-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .infra-pillar-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(168, 85, 247, 0.1);
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.25);
+  }
+
+  html[data-mode="light"] .infra-pillar-badge,
+  html[data-bs-theme="light"] .infra-pillar-badge {
+    background: #f3e8ff;
+    color: #78206c;
+    border-color: #d8b4fe;
+  }
+
+  .infra-summary-text {
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #cbd5e1;
+    margin: 0 0 1.15rem 0;
+  }
+
+  html[data-mode="light"] .infra-summary-text,
+  html[data-bs-theme="light"] .infra-summary-text {
+    color: #334155;
+  }
+
+  .infra-instapay-strip {
+    border-radius: 8px;
+    background: rgba(120, 32, 108, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.28);
+    padding: 1rem 1.15rem;
+  }
+
+  html[data-mode="light"] .infra-instapay-strip,
+  html[data-bs-theme="light"] .infra-instapay-strip {
     background: #faf5ff;
     border-color: #d8b4fe;
   }
@@ -739,7 +635,7 @@ hide_stats: true
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 0.65rem;
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.75rem;
   }
 
   .ipa-copy-flex {
@@ -1017,11 +913,6 @@ hide_stats: true
         <svg class="u-ico u-ico-sm" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
         <span>03 Wall of Honor</span>
       </a>
-
-      <a href="#sec-transparency" class="nav-pill-link">
-        <svg class="u-ico u-ico-sm" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14h-2v-4h2v4zm0-6h-2V7h2v4z"/></svg>
-        <span>Project Transparency</span>
-      </a>
     </div>
   </header>
 
@@ -1167,124 +1058,39 @@ hide_stats: true
       </a>
     </div>
 
-    <!-- 5 Infrastructure Tiles (Clean & Responsive) -->
-    <div class="infra-grid-3">
-      <div class="infra-tile">
-        <div class="infra-tile-title">Hosting &amp; Servers</div>
-        <div class="infra-tile-sub">Global CDN &amp; High Availability</div>
-        <p class="infra-tile-desc">High-performance edge servers ensuring fast, frictionless access globally.</p>
+    <!-- Unified Single Card for Infrastructure & Research Support -->
+    <div class="infra-unified-card">
+      <div class="infra-pillars-row">
+        <span class="infra-pillar-badge">Servers &amp; Global CDN</span>
+        <span class="infra-pillar-badge">Cloud VPS Labs</span>
+        <span class="infra-pillar-badge">Active Directory Forests</span>
+        <span class="infra-pillar-badge">HTB ProLabs</span>
+        <span class="infra-pillar-badge">Domain &amp; Maintenance</span>
       </div>
 
-      <div class="infra-tile">
-        <div class="infra-tile-title">Cloud Infrastructure</div>
-        <div class="infra-tile-sub">Attack Testing &amp; Sandbox</div>
-        <p class="infra-tile-desc">Dedicated cloud VPS nodes used for deploying vulnerable target machines.</p>
-      </div>
+      <p class="infra-summary-text">
+        Contributions directly sustain the independent technical infrastructure behind this platform: cloud staging instances for exploit simulations, bare-metal Active Directory hypervisors, and offensive lab subscriptions (Hack The Box ProLabs) used to author hands-on walkthroughs. Support is 100% voluntary, and all published articles, methodologies, and tools remain permanently free with zero paywalls.
+      </p>
 
-      <div class="infra-tile">
-        <div class="infra-tile-title">Research Labs</div>
-        <div class="infra-tile-sub">Active Directory &amp; Forests</div>
-        <p class="infra-tile-desc">Hypervisors hosting multi-domain Active Directory simulations.</p>
-      </div>
+      <div class="infra-instapay-strip">
+        <div class="instapay-row-top">
+          <div>
+            <h3 style="font-size: 0.98rem; font-weight: 850; color: #f1f5f9; margin: 0;">Support via InstaPay</h3>
+            <span style="font-size: 0.74rem; color: #94a3b8;">Instant Payment Network (Egypt &bull; IPN)</span>
+          </div>
 
-      <div class="infra-tile">
-        <div class="infra-tile-title">HTB ProLabs &amp; Subs</div>
-        <div class="infra-tile-sub">Hands-On Certifications</div>
-        <p class="infra-tile-desc">Subsidizing offensive lab access (Hack The Box ProLabs) for walkthroughs.</p>
-      </div>
-
-      <div class="infra-tile">
-        <div class="infra-tile-title">Domain &amp; Maintenance</div>
-        <div class="infra-tile-sub">SSL &amp; CI/CD Pipelines</div>
-        <p class="infra-tile-desc">Domain reservations, security certificates, and automated deployment pipelines.</p>
-      </div>
-    </div>
-
-    <!-- Transparency & Operating Expenses Card -->
-    <div class="transparency-card" id="sec-transparency">
-      <div style="margin-bottom: 0.85rem;">
-        <span class="sec-tag">TRANSPARENCY</span>
-        <h3 class="sec-title" style="font-size: 1.15rem;">Operating Clarity &amp; Expenses</h3>
-      </div>
-
-      <div class="qna-list">
-        <div class="qna-item-clean">
-          <strong>What does support cover?</strong>
-          Cloud testbeds, domain fees, and offensive lab subscriptions used directly for walkthroughs.
-        </div>
-        <div class="qna-item-clean">
-          <strong>Is support voluntary?</strong>
-          100% voluntary. All tutorials, research articles, and tools permanently remain free.
-        </div>
-        <div class="qna-item-clean">
-          <strong>Is there a minimum?</strong>
-          None. Every single contribution or prayer is deeply valued and honored equally.
-        </div>
-        <div class="qna-item-clean">
-          <strong>How is privacy handled?</strong>
-          Details are used solely to match transactions. We never ask for passwords or PINs.
-        </div>
-      </div>
-
-      <div class="table-responsive-box">
-        <table class="exp-table">
-          <thead>
-            <tr>
-              <th>Resource</th>
-              <th>Purpose</th>
-              <th>Estimated Cost</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Domain &amp; DNS</strong></td>
-              <td>Top-level domain reservation and SSL renewals</td>
-              <td>~$15 / Year</td>
-              <td><span style="color: #22c55e; font-weight: 700;">Active</span></td>
-            </tr>
-            <tr>
-              <td><strong>Cloud VPS Nodes</strong></td>
-              <td>Attack staging instances and CVE feeds</td>
-              <td>~$20 - $35 / Mo</td>
-              <td><span style="color: #22c55e; font-weight: 700;">Active</span></td>
-            </tr>
-            <tr>
-              <td><strong>Offensive Labs</strong></td>
-              <td>Hack The Box ProLabs &amp; research tiers</td>
-              <td>~$30 - $50 / Mo</td>
-              <td><span style="color: #38bdf8; font-weight: 700;">Ongoing</span></td>
-            </tr>
-            <tr>
-              <td><strong>Educational Content</strong></td>
-              <td>All articles, methodologies &amp; tools</td>
-              <td><strong>$0.00 (Free)</strong></td>
-              <td><span style="color: #c084fc; font-weight: 700;">Open Access</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Support via InstaPay (Clean & Wrap-Safe) -->
-    <div class="instapay-box">
-      <div class="instapay-row-top">
-        <div>
-          <h3 style="font-size: 1.05rem; font-weight: 850; color: #f1f5f9; margin: 0;">Support via InstaPay</h3>
-          <span style="font-size: 0.74rem; color: #94a3b8;">Instant Payment Network (Egypt &bull; IPN)</span>
+          <a href="https://ipn.eg/S/abduuulrahmanmhamed/instapay/3MSMqx" target="_blank" rel="noopener noreferrer" class="sec-action-link" style="background: #78206c; color: #ffffff !important; border-color: #78206c;">
+            <span>Open InstaPay Link</span>
+            <svg class="u-ico u-ico-sm" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+          </a>
         </div>
 
-        <a href="https://ipn.eg/S/abduuulrahmanmhamed/instapay/3MSMqx" target="_blank" rel="noopener noreferrer" class="sec-action-link" style="background: #78206c; color: #ffffff !important; border-color: #78206c;">
-          <span>Open InstaPay Link</span>
-          <svg class="u-ico u-ico-sm" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
-        </a>
-      </div>
-
-      <div class="ipa-copy-flex">
-        <code class="ipa-address-text" id="supporters-ipa-val">abduuulrahmanmhamed@instapay</code>
-        <button type="button" class="copy-btn-sm" id="supporters-copy-ipa-btn">
-          <span id="supporters-copy-ipa-text">Copy IPA</span>
-        </button>
+        <div class="ipa-copy-flex">
+          <code class="ipa-address-text" id="supporters-ipa-val">abduuulrahmanmhamed@instapay</code>
+          <button type="button" class="copy-btn-sm" id="supporters-copy-ipa-btn">
+            <span id="supporters-copy-ipa-text">Copy IPA</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
