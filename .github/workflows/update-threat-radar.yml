@@ -1,16 +1,16 @@
-name: "Auto-Update Threat Advisory Radar"
+name: "Auto-Update Cybersecurity News & Threat Intelligence"
 
 on:
   schedule:
-    # Runs daily at 04:00 UTC
-    - cron: '0 4 * * *'
+    # Runs every 6 hours
+    - cron: '0 */6 * * *'
   workflow_dispatch: # Allows manual trigger from GitHub Actions UI
 
 permissions:
   contents: write
 
 jobs:
-  update-radar:
+  update-news:
     runs-on: ubuntu-latest
 
     steps:
@@ -22,19 +22,19 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Fetch Latest CISA KEV Exploited Zero-Days
+      - name: Fetch Latest Multi-Source Security News
         run: |
-          python3 tools/update_threat_radar.py
+          python3 tools/update_security_news.py
+          python3 tools/update_threat_radar.py || true
 
       - name: Commit and Push if Changed
         run: |
           git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Actions [Radar Bot]"
-          git add _data/threat_advisories.json assets/data/threat_advisories.json
+          git config --local user.name "GitHub Actions [News Bot]"
+          git add _data/security_news.json assets/data/security_news.json _data/threat_advisories.json assets/data/threat_advisories.json
           if git diff --staged --quiet; then
-            echo "No new CVE advisories. Everything up to date."
+            echo "No new security news or advisories. Everything up to date."
           else
-            git commit -m "Auto-update Threat Advisory Radar with latest CISA KEV zero-days"
+            git commit -m "Auto-update Security News Wire with latest multi-source headlines"
             git push origin main
           fi
-

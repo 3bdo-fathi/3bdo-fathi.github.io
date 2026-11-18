@@ -44,9 +44,9 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Fetch Latest Threat Intelligence
+      - name: Fetch Latest Cybersecurity News
         run: |
-          python3 tools/update_threat_radar.py || echo "Warning: Live threat update skipped, using cached feed."
+          python3 tools/update_security_news.py || echo "Warning: Live news update skipped, using cached feed."
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1

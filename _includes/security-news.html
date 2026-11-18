@@ -1,0 +1,459 @@
+<!-- Seamless Terminal: Multi-Source Cybersecurity News Wire -->
+<style>
+  #access-security-news {
+    margin-top: 1.6rem;
+    position: relative;
+    font-family: 'Source Code Pro', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
+  }
+
+  .news-frameless-wrap {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    position: relative;
+  }
+
+  /* Sleek Inline Terminal Header */
+  .news-stream-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.1rem 0.5rem 0.1rem;
+    margin-bottom: 0.4rem;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+    gap: 0.4rem;
+  }
+
+  html[data-mode="light"] .news-stream-header,
+  html[data-bs-theme="light"] .news-stream-header {
+    border-bottom-color: rgba(0, 0, 0, 0.12);
+  }
+
+  .news-stream-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--heading-color, #ffffff);
+  }
+
+  html[data-mode="light"] .news-stream-title,
+  html[data-bs-theme="light"] .news-stream-title {
+    color: #1f2328 !important;
+  }
+
+  .pulse-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+    display: inline-block;
+    animation: newsRadarPulse 1.8s infinite ease-in-out;
+  }
+
+  @keyframes newsRadarPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.75); }
+  }
+
+  .news-stream-sources {
+    font-size: 0.55rem;
+    color: #64748b;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Seamless Command Prompt */
+  .news-stream-prompt {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.61rem;
+    color: #64748b;
+    padding: 0 0.1rem 0.45rem 0.1rem;
+    line-height: 1;
+  }
+
+  html[data-mode="light"] .news-stream-prompt,
+  html[data-bs-theme="light"] .news-stream-prompt {
+    color: #656d76;
+  }
+
+  .prompt-symbol {
+    color: #22c55e;
+    font-weight: 800;
+  }
+
+  .prompt-text {
+    color: #38bdf8;
+    font-weight: 600;
+  }
+
+  html[data-mode="light"] .prompt-text,
+  html[data-bs-theme="light"] .prompt-text {
+    color: #0969da;
+  }
+
+  .prompt-cursor {
+    color: #22c55e;
+    font-weight: 900;
+    animation: newsCursorBlink 1s infinite steps(2, start);
+  }
+
+  @keyframes newsCursorBlink {
+    to { visibility: hidden; }
+  }
+
+  /* Borderless Ticker Stream Viewport */
+  .news-stream-viewport {
+    height: 300px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0.1rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    position: relative;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 4%, black 96%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 4%, black 96%, transparent 100%);
+  }
+
+  .news-stream-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .news-stream-track {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    transition: transform 0.1s linear;
+  }
+
+  /* Each News Log Row */
+  .news-log-row {
+    display: block;
+    text-decoration: none !important;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    padding: 0.55rem 0.65rem;
+    transition: all 0.18s ease;
+    cursor: pointer;
+  }
+
+  .news-log-row:hover {
+    background: rgba(168, 85, 247, 0.08);
+    border-color: rgba(168, 85, 247, 0.35);
+    transform: translateX(2px);
+  }
+
+  html[data-mode="light"] .news-log-row,
+  html[data-bs-theme="light"] .news-log-row {
+    background: #f8fafc;
+    border-color: rgba(0, 0, 0, 0.08);
+  }
+
+  html[data-mode="light"] .news-log-row:hover,
+  html[data-bs-theme="light"] .news-log-row:hover {
+    background: #f3e8ff;
+    border-color: #d8b4fe;
+  }
+
+  .news-log-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .news-tag-group {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  /* Distinct Brand Source Pills */
+  .news-source-pill {
+    font-size: 0.55rem;
+    font-weight: 800;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    display: inline-block;
+  }
+
+  .src-thn {
+    background: rgba(225, 29, 72, 0.18);
+    color: #fb7185;
+    border: 1px solid rgba(225, 29, 72, 0.35);
+  }
+
+  .src-bleeping {
+    background: rgba(2, 132, 199, 0.18);
+    color: #38bdf8;
+    border: 1px solid rgba(2, 132, 199, 0.35);
+  }
+
+  .src-secweek {
+    background: rgba(147, 51, 234, 0.18);
+    color: #c084fc;
+    border: 1px solid rgba(147, 51, 234, 0.35);
+  }
+
+  .src-darkreading {
+    background: rgba(5, 150, 105, 0.18);
+    color: #34d399;
+    border: 1px solid rgba(5, 150, 105, 0.35);
+  }
+
+  .src-record {
+    background: rgba(217, 119, 6, 0.18);
+    color: #fbbf24;
+    border: 1px solid rgba(217, 119, 6, 0.35);
+  }
+
+  .src-krebs {
+    background: rgba(99, 102, 241, 0.18);
+    color: #818cf8;
+    border: 1px solid rgba(99, 102, 241, 0.35);
+  }
+
+  .src-cisa {
+    background: rgba(234, 88, 12, 0.18);
+    color: #fb923c;
+    border: 1px solid rgba(234, 88, 12, 0.35);
+  }
+
+  /* Topic / Category Pill */
+  .news-category-pill {
+    font-size: 0.55rem;
+    font-weight: 700;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #94a3b8;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  html[data-mode="light"] .news-category-pill,
+  html[data-bs-theme="light"] .news-category-pill {
+    background: #e2e8f0;
+    color: #475569;
+    border-color: #cbd5e1;
+  }
+
+  /* Title / Headline */
+  .news-log-title {
+    font-size: 0.72rem;
+    line-height: 1.45;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin: 0 0 0.35rem 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  html[data-mode="light"] .news-log-title,
+  html[data-bs-theme="light"] .news-log-title {
+    color: #0f172a;
+  }
+
+  .news-log-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.58rem;
+    color: #64748b;
+    padding-top: 0.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  html[data-mode="light"] .news-log-meta,
+  html[data-bs-theme="light"] .news-log-meta {
+    border-top-color: rgba(0, 0, 0, 0.05);
+    color: #64748b;
+  }
+
+  .news-action-link {
+    color: #38bdf8;
+    font-weight: 700;
+    transition: transform 0.15s ease;
+  }
+
+  html[data-mode="light"] .news-action-link,
+  html[data-bs-theme="light"] .news-action-link {
+    color: #0284c7;
+  }
+
+  .news-log-row:hover .news-action-link {
+    transform: translateX(2px);
+  }
+
+  /* Footer */
+  .news-stream-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.45rem 0.1rem 0;
+    margin-top: 0.4rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.12);
+    font-size: 0.58rem;
+    color: #64748b;
+  }
+
+  html[data-mode="light"] .news-stream-footer,
+  html[data-bs-theme="light"] .news-stream-footer {
+    border-top-color: rgba(0, 0, 0, 0.12);
+  }
+
+  .news-stream-footer a {
+    color: #c084fc;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .news-stream-footer a:hover {
+    text-decoration: underline;
+  }
+
+  html[data-mode="light"] .news-stream-footer a,
+  html[data-bs-theme="light"] .news-stream-footer a {
+    color: #78206c;
+  }
+</style>
+
+<section id="access-security-news" class="access-security-news" aria-label="Cybersecurity News Wire">
+  <div class="news-frameless-wrap">
+    
+    <!-- Seamless Header -->
+    <div class="news-stream-header">
+      <div class="news-stream-title">
+        <span class="pulse-indicator"></span>
+        <span>Security Wire</span>
+      </div>
+      <div class="news-stream-sources">
+        <span>THN &bull; Bleeping &bull; SecWeek</span>
+      </div>
+    </div>
+
+    <!-- Seamless CLI Prompt -->
+    <div class="news-stream-prompt">
+      <span class="prompt-symbol">$</span>
+      <span class="prompt-text">tail -f /dev/cyber-news</span>
+      <span class="prompt-cursor">▋</span>
+    </div>
+
+    <!-- Seamless Auto-Scrolling Viewport -->
+    <div class="news-stream-viewport" id="news-stream-viewport">
+      <div class="news-stream-track" id="news-stream-track">
+        {% assign items = site.data.security_news.news %}
+        {% if items and items.size > 0 %}
+          {% for item in items %}
+            <a class="news-log-row" 
+               href="{{ item.link }}" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               title="{{ item.title | escape }}">
+              
+              <div class="news-log-top">
+                <div class="news-tag-group">
+                  <span class="news-source-pill {{ item.badge_class | default: 'src-thn' }}">
+                    {{ item.source_code | default: "NEWS" }}
+                  </span>
+                  <span class="news-category-pill">{{ item.tag | default: "Intel" }}</span>
+                </div>
+              </div>
+
+              <h4 class="news-log-title">{{ item.title }}</h4>
+
+              <div class="news-log-meta">
+                <span>{{ item.source }} &bull; {{ item.date }}</span>
+                <span class="news-action-link">read &rarr;</span>
+              </div>
+            </a>
+          {% endfor %}
+        {% else %}
+          <a class="news-log-row" href="https://thehackernews.com" target="_blank" rel="noopener noreferrer">
+            <div class="news-log-top">
+              <span class="news-source-pill src-thn">THN</span>
+              <span class="news-category-pill">Threat Intel</span>
+            </div>
+            <h4 class="news-log-title">Connecting to live global cybersecurity wire...</h4>
+            <div class="news-log-meta">
+              <span>Cyber Intelligence</span>
+              <span class="news-action-link">live &rarr;</span>
+            </div>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Seamless Footer -->
+    <div class="news-stream-footer">
+      <span id="news-live-count">● {{ site.data.security_news.total_count | default: 30 }} fresh stories</span>
+      <a href="{{ '/archives/' | relative_url }}">archives &rarr;</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Smooth Continuous Marquee Ticker -->
+<script>
+  (function () {
+    const viewport = document.getElementById("news-stream-viewport");
+    const track = document.getElementById("news-stream-track");
+    if (!viewport || !track) return;
+
+    let isPaused = false;
+    let animFrameId = null;
+    let scrollPos = 0.0;
+    const scrollSpeed = 0.45; // Pixels per frame
+
+    // Clone rows once for infinite loop illusion
+    const originalRows = Array.from(track.children);
+    if (originalRows.length > 2) {
+      originalRows.forEach(row => {
+        const clone = row.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        track.appendChild(clone);
+      });
+    }
+
+    viewport.addEventListener("mouseenter", () => { isPaused = true; });
+    viewport.addEventListener("mouseleave", () => { isPaused = false; });
+    viewport.addEventListener("touchstart", () => { isPaused = true; }, { passive: true });
+    viewport.addEventListener("touchend", () => { isPaused = false; }, { passive: true });
+
+    function step() {
+      if (!isPaused) {
+        scrollPos += scrollSpeed;
+        const halfHeight = track.scrollHeight / 2;
+
+        if (scrollPos >= halfHeight) {
+          scrollPos -= halfHeight;
+        }
+
+        viewport.scrollTop = Math.floor(scrollPos);
+      } else {
+        scrollPos = viewport.scrollTop;
+      }
+      animFrameId = requestAnimationFrame(step);
+    }
+
+    animFrameId = requestAnimationFrame(step);
+
+    window.addEventListener("beforeunload", () => {
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+    });
+  })();
+</script>
