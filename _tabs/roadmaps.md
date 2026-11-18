@@ -500,7 +500,7 @@ hide_stats: true
       </div>
 
       <div class="hub-meta">
-        <span>Showing <strong id="visible-count">123</strong> items</span>
+        <span>Showing <strong id="visible-count">124</strong> items</span>
         <button type="button" id="btn-reset" class="hub-reset">Reset</button>
       </div>
     </div>
@@ -2674,15 +2674,19 @@ hide_stats: true
     function filterCards() {
       var visible = 0;
       var q = searchQuery.toLowerCase().trim();
+      var terms = q ? q.split(/\s+/).filter(Boolean) : [];
 
       cards.forEach(function (card) {
         var cType = card.getAttribute('data-type');
         var cCat = card.getAttribute('data-category');
         var cKw = card.getAttribute('data-keywords') || '';
+        var cText = (cKw + ' ' + (card.textContent || '')).toLowerCase();
 
         var matchType = (activeType === 'all') || (cType === activeType);
         var matchCat = (activeCat === 'all') || (cCat === activeCat);
-        var matchSearch = (!q) || (cKw.indexOf(q) !== -1);
+        var matchSearch = (terms.length === 0) || terms.every(function (t) {
+          return cText.indexOf(t) !== -1;
+        });
 
         if (matchType && matchCat && matchSearch) {
           card.style.display = 'flex';
@@ -2714,18 +2718,30 @@ hide_stats: true
 
     tabBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        tabBtns.forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        activeType = btn.getAttribute('data-type');
+        var clickedType = btn.getAttribute('data-type');
+        if (btn.classList.contains('active') && clickedType !== 'all') {
+          activeType = 'all';
+          tabBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-type') === 'all'); });
+        } else {
+          tabBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeType = clickedType;
+        }
         filterCards();
       });
     });
 
     catBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        catBtns.forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        activeCat = btn.getAttribute('data-category');
+        var clickedCat = btn.getAttribute('data-category');
+        if (btn.classList.contains('active') && clickedCat !== 'all') {
+          activeCat = 'all';
+          catBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-category') === 'all'); });
+        } else {
+          catBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeCat = clickedCat;
+        }
         filterCards();
       });
     });
@@ -2735,6 +2751,15 @@ hide_stats: true
         searchQuery = searchInput.value;
         if (searchClear) searchClear.style.display = searchQuery.length > 0 ? 'block' : 'none';
         filterCards();
+      });
+
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          searchInput.value = '';
+          searchQuery = '';
+          if (searchClear) searchClear.style.display = 'none';
+          filterCards();
+        }
       });
     }
 
@@ -2760,6 +2785,8 @@ hide_stats: true
     } else if (typeParam === 'roadmaps' || typeParam === 'roadmap') {
       var rmBtn = document.querySelector('.hub-tab-btn[data-type="roadmap"]');
       if (rmBtn) rmBtn.click();
+    } else {
+      filterCards();
     }
   })();
 </script>

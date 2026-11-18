@@ -847,6 +847,222 @@ hide_stats: true
     background: #8b267d;
   }
 
+  /* ── Nominate Modal & Card (Cyber Glass Minimalist) ── */
+  .nominate-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1050;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    box-sizing: border-box;
+    opacity: 0;
+    transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nominate-modal-backdrop.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  .nominate-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 12px;
+    background: #090d16;
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.8), 0 0 24px -4px rgba(168, 85, 247, 0.2);
+    padding: 1.65rem 1.85rem;
+    box-sizing: border-box;
+    transform: scale(0.96);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nominate-modal-backdrop.active .nominate-modal-card {
+    transform: scale(1);
+  }
+
+  html[data-mode="light"] .nominate-modal-card,
+  html[data-bs-theme="light"] .nominate-modal-card {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  }
+
+  .nominate-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .nominate-modal-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0.25rem 0 0.25rem 0;
+    letter-spacing: -0.015em;
+  }
+
+  html[data-mode="light"] .nominate-modal-title,
+  html[data-bs-theme="light"] .nominate-modal-title {
+    color: #0f172a;
+  }
+
+  .nominate-modal-desc {
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  html[data-mode="light"] .nominate-modal-desc,
+  html[data-bs-theme="light"] .nominate-modal-desc {
+    color: #64748b;
+  }
+
+  .nominate-close-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.18s ease;
+    padding: 0;
+  }
+
+  .nominate-close-btn:hover {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.35);
+    color: #ef4444;
+    transform: rotate(90deg);
+  }
+
+  html[data-mode="light"] .nominate-close-btn,
+  html[data-bs-theme="light"] .nominate-close-btn {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #64748b;
+  }
+
+  html[data-mode="light"] .nominate-close-btn:hover,
+  html[data-bs-theme="light"] .nominate-close-btn:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #dc2626;
+  }
+
+  .nominate-field-group {
+    margin-bottom: 0.8rem;
+  }
+
+  .nominate-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.28rem;
+  }
+
+  html[data-mode="light"] .nominate-label,
+  html[data-bs-theme="light"] .nominate-label {
+    color: #334155;
+  }
+
+  .nominate-input,
+  .nominate-textarea {
+    width: 100%;
+    border-radius: 7px;
+    padding: 0.58rem 0.85rem;
+    font-size: 0.83rem;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+
+  .nominate-input:focus,
+  .nominate-textarea:focus {
+    border-color: #a855f7;
+    background: rgba(168, 85, 247, 0.04);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.16);
+    outline: none;
+  }
+
+  html[data-mode="light"] .nominate-input,
+  html[data-mode="light"] .nominate-textarea,
+  html[data-bs-theme="light"] .nominate-input,
+  html[data-bs-theme="light"] .nominate-textarea {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+
+  html[data-mode="light"] .nominate-input:focus,
+  html[data-mode="light"] .nominate-textarea:focus,
+  html[data-bs-theme="light"] .nominate-input:focus,
+  html[data-bs-theme="light"] .nominate-textarea:focus {
+    background: #ffffff;
+    border-color: #9333ea;
+    box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.12);
+  }
+
+  .nominate-textarea {
+    min-height: 72px;
+    resize: vertical;
+  }
+
+  .nominate-btn-row {
+    margin-top: 1.15rem;
+  }
+
+  .nominate-submit-btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 750;
+    background: linear-gradient(135deg, #9333ea, #7c3aed);
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(147, 51, 234, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  }
+
+  .nominate-submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(147, 51, 234, 0.45);
+  }
+
+  .nominate-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
   /* Dua Ending */
   .dua-end-block {
     text-align: center;
@@ -927,7 +1143,7 @@ hide_stats: true
         <p class="sec-desc">Special recognition for researchers, mentors, authors, and technical contributors.</p>
       </div>
 
-      <button type="button" class="sec-action-link" id="open-suggest-modal-btn">
+      <button type="button" class="sec-action-link trigger-nominate-modal" id="open-suggest-modal-btn">
         <svg class="u-ico u-ico-sm" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
         <span>Nominate a Contributor</span>
       </button>
@@ -1034,7 +1250,7 @@ hide_stats: true
         <strong>Community Resources:</strong> Have an offensive tool or penetration testing guide that benefits the community? Submit it for review to be featured.
       </p>
 
-      <button type="button" class="sec-action-link" onclick="document.getElementById('suggest-modal-backdrop').classList.add('active');">
+      <button type="button" class="sec-action-link trigger-nominate-modal" id="open-resource-modal-btn">
         <span>Submit Resource</span>
         <svg class="u-ico u-ico-sm" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
       </button>
@@ -1234,15 +1450,24 @@ hide_stats: true
     </div>
   </section>
 
-  <!-- ── 8. Nominate Modal ── -->
-  <div id="suggest-modal-backdrop" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 1050; display: none; align-items: center; justify-content: center; padding: 1rem;">
-    <div style="position: relative; width: 100%; max-width: 460px; border-radius: 8px; background: #0d1117; border: 1px solid rgba(168, 85, 247, 0.3); padding: 1.5rem 1.65rem;">
-      <button type="button" id="close-suggest-modal-btn" style="position: absolute; top: 0.85rem; right: 1rem; background: transparent; border: none; font-size: 1.3rem; color: #94a3b8; cursor: pointer;">&times;</button>
-      
-      <h3 style="font-size: 1.15rem; font-weight: 850; color: #f1f5f9; margin: 0 0 0.35rem 0;">Nominate a Contributor or Resource</h3>
-      <p style="font-size: 0.78rem; color: #94a3b8; margin: 0 0 1rem 0;">
-        Know a researcher, offensive tool, or peer who deserves recognition? Submit their details below for review.
-      </p>
+  <!-- ── 8. Nominate Modal (Cyber Glass Elevated) ── -->
+  <div id="suggest-modal-backdrop" class="nominate-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="nominate-modal-title">
+    <div class="nominate-modal-card">
+      <div class="nominate-modal-header">
+        <div>
+          <span class="spotlight-badge" style="margin-bottom: 0.35rem;">
+            <svg class="u-ico u-ico-sm" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <span>Community Recognition</span>
+          </span>
+          <h3 id="nominate-modal-title" class="nominate-modal-title">Nominate a Contributor or Resource</h3>
+          <p class="nominate-modal-desc">
+            Know a researcher, offensive tool author, or mentor making an impact? Submit their details below for inclusion on the Wall of Honor.
+          </p>
+        </div>
+        <button type="button" id="close-suggest-modal-btn" class="nominate-close-btn" aria-label="Close Modal" title="Close (Esc)">
+          <svg class="u-ico u-ico-sm" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
 
       <form id="suggest-resource-form" action="https://formsubmit.co/ajax/abdulrahmanmohamedfathi@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="New Technical Contributor Nomination for 0x3bdo Blog">
@@ -1250,31 +1475,48 @@ hide_stats: true
         <input type="hidden" name="_template" value="table">
         <input type="text" name="_honey" style="display:none">
 
-        <div style="margin-bottom: 0.65rem;">
-          <label style="font-size: 0.76rem; font-weight: 700; color: #cbd5e1; display: block; margin-bottom: 0.2rem;" for="s-name">Your Name / Handle *</label>
-          <input type="text" id="s-name" name="submitted_by" class="f-input" placeholder="e.g. 0xHacker or Anonymous" required>
+        <div class="f-row">
+          <div class="nominate-field-group">
+            <label class="nominate-label" for="s-name">
+              <svg class="u-ico u-ico-sm" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              <span>Your Name / Handle *</span>
+            </label>
+            <input type="text" id="s-name" name="submitted_by" class="nominate-input" placeholder="e.g. 0xHacker or Anonymous" required>
+          </div>
+
+          <div class="nominate-field-group">
+            <label class="nominate-label" for="s-title">
+              <svg class="u-ico u-ico-sm" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              <span>Researcher / Resource Name *</span>
+            </label>
+            <input type="text" id="s-title" name="resource_title" class="nominate-input" placeholder="e.g. Frida Scripts or Researcher Name" required>
+          </div>
         </div>
 
-        <div style="margin-bottom: 0.65rem;">
-          <label style="font-size: 0.76rem; font-weight: 700; color: #cbd5e1; display: block; margin-bottom: 0.2rem;" for="s-title">Researcher or Resource Name *</label>
-          <input type="text" id="s-title" name="resource_title" class="f-input" placeholder="e.g. Frida Scripts Vault / Researcher Name" required>
+        <div class="nominate-field-group">
+          <label class="nominate-label" for="s-url">
+            <svg class="u-ico u-ico-sm" viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+            <span>Public Profile / GitHub / Resource URL *</span>
+          </label>
+          <input type="url" id="s-url" name="resource_url" class="nominate-input" placeholder="https://github.com/... or https://linkedin.com/in/..." required>
         </div>
 
-        <div style="margin-bottom: 0.65rem;">
-          <label style="font-size: 0.76rem; font-weight: 700; color: #cbd5e1; display: block; margin-bottom: 0.2rem;" for="s-url">Link / URL *</label>
-          <input type="url" id="s-url" name="resource_url" class="f-input" placeholder="https://github.com/... or https://..." required>
+        <div class="nominate-field-group">
+          <label class="nominate-label" for="s-notes">
+            <svg class="u-ico u-ico-sm" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/></svg>
+            <span>Why should this contributor be recognized? (Optional)</span>
+          </label>
+          <textarea id="s-notes" name="notes" class="nominate-textarea" placeholder="Brief note on their technical contribution, research, or tool impact..."></textarea>
         </div>
 
-        <div style="margin-bottom: 0.85rem;">
-          <label style="font-size: 0.76rem; font-weight: 700; color: #cbd5e1; display: block; margin-bottom: 0.2rem;" for="s-notes">Why they should be recognized</label>
-          <textarea id="s-notes" name="notes" class="f-textarea" placeholder="Brief context on their work..."></textarea>
+        <div class="nominate-btn-row">
+          <button type="submit" class="nominate-submit-btn" id="suggest-submit-btn">
+            <svg class="u-ico u-ico-sm" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            <span id="suggest-btn-label">Submit Nomination</span>
+          </button>
         </div>
 
-        <button type="submit" class="f-submit-btn" id="suggest-submit-btn">
-          <span>Submit Nomination</span>
-        </button>
-
-        <div id="suggest-form-status" style="display: none; padding: 0.75rem 0.85rem; border-radius: 6px; margin-top: 0.85rem; font-size: 0.82rem;"></div>
+        <div id="suggest-form-status" style="display: none; padding: 0.75rem 0.85rem; border-radius: 8px; margin-top: 0.85rem; font-size: 0.82rem; text-align: center;"></div>
       </form>
     </div>
   </div>
@@ -1396,37 +1638,66 @@ hide_stats: true
   /* Nominate Contributor Modal Logic */
   (function() {
     var modal = document.getElementById('suggest-modal-backdrop');
-    var openBtn = document.getElementById('open-suggest-modal-btn');
     var closeBtn = document.getElementById('close-suggest-modal-btn');
     var form = document.getElementById('suggest-resource-form');
     var status = document.getElementById('suggest-form-status');
     var submitBtn = document.getElementById('suggest-submit-btn');
+    var btnLabel = document.getElementById('suggest-btn-label');
+    var triggerBtns = document.querySelectorAll('#open-suggest-modal-btn, #open-resource-modal-btn, .trigger-nominate-modal');
 
-    if (openBtn && modal) {
-      openBtn.addEventListener('click', function() {
-        modal.style.display = 'flex';
-      });
+    function openModal() {
+      if (!modal) return;
+      modal.classList.add('active');
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      var firstInput = modal.querySelector('input[name="submitted_by"]');
+      if (firstInput) {
+        setTimeout(function() { firstInput.focus(); }, 120);
+      }
     }
 
-    if (closeBtn && modal) {
-      closeBtn.addEventListener('click', function() {
-        modal.style.display = 'none';
+    function closeModal() {
+      if (!modal) return;
+      modal.classList.remove('active');
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+      if (status) status.style.display = 'none';
+    }
+
+    triggerBtns.forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        openModal();
+      });
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        closeModal();
       });
     }
 
     if (modal) {
       modal.addEventListener('click', function(e) {
         if (e.target === modal) {
-          modal.style.display = 'none';
+          closeModal();
         }
       });
     }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
+        closeModal();
+      }
+    });
 
     if (form && status && submitBtn) {
       form.addEventListener('submit', function(e) {
         e.preventDefault();
 
         submitBtn.disabled = true;
+        if (btnLabel) btnLabel.textContent = 'Submitting...';
         status.style.display = 'none';
 
         var formData = new FormData(form);
@@ -1445,22 +1716,26 @@ hide_stats: true
           status.style.background = 'rgba(34, 197, 94, 0.12)';
           status.style.border = '1px solid rgba(34, 197, 94, 0.35)';
           status.style.color = '#4ade80';
-          status.innerHTML = '<strong>Thank you!</strong> Nomination received.';
+          status.innerHTML = '<strong>Thank you!</strong> Nomination successfully received. It will be reviewed and added to the Wall of Honor.';
           form.reset();
+          if (btnLabel) btnLabel.textContent = 'Submitted';
           setTimeout(function() {
-            modal.style.display = 'none';
-            status.style.display = 'none';
-          }, 2500);
+            closeModal();
+            if (btnLabel) btnLabel.textContent = 'Submit Nomination';
+          }, 2400);
         })
         .catch(function() {
           status.style.display = 'block';
           status.style.background = 'rgba(239, 68, 68, 0.12)';
           status.style.border = '1px solid rgba(239, 68, 68, 0.35)';
           status.style.color = '#f87171';
-          status.innerHTML = '<strong>Error:</strong> Please try again later.';
+          status.innerHTML = '<strong>Submission Error:</strong> Please email details directly to: abdulrahmanmohamedfathi@gmail.com';
         })
         .finally(function() {
           submitBtn.disabled = false;
+          if (btnLabel && btnLabel.textContent !== 'Submitted') {
+            btnLabel.textContent = 'Submit Nomination';
+          }
         });
       });
     }

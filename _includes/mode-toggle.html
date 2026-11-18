@@ -1181,9 +1181,15 @@
         } catch (e) {}
       }
       try {
+        if (window.Theme && typeof window.Theme.update === 'function') {
+          window.Theme.update(m);
+        }
+      } catch (e) {}
+      try {
         window.postMessage({ id: 'theme-updated', message: m }, '*');
         window.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: m } }));
       } catch (e) {}
+      updateModeIcons(m);
     },
 
     toggle: function() {
@@ -1203,6 +1209,7 @@
             if (document.documentElement.getAttribute(other) !== val) {
               document.documentElement.setAttribute(other, val);
             }
+            updateModeIcons(val);
           }
         }
       });
@@ -1215,15 +1222,15 @@
     var iconClass = isDark ? 'fi fi-br-sun' : 'fi fi-br-moon';
     var titleText = isDark ? 'Switch to light mode' : 'Switch to dark mode';
 
-    var sidebarBtn = document.getElementById('mode-toggle');
-    if (sidebarBtn) {
-      sidebarBtn.setAttribute('title', titleText);
-      sidebarBtn.setAttribute('aria-label', titleText);
-      var iconSidebar = sidebarBtn.querySelector('i');
-      if (iconSidebar) {
-        iconSidebar.className = iconClass;
+    var btns = document.querySelectorAll('#mode-toggle, .mode-toggle-btn, [data-action="toggle-theme"]');
+    btns.forEach(function(btn) {
+      btn.setAttribute('title', titleText);
+      btn.setAttribute('aria-label', titleText);
+      var icon = btn.querySelector('i');
+      if (icon) {
+        icon.className = iconClass;
       }
-    }
+    });
   }
 
   /* Bind mode-toggle click and keyboard shortcuts */
@@ -1240,7 +1247,7 @@
       }
     }
 
-    wireButton(document.getElementById('mode-toggle'));
+    document.querySelectorAll('#mode-toggle, .mode-toggle-btn, [data-action="toggle-theme"]').forEach(wireButton);
 
     updateModeIcons(window.ModeManager.current);
 

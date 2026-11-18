@@ -432,7 +432,7 @@
     /* 7. Bottom Dock & Divider */
     #sidebar .sidebar-bottom-wrapper {
       width: 100% !important;
-      margin-top: 1.5rem !important;
+      margin-top: auto !important;
       padding: 0 1rem !important;
       box-sizing: border-box !important;
     }
@@ -492,6 +492,10 @@
       border: 1px solid rgba(255, 255, 255, 0.12) !important;
       background: rgba(255, 255, 255, 0.02) !important;
       color: #8b949e !important;
+      cursor: pointer !important;
+      pointer-events: auto !important;
+      position: relative !important;
+      z-index: 5 !important;
     }
 
     #sidebar #mode-toggle:hover {
@@ -901,6 +905,12 @@
       <button type="button" class="dock-btn" aria-label="Toggle Theme" id="mode-toggle" title="Toggle Theme">
         <i class="fi fi-br-moon"></i>
       </button>
+      <!-- Hidden dropdown menu to satisfy theme.min.js querySelector without breaking layout -->
+      <ul class="dropdown-menu d-none" style="display: none !important;" aria-hidden="true">
+        <li><button type="button" class="dropdown-item" data-theme-mode="light">Light</button></li>
+        <li><button type="button" class="dropdown-item" data-theme-mode="dark">Dark</button></li>
+        <li><button type="button" class="dropdown-item" data-theme-mode="system">System</button></li>
+      </ul>
     </div>
   </div>
   <!-- .sidebar-bottom-wrapper -->
