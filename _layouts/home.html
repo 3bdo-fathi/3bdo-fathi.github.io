@@ -890,15 +890,60 @@ layout: default
   html[data-bs-theme="light"] .folder-row {
     background: #ffffff;
     border-color: #e2e8f0;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
   }
 
-  html[data-mode="light"] .hero-card-overlay {
-    background: linear-gradient(90deg, 
-      #ffffff 0%, 
-      #ffffff 45%, 
-      rgba(255, 255, 255, 0.92) 65%, 
-      rgba(255, 255, 255, 0.45) 100%);
+  html[data-mode="light"] .folder-row:hover,
+  html[data-bs-theme="light"] .folder-row:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08), 0 0 24px rgba(var(--accent-rgb, 56, 189, 248), 0.16);
+    border-color: var(--accent, #38bdf8);
+  }
+
+  html[data-mode="light"] .hero-card-bg,
+  html[data-bs-theme="light"] .hero-card-bg {
+    position: absolute;
+    inset: unset;
+    left: auto;
+    bottom: auto;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 240px;
+    height: 124px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #090d14;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10), 0 0 20px rgba(var(--accent-rgb, 56, 189, 248), 0.14);
+    z-index: 2;
+  }
+
+  html[data-mode="light"] .hero-card-bg img,
+  html[data-bs-theme="light"] .hero-card-bg img {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 1;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html[data-mode="light"] .folder-row:hover .hero-card-bg img,
+  html[data-bs-theme="light"] .folder-row:hover .hero-card-bg img {
+    transform: scale(1.06);
+  }
+
+  html[data-mode="light"] .hero-card-overlay,
+  html[data-bs-theme="light"] .hero-card-overlay {
+    display: none;
+  }
+
+  html[data-mode="light"] .hero-card-body,
+  html[data-bs-theme="light"] .hero-card-body {
+    max-width: calc(100% - 275px);
   }
 
   html[data-mode="light"] .folder-title {
@@ -907,6 +952,20 @@ layout: default
 
   html[data-mode="light"] .hero-count-pill {
     background: rgba(var(--accent-rgb, 56, 189, 248), 0.1);
+  }
+
+  /* Responsive breakpoints for folder cards */
+  @media (max-width: 820px) and (min-width: 581px) {
+    html[data-mode="light"] .hero-card-bg,
+    html[data-bs-theme="light"] .hero-card-bg {
+      width: 180px;
+      height: 105px;
+      right: 1.2rem;
+    }
+    html[data-mode="light"] .hero-card-body,
+    html[data-bs-theme="light"] .hero-card-body {
+      max-width: calc(100% - 210px);
+    }
   }
 
   /* Mobile responsiveness */
@@ -927,11 +986,30 @@ layout: default
     .hero-card-overlay {
       background: linear-gradient(180deg, rgba(9, 13, 20, 0.65) 0%, rgba(9, 13, 20, 0.92) 100%);
     }
-    html[data-mode="light"] .hero-card-overlay {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, #ffffff 100%);
-    }
     .folder-title {
       font-size: 1.3rem;
+    }
+  }
+
+  @media (max-width: 580px) {
+    html[data-mode="light"] .hero-card-bg,
+    html[data-bs-theme="light"] .hero-card-bg {
+      position: absolute;
+      inset: unset;
+      left: auto;
+      bottom: auto;
+      top: 1.25rem;
+      right: 1.25rem;
+      transform: none;
+      width: 76px;
+      height: 50px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    html[data-mode="light"] .hero-card-body,
+    html[data-bs-theme="light"] .hero-card-body {
+      max-width: calc(100% - 90px);
+      padding: 1.35rem 1.25rem;
     }
   }
 
