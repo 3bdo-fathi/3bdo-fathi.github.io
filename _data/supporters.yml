@@ -1,18 +1,20 @@
 # ==============================================================================
-# Blog Supporters & Patrons (لوحة شرف داعمي المدونة)
+# Blog Supporters & Wall of Honor Directory (لوحة شرف داعمي المدونة)
+# Recognition is based on contribution type rather than transaction amounts.
+# Types: Knowledge Contributor | Technical Mentor | Infrastructure Supporter | Community Supporter | Anonymous Benefactor
 # ==============================================================================
 
 - name: "مهاب ناصر"
   link: "https://www.linkedin.com/in/mohabnasser/"
   anonymous: false
-  role: "Security Researcher & Supporter"
+  role: "Security Researcher"
   date: "Nov 2026"
-  tier: "Champion"
+  recognition: "Community Supporter"
   message: "صدقة بنية شفاء والده، نسأل الله العظيم رب العرش العظيم أن يمنّ عليه بالشفاء العاجل التام وتمام الصحة والعافية."
 
 - name: "فاعل خير"
   anonymous: true
   role: "Anonymous Benefactor"
   date: "Nov 2026"
-  tier: "Benefactor"
+  recognition: "Anonymous Benefactor"
   message: "صدقة جارية لوجه الله تعالى عن كل من ينتفع بهذا العلم في مجال الأمن السيبراني."
