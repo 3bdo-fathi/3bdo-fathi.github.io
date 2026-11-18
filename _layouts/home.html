@@ -554,7 +554,7 @@ layout: default
   }
 
   /* ========================================================
-     Full-Width Segmented Pill Switcher (Exact User Design)
+     Cyber Glass Sliding Segment Switcher (Linear / macOS Style)
      ======================================================== */
   .home-view-controls {
     width: 100%;
@@ -564,27 +564,53 @@ layout: default
   }
 
   .view-mode-tabs {
+    position: relative;
     width: 100%;
     max-width: 100%;
     display: flex;
     align-items: stretch;
-    background: #090d14;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 14px;
     padding: 5px;
     gap: 6px;
     box-sizing: border-box;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.04);
   }
 
   html[data-mode="light"] .view-mode-tabs,
   html[data-bs-theme="light"] .view-mode-tabs {
-    background: #f1f5f9;
-    border-color: #e2e8f0;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    background: rgba(241, 245, 249, 0.75);
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  /* Physical Spring Sliding Glider */
+  .view-mode-glider {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    height: calc(100% - 10px);
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.95), rgba(14, 165, 233, 0.85));
+    box-shadow: 0 4px 18px rgba(2, 132, 199, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    pointer-events: none;
+    z-index: 1;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), width 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+    opacity: 0;
+  }
+
+  html[data-mode="light"] .view-mode-glider,
+  html[data-bs-theme="light"] .view-mode-glider {
+    background: linear-gradient(135deg, #0284c7, #0ea5e9);
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   }
 
   .view-mode-btn {
+    position: relative;
+    z-index: 2;
     flex: 1 1 50%;
     min-width: 0;
     display: flex;
@@ -593,16 +619,15 @@ layout: default
     gap: 0.65rem;
     padding: 0.75rem 1.25rem;
     border-radius: 10px;
-    background: transparent;
+    background: transparent !important;
     border: none;
     color: #94a3b8;
     font-size: 0.98rem;
     font-weight: 700;
     letter-spacing: -0.01em;
     cursor: pointer;
-    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: color 0.2s ease;
     box-sizing: border-box;
-    position: relative;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
@@ -613,7 +638,7 @@ layout: default
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, color 0.2s ease;
   }
 
   .view-mode-label {
@@ -623,18 +648,14 @@ layout: default
 
   .view-mode-btn:hover {
     color: #f8fafc;
-    background: rgba(255, 255, 255, 0.04);
   }
 
   .view-mode-btn:hover i {
     transform: scale(1.08);
   }
 
-  /* Active Pill Style (Exact #0284c7 with polished glow & inset highlight) */
   .view-mode-btn.active {
-    background: #0284c7;
     color: #ffffff !important;
-    box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   }
 
   .view-mode-btn.active i {
@@ -650,8 +671,8 @@ layout: default
     font-size: 0.8rem;
     font-weight: 700;
     line-height: 1.2;
-    background: #1e242c;
-    color: #8b949e;
+    background: rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
     transition: all 0.2s ease;
   }
 
@@ -661,8 +682,8 @@ layout: default
   }
 
   .view-mode-btn:not(.active):hover .mode-badge {
-    background: #2a323d;
-    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.12);
+    color: #f1f5f9;
   }
 
   /* Light mode adjustments */
@@ -674,20 +695,17 @@ layout: default
   html[data-mode="light"] .view-mode-btn:hover,
   html[data-bs-theme="light"] .view-mode-btn:hover {
     color: #0f172a;
-    background: #e2e8f0;
   }
 
   html[data-mode="light"] .view-mode-btn.active,
   html[data-bs-theme="light"] .view-mode-btn.active {
-    background: #0284c7;
     color: #ffffff !important;
-    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
   }
 
   html[data-mode="light"] .mode-badge,
   html[data-bs-theme="light"] .mode-badge {
-    background: #e2e8f0;
-    color: #475569;
+    background: rgba(0, 0, 0, 0.06);
+    color: #64748b;
   }
 
   html[data-mode="light"] .view-mode-btn.active .mode-badge,
@@ -1076,6 +1094,7 @@ layout: default
 <!-- Home View Switcher -->
 <div class="home-view-controls">
   <div class="view-mode-tabs" role="tablist" aria-label="Browse Modes">
+    <div class="view-mode-glider" id="view-mode-glider"></div>
     <button type="button" class="view-mode-btn active" id="btn-view-categories" data-mode="categories" role="tab" aria-selected="true" tabindex="0">
       <i class="fi fi-br-folder"></i>
       <span class="view-mode-label">Folders</span>
@@ -1657,6 +1676,24 @@ layout: default
       const backToCatsBtn = document.getElementById('btn-back-to-categories');
       const categoryNavContainer = document.querySelector('.category-nav-container');
 
+      function updateGlider() {
+        const glider = document.getElementById('view-mode-glider');
+        if (!glider) return;
+        const activeBtn = document.querySelector('.view-mode-btn.active');
+        if (!activeBtn) {
+          glider.style.opacity = '0';
+          return;
+        }
+        const tabsContainer = activeBtn.parentElement;
+        const containerRect = tabsContainer.getBoundingClientRect();
+        const btnRect = activeBtn.getBoundingClientRect();
+
+        const leftOffset = btnRect.left - containerRect.left;
+        glider.style.width = btnRect.width + 'px';
+        glider.style.transform = 'translateX(' + leftOffset + 'px)';
+        glider.style.opacity = '1';
+      }
+
       function setViewMode(mode, category, title, count) {
         if (mode === 'categories') {
           if (viewModeCategoriesBtn) {
@@ -1721,7 +1758,10 @@ layout: default
             history.replaceState(null, '', '#all-posts');
           } catch (e) {}
         }
+        updateGlider();
       }
+
+      window.addEventListener('resize', updateGlider);
 
       if (viewModeCategoriesBtn) {
         viewModeCategoriesBtn.addEventListener('click', function (e) {
@@ -1788,6 +1828,9 @@ layout: default
       } else {
         setViewMode('categories');
       }
+
+      setTimeout(updateGlider, 40);
+      window.addEventListener('load', updateGlider);
     }
 
     if (document.readyState === 'loading') {
