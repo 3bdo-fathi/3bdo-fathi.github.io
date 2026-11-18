@@ -1477,6 +1477,46 @@ hide_stats: true
           </div>
         </div>
       </article>
+
+      <!-- 4. Mohamed Matter (@Matter0x00) -->
+      <article class="knowledge-card">
+        <div>
+          <div class="knowledge-card-top">
+            <div class="knowledge-profile">
+              <div class="knowledge-avatar-box" style="background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.25);">
+                <svg class="u-icon" viewBox="0 0 24 24"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4zm0 3.5c3.5 0 6.67 1.41 8.98 3.7L12 18.2 3.02 11.2C5.33 8.91 8.5 7.5 12 7.5z"/></svg>
+              </div>
+              <div class="knowledge-name-col">
+                <h3 class="knowledge-name">Mohamed Matter (@Matter0x00)</h3>
+                <p class="knowledge-role-line">
+                  Security Researcher &bull; <a href="https://github.com/Matter0x00/AWESOME-Wifi-Pentest" target="_blank" rel="noopener noreferrer">AWESOME-Wifi-Pentest</a>
+                </p>
+              </div>
+            </div>
+            <span class="knowledge-tier-pill" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);">
+              Wireless PenTest
+            </span>
+          </div>
+
+          <p class="knowledge-quote">
+            Sincere appreciation and recognition for authoring <strong>Awesome Wi-Fi Pentest (Wireless PenTest Notes - The Attacker's Playbook)</strong>, an invaluable, highly structured offensive field reference breaking down 802.11 standards, WPA3 security, 802.1X enterprise audits, and practical red-team wireless tradecraft.
+          </p>
+        </div>
+
+        <div class="knowledge-bottom-row">
+          <div class="knowledge-tags-group">
+            <span class="knowledge-tag">Wireless PenTest</span>
+            <span class="knowledge-tag">Wi-Fi Security</span>
+            <span class="knowledge-tag">WPA3</span>
+            <span class="knowledge-tag">802.1X</span>
+            <span class="knowledge-tag">Attacker Playbook</span>
+          </div>
+          <a href="https://github.com/Matter0x00/AWESOME-Wifi-Pentest" target="_blank" rel="noopener noreferrer" class="knowledge-btn">
+            <span>View GitHub Notes</span>
+            <svg class="u-icon u-icon-sm" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+          </a>
+        </div>
+      </article>
     </div>
   </section>
 

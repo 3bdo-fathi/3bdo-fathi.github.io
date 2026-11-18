@@ -489,13 +489,13 @@ hide_stats: true
       <!-- Tabs -->
       <div class="hub-tabs">
         <button type="button" class="hub-tab-btn active" data-type="all">
-          All <span class="hub-tab-count">(123)</span>
+          All <span class="hub-tab-count">(124)</span>
         </button>
         <button type="button" class="hub-tab-btn" data-type="roadmap">
           <i class="fi fi-br-route"></i> Roadmaps <span class="hub-tab-count">(21)</span>
         </button>
         <button type="button" class="hub-tab-btn" data-type="resource">
-          <i class="fi fi-br-boxes"></i> Resources <span class="hub-tab-count">(102)</span>
+          <i class="fi fi-br-boxes"></i> Resources <span class="hub-tab-count">(103)</span>
         </button>
       </div>
 
@@ -1075,6 +1075,23 @@ hide_stats: true
       </div>
       <div class="clean-card-action">
         <a href="https://github.com/selimwdev/SelimDroid" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="network" data-keywords="awesome wifi pentest wireless pentesting matter0x00 802.11 wpa3 802.1x eap cwp red team aircrack-ng hashcat rogue ap evil twin wireless pentest notes awesome wi-fi pentest: the attacker's playbook comprehensive offensive field reference and study notes covering 802.11 standards, wpa3, enterprise 802.1x, and red-team wireless testing.">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Active Directory &amp; Network</span>
+          <h3 class="clean-card-title">
+            <a href="https://github.com/Matter0x00/AWESOME-Wifi-Pentest" target="_blank" rel="noopener noreferrer">Awesome Wi-Fi Pentest (Wireless PenTest Notes)</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Comprehensive field reference for wireless security: 802.11, WPA3, 802.1X enterprise audits, and offensive tradecraft.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://github.com/Matter0x00/AWESOME-Wifi-Pentest" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
         </a>
       </div>
