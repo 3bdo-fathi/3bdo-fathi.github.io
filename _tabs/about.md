@@ -243,8 +243,8 @@ hide_stats: true
     color: #475569;
   }
 
-  /* ── Core Technical Focus (Web, Mobile, Network) ── */
-  .focus-3col-grid {
+  /* ── Core Technical Focus (2-Column Grid) ── */
+  .focus-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1rem;
@@ -252,25 +252,26 @@ hide_stats: true
   }
 
   @media (min-width: 768px) {
-    .focus-3col-grid {
-      grid-template-columns: repeat(3, 1fr);
+    .focus-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 
   .focus-box {
-    padding: 1.25rem 1.2rem;
+    padding: 1.2rem 1.25rem;
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.07);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.18s ease, border-color 0.18s ease;
+    justify-content: flex-start;
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
   }
 
   .focus-box:hover {
     transform: translateY(-2px);
     border-color: rgba(56, 189, 248, 0.35);
+    background: rgba(255, 255, 255, 0.035);
   }
 
   html[data-mode="light"] .focus-box,
@@ -284,18 +285,26 @@ hide_stats: true
   html[data-bs-theme="light"] .focus-box:hover {
     border-color: #0284c7;
     box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1);
+    background: #f8fafc;
   }
 
   .focus-box-top {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
-    margin-bottom: 0.55rem;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
   }
 
   .focus-box-top i {
-    font-size: 1.05rem;
+    font-size: 1.15rem;
     color: #38bdf8;
+    flex-shrink: 0;
+  }
+
+  html[data-mode="light"] .focus-box-top i,
+  html[data-bs-theme="light"] .focus-box-top i {
+    color: #0284c7;
   }
 
   .focus-box-title {
@@ -311,38 +320,15 @@ hide_stats: true
   }
 
   .focus-box-desc {
-    font-size: 0.84rem;
-    line-height: 1.6;
+    font-size: 0.86rem;
+    line-height: 1.65;
     color: #94a3b8;
-    margin: 0 0 0.85rem 0;
-    flex-grow: 1;
+    margin: 0;
   }
 
   html[data-mode="light"] .focus-box-desc,
   html[data-bs-theme="light"] .focus-box-desc {
     color: #64748b;
-  }
-
-  .focus-box-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-  }
-
-  .focus-box-pill {
-    font-size: 0.72rem;
-    padding: 0.12rem 0.45rem;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #cbd5e1;
-  }
-
-  html[data-mode="light"] .focus-box-pill,
-  html[data-bs-theme="light"] .focus-box-pill {
-    background: #f1f5f9;
-    border-color: #e2e8f0;
-    color: #475569;
   }
 
   /* ── Published Research Series ── */
@@ -515,62 +501,60 @@ hide_stats: true
     <i class="fi fi-br-crosshair"></i>
     <span>Technical Focus Areas</span>
   </div>
-  <div class="focus-3col-grid">
-    <!-- Web & API Security -->
+  <div class="focus-grid">
+    <!-- 1. Web & API Security -->
     <div class="focus-box">
-      <div>
-        <div class="focus-box-top">
-          <i class="fi fi-br-browser"></i>
-          <h3 class="focus-box-title">Web &amp; API Security</h3>
-        </div>
-        <p class="focus-box-desc">
-          Auditing modern web applications, microservices, and API architectures (REST, GraphQL). Focus on Broken Object Level Authorization (BOLA/IDOR), business logic bypasses, complex OAuth 2.0 / JWT flows, SSRF, and source code review.
-        </p>
+      <div class="focus-box-top">
+        <h3 class="focus-box-title">Web &amp; API Security</h3>
+        <i class="fi fi-br-globe"></i>
       </div>
-      <div class="focus-box-pills">
-        <span class="focus-box-pill">OWASP Top 10</span>
-        <span class="focus-box-pill">REST &amp; GraphQL</span>
-        <span class="focus-box-pill">BOLA / IDOR</span>
-        <span class="focus-box-pill">OAuth 2.0 &amp; JWT</span>
-      </div>
+      <p class="focus-box-desc">
+        Web application security, API assessments, business logic vulnerabilities, authentication, authorization, and secure code analysis.
+      </p>
     </div>
 
-    <!-- Mobile Security -->
+    <!-- 2. Mobile Application Security -->
     <div class="focus-box">
-      <div>
-        <div class="focus-box-top">
-          <i class="fi fi-br-mobile-button"></i>
-          <h3 class="focus-box-title">Mobile Application Security</h3>
-        </div>
-        <p class="focus-box-desc">
-          Comprehensive static and dynamic assessments for Android and iOS following OWASP MASVS. Runtime instrumentation with Frida, SSL/TLS certificate pinning bypasses, root/jailbreak evasion, and native binary reversing.
-        </p>
+      <div class="focus-box-top">
+        <h3 class="focus-box-title">Mobile Application Security</h3>
+        <i class="fi fi-br-mobile-button"></i>
       </div>
-      <div class="focus-box-pills">
-        <span class="focus-box-pill">Android &amp; iOS</span>
-        <span class="focus-box-pill">Frida Hooking</span>
-        <span class="focus-box-pill">TLS Pinning</span>
-        <span class="focus-box-pill">OWASP MASVS</span>
-      </div>
+      <p class="focus-box-desc">
+        Mobile application assessments, application architecture, platform security, reverse engineering, and runtime analysis.
+      </p>
     </div>
 
-    <!-- Network & Active Directory -->
+    <!-- 3. Network & Infrastructure Security -->
     <div class="focus-box">
-      <div>
-        <div class="focus-box-top">
-          <i class="fi fi-br-network"></i>
-          <h3 class="focus-box-title">Network &amp; Active Directory</h3>
-        </div>
-        <p class="focus-box-desc">
-          Enterprise internal penetration testing, Active Directory domain dominance simulation, BloodHound attack path auditing, Kerberos exploitation (Kerberoasting, AS-REP), AD CS abuse, and multi-stage network pivoting via Ligolo-ng.
-        </p>
+      <div class="focus-box-top">
+        <h3 class="focus-box-title">Network &amp; Infrastructure Security</h3>
+        <i class="fi fi-br-network"></i>
       </div>
-      <div class="focus-box-pills">
-        <span class="focus-box-pill">Active Directory</span>
-        <span class="focus-box-pill">BloodHound</span>
-        <span class="focus-box-pill">Kerberos &amp; AD CS</span>
-        <span class="focus-box-pill">Ligolo-ng</span>
+      <p class="focus-box-desc">
+        Network penetration testing, infrastructure assessments, service enumeration, and enterprise security analysis.
+      </p>
+    </div>
+
+    <!-- 4. Active Directory Security -->
+    <div class="focus-box">
+      <div class="focus-box-top">
+        <h3 class="focus-box-title">Active Directory Security</h3>
+        <i class="fi fi-br-shield-check"></i>
       </div>
+      <p class="focus-box-desc">
+        Enterprise identity security, domain environments, attack path analysis, privilege escalation, and lateral movement.
+      </p>
+    </div>
+
+    <!-- 5. Security Research -->
+    <div class="focus-box">
+      <div class="focus-box-top">
+        <h3 class="focus-box-title">Security Research</h3>
+        <i class="fi fi-br-search-alt"></i>
+      </div>
+      <p class="focus-box-desc">
+        Technical research, vulnerability analysis, security testing methodologies, and exploring emerging attack techniques.
+      </p>
     </div>
   </div>
 
