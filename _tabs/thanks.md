@@ -1045,6 +1045,7 @@ hide_stats: true
   <!-- ── SECTION 02: Infrastructure & Research Support ── -->
   <!-- ══════════════════════════════════════════════════════════════════════ -->
   <section id="sec-infra" aria-label="Infrastructure and Research Support">
+    <span id="financial-support" style="position: relative; top: -70px; display: block; visibility: hidden;"></span>
     <div class="sec-heading-group">
       <div>
         <span class="sec-tag">02 / INFRASTRUCTURE</span>
