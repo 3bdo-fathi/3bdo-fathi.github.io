@@ -39,6 +39,15 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch Latest Threat Intelligence
+        run: |
+          python3 tools/update_threat_radar.py || echo "Warning: Live threat update skipped, using cached feed."
+
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:

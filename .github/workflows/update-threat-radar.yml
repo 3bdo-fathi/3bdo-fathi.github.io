@@ -30,7 +30,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Actions [Radar Bot]"
-          git add _data/threat_advisories.json
+          git add _data/threat_advisories.json assets/data/threat_advisories.json
           if git diff --staged --quiet; then
             echo "No new CVE advisories. Everything up to date."
           else
