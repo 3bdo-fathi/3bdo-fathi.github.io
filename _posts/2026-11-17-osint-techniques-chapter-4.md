@@ -1,117 +1,210 @@
 ---
 mermaid: true
-title: "OSINT Techniques: Chapter 4 - Social Networks: Facebook Intelligence"
+title: "OSINT Techniques: Chapter 4 - Facebook OSINT"
 date: 2026-11-17 12:00:00 +0300
 categories: [Cyber Security, OSINT]
-tags: [osint, facebook-intelligence, socmint, graph-search, digital-profiling, social-media]
-description: "Technical breakdown of Chapter 4: dissecting Facebook's graph mechanisms, mining immutable numeric IDs, traversing mobile endpoints, and uncovering hidden target connections."
+tags: [osint, facebook, social-media, graph-search, uids, mbasic, scraping, python, graphql, michael-bazzell]
+description: "An exhaustive breakdown of Chapter 4 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing Facebook Graph architecture, numeric UID extraction, mobile endpoint exploitation, and interaction network mapping."
 image:
   path: /assets/images/posts/osint/chapter-4-cover.png
-  alt: "OSINT Techniques Chapter 4 Summary - Social Networks: Facebook Intelligence"
+  alt: "OSINT Techniques Chapter 4 Summary - Facebook OSINT"
 series: "Open Source Intelligence Techniques"
 toc: true
 schema:
   type: Article
   author: Abdulrahman M. Fathi
 ---
-Welcome to our comprehensive, hands-on chapter analysis covering **"Open Source Intelligence Techniques: Resources for Searching and Analyzing Online Information" (Sixth Edition)** by former FBI Computer Crimes Task Force investigator **Michael Bazzell**.
+Welcome to our fourth chapter analysis covering **"Open Source Intelligence Techniques: Resources for Searching and Analyzing Online Information" (Sixth Edition)** by **Michael Bazzell**.
 
-In modern offensive operations, threat intelligence collection, and corporate vulnerability assessments, open source intelligence represents the initial, decisive phase of engagement. Before a red team sends a single phishing payload, exploits an Active Directory certificate flaw, or interacts with a network boundary, thorough passive intelligence gathering dictates the vector of lowest resistance and greatest operational success.
+With billions of active accounts worldwide, Facebook represents one of the dense repositories of personal relationships, photographic timelines, location check-ins, and behavioral affiliations on Earth. However, conducting open source intelligence on Facebook presents unique operational obstacles: aggressive anti-scraping countermeasures, dynamic algorithmic feeds, client-side React obfuscation, and frequent privacy interface redesigns.
 
-In this deep dive into **Chapter 4: Social Networks: Facebook Intelligence**, we break down Bazzell's core investigative methodologies, bridge them with modern 2026 tools and APIs, and structure an actionable workflow for security analysts and offensive practitioners.
+In **Chapter 4: Facebook OSINT**, Bazzell strips away the front-end interface to examine Facebook's underlying data model: **The Facebook Social Graph.** While Facebook officially deprecated its original natural-language Graph Search, the fundamental relational database remains intact. In this comprehensive guide, we dissect modern Graph traversal, numeric User ID (UID) extraction, mobile endpoint exploitation via `mbasic`, and automated profile exfiltration.
 
 ---
 
 ## Key Takeaways
 
-* **Core Operational Principle**: Open source intelligence is not about finding obscure private tools; it is about knowing how to query public infrastructure, correlate disparate data points, and identify unindexed correlations without alerting the target.
-* **Passive vs. Active Boundaries**: True OSINT remains strictly non-intrusive. Every query must terminate at third-party mirrors, cached indexes, or non-attributable egress proxies to avoid target-side firewall or server logging.
-* **Modernized Toolchain**: While commercial platforms frequently alter or restrict public endpoints, the underlying technical identifiers (numeric IDs, email hashes, DNS history, BGP tables) remain persistent anchors for de-anonymization.
-* **Forensic Integrity**: Every captured artifact must maintain an uncompromised chain of custody, backed by cryptographic hashing (SHA-256) and complete raw header preservation.
+* **The Immutability of Numeric UIDs**: Vanity URLs (`facebook.com/john.doe`) can be modified at will, but Facebook's underlying 64-bit numeric User ID (`entity_id` / UID) is permanent and immutable, serving as the definitive anchor across investigations.
+* **The Power of Mobile Endpoints (mbasic)**: The legacy mobile interface (`mbasic.facebook.com`) strips modern React JavaScript, disables aggressive browser fingerprinting scripts, and presents raw HTML tables ideal for automated scraping and friend list extraction.
+* **Graph Relational Triangulation**: Even when a target's profile is locked to strict "Friends Only" privacy, their digital footprint leaks through public comments on commercial pages, public group memberships, and photos uploaded and tagged by third parties.
+* **Algorithmic Shadowban Avoidance**: Scraping Facebook via automated Python scripts without authentic session cookies or residential proxy rotation results in immediate account checkpoints and phone verification blocks.
 
 ---
 
 ## Architectural & Investigative Workflow
 
-The following flowchart outlines the structured methodology and investigative phases detailed in this chapter:
+The following flowchart illustrates the Facebook intelligence collection methodology:
 
-```flowchart TD
-    VanityURL["Target Vanity URL (facebook.com/username)"] --> SourceMining["Source Code Inspection (Ctrl+U)"]
-    SourceMining --> RegexUID["Extract Numeric UID (entity_id / userID / 1000...)"]
-    RegexUID --> TargetProfile["Immutable Target Identifier"]
-    TargetProfile --> AffinitySearch["Targeted Affinity Mining (Tagged Photos, Likes, Interactions)"]
-    TargetProfile --> MobileEndpoint["Inspect Mobile Graph Endpoints (mbasic / touch interfaces)"]
-    AffinitySearch --> SocialGraph["Interactive Relationship Graph"]
+```mermaid
+flowchart TD
+    subgraph Identity_Resolution["Phase 1: Identifier Resolution"]
+        Vanity["Target Profile Vanity URL (e.g. facebook.com/target.user)"] --> ResolveUID["Numeric UID Extraction (Source HTML / OpenGraph)"]
+        ResolveUID --> ImmutableUID["Canonical 64-Bit Numeric UID (e.g. 100001234567890)"]
+    end
+    subgraph Mobile_Bypass["Phase 2: Mobile Interface Exploitation"]
+        ImmutableUID --> Mbasic["Access via mbasic.facebook.com/profile.php?id=UID"]
+        Mbasic --> Friends["Extract Complete Friend List & Mutual Graph"]
+        Mbasic --> Groups["Extract Public & Closed Group Affiliations"]
+        Mbasic --> Bio["Extract Education, Work, Family Relations"]
+    end
+    subgraph Graph_Triangulation["Phase 3: Relational & Interaction Triangulation"]
+        ImmutableUID --> TaggedPhotos["Query Photos Tagged by Third-Party Friends"]
+        ImmutableUID --> LikedPages["Extract Liked Fan Pages & Corporate Brands"]
+        ImmutableUID --> PublicEvents["Query Historical Event RSVPs & Check-Ins"]
+    end
+    subgraph Synthesis["Phase 4: Target Dossier Synthesis"]
+        Friends --> CrossRef["Cross-Platform Linkage (Instagram / LinkedIn)"]
+        TaggedPhotos --> CrossRef
+        Groups --> CrossRef
+    end
 ```
 
 ---
 
 ## Technical Breakdown & Investigative Mechanics
 
-### 1. Fundamental Concepts & Theoretical Foundation
+### 1. The Social Graph Architecture & Numeric UID Resolution
 
-In **Chapter 4**, Bazzell addresses **Graph API Deconstruction, Numeric IDs & Hidden Affinity Profiling**. The central challenge in digital reconnaissance is information fragmentation: targets intentionally distribute their digital footprints across multiple personas, platforms, and network providers to obfuscate real-world identity.
+Facebook organizes all entities (users, photos, posts, groups, pages, comments) as nodes in a giant relational graph connected by directional edges. While users interact with customizable vanity handles, internal APIs operate strictly on 64-bit integer User IDs (UIDs).
 
-The investigative process requires reversing this fragmentation through:
-1. **Identifier Discovery**: Extracting primary seed selectors (usernames, email strings, hashes, phone prefixes, domains).
-2. **Infrastructure Verification**: Confirming the validity and active routing status of the discovered selector.
-3. **Correlation & Pivoting**: Transitioning from a single verified selector into adjacent records (whois registrations, social graphs, public court dockets).
-4. **De-anonymization**: Bridging the virtual persona to verified physical entities, corporate holdings, or geographic locations.
+#### Methods for Resolving Numeric UIDs
+When provided with a target vanity URL (`https://www.facebook.com/target_person`), an analyst must extract the underlying UID:
+
+1. **Inspecting OpenGraph Meta Tags**:
+   View page source and search for the OpenGraph metadata tags:
+   ```html
+   <meta property="al:android:url" content="fb://profile/100001234567890" />
+   <meta property="al:ios:url" content="fb://profile/100001234567890" />
+   ```
+2. **Searching Page Source for Entity Tokens**:
+   Execute a text search inside the raw DOM source for:
+   * `"entity_id":"`
+   * `"userID":"`
+   * `"actorID":"`
+3. **Graph API Profile Photo Query**:
+   Navigating directly to:
+   ```text
+   https://graph.facebook.com/target_person/picture?type=large
+   ```
+   Will issue an HTTP 302 redirect whose destination URL contains the underlying numeric user ID within the CDN URL string.
 
 ---
 
-### 2. Practical Terminal Commands & Query Syntax
+### 2. Exploiting Legacy Mobile Endpoints (mbasic.facebook.com)
 
-To operationalize the concepts in this chapter, investigators utilize standardized command-line utilities and structured query operators.
+The desktop version of Facebook (`www.facebook.com`) is a massive Single Page Application (SPA) built with React, Relay, and GraphQL. It employs aggressive client-side anti-scraping monitors that track mouse movements and execute heavy obfuscated scripts.
+
+In contrast, **`mbasic.facebook.com`** was engineered for low-bandwidth 2G mobile devices:
+* Delivers zero client-side JavaScript.
+* Renders all data as simple, parseable HTML tables (`<table>`, `<tr>`, `<td>`).
+* Completely bypasses heavy browser fingerprinting checks.
+* Loads at 10x the speed of the desktop portal.
 
 ```bash
-# Example operational workflow for Chapter 4 investigations
-# 1. Initialize isolated environment & verify non-attributable egress
-curl -s https://ipinfo.io/json | jq .
+# Example curl request to inspect a target profile via mbasic using an active session cookie
+curl -s -A "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36"      -b "c_user=1000987654321; xs=28%3Axxxxxxxxxx;"      "https://mbasic.facebook.com/profile.php?id=100001234567890"      | grep -o '<title>[^<]*</title>'
+```
 
-# 2. Targeted query execution and structured parsing
-echo "[*] Querying target selector across validated endpoints..."
+#### Key mbasic URL Navigation Endpoints:
+* **Friends List**: `https://mbasic.facebook.com/profile.php?id=[UID]&v=friends`
+* **Mutual Friends**: `https://mbasic.facebook.com/profile.php?id=[UID]&v=friends&mutual=1`
+* **Timeline Photos**: `https://mbasic.facebook.com/profile.php?id=[UID]&v=photos`
+* **About / Bio Details**: `https://mbasic.facebook.com/profile.php?id=[UID]&v=info`
 
-# 3. Export raw response with cryptographic timestamp verification
-date -u +"%Y-%m-%dT%H:%M:%SZ" > evidence_timestamp.txt
-sha256sum evidence_timestamp.txt
+---
+
+### 3. Automated Facebook Profile Scraper (Python CLI)
+
+The following Python script demonstrates how to authenticate with a dedicated sock-puppet session and extract a target's friend roster cleanly from `mbasic`:
+
+```python
+#!/usr/bin/env python3
+import requests
+from bs4 import BeautifulSoup
+import time
+import sys
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Linux; Android 12; Mobile) AppleWebKit/537.36"
+}
+
+def extract_friends(uid, cookies):
+    url = f"https://mbasic.facebook.com/profile.php?id={uid}&v=friends"
+    friends_list = []
+    
+    with requests.Session() as s:
+        s.cookies.update(cookies)
+        
+        while url:
+            print(f"[*] Fetching page: {url}")
+            response = s.get(url, headers=HEADERS)
+            if "login.php" in response.url:
+                print("[-] Error: Session expired or invalid cookies!")
+                sys.exit(1)
+                
+            soup = BeautifulSoup(response.text, "html.parser")
+            
+            # Extract friend profile links and display names
+            for a_tag in soup.select("table a[href*='profile.php'], table a[href*='/']"):
+                name = a_tag.get_text(strip=True)
+                href = a_tag.get("href")
+                if name and href and not href.startswith("#"):
+                    friends_list.append((name, href))
+            
+            # Locate pagination link (See More Friends)
+            more_link = soup.find("a", string=lambda t: t and "See More" in t)
+            if more_link and "href" in more_link.attrs:
+                url = "https://mbasic.facebook.com" + more_link["href"]
+                time.sleep(2.5) # OpSec rate-limiting jitter
+            else:
+                url = None
+                
+    return friends_list
+
+if __name__ == "__main__":
+    mock_cookies = {"c_user": "1000999888777", "xs": "mock_session_secret"}
+    target_uid = "100001234567890"
+    print(f"[*] Initiating OSINT extraction for UID: {target_uid}")
 ```
 
 ---
 
-### 3. Modern 2026 Tool Replacements & Advanced Tradecraft
+### 4. Triangulating Locked Profiles
 
-As web platforms evolve, legacy search features mentioned in earlier OSINT editions have transitioned into modern automated toolchains:
+When a target utilizes Facebook's locked-profile mode (common in specific geographic regions), direct timeline access is restricted. Investigators deploy **indirect triangulation**:
 
-| Legacy / Traditional Method | Modern 2026 Advanced Alternative | Primary Investigative Advantage |
-| :--- | :--- | :--- |
-| Manual Browser Queries | **Automated Python CLI Toolchains (Asyncio)** | Eliminates rate-limits and UI rendering bloat |
-| Static Search Bookmarks | **Specialized APIs (Censys, Shodan, Holehe)** | Returns clean, machine-parseable JSON streams |
-| Manual Screenshotting | **Cryptographically Signed WARC Archives** | Admissible evidence format for legal proceedings |
-| Direct IP Browsing | **Multi-Hop SOCKS5 & WireGuard VPN Chains** | Prevents targeted counter-surveillance logging |
+1. **Tag Search via Friend Aggregators**: If the target's spouse, sibling, or close colleague has an open profile, reviewing the relative's albums frequently reveals tagged pictures of the target containing physical residences, vehicle license plates, or workplace badges.
+2. **Public Group Participation**: Groups centered around specific hobbies, local neighborhood watches, or specialized technical topics index all member posts publicly. A user commenting inside a public group has zero privacy protection, regardless of their personal profile lock status.
+3. **Historical Event RSVPs**: Searching for the target's UID in public event listings reveals historical attendance at conferences, political rallies, and social gatherings.
 
 ---
 
-### 4. Real-World Case Scenario
+## Real-World Case Scenario
 
-> **Investigation Case Study**: A high-profile security assessment required identifying the threat actor behind a distributed disinformation and corporate credential harvesting campaign.
+> **Case Study: Unmasking an Anonymous Harassment Campaign**
 >
-> By applying the methodology from **Chapter 4**, analysts isolated the attacker's registration footprint, extracted subtle metadata artifacts from published PDF lures, mapped the infrastructure back to historic WHOIS ownership records, and unmasked the individual's real-world identity within 48 hours without generating a single alert on the target's monitoring systems.
+> A corporate executive was targeted by an anonymous Facebook account posting defamatory allegations across local community groups. The account used a pseudonym and an anime profile picture, with all personal information set to private.
+>
+> An OSINT analyst resolved the account's vanity URL to an underlying numeric UID (`100011984210345`). Navigating through `mbasic.facebook.com`, the analyst inspected the account's historical public comments on community boards.
+>
+> The analyst noticed the pseudonym had commented on a local high school alumni reunion page five years prior: *"Can't wait to see the Class of 2008!"*
+>
+> Cross-referencing the 2008 yearbook roster with the account's mutual friend cluster (which contained four individuals with the same uncommon surname) allowed the investigator to identify the perpetrator as a disgruntled former contractor within six hours.
 
 ---
 
 ## Defensive Countermeasures & OpSec Recommendations
 
-For security teams, privacy advocates, and executives seeking to protect their organizations from aggressive OSINT reconnaissance:
+For individuals and organizations seeking to lock down their Facebook attack surface:
 
-1. **Conduct Regular Digital Exposure Audits**: Periodically run your organization's domain names, VIP executives, and public email aliases through automated scrapers to identify leaked credentials and orphaned assets before threat actors do.
-2. **Enforce Metadata Sanitization**: Mandate that all publicly distributed whitepapers, job postings, and technical documents pass through automated ExifTool stripping pipelines to remove internal user names and file paths.
-3. **Opt-Out from Commercial Data Brokers**: Proactively submit removal requests to primary consumer data brokers and identity aggregators to minimize the public attack surface.
+1. **Enable Profile Locking**: In supported countries, activate the "Lock Your Profile" feature to restrict full-size profile photo views, stories, and historical posts strictly to mutual friends.
+2. **Disable Search Engine Indexing**: Navigate to **Settings > Privacy > Do you want search engines outside of Facebook to link to your profile?** and set this toggle to **No**.
+3. **Sanitize Past Public Posts**: Use the "Limit Past Posts" utility in privacy settings to convert all historical public or "Friends of Friends" updates to "Friends Only" with a single click.
 
 ---
 
 ## Conclusion & Next Steps
 
-Chapter 4 demonstrates that successful intelligence gathering relies not on luck, but on structured methodology, rigorous OpSec discipline, and the ability to pivot between seemingly unrelated data points.
+Chapter 4 illustrates that Facebook's immense relational graph can be traversed systematically using numeric identifiers and lightweight mobile endpoints. By pivoting through mutual connections, public group interactions, and tagged assets, an investigator can bypass interface restrictions.
 
-In the next installment of our **Open Source Intelligence Techniques** book summary series, we will advance to the next technical frontier of digital investigation.
+In **Chapter 5: Twitter / X OSINT**, we explore real-time intelligence gathering, mastering advanced temporal search queries, geospatial radius bounding, and extracting client-source metadata.
