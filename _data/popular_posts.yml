@@ -1,0 +1,24 @@
+- url: /posts/android-security-internals-chapter-1/
+  title: "Android Security Internals: Android's Security Model"
+  category: "Android Security"
+  base_views: 3840
+
+- url: /posts/osint-techniques-chapter-1/
+  title: "OSINT Techniques: Foundations & Computer Preparation"
+  category: "OSINT"
+  base_views: 3120
+
+- url: /posts/practical-reverse-engineering-chapter-1/
+  title: "Practical Reverse Engineering: x86/x64 Architecture & Assembly"
+  category: "Reverse Engineering"
+  base_views: 2690
+
+- url: /posts/creating-a-keylogger-for-security-audits/
+  title: "Creating a Keylogger for Security Audits & Defensive Evasion"
+  category: "Scripts"
+  base_views: 2240
+
+- url: /posts/social-engineering-art-of-human-hacking-chapter-1/
+  title: "Social Engineering: Psychological Pretexts & Attack Vectors"
+  category: "Social Engineering"
+  base_views: 1980

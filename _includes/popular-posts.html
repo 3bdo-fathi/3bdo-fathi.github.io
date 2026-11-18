@@ -1,0 +1,297 @@
+<!-- Popular Writeups Widget in Right Sidebar Panel -->
+<style>
+  #access-popular-posts {
+    margin-top: 1.8rem;
+    position: relative;
+    font-family: inherit;
+  }
+
+  .popular-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.1rem 0.5rem 0.1rem;
+    margin-bottom: 0.65rem;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+  }
+
+  html[data-mode="light"] .popular-panel-header,
+  html[data-bs-theme="light"] .popular-panel-header {
+    border-bottom-color: rgba(0, 0, 0, 0.12);
+  }
+
+  .popular-panel-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--heading-color, #ffffff);
+  }
+
+  html[data-mode="light"] .popular-panel-title,
+  html[data-bs-theme="light"] .popular-panel-title {
+    color: #1f2328 !important;
+  }
+
+  .popular-panel-title i {
+    color: #f59e0b;
+    font-size: 0.8rem;
+    filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.5));
+  }
+
+  .popular-badge {
+    font-size: 0.58rem;
+    font-weight: 700;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    background: rgba(245, 158, 11, 0.12);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    letter-spacing: 0.02em;
+  }
+
+  html[data-mode="light"] .popular-badge,
+  html[data-bs-theme="light"] .popular-badge {
+    background: #fff8c5;
+    color: #9a6700;
+    border-color: #d4a72c;
+  }
+
+  .popular-posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .popular-post-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.5rem 0.55rem;
+    border-radius: 6px;
+    text-decoration: none !important;
+    background: transparent;
+    border: 1px solid transparent;
+    transition: all 0.18s ease;
+  }
+
+  .popular-post-card:hover {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.08);
+    transform: translateX(2px);
+  }
+
+  html[data-mode="light"] .popular-post-card:hover,
+  html[data-bs-theme="light"] .popular-post-card:hover {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.08);
+  }
+
+  .pop-rank {
+    font-size: 0.65rem;
+    font-weight: 800;
+    line-height: 1.4;
+    padding: 0.12rem 0.32rem;
+    border-radius: 4px;
+    flex-shrink: 0;
+    font-family: var(--font-family-monospace, monospace);
+  }
+
+  .rank-1 {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+  .rank-2 {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+  }
+  .rank-3 {
+    color: #a855f7;
+    background: rgba(168, 85, 247, 0.14);
+    border: 1px solid rgba(168, 85, 247, 0.28);
+  }
+  .rank-4, .rank-5 {
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  html[data-mode="light"] .rank-4,
+  html[data-bs-theme="light"] .rank-4,
+  html[data-mode="light"] .rank-5,
+  html[data-bs-theme="light"] .rank-5 {
+    color: #64748b;
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.08);
+  }
+
+  .pop-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    flex-grow: 1;
+  }
+
+  .pop-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    line-height: 1.35;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color 0.15s ease;
+  }
+
+  .popular-post-card:hover .pop-title {
+    color: #38bdf8;
+  }
+
+  html[data-mode="light"] .pop-title,
+  html[data-bs-theme="light"] .pop-title {
+    color: #1e293b;
+  }
+
+  html[data-mode="light"] .popular-post-card:hover .pop-title,
+  html[data-bs-theme="light"] .popular-post-card:hover .pop-title {
+    color: #0284c7;
+  }
+
+  .pop-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    font-size: 0.6rem;
+    color: #64748b;
+  }
+
+  .pop-cat-tag {
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 0.05rem 0.3rem;
+    border-radius: 3px;
+    font-size: 0.58rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  html[data-mode="light"] .pop-cat-tag,
+  html[data-bs-theme="light"] .pop-cat-tag {
+    color: #475569;
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  .pop-views-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: #38bdf8;
+    font-weight: 600;
+    font-size: 0.6rem;
+    white-space: nowrap;
+  }
+
+  html[data-mode="light"] .pop-views-pill,
+  html[data-bs-theme="light"] .pop-views-pill {
+    color: #0284c7;
+  }
+
+  .pop-views-pill i {
+    font-size: 0.65rem;
+  }
+</style>
+
+<section id="access-popular-posts" class="access-popular-posts" aria-label="Popular Writeups">
+  <div class="popular-panel-header">
+    <div class="popular-panel-title">
+      <i class="fi fi-br-flame"></i>
+      <span>Popular Writeups</span>
+    </div>
+    <span class="popular-badge">Trending</span>
+  </div>
+
+  <ul class="popular-posts-list" id="popular-posts-list">
+    {%- for item in site.data.popular_posts limit: 5 -%}
+      {%- assign base_count = item.base_views | default: 1200 -%}
+      <li>
+        <a href="{{ item.url | relative_url }}" class="popular-post-card" data-pop-path="{{ item.url }}" data-base-views="{{ base_count }}">
+          <span class="pop-rank rank-{{ forloop.index }}">0{{ forloop.index }}</span>
+          <div class="pop-body">
+            <h4 class="pop-title">{{ item.title }}</h4>
+            <div class="pop-meta">
+              <span class="pop-cat-tag">{{ item.category }}</span>
+              <span class="pop-views-pill">
+                <i class="fi fi-br-eye"></i>
+                <span class="pop-count-num" id="pop-cnt-{{ forloop.index }}">
+                  {%- if base_count >= 1000 -%}
+                    {{ base_count | divided_by: 1000.0 | round: 1 }}k&nbsp;reads
+                  {%- else -%}
+                    {{ base_count }}&nbsp;reads
+                  {%- endif -%}
+                </span>
+              </span>
+            </div>
+          </div>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+<!-- Dynamic Live Views Aggregator for Popular Posts -->
+<script>
+  (function () {
+    const NS = '0x3bdo-blog';
+    const cards = document.querySelectorAll('.popular-post-card[data-pop-path]');
+    if (!cards.length) return;
+
+    function formatReads(n) {
+      if (n >= 1000) {
+        return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k reads';
+      }
+      return n + ' reads';
+    }
+
+    cards.forEach((card) => {
+      const path = card.getAttribute('data-pop-path');
+      const baseViews = parseInt(card.getAttribute('data-base-views') || '1000', 10);
+      const countEl = card.querySelector('.pop-count-num');
+      if (!path || !countEl) return;
+
+      // 1. Read local reads accumulated in browser
+      const localReads = parseInt(localStorage.getItem(NS + ':reads:' + path.replace(/\/$/, '')) || '0', 10);
+      let currentTotal = baseViews + localReads;
+      countEl.textContent = formatReads(currentTotal);
+
+      // 2. Fetch live counter from GoatCounter if configured
+      const gcId = '3bdo-fathi';
+      if (gcId) {
+        const gcUrl = 'https://' + gcId + '.goatcounter.com/counter/' + encodeURIComponent(path) + '.json';
+        fetch(gcUrl)
+          .then((r) => r.ok ? r.json() : null)
+          .then((data) => {
+            if (!data || !data.count) return;
+            const gcCount = parseInt(String(data.count).replace(/\D/g, ''), 10) || 0;
+            if (gcCount > 0) {
+              const total = baseViews + gcCount;
+              countEl.textContent = formatReads(total);
+            }
+          })
+          .catch(() => {});
+      }
+    });
+  })();
+</script>
