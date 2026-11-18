@@ -461,14 +461,14 @@ hide_stats: true
       <span class="profile-handle">0x3bdo</span>
     </div>
 
-    <div class="profile-title">Cyber Security Engineer &amp; Penetration Tester</div>
+    <div class="profile-title">Offensive Security Practitioner &amp; Penetration Tester</div>
 
     <div class="profile-meta">
       <span><i class="fi fi-br-marker"></i> Cairo, Egypt</span>
       <span>&bull;</span>
-      <span><i class="fi fi-br-shield-check"></i> Offensive Security</span>
+      <span><i class="fi fi-br-shield-check"></i> Offensive Security &amp; Red Teaming</span>
       <span>&bull;</span>
-      <span><i class="fi fi-br-globe"></i> English &amp; Arabic</span>
+      <span><i class="fi fi-br-book-alt"></i> Technical Research &amp; Mentorship</span>
     </div>
 
     <!-- Contact Row (أزرار التواصل) -->
@@ -492,8 +492,14 @@ hide_stats: true
 
     <!-- Description (الوصف المهني) -->
     <div class="profile-bio-block">
+      <p class="bio-text">
+        I am an Offensive Security Practitioner, Penetration Tester, and Security Researcher based in Cairo, Egypt. My focus revolves around evaluating real-world attack surfaces across enterprise infrastructures, modern web applications, native mobile architectures, and Active Directory environments. I approach offensive security through an adversarial engineering lens—understanding not just how to compromise a target, but analyzing the fundamental mechanics behind every vulnerability to design resilient defensive mitigations.
+      </p>
+      <p class="bio-text">
+        My technical work emphasizes practical hands-on tradecraft: dissecting complex business logic and authorization flaws (BOLA/IDOR), auditing native mobile binaries with dynamic instrumentation (Frida), mapping enterprise Active Directory attack vectors with BloodHound, and exploring low-level mechanics through reverse engineering and binary analysis.
+      </p>
       <p class="bio-text" style="margin-bottom: 0;">
-        Offensive security engineer based in Cairo, focused on web and API security, mobile applications, and Active Directory. I write practical, step-by-step breakdowns of how attacks work and how to fix them.
+        This platform serves as an open-access technical archive and knowledge base. Every article, methodology guide, and lab writeup published here is forged through actual offensive engagements, practical lab research, and continuous experimentation—offered freely as a contribution to the community and dedicated as an ongoing charity (Sadaqah Jariyah).
       </p>
     </div>
   </header>
@@ -501,7 +507,7 @@ hide_stats: true
   <!-- Technical Focus: Web, Mobile, Network -->
   <div class="section-heading">
     <i class="fi fi-br-crosshair"></i>
-    <span>Technical Focus</span>
+    <span>Technical Focus Areas</span>
   </div>
   <div class="focus-3col-grid">
     <!-- Web & API Security -->
@@ -512,14 +518,14 @@ hide_stats: true
           <h3 class="focus-box-title">Web &amp; API Security</h3>
         </div>
         <p class="focus-box-desc">
-          Auditing web apps and modern APIs (REST, GraphQL), authorization logic flaws (BOLA/IDOR), OAuth/JWT workflows, SSRF, injection attacks, and secure code reviews.
+          Auditing modern web applications, microservices, and API architectures (REST, GraphQL). Focus on Broken Object Level Authorization (BOLA/IDOR), business logic bypasses, complex OAuth 2.0 / JWT flows, SSRF, and source code review.
         </p>
       </div>
       <div class="focus-box-pills">
         <span class="focus-box-pill">OWASP Top 10</span>
-        <span class="focus-box-pill">GraphQL / REST</span>
-        <span class="focus-box-pill">IDOR / BOLA</span>
-        <span class="focus-box-pill">OAuth &amp; JWT</span>
+        <span class="focus-box-pill">REST &amp; GraphQL</span>
+        <span class="focus-box-pill">BOLA / IDOR</span>
+        <span class="focus-box-pill">OAuth 2.0 &amp; JWT</span>
       </div>
     </div>
 
@@ -531,7 +537,7 @@ hide_stats: true
           <h3 class="focus-box-title">Mobile Application Security</h3>
         </div>
         <p class="focus-box-desc">
-          Static and dynamic security assessments for Android and iOS applications, SSL/TLS pinning bypass, root/jailbreak detection evasion, and Frida dynamic instrumentation.
+          Comprehensive static and dynamic assessments for Android and iOS following OWASP MASVS. Runtime instrumentation with Frida, SSL/TLS certificate pinning bypasses, root/jailbreak evasion, and native binary reversing.
         </p>
       </div>
       <div class="focus-box-pills">
@@ -550,13 +556,13 @@ hide_stats: true
           <h3 class="focus-box-title">Network &amp; Active Directory</h3>
         </div>
         <p class="focus-box-desc">
-          Enterprise internal penetration testing, BloodHound attack path analysis, Kerberos abuse, NTLM relaying, AD CS exploitation, and multi-subnet network pivoting.
+          Enterprise internal penetration testing, Active Directory domain dominance simulation, BloodHound attack path auditing, Kerberos exploitation (Kerberoasting, AS-REP), AD CS abuse, and multi-stage network pivoting via Ligolo-ng.
         </p>
       </div>
       <div class="focus-box-pills">
         <span class="focus-box-pill">Active Directory</span>
         <span class="focus-box-pill">BloodHound</span>
-        <span class="focus-box-pill">Kerberoasting</span>
+        <span class="focus-box-pill">Kerberos &amp; AD CS</span>
         <span class="focus-box-pill">Ligolo-ng</span>
       </div>
     </div>
@@ -565,7 +571,7 @@ hide_stats: true
   <!-- Research & Series on this Blog (100% Dynamic) -->
   <div class="section-heading">
     <i class="fi fi-br-book-bookmark"></i>
-    <span>Research &amp; Series on this Blog</span>
+    <span>Technical Series &amp; Research Writeups</span>
   </div>
 
   {% assign all_series_list = "" | split: "" %}
