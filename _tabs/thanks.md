@@ -803,7 +803,6 @@ hide_stats: true
   }
 
   .f-input,
-  .f-select,
   .f-textarea {
     width: 100%;
     border-radius: 6px;
@@ -815,12 +814,64 @@ hide_stats: true
     box-sizing: border-box;
   }
 
+  .f-select {
+    width: 100%;
+    border-radius: 7px;
+    padding: 0.6rem 2.2rem 0.6rem 0.85rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    background-color: #0b0f19;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #ffffff !important;
+    box-sizing: border-box;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 14px;
+    transition: all 0.18s ease;
+  }
+
+  .f-select:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    outline: none;
+  }
+
+  .f-select option {
+    background-color: #0d1117 !important;
+    color: #f8fafc !important;
+    padding: 8px 12px;
+  }
+
   html[data-mode="light"] .f-input,
-  html[data-mode="light"] .f-select,
   html[data-mode="light"] .f-textarea {
     background: #f8fafc;
     border-color: #cbd5e1;
     color: #0f172a;
+  }
+
+  html[data-mode="light"] .f-select,
+  html[data-bs-theme="light"] .f-select {
+    background-color: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  }
+
+  html[data-mode="light"] .f-select:focus,
+  html[data-bs-theme="light"] .f-select:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+  }
+
+  html[data-mode="light"] .f-select option,
+  html[data-bs-theme="light"] .f-select option {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
   }
 
   .f-textarea {
@@ -1401,8 +1452,9 @@ hide_stats: true
 
         <div class="f-row">
           <div>
-            <label style="font-size: 0.76rem; font-weight: 700; color: #cbd5e1; display: block; margin-bottom: 0.25rem;" for="visibility-preference-select">
-              Recognition Type &amp; Visibility
+            <label style="font-size: 0.78rem; font-weight: 750; color: #f1f5f9; display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.3rem;" for="visibility-preference-select">
+              <svg class="u-ico u-ico-sm" style="color: #38bdf8;" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+              <span>Recognition Type &amp; Visibility</span>
             </label>
             <select id="visibility-preference-select" name="visibility_preference" class="f-select">
               <option value="Community Supporter (Public)" selected>Community Supporter (Public Name)</option>
