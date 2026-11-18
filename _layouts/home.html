@@ -1102,7 +1102,7 @@ layout: default
 
 <!-- Sleek Folders Stack (فولدرات تحت بعض - 100% Dynamic) -->
 <div id="series-cards-grid" class="folders-stack">
-  {% assign priority_folders = "Hack The Box,Android Security,Penetration Testing,Social Engineering,Reverse Engineering,Network Security,Application Security,Scripts,Threat Intelligence,Python,Bash" | split: "," %}
+  {% assign priority_folders = "Hack The Box,Android Security,Penetration Testing,Social Engineering,Reverse Engineering,OSINT,Network Security,Application Security,Scripts,Threat Intelligence,Python,Bash" | split: "," %}
   {% assign rendered_folders = "" | split: "" %}
   {% assign excluded_folders = "Cyber Security,Mobile Security,HTB Academy" | split: "," %}
 
@@ -1151,6 +1151,11 @@ layout: default
         {% assign cat_accent = "#06B6D4" %}
         {% assign cat_accent_rgb = "6, 182, 212" %}
         {% assign cat_img = "/assets/images/topics/application-security.png" %}
+      {% elsif cat_name == 'OSINT' or cat_name == 'Open Source Intelligence' %}
+        {% assign cat_accent = "#6366F1" %}
+        {% assign cat_accent_rgb = "99, 102, 241" %}
+        {% assign cat_img = "/assets/images/topics/osint.png" %}
+        {% assign cat_unit = "Chapters" %}
       {% elsif cat_name == 'Scripts' or cat_name == 'Python' or cat_name == 'Bash' %}
         {% assign cat_accent = "#10B981" %}
         {% assign cat_accent_rgb = "16, 185, 129" %}
