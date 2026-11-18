@@ -3,11 +3,12 @@
 # ==============================================================================
 
 - name: "مهاب ناصر"
+  link: "https://www.linkedin.com/in/mohabnasser/"
   anonymous: false
-  role: "Early Supporter & Colleague"
+  role: "Security Researcher & Supporter"
   date: "Nov 2026"
   tier: "Champion"
-  message: "كل الدعم لاستمرار هذا المحتوى القيم ونشر العلم النافع ومساندة المعامل والمحتوى المجاني."
+  message: "صدقة بنية شفاء والده، نسأل الله العظيم رب العرش العظيم أن يمنّ عليه بالشفاء العاجل التام وتمام الصحة والعافية."
 
 - name: "فاعل خير"
   anonymous: true

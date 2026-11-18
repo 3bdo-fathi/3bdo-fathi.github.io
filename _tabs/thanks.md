@@ -858,6 +858,37 @@ hide_stats: true
     color: #0f172a;
   }
 
+  .supporter-name-link {
+    color: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.18s ease;
+  }
+
+  .supporter-name-link:hover {
+    color: #c084fc;
+    text-decoration: underline;
+  }
+
+  html[data-mode="light"] .supporter-name-link:hover,
+  html[data-bs-theme="light"] .supporter-name-link:hover {
+    color: #78206c;
+  }
+
+  .supporter-name-link .link-ext-icon {
+    width: 13px;
+    height: 13px;
+    opacity: 0.65;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .supporter-name-link:hover .link-ext-icon {
+    opacity: 1;
+    transform: translate(1px, -1px);
+  }
+
   .supporter-role {
     font-size: 0.76rem;
     color: #94a3b8;
@@ -1375,7 +1406,7 @@ hide_stats: true
               <div class="knowledge-name-col">
                 <h3 class="knowledge-name">Muhab Nasser (@Muhabzz)</h3>
                 <p class="knowledge-role-line">
-                  Security Researcher &bull; <a href="https://github.com/Muhabzz/CPTS-Arabic-Explanation" target="_blank" rel="noopener noreferrer">CPTS Arabic Explanation</a>
+                  Security Researcher &bull; <a href="https://www.linkedin.com/in/mohabnasser/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &bull; <a href="https://github.com/Muhabzz/CPTS-Arabic-Explanation" target="_blank" rel="noopener noreferrer">CPTS Arabic Explanation</a>
                 </p>
               </div>
             </div>
@@ -1571,7 +1602,10 @@ hide_stats: true
                   <div class="supporter-name-col">
                     <h4 class="supporter-name">
                       {% if s.link %}
-                        <a href="{{ s.link }}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">{{ s.name }}</a>
+                        <a href="{{ s.link }}" target="_blank" rel="noopener noreferrer" class="supporter-name-link" title="{{ s.name }} Profile">
+                          <span>{{ s.name }}</span>
+                          <svg class="u-icon link-ext-icon" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+                        </a>
                       {% else %}
                         {{ s.name }}
                       {% endif %}
