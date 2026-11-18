@@ -638,6 +638,28 @@ hide_stats: true
     margin-bottom: 0.75rem;
   }
 
+  .instapay-strip-title {
+    font-size: 0.98rem;
+    font-weight: 850;
+    color: #f1f5f9;
+    margin: 0;
+  }
+
+  html[data-mode="light"] .instapay-strip-title,
+  html[data-bs-theme="light"] .instapay-strip-title {
+    color: #0f172a;
+  }
+
+  .instapay-strip-sub {
+    font-size: 0.74rem;
+    color: #94a3b8;
+  }
+
+  html[data-mode="light"] .instapay-strip-sub,
+  html[data-bs-theme="light"] .instapay-strip-sub {
+    color: #64748b;
+  }
+
   .ipa-copy-flex {
     display: flex;
     align-items: center;
@@ -774,6 +796,33 @@ hide_stats: true
     color: #475569;
   }
 
+  .supporter-role-txt {
+    font-size: 0.74rem;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  html[data-mode="light"] .supporter-role-txt,
+  html[data-bs-theme="light"] .supporter-role-txt {
+    color: #64748b;
+  }
+
+  .supporter-footer-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: #64748b;
+    padding-top: 0.45rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  html[data-mode="light"] .supporter-footer-meta,
+  html[data-bs-theme="light"] .supporter-footer-meta {
+    border-top-color: #f1f5f9;
+    color: #64748b;
+  }
+
   /* Responsive Clean Form */
   .form-card-simple {
     border-radius: 8px;
@@ -787,6 +836,45 @@ hide_stats: true
   html[data-bs-theme="light"] .form-card-simple {
     background: #ffffff;
     border-color: rgba(0, 0, 0, 0.08);
+  }
+
+  .form-desc-txt {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin: 0.25rem 0 0 0;
+  }
+
+  html[data-mode="light"] .form-desc-txt,
+  html[data-bs-theme="light"] .form-desc-txt {
+    color: #64748b;
+  }
+
+  .f-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  html[data-mode="light"] .f-label,
+  html[data-bs-theme="light"] .f-label {
+    color: #334155;
+  }
+
+  .f-label-highlight {
+    font-size: 0.78rem;
+    font-weight: 750;
+    color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.3rem;
+  }
+
+  html[data-mode="light"] .f-label-highlight,
+  html[data-bs-theme="light"] .f-label-highlight {
+    color: #0f172a;
   }
 
   .f-row {
@@ -1343,8 +1431,8 @@ hide_stats: true
       <div class="infra-instapay-strip">
         <div class="instapay-row-top">
           <div>
-            <h3 style="font-size: 0.98rem; font-weight: 850; color: #f1f5f9; margin: 0;">Support via InstaPay</h3>
-            <span style="font-size: 0.74rem; color: #94a3b8;">Instant Payment Network (Egypt &bull; IPN)</span>
+            <h3 class="instapay-strip-title">Support via InstaPay</h3>
+            <span class="instapay-strip-sub">Instant Payment Network (Egypt &bull; IPN)</span>
           </div>
 
           <a href="https://ipn.eg/S/abduuulrahmanmhamed/instapay/3MSMqx" target="_blank" rel="noopener noreferrer" class="sec-action-link" style="background: #78206c; color: #ffffff !important; border-color: #78206c;">
@@ -1402,7 +1490,7 @@ hide_stats: true
               </div>
 
               {% if s.role %}
-                <p style="font-size: 0.74rem; color: #94a3b8; margin: 0;">{{ s.role }}</p>
+                <p class="supporter-role-txt">{{ s.role }}</p>
               {% endif %}
 
               {% if s.message %}
@@ -1410,7 +1498,7 @@ hide_stats: true
               {% endif %}
             </div>
 
-            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; color: #64748b; padding-top: 0.45rem; border-top: 1px solid rgba(255, 255, 255, 0.04);">
+            <div class="supporter-footer-meta">
               <span>{{ s.date | default: "Nov 2026" }}</span>
               <span style="color: #22c55e; font-weight: 700;">Verified</span>
             </div>
@@ -1423,7 +1511,7 @@ hide_stats: true
     <div class="form-card-simple" id="supporter-confirm-card">
       <div style="margin-bottom: 1rem;">
         <h3 class="sec-title" style="font-size: 1.15rem;">Submit Contribution Details</h3>
-        <p style="font-size: 0.8rem; color: #94a3b8; margin: 0.25rem 0 0 0;">
+        <p class="form-desc-txt">
           If you contributed via InstaPay, please share your transfer details below so we can verify the transaction against our incoming records. Confidentiality is guaranteed: we never collect passwords or PINs.
         </p>
       </div>
@@ -1436,14 +1524,14 @@ hide_stats: true
 
         <div class="f-row">
           <div>
-            <label style="font-size: 0.76rem; font-weight: 700; color: #cbd5e1; display: block; margin-bottom: 0.25rem;" for="supporter-name-input">
+            <label class="f-label" for="supporter-name-input">
               Name / Public Alias *
             </label>
             <input type="text" id="supporter-name-input" name="supporter_name" class="f-input" placeholder="e.g. Muhab Nasser or Anonymous Benefactor" required>
           </div>
 
           <div>
-            <label style="font-size: 0.76rem; font-weight: 700; color: #cbd5e1; display: block; margin-bottom: 0.25rem;" for="supporter-instapay-input">
+            <label class="f-label" for="supporter-instapay-input">
               InstaPay IPA or Phone *
             </label>
             <input type="text" id="supporter-instapay-input" name="instapay_ipa_or_phone" class="f-input" placeholder="e.g. username@instapay or 010xxxxxxxx" required>
@@ -1452,7 +1540,7 @@ hide_stats: true
 
         <div class="f-row">
           <div>
-            <label style="font-size: 0.78rem; font-weight: 750; color: #f1f5f9; display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.3rem;" for="visibility-preference-select">
+            <label class="f-label-highlight" for="visibility-preference-select">
               <svg class="u-ico u-ico-sm" style="color: #38bdf8;" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
               <span>Recognition Type &amp; Visibility</span>
             </label>
@@ -1465,7 +1553,7 @@ hide_stats: true
           </div>
 
           <div>
-            <label style="font-size: 0.76rem; font-weight: 700; color: #cbd5e1; display: block; margin-bottom: 0.25rem;" for="supporter-contact-input">
+            <label class="f-label" for="supporter-contact-input">
               Contact Method *
             </label>
             <input type="text" id="supporter-contact-input" name="supporter_contact" class="f-input" placeholder="example@email.com or @handle" required>
@@ -1473,14 +1561,14 @@ hide_stats: true
         </div>
 
         <div style="margin-bottom: 0.75rem;">
-          <label style="font-size: 0.76rem; font-weight: 700; color: #cbd5e1; display: block; margin-bottom: 0.25rem;" for="transfer-ref-input">
+          <label class="f-label" for="transfer-ref-input">
             Transaction Reference ID or Time (Optional)
           </label>
           <input type="text" id="transfer-ref-input" name="transfer_reference" class="f-input" placeholder="e.g. Ref #12345678 or Nov 18, 2026 at 4:00 PM">
         </div>
 
         <div style="margin-bottom: 1rem;">
-          <label style="font-size: 0.76rem; font-weight: 700; color: #cbd5e1; display: block; margin-bottom: 0.25rem;" for="supporter-note-input">
+          <label class="f-label" for="supporter-note-input">
             Message, Feedback or Prayer Note (Optional)
           </label>
           <textarea id="supporter-note-input" name="supporter_note" class="f-textarea" placeholder="Write a message, feedback, or prayer to be displayed alongside your name..."></textarea>

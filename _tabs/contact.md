@@ -122,6 +122,15 @@ hide_stats: true
     flex-shrink: 0;
   }
 
+  .channel-icon-gh {
+    color: #cbd5e1;
+  }
+
+  html[data-mode="light"] .channel-icon-gh,
+  html[data-bs-theme="light"] .channel-icon-gh {
+    color: #1e293b;
+  }
+
   .channel-meta {
     display: flex;
     flex-direction: column;
@@ -435,7 +444,7 @@ hide_stats: true
     <!-- GitHub -->
     <a href="https://github.com/3bdo-fathi" target="_blank" rel="noopener noreferrer" class="channel-pill">
       <div class="channel-left">
-        <span class="channel-icon" style="color: #cbd5e1;"><i class="fab fa-github"></i></span>
+        <span class="channel-icon channel-icon-gh"><i class="fab fa-github"></i></span>
         <div class="channel-meta">
           <span class="channel-label">GitHub</span>
           <span class="channel-value">github.com/3bdo-fathi</span>
