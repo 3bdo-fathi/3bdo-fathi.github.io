@@ -141,11 +141,67 @@
     font-size: 0.78rem;
     color: #6e7681;
     line-height: 1.45;
-    margin-bottom: 1rem;
+    margin-bottom: 0.65rem;
   }
 
   html[data-mode="light"] .salawat-subtitle-en,
   html[data-bs-theme="light"] .salawat-subtitle-en {
+    color: #656d76;
+  }
+
+  /* Laptop / Desktop Experience Recommendation */
+  .salawat-device-tip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.85rem;
+    margin: 0.5rem 0 1rem;
+    border-radius: 9px;
+    background: rgba(56, 189, 248, 0.05);
+    border: 1px dashed rgba(56, 189, 248, 0.25);
+    text-align: center;
+  }
+
+  .salawat-device-tip i {
+    color: #38bdf8;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+  }
+
+  .salawat-tip-ar {
+    font-family: 'Cairo', 'Noto Sans Arabic', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    line-height: 1.4;
+  }
+
+  .salawat-tip-en {
+    font-size: 0.68rem;
+    color: #64748b;
+    margin-top: 1px;
+    letter-spacing: 0.01em;
+  }
+
+  html[data-mode="light"] .salawat-device-tip,
+  html[data-bs-theme="light"] .salawat-device-tip {
+    background: rgba(9, 105, 218, 0.04);
+    border-color: rgba(9, 105, 218, 0.22);
+  }
+
+  html[data-mode="light"] .salawat-device-tip i,
+  html[data-bs-theme="light"] .salawat-device-tip i {
+    color: #0969da;
+  }
+
+  html[data-mode="light"] .salawat-tip-ar,
+  html[data-bs-theme="light"] .salawat-tip-ar {
+    color: #1f2328;
+  }
+
+  html[data-mode="light"] .salawat-tip-en,
+  html[data-bs-theme="light"] .salawat-tip-en {
     color: #656d76;
   }
 
@@ -252,6 +308,15 @@
       <div class="salawat-title-en">Peace &amp; Blessings Upon Prophet Muhammad</div>
       <div class="salawat-subtitle-en">
         May peace and blessings be upon our Prophet Muhammad, his family, and all his companions.
+      </div>
+
+      <!-- Laptop / Desktop Experience Recommendation -->
+      <div class="salawat-device-tip">
+        <i class="fi fi-br-laptop"></i>
+        <div>
+          <div class="salawat-tip-ar" dir="rtl">لأفضل تجربة تصفح وتطبيق للمعامل، يُفضّل استخدام اللابتوب</div>
+          <div class="salawat-tip-en">Best experienced on a Laptop / Desktop</div>
+        </div>
       </div>
 
       <button type="button" class="salawat-btn-primary" id="salawat-action-btn">
