@@ -10,1833 +10,1761 @@ layout: default
 
 {% include post-stats-styles.html %}
 
+<!-- ==========================================================================
+     TACTICAL CYBER LAB ARCHITECTURE & STYLES (Inspired by 0x7ouda.sh)
+     High-contrast Obsidian / Phosphor Palette, Terminal Command Search,
+     Attack Graph HUD, Cinematic 16:9 Post Grid, and Folders Switcher
+     ========================================================================== -->
 <style>
-  /* ========================================================
-     Modern Single-Row Category Filter Bar
-     ======================================================== */
-  .category-nav-container {
-    position: relative;
-    margin: 0.5rem 0 2rem;
+  :root {
+    --tac-bg: #101310;
+    --tac-surface: #161a16;
+    --tac-elevated: #1c211c;
+    --tac-border: #2b322a;
+    --tac-border-strong: #394333;
+    --tac-border-glow: #698655;
+    --tac-text: #eaece3;
+    --tac-muted: #a4ada0;
+    --tac-faint: #899580;
+    --tac-green: #b0d394;
+    --tac-green-glow: rgba(176, 211, 148, 0.15);
+    --tac-green-dim: #23301f;
+    --tac-accent-warn: #dcc28c;
+    --tac-mono: "IBM Plex Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --tac-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  html[data-mode="light"],
+  html[data-bs-theme="light"] {
+    --tac-bg: #f8fafc;
+    --tac-surface: #ffffff;
+    --tac-elevated: #f1f5f9;
+    --tac-border: #e2e8f0;
+    --tac-border-strong: #cbd5e1;
+    --tac-border-glow: #15803d;
+    --tac-text: #0f172a;
+    --tac-muted: #475569;
+    --tac-faint: #64748b;
+    --tac-green: #15803d;
+    --tac-green-glow: rgba(21, 128, 61, 0.1);
+    --tac-green-dim: #dcfce7;
+    --tac-accent-warn: #b45309;
+  }
+
+  /* ── Fullscreen Workspace Intro / Boot Sequence ── */
+  .workspace-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #0b0f0bf6;
     display: flex;
     align-items: center;
-  }
-
-  .category-track-wrapper {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .category-track-wrapper::before,
-  .category-track-wrapper::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 22px;
-    z-index: 2;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 
-  .category-track-wrapper::before {
-    left: 0;
-    background: linear-gradient(to right, var(--main-bg, #000000), transparent);
-  }
-
-  .category-track-wrapper::after {
-    right: 0;
-    background: linear-gradient(to left, var(--main-bg, #000000), transparent);
-  }
-
-  html[data-mode="light"] .category-track-wrapper::before,
-  html[data-bs-theme="light"] .category-track-wrapper::before {
-    background: linear-gradient(to right, #ffffff, transparent);
-  }
-
-  html[data-mode="light"] .category-track-wrapper::after,
-  html[data-bs-theme="light"] .category-track-wrapper::after {
-    background: linear-gradient(to left, #ffffff, transparent);
-  }
-
-  .category-filter-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding: 0.4rem 0.5rem;
-    width: 100%;
-  }
-
-  .category-filter-bar::-webkit-scrollbar {
-    display: none;
-  }
-
-  .cat-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.42rem 0.9rem;
-    border-radius: 20px;
-    background: #000000;
-    border: 1px solid #2f3336;
-    color: #71767b;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #94a3b8;
-    font-size: 0.8rem;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    user-select: none;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-    flex-shrink: 0;
-  }
-
-  .cat-pill .cat-pill-icon {
-    font-size: 0.82rem;
-    opacity: 0.75;
-    transition: all 0.2s ease;
-  }
-
-  .cat-pill .cat-pill-count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.08rem 0.42rem;
-    font-size: 0.68rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-weight: 700;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.06);
-    color: #64748b;
-    transition: all 0.2s ease;
-  }
-
-  .cat-pill:hover {
-    color: #1d9bf0;
-    border-color: rgba(29, 155, 240, 0.35);
-    background: #16181c;
-    border-color: #1d9bf0;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-  }
-
-  .cat-pill:hover .cat-pill-icon {
-    color: #1d9bf0;
+  html[data-workspace-intro="active"] .workspace-intro {
     opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
   }
 
-  .cat-pill:hover .cat-pill-count {
-    background: rgba(29, 155, 240, 0.15);
-    color: #1d9bf0;
+  .workspace-console {
+    width: 90%;
+    max-width: 480px;
+    background: #121712;
+    border: 1px solid #394333;
+    border-radius: 12px;
+    padding: 2.2rem 2rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    text-align: left;
+    position: relative;
+    font-family: var(--tac-mono);
   }
 
-  .cat-pill.active {
-    background: rgba(29, 155, 240, 0.12) !important;
-    border-color: #1d9bf0 !important;
-    color: #ffffff !important;
-    box-shadow: 0 0 16px rgba(29, 155, 240, 0.22), 0 2px 6px rgba(0, 0, 0, 0.5) !important;
+  .intro-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    color: #899580;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
   }
 
-  .cat-pill.active .cat-pill-icon {
-    color: #1d9bf0 !important;
-    opacity: 1 !important;
+  .intro-brand {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #eaece3;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.4rem;
   }
 
-  .cat-pill.active .cat-pill-count {
-    background: #1d9bf0 !important;
-    color: #030712 !important;
-    font-weight: 800 !important;
+  .intro-brand span.prompt-sym {
+    color: var(--tac-green);
+    margin-right: 0.4rem;
   }
 
-  html[data-mode="light"] .cat-pill,
-  html[data-bs-theme="light"] .cat-pill {
-    background: #ffffff !important;
-    border-color: #d0d7de !important;
-    color: #57606a !important;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+  .intro-cursor {
+    display: inline-block;
+    animation: blinkCursor 0.9s infinite;
+    color: var(--tac-green);
   }
 
-  html[data-mode="light"] .cat-pill:hover,
-  html[data-bs-theme="light"] .cat-pill:hover {
-    background: #ffffff !important;
-    border-color: #0969da !important;
-    color: #0969da !important;
+  @keyframes blinkCursor {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
   }
 
-  html[data-mode="light"] .cat-pill:hover .cat-pill-icon,
-  html[data-bs-theme="light"] .cat-pill:hover .cat-pill-icon {
-    color: #0969da !important;
+  .intro-progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: #a4ada0;
+    margin-bottom: 0.5rem;
   }
 
-  html[data-mode="light"] .cat-pill:hover .cat-pill-count,
-  html[data-bs-theme="light"] .cat-pill:hover .cat-pill-count {
-    background: rgba(9, 105, 218, 0.12) !important;
-    color: #0969da !important;
+  .intro-progress-track {
+    width: 100%;
+    height: 4px;
+    background: #1e261d;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 1rem;
   }
 
-  html[data-mode="light"] .cat-pill.active,
-  html[data-bs-theme="light"] .cat-pill.active {
-    background: #0969da !important;
-    border-color: #0969da !important;
-    color: #ffffff !important;
-    box-shadow: 0 4px 14px rgba(9, 105, 218, 0.25) !important;
+  .intro-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--tac-green);
+    transition: width 0.3s ease;
   }
 
-  html[data-mode="light"] .cat-pill.active .cat-pill-icon,
-  html[data-bs-theme="light"] .cat-pill.active .cat-pill-icon {
-    color: #ffffff !important;
+  .intro-footnote {
+    display: block;
+    font-size: 0.68rem;
+    color: #71805e;
+    letter-spacing: 0.08em;
   }
 
-  html[data-mode="light"] .cat-pill.active .cat-pill-count,
-  html[data-bs-theme="light"] .cat-pill.active .cat-pill-count {
-    background: rgba(255, 255, 255, 0.25) !important;
-    color: #ffffff !important;
+  .intro-skip {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.4rem;
+    background: transparent;
+    border: 1px solid #394333;
+    color: #a4ada0;
+    font-size: 0.72rem;
+    font-family: var(--tac-mono);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
   }
 
-  .category-scroll-btn {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: rgba(15, 23, 42, 0.9);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #94a3b8;
+  .intro-skip:hover {
+    color: var(--tac-text);
+    border-color: var(--tac-green);
+  }
+
+  /* ── 1. Hero Lab Section ── */
+  .hero-lab {
+    padding: 1.8rem 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (min-width: 992px) {
+    .hero-lab {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 2.2rem;
+    }
+  }
+
+  .hero-kicker {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 0.4rem;
     font-size: 0.72rem;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    flex-shrink: 0;
-    z-index: 3;
-    padding: 0;
+    font-family: var(--tac-mono);
+    color: var(--tac-green);
+    background: var(--tac-green-glow);
+    border: 1px solid var(--tac-border-strong);
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    letter-spacing: 0.08em;
   }
 
-  .category-scroll-btn:hover {
-    background: #0969da;
-    color: #ffffff;
-    border-color: #0969da;
+  .hero-statement {
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    color: var(--tac-text);
+    margin: 0 0 1rem;
   }
 
-  .category-scroll-btn.btn-prev {
+  .hero-word {
+    display: inline-block;
     margin-right: 0.35rem;
   }
 
-  .category-scroll-btn.btn-next {
-    margin-left: 0.35rem;
+  .hero-word-accent {
+    color: var(--tac-green);
   }
 
-  html[data-mode="light"] .category-scroll-btn,
-  html[data-bs-theme="light"] .category-scroll-btn {
-    background: #ffffff !important;
-    border-color: #d0d7de !important;
-    color: #57606a !important;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+  .hero-subtext {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--tac-muted);
+    max-width: 58ch;
+    margin-bottom: 1.4rem;
   }
 
-  html[data-mode="light"] .category-scroll-btn:hover,
-  html[data-bs-theme="light"] .category-scroll-btn:hover {
-    background: #0969da !important;
-    color: #ffffff !important;
+  .hero-stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-bottom: 1.4rem;
+    padding: 0.8rem 0;
+    border-top: 1px dashed var(--tac-border);
+    border-bottom: 1px dashed var(--tac-border);
   }
 
-  /* ========================================================
-     Original Compact Post Cards Styling
-     ======================================================== */
-  .card-wrapper.card {
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 1.25rem;
-    background: var(--card-bg, #000000);
-    border: 1px solid #2f3336;
-    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  .hero-stat-item {
+    display: flex;
+    flex-direction: column;
   }
 
-  .card-wrapper.card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(29, 155, 240, 0.35);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  .hero-stat-val {
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-family: var(--tac-mono);
+    color: var(--tac-text);
+    line-height: 1.2;
   }
 
-  html[data-mode="light"] .card-wrapper.card,
-  html[data-bs-theme="light"] .card-wrapper.card {
-    background: #ffffff !important;
-    border-color: #d0d7de !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+  .hero-stat-val.stat-accent {
+    color: var(--tac-green);
   }
 
-  html[data-mode="light"] .card-wrapper.card:hover,
-  html[data-bs-theme="light"] .card-wrapper.card:hover {
-    border-color: #0969da !important;
-    box-shadow: 0 4px 14px rgba(9, 105, 218, 0.12) !important;
+  .hero-stat-lbl {
+    font-size: 0.68rem;
+    font-family: var(--tac-mono);
+    color: var(--tac-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
 
-  .post-preview {
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.15rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: var(--tac-mono);
     text-decoration: none !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .post-preview .col-md-5 {
+  .hero-btn-primary {
+    background: var(--tac-surface);
+    border: 1px solid var(--tac-border-strong);
+    color: var(--tac-green);
+  }
+
+  .hero-btn-primary:hover {
+    background: var(--tac-elevated);
+    border-color: var(--tac-border-glow);
+    color: var(--tac-text);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .hero-btn-secondary {
+    background: transparent;
+    border: 1px solid var(--tac-border);
+    color: var(--tac-muted);
+  }
+
+  .hero-btn-secondary:hover {
+    background: var(--tac-surface);
+    color: var(--tac-text);
+    border-color: var(--tac-border-strong);
+    transform: translateY(-2px);
+  }
+
+  /* ── 2. Attack Graph Telemetry Scene (Investigation HUD) ── */
+  .investigation {
+    background: linear-gradient(160deg, var(--tac-surface), var(--tac-bg));
+    border: 1px solid var(--tac-border-strong);
+    border-radius: 12px;
+    padding: 0.9rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .scene-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--tac-faint);
+    font: 9px var(--tac-mono);
+    letter-spacing: 0.12em;
+    padding: 0.2rem 0.5rem 0.7rem;
+    border-bottom: 1px solid var(--tac-border);
+  }
+
+  .scene-cross {
+    color: var(--tac-green);
+    font-weight: 700;
+  }
+
+  .investigation-scene {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0.8rem 0;
+  }
+
+  .scene-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0.5rem 0.2rem;
+    border-top: 1px solid var(--tac-border);
+    font: 9px var(--tac-mono);
+    color: var(--tac-faint);
+  }
+
+  .scene-telemetry {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .telemetry-pulse {
+    width: 7px;
+    height: 7px;
+    background: var(--tac-green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--tac-green);
+    animation: pulseBeacon 1.8s infinite;
+  }
+
+  @keyframes pulseBeacon {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.8); }
+  }
+
+  .radar-sweep-beam {
+    transform-origin: 300px 160px;
+    animation: rotateSweep 7s linear infinite;
+  }
+
+  @keyframes rotateSweep {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .node-pulse {
+    animation: nodeBlink 2.5s infinite;
+  }
+
+  @keyframes nodeBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ── 3. Interactive CLI Command Search Bar ── */
+  .command-search {
+    margin: 1.2rem 0 1.8rem;
+    position: relative;
+  }
+
+  .command-bar {
+    background: var(--tac-surface);
+    border: 1px solid var(--tac-border-strong);
+    border-radius: 10px;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+  }
+
+  .command-bar:focus-within {
+    border-color: var(--tac-green);
+    box-shadow: 0 0 0 2px var(--tac-green-glow), 0 8px 25px rgba(0, 0, 0, 0.25);
+  }
+
+  .command-field {
     display: flex;
     align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background: transparent;
+    gap: 0.8rem;
+    padding: 0.75rem 1.1rem;
+    cursor: text;
+    margin: 0;
+    width: 100%;
   }
 
-  .post-preview .col-md-5 img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: fill !important;
-    object-position: center !important;
-    display: block !important;
-    transition: transform 0.25s ease;
+  .command-symbol {
+    color: var(--tac-green);
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .command-field input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: var(--tac-mono);
+    font-size: 0.88rem;
+    color: var(--tac-text);
+  }
+
+  .command-field input::placeholder {
+    color: var(--tac-faint);
+  }
+
+  .command-clear-btn {
+    background: transparent;
+    border: none;
+    color: var(--tac-faint);
+    cursor: pointer;
+    padding: 0.2rem 0.5rem;
+    font-size: 1.1rem;
+    line-height: 1;
+    display: none;
+  }
+
+  .command-clear-btn:hover {
+    color: var(--tac-text);
+  }
+
+  /* Command Output Dropdown */
+  .command-output {
+    background: var(--tac-surface);
+    border: 1px solid var(--tac-border-strong);
+    border-radius: 10px;
+    margin-top: 0.5rem;
+    padding: 1.2rem;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+    font-family: var(--tac-font);
+    max-height: 480px;
+    overflow-y: auto;
+  }
+
+  .cmd-status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 11px var(--tac-mono);
+    color: var(--tac-faint);
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--tac-border);
+    margin-bottom: 0.8rem;
+  }
+
+  .cmd-status-query {
+    color: var(--tac-green);
+  }
+
+  .cmd-quick-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .cmd-chip {
+    background: var(--tac-elevated);
+    border: 1px solid var(--tac-border);
+    color: var(--tac-muted);
+    font: 11px var(--tac-mono);
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .cmd-chip:hover {
+    color: var(--tac-green);
+    border-color: var(--tac-border-glow);
+  }
+
+  .search-results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .search-result-card {
+    display: block;
+    padding: 0.85rem 1rem;
+    background: var(--tac-elevated);
+    border: 1px solid var(--tac-border);
+    border-radius: 8px;
+    text-decoration: none !important;
+    transition: all 0.2s;
+  }
+
+  .search-result-card:hover {
+    border-color: var(--tac-green);
+    transform: translateX(4px);
+    background: var(--tac-green-glow);
+  }
+
+  .res-meta {
+    display: flex;
+    justify-content: space-between;
+    font: 10px var(--tac-mono);
+    color: var(--tac-faint);
+    margin-bottom: 0.25rem;
+  }
+
+  .res-cat {
+    color: var(--tac-green);
+    text-transform: uppercase;
+  }
+
+  .res-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--tac-text);
+    margin: 0 0 0.3rem;
+    line-height: 1.35;
+  }
+
+  .res-desc {
+    font-size: 0.82rem;
+    color: var(--tac-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* ── 4. Section Navigation Tabs Bar ── */
+  .section-nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+    margin-bottom: 1.4rem;
+  }
+
+  @media (min-width: 600px) {
+    .section-nav {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .section-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.75rem 0.6rem;
+    background: var(--tac-surface);
+    border: 1px solid var(--tac-border);
+    border-radius: 8px;
+    color: var(--tac-muted);
+    font: 12px var(--tac-mono);
+    font-weight: 600;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .section-tab svg {
+    color: var(--tac-faint);
+    transition: color 0.2s;
+  }
+
+  .section-tab:hover {
+    color: var(--tac-text);
+    background: var(--tac-elevated);
+    border-color: var(--tac-border-strong);
+    transform: translateY(-2px);
+  }
+
+  .section-tab:hover svg {
+    color: var(--tac-green);
+  }
+
+  .section-tab.active {
+    color: var(--tac-text);
+    background: var(--tac-elevated);
+    border-color: var(--tac-green);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  .section-tab.active svg {
+    color: var(--tac-green);
+  }
+
+  .tab-badge {
+    font-size: 0.65rem;
+    background: var(--tac-green-glow);
+    color: var(--tac-green);
+    border: 1px solid var(--tac-border-strong);
+    padding: 0.1rem 0.45rem;
+    border-radius: 12px;
+  }
+
+  /* ── 5. Tag Rail Filter (Instant Client-side) ── */
+  .tag-rail {
+    position: relative;
+    margin-bottom: 1.6rem;
+    overflow: hidden;
+  }
+
+  .tag-rail-track {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.2rem 0;
+  }
+
+  .tag-rail-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tag-pill {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.38rem 0.85rem;
+    border-radius: 20px;
+    background: var(--tac-surface);
+    border: 1px solid var(--tac-border);
+    color: var(--tac-muted);
+    font: 12px var(--tac-mono);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .tag-pill:hover {
+    color: var(--tac-text);
+    border-color: var(--tac-border-strong);
+    background: var(--tac-elevated);
+  }
+
+  .tag-pill.active {
+    background: var(--tac-green-dim);
+    border-color: var(--tac-green);
+    color: var(--tac-green);
+    font-weight: 600;
+  }
+
+  /* ── 6. Cinematic Post Cards Grid (0x7ouda 2-column Architecture) ── */
+  .post-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    margin-bottom: 2.2rem;
   }
 
   @media (min-width: 768px) {
-    .card-wrapper.card {
-      border-radius: 10px !important;
-      overflow: hidden !important;
-      margin-bottom: 1.25rem !important;
-    }
-
-    .post-preview {
-      display: flex !important;
-      flex-direction: row-reverse !important;
-      flex-wrap: nowrap !important;
-      align-items: stretch !important;
-      height: 165px !important;
-    }
-
-    .post-preview .col-md-5 {
-      flex: 0 0 calc(165px * 40 / 21) !important;
-      width: calc(165px * 40 / 21) !important;
-      max-width: 48% !important;
-      height: 165px !important;
-      aspect-ratio: 40 / 21 !important;
-      border-radius: 0 9px 9px 0 !important;
-      overflow: hidden !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      background: transparent !important;
-    }
-
-    .post-preview .col-md-5 .preview-img,
-    .post-preview .col-md-5 img {
-      width: 100% !important;
-      height: 100% !important;
-      aspect-ratio: 40 / 21 !important;
-      object-fit: cover !important;
-      border-radius: 0 9px 9px 0 !important;
-      display: block !important;
-      padding: 0 !important;
-      margin: 0 !important;
-    }
-
-    .post-preview .col-md-7 {
-      flex: 1 1 0% !important;
-      min-width: 0 !important;
-      width: auto !important;
-      max-width: none !important;
-      height: 165px !important;
-    }
-
-    .post-preview .col-md-12 {
-      flex: 1 1 100% !important;
-      min-width: 0 !important;
-      width: 100% !important;
-      height: 165px !important;
-    }
-
-    .post-preview .card-body {
-      padding: 0.9rem 1.35rem !important;
-      height: 165px !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
-    }
-
-    .post-preview .card-title {
-      font-size: 1.15rem !important;
-      line-height: 1.3 !important;
-      margin: 0 0 0.35rem 0 !important;
-      display: -webkit-box !important;
-      -webkit-line-clamp: 2 !important;
-      -webkit-box-orient: vertical !important;
-      overflow: hidden !important;
-    }
-
-    .post-preview .card-text.content {
-      margin: 0 0 0.35rem 0 !important;
-      font-size: 0.82rem !important;
-      line-height: 1.4 !important;
-      display: -webkit-box !important;
-      -webkit-line-clamp: 2 !important;
-      -webkit-box-orient: vertical !important;
-      overflow: hidden !important;
-    }
-
-    .post-preview .card-text.content p {
-      margin: 0 !important;
-      display: -webkit-box !important;
-      -webkit-line-clamp: 2 !important;
-      -webkit-box-orient: vertical !important;
-      overflow: hidden !important;
-    }
-
-    .post-preview .post-meta {
-      margin: 0 !important;
-      font-size: 0.76rem !important;
+    .post-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.4rem;
     }
   }
 
-  @media (max-width: 767.98px) {
-    .post-preview .col-md-5 {
-      aspect-ratio: 40 / 21 !important;
-      width: 100% !important;
-      border-radius: 9px 9px 0 0 !important;
-      overflow: hidden !important;
-      padding: 0 !important;
-      margin: 0 !important;
-    }
-    .post-preview .col-md-5 .preview-img,
-    .post-preview .col-md-5 img {
-      width: 100% !important;
-      height: 100% !important;
-      aspect-ratio: 40 / 21 !important;
-      object-fit: cover !important;
-      border-radius: 9px 9px 0 0 !important;
-      display: block !important;
-    }
+  .post-card {
+    background: linear-gradient(150deg, var(--tac-surface), var(--tac-bg));
+    border: 1px solid var(--tac-border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    position: relative;
   }
 
-  .post-preview .col-md-5 {
-    background: transparent !important;
+  .post-card:hover {
+    border-color: var(--tac-border-glow);
+    transform: translateY(-4px);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.4);
   }
 
-  html[data-mode="light"] .post-preview .col-md-5,
-  html[data-bs-theme="light"] .post-preview .col-md-5 {
-    background: transparent !important;
+  .card-cover {
+    border-bottom: 1px solid var(--tac-border);
+    position: relative;
+    overflow: hidden;
+    background: #000;
   }
 
-  .card-wrapper:hover .post-preview .col-md-5 img {
-    transform: scale(1.02);
+  .publication-cover {
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* ========================================================
-     High-Tech Dynamic Pagination
-     ======================================================== */
+  .post-card:hover .publication-cover {
+    transform: scale(1.03);
+  }
+
+  .card-cover-meta {
+    font: 9px var(--tac-mono);
+    color: #c3d0b7;
+    pointer-events: none;
+    background: linear-gradient(transparent, rgba(11, 16, 11, 0.95));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 34px 16px 12px;
+    position: absolute;
+    inset: auto 0 0;
+  }
+
+  .card-cover-meta span.meta-cat {
+    color: var(--tac-green);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .post-card-body {
+    padding: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .card-kicker {
+    margin-bottom: 0.4rem;
+  }
+
+  .type-label {
+    font: 9px var(--tac-mono);
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--tac-green-glow);
+    color: var(--tac-green);
+    border: 1px solid var(--tac-border-strong);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .post-card-title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    margin: 0.5rem 0 0.6rem;
+  }
+
+  .post-card-title a {
+    color: var(--tac-text);
+    text-decoration: none !important;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .post-card-title svg {
+    color: var(--tac-faint);
+    flex-shrink: 0;
+    margin-top: 3px;
+    transition: transform 0.2s, color 0.2s;
+  }
+
+  .post-card:hover .post-card-title svg {
+    color: var(--tac-green);
+    transform: translate(3px, -3px);
+  }
+
+  .post-card-desc {
+    color: var(--tac-muted);
+    font-size: 0.85rem;
+    line-height: 1.65;
+    margin: 0 0 1rem;
+    flex-grow: 1;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 1rem;
+  }
+
+  .card-tags span {
+    background: var(--tac-elevated);
+    border: 1px solid var(--tac-border);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font: 9px var(--tac-mono);
+    color: var(--tac-faint);
+  }
+
+  .card-meta {
+    border-top: 1px solid var(--tac-border);
+    padding-top: 0.8rem;
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 10px var(--tac-mono);
+    color: var(--tac-faint);
+  }
+
+  /* ── 7. Folders / Series Stack (Redesigned for Tactical Theme) ── */
+  .folders-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .folder-row {
+    background: var(--tac-surface);
+    border: 1px solid var(--tac-border);
+    border-radius: 10px;
+    padding: 1.1rem 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none !important;
+  }
+
+  .folder-row:hover {
+    background: var(--tac-elevated);
+    border-color: var(--tac-border-strong);
+    transform: translateX(4px);
+  }
+
+  .folder-main {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .folder-ico {
+    font-size: 1.25rem;
+    color: var(--tac-green);
+    display: flex;
+    align-items: center;
+  }
+
+  .folder-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .folder-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--tac-text);
+  }
+
+  .folder-count {
+    font: 11px var(--tac-mono);
+    color: var(--tac-faint);
+  }
+
+  .folder-arrow {
+    color: var(--tac-faint);
+    transition: transform 0.2s, color 0.2s;
+  }
+
+  .folder-row:hover .folder-arrow {
+    color: var(--tac-green);
+    transform: translateX(3px);
+  }
+
+  /* ── 8. Tactical Pagination ── */
   .pagination-container {
-    margin: 2.75rem 0 3.5rem;
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 2.5rem 0 3rem;
   }
 
   .pagination-bar {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.35rem 0.6rem;
-    border-radius: 30px;
-    background: #000000;
-    border: 1px solid #2f3336;
-    color: #71767b;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-  }
-
-  html[data-mode="light"] .pagination-bar,
-  html[data-bs-theme="light"] .pagination-bar {
-    background: #f6f8fa !important;
-    border-color: #d0d7de !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
-  }
-
-  .page-num-btn,
-  .page-nav-action {
-    height: 34px;
-    min-width: 34px;
-    padding: 0 0.65rem;
-    border-radius: 17px;
-    border: 1px solid transparent;
-    background: transparent;
-    color: #94a3b8;
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-    user-select: none;
-    line-height: 1;
-  }
-
-  .page-nav-action {
-    gap: 0.35rem;
-    padding: 0 0.85rem;
-  }
-
-  .page-num-btn:hover:not(:disabled):not(.active),
-  .page-nav-action:hover:not(:disabled) {
-    color: #1d9bf0;
-    background: rgba(29, 155, 240, 0.08);
-    border-color: rgba(29, 155, 240, 0.25);
-  }
-
-  .page-num-btn.active {
-    background: #1d9bf0 !important;
-    color: #030712 !important;
-    font-weight: 800 !important;
-    box-shadow: 0 0 14px rgba(29, 155, 240, 0.45);
-    cursor: default;
-  }
-
-  .page-num-btn:disabled,
-  .page-nav-action:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-    pointer-events: none;
-  }
-
-  .page-gap {
-    color: #64748b;
-    padding: 0 0.25rem;
-    font-size: 0.85rem;
-    user-select: none;
-  }
-
-  html[data-mode="light"] .page-num-btn,
-  html[data-bs-theme="light"] .page-num-btn,
-  html[data-mode="light"] .page-nav-action,
-  html[data-bs-theme="light"] .page-nav-action {
-    color: #475569 !important;
-  }
-
-  html[data-mode="light"] .page-num-btn:hover:not(:disabled):not(.active),
-  html[data-bs-theme="light"] .page-num-btn:hover:not(:disabled):not(.active),
-  html[data-mode="light"] .page-nav-action:hover:not(:disabled),
-  html[data-bs-theme="light"] .page-nav-action:hover:not(:disabled) {
-    background: #ffffff !important;
-    border-color: #0969da !important;
-    color: #0969da !important;
-  }
-
-  html[data-mode="light"] .page-num-btn.active,
-  html[data-bs-theme="light"] .page-num-btn.active {
-    background: #0969da !important;
-    color: #ffffff !important;
-    box-shadow: 0 2px 10px rgba(9, 105, 218, 0.35) !important;
-  }
-
-  .pagination-info {
-    font-size: 0.78rem;
-    color: #8b949e;
-    margin-top: 0.85rem;
-    font-weight: 500;
-  }
-
-  html[data-mode="light"] .pagination-info,
-  html[data-bs-theme="light"] .pagination-info {
-    color: #64748b !important;
-  }
-
-  @keyframes postFadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .post-fade-in {
-    animation: postFadeIn 0.22s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-
-  /* ========================================================
-     Cyber Glass Sliding Segment Switcher (Linear / macOS Style)
-     ======================================================== */
-  .home-view-controls {
-    width: 100%;
-    max-width: 100%;
-    margin: 0.5rem 0 1.5rem;
-    box-sizing: border-box;
-  }
-
-  .view-mode-tabs {
-    position: relative;
-    width: 100%;
-    max-width: 100%;
-    display: flex;
-    align-items: stretch;
-    background: rgba(15, 23, 42, 0.65);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    padding: 5px;
-    gap: 6px;
-    box-sizing: border-box;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  }
-
-  html[data-mode="light"] .view-mode-tabs,
-  html[data-bs-theme="light"] .view-mode-tabs {
-    background: rgba(241, 245, 249, 0.75);
-    border-color: #cbd5e1;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  }
-
-  /* Physical Spring Sliding Glider */
-  .view-mode-glider {
-    position: absolute;
-    top: 5px;
-    left: 0;
-    height: calc(100% - 10px);
-    border-radius: 10px;
-    background: linear-gradient(135deg, rgba(2, 132, 199, 0.95), rgba(14, 165, 233, 0.85));
-    box-shadow: 0 4px 18px rgba(2, 132, 199, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    pointer-events: none;
-    z-index: 1;
-    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), width 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
-    opacity: 0;
-  }
-
-  html[data-mode="light"] .view-mode-glider,
-  html[data-bs-theme="light"] .view-mode-glider {
-    background: linear-gradient(135deg, #0284c7, #0ea5e9);
-    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  }
-
-  .view-mode-btn {
-    position: relative;
-    z-index: 2;
-    flex: 1 1 50%;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.65rem;
-    padding: 0.75rem 1.25rem;
-    border-radius: 10px;
-    background: transparent !important;
-    border: none;
-    color: #94a3b8;
-    font-size: 0.98rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    cursor: pointer;
-    transition: color 0.2s ease;
-    box-sizing: border-box;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .view-mode-btn i {
-    font-size: 1.05rem;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.2s ease, color 0.2s ease;
-  }
-
-  .view-mode-label {
-    display: inline-block;
-    white-space: nowrap;
-  }
-
-  .view-mode-btn:hover {
-    color: #f8fafc;
-  }
-
-  .view-mode-btn:hover i {
-    transform: scale(1.08);
-  }
-
-  .view-mode-btn.active {
-    color: #ffffff !important;
-  }
-
-  .view-mode-btn.active i {
-    color: #ffffff;
-  }
-
-  .mode-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2px 9px;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    line-height: 1.2;
-    background: rgba(255, 255, 255, 0.08);
-    color: #94a3b8;
-    transition: all 0.2s ease;
-  }
-
-  .view-mode-btn.active .mode-badge {
-    background: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
-  }
-
-  .view-mode-btn:not(.active):hover .mode-badge {
-    background: rgba(255, 255, 255, 0.12);
-    color: #f1f5f9;
-  }
-
-  /* Light mode adjustments */
-  html[data-mode="light"] .view-mode-btn,
-  html[data-bs-theme="light"] .view-mode-btn {
-    color: #64748b;
-  }
-
-  html[data-mode="light"] .view-mode-btn:hover,
-  html[data-bs-theme="light"] .view-mode-btn:hover {
-    color: #0f172a;
-  }
-
-  html[data-mode="light"] .view-mode-btn.active,
-  html[data-bs-theme="light"] .view-mode-btn.active {
-    color: #ffffff !important;
-  }
-
-  html[data-mode="light"] .mode-badge,
-  html[data-bs-theme="light"] .mode-badge {
-    background: rgba(0, 0, 0, 0.06);
-    color: #64748b;
-  }
-
-  html[data-mode="light"] .view-mode-btn.active .mode-badge,
-  html[data-bs-theme="light"] .view-mode-btn.active .mode-badge {
-    background: rgba(255, 255, 255, 0.25);
-    color: #ffffff;
-  }
-
-  @media (max-width: 576px) {
-    .view-mode-btn {
-      padding: 0.65rem 0.85rem;
-      font-size: 0.92rem;
-      gap: 0.5rem;
-    }
-    .view-mode-btn i {
-      font-size: 0.95rem;
-    }
-    .mode-badge {
-      padding: 1px 7px;
-      font-size: 0.75rem;
-    }
-  }
-
-  /* ========================================================
-     Full-Width Hero Banner Topic Cards (كروت سينمائية غامرة)
-     ======================================================== */
-  .folders-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
-    margin-bottom: 2.5rem;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
-  .folder-row {
-    position: relative;
-    width: 100%;
-    max-width: 100%;
-    min-height: 160px;
-    border-radius: 18px;
-    background: #090d14;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    overflow: hidden;
-    cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    display: flex;
-    box-sizing: border-box;
-  }
-
-  .folder-row:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent, #38bdf8);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 30px rgba(var(--accent-rgb, 56, 189, 248), 0.22);
-  }
-
-  .hero-card-accent-bar {
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 4px;
-    background: var(--accent, #38bdf8);
-    box-shadow: 0 0 12px var(--accent, #38bdf8);
-    z-index: 4;
-  }
-
-  .hero-card-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    overflow: hidden;
-  }
-
-  .hero-card-bg .preview-img,
-  .hero-card-bg .preview-img.shimmer {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    border-radius: 0;
-    background: transparent !important;
-  }
-
-  .hero-card-bg img,
-  .hero-card-bg .preview-img img {
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: 65%;
-    height: 100%;
-    object-fit: cover;
-    object-position: right center;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .folder-row:hover .hero-card-bg img,
-  .folder-row:hover .hero-card-bg .preview-img img {
-    transform: scale(1.04);
-  }
-
-  .hero-card-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, 
-      #090d14 0%, 
-      #090d14 42%, 
-      rgba(9, 13, 20, 0.90) 60%, 
-      rgba(9, 13, 20, 0.25) 100%);
-    z-index: 2;
-  }
-
-  .hero-card-body {
-    position: relative;
-    z-index: 3;
-    padding: 2rem 2.6rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.85rem;
-    max-width: 68%;
-    box-sizing: border-box;
-  }
-
-  .hero-meta-row {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-
-  .hero-meta-row {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-
-  .hero-count-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.48rem;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--accent, #38bdf8);
-    background: rgba(var(--accent-rgb, 56, 189, 248), 0.12);
-    border: 1px solid rgba(var(--accent-rgb, 56, 189, 248), 0.28);
-    padding: 0.28rem 0.85rem;
-    border-radius: 20px;
-    width: fit-content;
-  }
-
-  .hero-count-pill i {
-    font-size: 0.8rem;
-  }
-
-  .hero-updated-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #94a3b8;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 0.28rem 0.8rem;
-    border-radius: 20px;
-    letter-spacing: 0.01em;
-  }
-
-  .hero-updated-pill i {
-    font-size: 0.76rem;
-    color: var(--accent, #38bdf8);
-  }
-
-  html[data-mode="light"] .hero-updated-pill {
-    background: #f1f5f9;
-    border-color: #e2e8f0;
-    color: #475569;
-  }
-
-  .folder-title {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: #ffffff;
-    margin: 0;
-    letter-spacing: -0.015em;
-    line-height: 1.3;
-    transition: color 0.18s ease;
-  }
-
-  .folder-title .folder-arrow {
-    display: inline-block;
-    font-size: 1.15rem;
-    color: var(--accent, #38bdf8);
-    opacity: 0.8;
-    margin-left: 0.65rem;
-    vertical-align: middle;
-    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
-  }
-
-  .folder-row:hover .folder-title .folder-arrow {
-    transform: translateX(6px);
-    opacity: 1;
-  }
-
-  /* Light mode adjustments */
-  html[data-mode="light"] .folder-row,
-  html[data-bs-theme="light"] .folder-row {
-    background: #ffffff;
-    border-color: #e2e8f0;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  }
-
-  html[data-mode="light"] .folder-row:hover,
-  html[data-bs-theme="light"] .folder-row:hover {
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08), 0 0 24px rgba(var(--accent-rgb, 56, 189, 248), 0.16);
-    border-color: var(--accent, #38bdf8);
-  }
-
-  html[data-mode="light"] .hero-card-bg,
-  html[data-bs-theme="light"] .hero-card-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    overflow: hidden;
-  }
-
-  html[data-mode="light"] .hero-card-bg .preview-img,
-  html[data-bs-theme="light"] .hero-card-bg .preview-img,
-  html[data-mode="light"] .hero-card-bg .preview-img.shimmer,
-  html[data-bs-theme="light"] .hero-card-bg .preview-img.shimmer {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    border-radius: 0;
-    background: transparent !important;
-  }
-
-  html[data-mode="light"] .hero-card-bg img,
-  html[data-bs-theme="light"] .hero-card-bg img,
-  html[data-mode="light"] .hero-card-bg .preview-img img,
-  html[data-bs-theme="light"] .hero-card-bg .preview-img img {
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: 65%;
-    height: 100%;
-    object-fit: cover;
-    object-position: right center;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  html[data-mode="light"] .folder-row:hover .hero-card-bg img,
-  html[data-bs-theme="light"] .folder-row:hover .hero-card-bg img,
-  html[data-mode="light"] .folder-row:hover .hero-card-bg .preview-img img,
-  html[data-bs-theme="light"] .folder-row:hover .hero-card-bg .preview-img img {
-    transform: scale(1.04);
-  }
-
-  html[data-mode="light"] .hero-card-overlay,
-  html[data-bs-theme="light"] .hero-card-overlay {
-    display: block;
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, 
-      #ffffff 0%, 
-      #ffffff 42%, 
-      rgba(255, 255, 255, 0.92) 58%, 
-      rgba(255, 255, 255, 0.20) 100%);
-    z-index: 2;
-  }
-
-  html[data-mode="light"] .hero-card-body,
-  html[data-bs-theme="light"] .hero-card-body {
-    max-width: 68%;
-  }
-
-  html[data-mode="light"] .folder-title {
-    color: #0f172a;
-  }
-
-  html[data-mode="light"] .hero-count-pill {
-    background: rgba(var(--accent-rgb, 56, 189, 248), 0.1);
-  }
-
-  /* Mobile responsiveness */
-  @media (max-width: 680px) {
-    .folder-row {
-      min-height: 140px;
-      border-radius: 16px;
-    }
-    .hero-card-body {
-      max-width: 100%;
-      padding: 1.5rem 1.6rem;
-      gap: 0.65rem;
-    }
-    .hero-card-bg img {
-      width: 100%;
-      opacity: 0.35;
-    }
-    .hero-card-overlay {
-      background: linear-gradient(180deg, rgba(9, 13, 20, 0.65) 0%, rgba(9, 13, 20, 0.92) 100%);
-    }
-    html[data-mode="light"] .hero-card-overlay,
-    html[data-bs-theme="light"] .hero-card-overlay {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.95) 100%);
-    }
-    html[data-mode="light"] .hero-card-body,
-    html[data-bs-theme="light"] .hero-card-body {
-      max-width: 100%;
-    }
-    .folder-title {
-      font-size: 1.3rem;
-    }
-  }
-
-  /* Active Category Bar When Inside a Category */
-  .active-category-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.75rem 1rem;
+    background: var(--tac-surface);
+    border: 1px solid var(--tac-border);
     border-radius: 8px;
-    background: rgba(56, 189, 248, 0.06);
-    border: 1px solid rgba(56, 189, 248, 0.2);
-    margin-bottom: 1.5rem;
-    gap: 1rem;
-    flex-wrap: wrap;
+    padding: 0.35rem 0.5rem;
+    gap: 0.35rem;
   }
 
-  .back-to-cats-btn {
+  .page-nav-action {
+    background: transparent;
     border: none;
-    background: #0284c7;
-    color: #ffffff;
-    padding: 0.35rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.82rem;
+    color: var(--tac-muted);
+    font: 12px var(--tac-mono);
     font-weight: 600;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    transition: background 0.15s ease;
+    transition: all 0.2s;
   }
 
-  .back-to-cats-btn:hover {
-    background: #0369a1;
+  .page-nav-action:hover:not(:disabled) {
+    color: var(--tac-text);
+    background: var(--tac-elevated);
   }
 
-  .active-category-meta {
-    display: flex;
+  .page-nav-action:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .page-num-btn {
+    min-width: 32px;
+    height: 32px;
+    display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-  }
-
-  .active-cat-name {
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: #f1f5f9;
-  }
-
-  html[data-mode="light"] .active-cat-name {
-    color: #0f172a;
-  }
-
-  .active-cat-count {
-    font-size: 0.76rem;
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.12);
-    padding: 0.1rem 0.5rem;
-    border-radius: 12px;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--tac-muted);
+    font: 12px var(--tac-mono);
     font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
   }
 
+  .page-num-btn:hover {
+    color: var(--tac-text);
+    background: var(--tac-elevated);
+  }
+
+  .page-num-btn.active {
+    background: var(--tac-green-dim);
+    color: var(--tac-green);
+    border: 1px solid var(--tac-border-strong);
+    font-weight: 700;
+  }
+
+  .pagination-info {
+    font: 11px var(--tac-mono);
+    color: var(--tac-faint);
+  }
 </style>
 
-<!-- Home View Switcher -->
-<div class="home-view-controls">
-  <div class="view-mode-tabs" role="tablist" aria-label="Browse Modes">
-    <div class="view-mode-glider" id="view-mode-glider"></div>
-    <button type="button" class="view-mode-btn active" id="btn-view-categories" data-mode="categories" role="tab" aria-selected="true" tabindex="0">
-      <i class="fi fi-br-folder"></i>
-      <span class="view-mode-label">Folders</span>
-    </button>
-    <button type="button" class="view-mode-btn" id="btn-view-posts" data-mode="posts" role="tab" aria-selected="false" tabindex="0">
-      <i class="fi fi-br-list"></i>
-      <span class="view-mode-label">All Posts</span>
-      <span class="mode-badge">{{ posts.size }}</span>
-    </button>
+<!-- ==========================================================================
+     WORKSPACE INTRO / BOOT SEQUENCE (Runs once per session)
+     ========================================================================== -->
+<div class="workspace-intro" id="workspace-intro-panel" aria-label="Opening research workspace" role="region">
+  <div class="workspace-console">
+    <button type="button" class="intro-skip" id="btn-skip-intro">Skip intro &#8599;</button>
+    <span class="intro-eyebrow">INDEPENDENT OFFENSIVE LAB</span>
+    <div class="intro-brand">
+      <span class="prompt-sym">&gt;</span>3bdo-fathi<span class="intro-cursor">_</span>
+    </div>
+    <div class="intro-progress-label">
+      <span id="intro-stage-text">Initializing offensive workspace...</span>
+      <span id="intro-stage-percent">0%</span>
+    </div>
+    <div class="intro-progress-track">
+      <div class="intro-progress-bar" id="intro-progress-bar"></div>
+    </div>
+    <span class="intro-footnote">RED TEAMING // AD EXPLOITATION // THREAT ARCHIVE</span>
   </div>
 </div>
 
-<!-- Active Category Header (Shown when browsing a specific category) -->
-<div id="active-category-header" class="active-category-header" style="display: none;">
-  <button type="button" id="btn-back-to-categories" class="back-to-cats-btn">
-    <i class="fi fi-br-arrow-left"></i>
-    <span>All Folders</span>
+<!-- ==========================================================================
+     HERO SECTION // TACTICAL LAB HUD (Inspired by 0x7ouda.sh)
+     ========================================================================== -->
+<section class="hero-lab" aria-label="Offensive Security Lab">
+  <div class="hero-copy">
+    <div class="hero-kicker">
+      <i class="fi fi-br-crosshair"></i> OFFENSIVE SECURITY LAB // THREAT RESEARCH
+    </div>
+    <h1 class="hero-statement">
+      <span class="hero-word">Breaching.</span>
+      <span class="hero-word hero-word-accent">Exploiting.</span>
+      <span class="hero-word">Documenting.</span>
+    </h1>
+    <p class="hero-subtext">
+      Curated offensive tradecraft, active directory attack graphs, memory forensics dissections, and 112 hands-on laboratory playbooks.
+    </p>
+
+    <div class="hero-stats-row">
+      <div class="hero-stat-item">
+        <span class="hero-stat-val stat-accent">{{ posts.size }}</span>
+        <span class="hero-stat-lbl">Exploit Writeups</span>
+      </div>
+      <div class="hero-stat-item">
+        <span class="hero-stat-val">125</span>
+        <span class="hero-stat-lbl">Curated Roadmaps</span>
+      </div>
+      <div class="hero-stat-item">
+        <span class="hero-stat-val">6</span>
+        <span class="hero-stat-lbl">Researchers</span>
+      </div>
+      <div class="hero-stat-item">
+        <span class="hero-stat-val stat-accent">ACTIVE</span>
+        <span class="hero-stat-lbl">CVE Radar</span>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#command-search" class="hero-btn hero-btn-primary" id="btn-focus-cli">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 6 6 6-6 6m9 0h7"/></svg>
+        <span>Command CLI</span>
+      </a>
+      <a href="/roadmaps/" class="hero-btn hero-btn-secondary">
+        <span>125 Roadmaps</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a href="/thanks/" class="hero-btn hero-btn-secondary">
+        <span>Contributors</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Interactive Tactical HUD Scene -->
+  <div class="investigation">
+    <div class="scene-label">
+      <span class="scene-cross">+</span>
+      <span>ATTACK GRAPH TELEMETRY &amp; LAB RADAR</span>
+      <span class="scene-cross">+</span>
+    </div>
+
+    <svg class="investigation-scene" viewBox="0 0 600 320" role="img" aria-label="Offensive Attack Graph Telemetry">
+      <defs>
+        <pattern id="tac-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+          <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#718265" stroke-opacity="0.12"/>
+        </pattern>
+        <radialGradient id="radar-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#b0d394" stop-opacity="0.22"/>
+          <stop offset="60%" stop-color="#b0d394" stop-opacity="0.04"/>
+          <stop offset="100%" stop-color="#101310" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Background Grid & Subtle Radar Halo -->
+      <rect width="600" height="320" fill="url(#tac-grid)"/>
+      <ellipse cx="300" cy="160" rx="260" ry="140" fill="url(#radar-glow)"/>
+
+      <!-- Attack Graph Connections -->
+      <g fill="none" stroke="#718265" stroke-width="1.5" stroke-dasharray="4 4">
+        <path d="M 70 230 L 170 130 L 290 200 L 410 110 L 520 180"/>
+        <path d="M 170 130 L 260 70 L 410 110" opacity="0.6"/>
+        <path d="M 290 200 L 370 260 L 520 180" opacity="0.6"/>
+      </g>
+
+      <!-- Sweeping Radar Beam -->
+      <line x1="300" y1="160" x2="540" y2="90" stroke="#b0d394" stroke-width="1.5" stroke-opacity="0.8" class="radar-sweep-beam"/>
+
+      <!-- Node 1: Recon -->
+      <g transform="translate(70, 230)">
+        <circle r="14" fill="#1b201a" stroke="#b0d394" stroke-width="1.5"/>
+        <circle r="5" fill="#b0d394" class="node-pulse"/>
+        <text y="28" text-anchor="middle" fill="#a4ada0" font-size="10" font-family="monospace">RECON</text>
+      </g>
+
+      <!-- Node 2: Initial Access -->
+      <g transform="translate(170, 130)">
+        <circle r="14" fill="#1b201a" stroke="#b0d394" stroke-width="1.5"/>
+        <circle r="5" fill="#b0d394"/>
+        <text y="28" text-anchor="middle" fill="#a4ada0" font-size="10" font-family="monospace">ACCESS</text>
+      </g>
+
+      <!-- Node 3: Kerberos Abuse -->
+      <g transform="translate(290, 200)">
+        <circle r="14" fill="#1b201a" stroke="#b0d394" stroke-width="1.5"/>
+        <circle r="5" fill="#b0d394" class="node-pulse"/>
+        <text y="28" text-anchor="middle" fill="#a4ada0" font-size="10" font-family="monospace">KERBEROS</text>
+      </g>
+
+      <!-- Node 4: Pivoting -->
+      <g transform="translate(410, 110)">
+        <circle r="14" fill="#1b201a" stroke="#b0d394" stroke-width="1.5"/>
+        <circle r="5" fill="#b0d394"/>
+        <text y="28" text-anchor="middle" fill="#a4ada0" font-size="10" font-family="monospace">PIVOT</text>
+      </g>
+
+      <!-- Node 5: Domain Admin -->
+      <g transform="translate(520, 180)">
+        <circle r="18" fill="#1b201a" stroke="#dcc28c" stroke-width="2"/>
+        <circle r="6" fill="#dcc28c" class="node-pulse"/>
+        <text y="32" text-anchor="middle" fill="#dcc28c" font-size="10" font-weight="bold" font-family="monospace">DA / ROOT</text>
+      </g>
+    </svg>
+
+    <div class="scene-footer">
+      <span class="scene-telemetry">
+        <span class="telemetry-pulse"></span> SYSTEM: ONLINE // {{ posts.size }} WRITEUPS
+      </span>
+      <span>ATTACK-GRAPH: 0xRED</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     INTERACTIVE CLI COMMAND SEARCH BAR (Terminal Command Palette)
+     ========================================================================== -->
+<section id="command-search" class="command-search" aria-label="Terminal Command Search">
+  <form class="command-bar" role="search" onsubmit="return false;">
+    <label class="command-field">
+      <span class="command-symbol" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 6 6 6-6 6m9 0h7"/></svg>
+      </span>
+      <input type="search" id="command-input" placeholder="type a command or search... (cd, help, kerberos, htb)" autocomplete="off" spellcheck="false" />
+      <button type="button" id="command-clear" class="command-clear-btn" aria-label="Clear search">&times;</button>
+    </label>
+  </form>
+
+  <!-- Output Box -->
+  <div id="command-output" class="command-output" style="display: none;">
+    <div class="cmd-status-row">
+      <span id="cmd-status-text">Ready</span>
+      <span>Press [Esc] to exit</span>
+    </div>
+
+    <!-- Quick Command Suggestions -->
+    <div class="cmd-quick-pills" id="cmd-quick-pills">
+      <button type="button" class="cmd-chip" data-cmd="cd roadmaps">cd roadmaps</button>
+      <button type="button" class="cmd-chip" data-cmd="cd cve">cd cve</button>
+      <button type="button" class="cmd-chip" data-cmd="cd thanks">cd thanks</button>
+      <button type="button" class="cmd-chip" data-cmd="cd series">cd series</button>
+      <button type="button" class="cmd-chip" data-cmd="help">help</button>
+      <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
+    </div>
+
+    <div class="search-results-list" id="search-results-list"></div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION NAVIGATION TABS BAR
+     ========================================================================== -->
+<nav class="section-nav" aria-label="Section Navigation">
+  <button type="button" class="section-tab active" id="tab-btn-grid" data-view="grid">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    <span>All Writeups</span>
+    <span class="tab-badge">{{ posts.size }}</span>
   </button>
-  <div class="active-category-meta">
-    <span class="active-cat-name" id="active-cat-title">Category</span>
-    <span class="active-cat-count" id="active-cat-count">0 writeups</span>
+
+  <button type="button" class="section-tab" id="tab-btn-folders" data-view="folders">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+    <span>Series &amp; Folders</span>
+  </button>
+
+  <a href="/roadmaps/" class="section-tab">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h13l4-3.5L18 6Z"/><path d="M12 13v8"/></svg>
+    <span>Roadmaps</span>
+    <span class="tab-badge">125</span>
+  </a>
+
+  <a href="/thanks/" class="section-tab">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span>Contributors</span>
+    <span class="tab-badge">6</span>
+  </a>
+</nav>
+
+<!-- ==========================================================================
+     TAG RAIL FILTER (Horizontal Instant Filter)
+     ========================================================================== -->
+<div class="tag-rail" id="tag-rail-container">
+  <div class="tag-rail-track" id="tag-rail-track" role="tablist">
+    <button type="button" class="tag-pill active" data-filter="all" role="tab" aria-selected="true">
+      All ({{ posts.size }})
+    </button>
+    <button type="button" class="tag-pill" data-filter="hack the box" role="tab">Hack The Box</button>
+    <button type="button" class="tag-pill" data-filter="penetration testing" role="tab">Penetration Testing</button>
+    <button type="button" class="tag-pill" data-filter="android security" role="tab">Android Security</button>
+    <button type="button" class="tag-pill" data-filter="osint" role="tab">OSINT</button>
+    <button type="button" class="tag-pill" data-filter="social engineering" role="tab">Social Engineering</button>
+    <button type="button" class="tag-pill" data-filter="reverse engineering" role="tab">Reverse Engineering</button>
+    <button type="button" class="tag-pill" data-filter="network security" role="tab">Active Directory</button>
+    <button type="button" class="tag-pill" data-filter="threat intelligence" role="tab">Threat Intelligence</button>
+    <button type="button" class="tag-pill" data-filter="scripts" role="tab">Scripts</button>
   </div>
 </div>
 
-<!-- Sleek Folders Stack (فولدرات تحت بعض - 100% Dynamic) -->
-<div id="series-cards-grid" class="folders-stack">
-  {% assign priority_folders = "Hack The Box,Android Security,Penetration Testing,Social Engineering,Reverse Engineering,OSINT,Network Security,Application Security,Scripts,Threat Intelligence,Python,Bash" | split: "," %}
-  {% assign rendered_folders = "" | split: "" %}
-  {% assign excluded_folders = "Cyber Security,Mobile Security,HTB Academy" | split: "," %}
+<!-- ==========================================================================
+     CINEMATIC POST CARDS GRID (Inspired by 0x7ouda.sh 2-column Architecture)
+     ========================================================================== -->
+<div id="posts-grid-view">
+  <div class="post-grid" id="main-post-grid">
+    {% for post in posts %}
+      {% assign post_cat = post.categories.first | default: "General" %}
+      {% assign post_img = post.image.path | default: post.image | default: "/assets/images/default-cover.png" %}
+      {% assign post_desc = post.description | default: post.excerpt | strip_html | truncatewords: 22 %}
+
+      <article class="post-card" data-categories="{% if post.categories %}{{ post.categories | join: '||' | downcase }}{% endif %}" data-title="{{ post.title | downcase }}">
+        <div class="card-cover">
+          <a href="{{ post.url | relative_url }}">
+            <img class="publication-cover" src="{{ post_img }}" alt="{{ post.title | xml_escape }}" loading="lazy" />
+          </a>
+          <div class="card-cover-meta">
+            <span class="meta-cat">{{ post_cat }}</span>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
+          </div>
+        </div>
+
+        <div class="post-card-body">
+          <div class="card-kicker">
+            <span class="type-label">
+              {% if post.tags contains 'walkthrough' or post.title contains 'HTB' %}
+                Case Walkthrough
+              {% elsif post.series %}
+                Series Guide
+              {% elsif post.categories contains 'Penetration Testing' %}
+                Offensive Playbook
+              {% else %}
+                Field Research
+              {% endif %}
+            </span>
+          </div>
+
+          <h2 class="post-card-title">
+            <a href="{{ post.url | relative_url }}">
+              <span>{{ post.title }}</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </h2>
+
+          <p class="post-card-desc">{{ post_desc }}</p>
+
+          <div class="card-tags">
+            {% for t in post.tags limit: 3 %}
+              <span>#{{ t }}</span>
+            {% endfor %}
+          </div>
+
+          <div class="card-meta">
+            <span>{% include read-time.html content=post.content %}</span>
+            <a href="{{ post.url | relative_url }}" class="hero-btn-secondary" style="font-size: 10px; padding: 2px 8px; border-radius: 4px;">
+              Read &#8594;
+            </a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+
+  <!-- Empty Filter Notice -->
+  <div id="filter-empty-notice" style="display: none; text-align: center; padding: 3rem 1rem; color: var(--tac-muted); font-family: var(--tac-mono);">
+    <p>No writeups found matching this selection.</p>
+    <button type="button" class="hero-btn hero-btn-primary" id="btn-reset-tags">View All ({{ posts.size }})</button>
+  </div>
+
+  <!-- Modern Tactical Pagination -->
+  <div class="pagination-container" id="tactical-pagination">
+    <nav class="pagination-bar" aria-label="Page navigation">
+      <button type="button" class="page-nav-action" id="btn-prev-page">
+        &larr; Prev
+      </button>
+      <div id="page-numbers-slot" style="display: inline-flex; align-items: center; gap: 4px;"></div>
+      <button type="button" class="page-nav-action" id="btn-next-page">
+        Next &rarr;
+      </button>
+    </nav>
+    <div class="pagination-info" id="pagination-info">Showing page 1</div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     FOLDERS / SERIES VIEW (Alternative Mode)
+     ========================================================================== -->
+<div id="folders-view" class="folders-stack" style="display: none;">
+  {% assign priority_folders = "Hack The Box,Penetration Testing,Android Security,OSINT,Active Directory,Social Engineering,Reverse Engineering,Network Security,Threat Intelligence,Scripts" | split: "," %}
 
   {% for cat_name in priority_folders %}
     {% assign cat_posts = site.categories[cat_name] %}
     {% if cat_posts.size > 0 %}
-      {% assign rendered_folders = rendered_folders | push: cat_name %}
-      {% assign count_val = cat_posts.size %}
-      {% assign latest_post = cat_posts.first %}
-
-      {% assign cat_accent = "#38bdf8" %}
-      {% assign cat_accent_rgb = "56, 189, 248" %}
-      {% assign cat_img = "/assets/images/topics/htb-cpts.png" %}
-      {% assign cat_img_light = "/assets/images/topics/htb-cpts-light.png" %}
-      {% assign cat_unit = "Writeups" %}
-
-      {% if cat_name == 'Hack The Box' %}
-        {% assign cat_accent = "#9FEF00" %}
-        {% assign cat_accent_rgb = "159, 239, 0" %}
-        {% assign cat_img = "/assets/images/topics/htb-cpts.png" %}
-        {% assign cat_img_light = "/assets/images/topics/htb-cpts-light.png" %}
-      {% elsif cat_name == 'Android Security' %}
-        {% assign cat_accent = "#3DDC84" %}
-        {% assign cat_accent_rgb = "61, 220, 132" %}
-        {% assign cat_img = "/assets/images/topics/android-security.png" %}
-        {% assign cat_img_light = "/assets/images/topics/android-security-light.png" %}
-        {% assign cat_unit = "Chapters" %}
-      {% elsif cat_name == 'Penetration Testing' %}
-        {% assign cat_accent = "#F97316" %}
-        {% assign cat_accent_rgb = "249, 115, 22" %}
-        {% assign cat_img = "/assets/images/topics/ecppt-v3.png" %}
-        {% assign cat_img_light = "/assets/images/topics/ecppt-v3-light.png" %}
-        {% assign cat_unit = "Guides" %}
-      {% elsif cat_name == 'Social Engineering' %}
-        {% assign cat_accent = "#A855F7" %}
-        {% assign cat_accent_rgb = "168, 85, 247" %}
-        {% assign cat_img = "/assets/images/topics/social-engineering.png" %}
-        {% assign cat_img_light = "/assets/images/topics/social-engineering-light.png" %}
-        {% assign cat_unit = "Chapters" %}
-      {% elsif cat_name == 'Reverse Engineering' %}
-        {% assign cat_accent = "#F59E0B" %}
-        {% assign cat_accent_rgb = "245, 158, 11" %}
-        {% assign cat_img = "/assets/images/topics/reverse-engineering.png" %}
-        {% assign cat_img_light = "/assets/images/topics/reverse-engineering-light.png" %}
-        {% assign cat_unit = "Chapters" %}
-      {% elsif cat_name == 'Network Security' %}
-        {% assign cat_accent = "#3B82F6" %}
-        {% assign cat_accent_rgb = "59, 130, 246" %}
-        {% assign cat_img = "/assets/images/topics/network-security.png" %}
-        {% assign cat_img_light = "/assets/images/topics/network-security-light.png" %}
-        {% assign cat_unit = "Guides" %}
-      {% elsif cat_name == 'Application Security' %}
-        {% assign cat_accent = "#06B6D4" %}
-        {% assign cat_accent_rgb = "6, 182, 212" %}
-        {% assign cat_img = "/assets/images/topics/application-security.png" %}
-        {% assign cat_img_light = "/assets/images/topics/application-security-light.png" %}
-      {% elsif cat_name == 'OSINT' or cat_name == 'Open Source Intelligence' %}
-        {% assign cat_accent = "#6366F1" %}
-        {% assign cat_accent_rgb = "99, 102, 241" %}
-        {% assign cat_img = "/assets/images/topics/osint.png" %}
-        {% assign cat_img_light = "/assets/images/topics/osint-light.png" %}
-        {% assign cat_unit = "Chapters" %}
-      {% elsif cat_name == 'Scripts' or cat_name == 'Python' or cat_name == 'Bash' %}
-        {% assign cat_accent = "#10B981" %}
-        {% assign cat_accent_rgb = "16, 185, 129" %}
-        {% assign cat_img = "/assets/images/topics/offensive-tooling.png" %}
-        {% assign cat_img_light = "/assets/images/topics/offensive-tooling-light.png" %}
-        {% assign cat_unit = "Tools" %}
-      {% endif %}
-
-      <div class="folder-row" data-category="{{ cat_name | downcase }}" data-title="{{ cat_name }}" data-count="{{ count_val }}" style="--accent: {{ cat_accent }}; --accent-rgb: {{ cat_accent_rgb }};">
-        <div class="hero-card-accent-bar"></div>
-        <div class="hero-card-bg">
-          <img class="dark" src="{{ cat_img | relative_url }}" alt="{{ cat_name }}" loading="lazy">
-          <img class="light" src="{{ cat_img_light | relative_url }}" alt="{{ cat_name }}" loading="lazy">
-          <div class="hero-card-overlay"></div>
-        </div>
-        <div class="hero-card-body">
-          <div class="hero-meta-row">
-            <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_val }} {{ cat_unit }}</span>
-            {% if latest_post %}
-              <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_post.date | date: "%b %d, %Y" }}</span>
-            {% endif %}
+      <div class="folder-row" data-category="{{ cat_name | downcase }}">
+        <div class="folder-main">
+          <div class="folder-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
           </div>
-          <h3 class="folder-title">{{ cat_name }} <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
+          <div class="folder-info">
+            <span class="folder-title">{{ cat_name }}</span>
+            <span class="folder-count">{{ cat_posts.size }} Writeups &bull; Latest: {{ cat_posts.first.date | date: "%b %d, %Y" }}</span>
+          </div>
+        </div>
+        <div class="folder-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
         </div>
       </div>
     {% endif %}
   {% endfor %}
-
-  {%- comment -%} Dynamically render any newly added category (excluding parent umbrellas and duplicates) {%- endcomment -%}
-  {% for category in site.categories %}
-    {% assign extra_name = category | first %}
-    {% assign extra_posts = category | last %}
-    {% unless rendered_folders contains extra_name or excluded_folders contains extra_name %}
-      {% if extra_posts.size > 0 %}
-        {% assign count_val = extra_posts.size %}
-        {% assign latest_post = extra_posts.first %}
-        <div class="folder-row" data-category="{{ extra_name | downcase }}" data-title="{{ extra_name }}" data-count="{{ count_val }}" style="--accent: #38bdf8; --accent-rgb: 56, 189, 248;">
-          <div class="hero-card-accent-bar"></div>
-          <div class="hero-card-bg">
-            <img class="dark" src="{{ '/assets/images/topics/offensive-tooling.png' | relative_url }}" alt="{{ extra_name }}" loading="lazy">
-            <img class="light" src="{{ '/assets/images/topics/offensive-tooling-light.png' | relative_url }}" alt="{{ extra_name }}" loading="lazy">
-            <div class="hero-card-overlay"></div>
-          </div>
-          <div class="hero-card-body">
-            <div class="hero-meta-row">
-              <span class="hero-count-pill"><i class="fi fi-br-document"></i> {{ count_val }} Writeups</span>
-              {% if latest_post %}
-                <span class="hero-updated-pill"><i class="fi fi-br-time-past"></i> Updated {{ latest_post.date | date: "%b %d, %Y" }}</span>
-              {% endif %}
-            </div>
-            <h3 class="folder-title">{{ extra_name }} <i class="fi fi-br-arrow-right folder-arrow"></i></h3>
-          </div>
-        </div>
-      {% endif %}
-    {% endunless %}
-  {% endfor %}
 </div>
 
-<!-- Modern Single-Row Category Filter Bar (100% Dynamic) -->
-<div class="category-nav-container">
-  <button type="button" class="category-scroll-btn btn-prev" id="cat-scroll-prev" aria-label="Scroll categories left" title="Scroll left">
-    <i class="fi fi-br-angle-left"></i>
-  </button>
-
-  <div class="category-track-wrapper">
-    <div class="category-filter-bar" id="category-filter-bar" role="tablist" aria-label="Category Filters">
-      <button type="button" class="cat-pill active" data-filter="all" role="tab" aria-selected="true">
-        <i class="fi fi-br-apps cat-pill-icon"></i>
-        <span>All</span>
-        <span class="cat-pill-count">{{ posts.size }}</span>
-      </button>
-
-      {% assign rendered_pills = "" | split: "" %}
-      {% for cat_name in priority_folders %}
-        {% assign cat_posts_count = site.categories[cat_name].size | default: 0 %}
-        {% if cat_posts_count > 0 %}
-          {% assign rendered_pills = rendered_pills | push: cat_name %}
-          <button type="button" class="cat-pill" data-filter="{{ cat_name | downcase }}" role="tab" aria-selected="false">
-            {% case cat_name %}
-              {% when 'Hack The Box' %}
-                <i class="fi fi-br-cube cat-pill-icon"></i>
-              {% when 'Android Security' %}
-                <i class="fi fi-br-smartphone cat-pill-icon"></i>
-              {% when 'Penetration Testing' %}
-                <i class="fi fi-br-bullseye cat-pill-icon"></i>
-              {% when 'Social Engineering' %}
-                <i class="fi fi-br-shield-check cat-pill-icon"></i>
-              {% when 'Reverse Engineering' %}
-                <i class="fi fi-br-microchip cat-pill-icon"></i>
-              {% when 'Mobile Security' %}
-                <i class="fi fi-br-mobile-notch cat-pill-icon"></i>
-              {% when 'Network Security' %}
-                <i class="fi fi-br-network cat-pill-icon"></i>
-              {% when 'Application Security' %}
-                <i class="fi fi-br-shield-check cat-pill-icon"></i>
-              {% when 'Threat Intelligence' %}
-                <i class="fi fi-br-radar cat-pill-icon"></i>
-              {% when 'Python' %}
-                <i class="fi fi-br-terminal cat-pill-icon"></i>
-              {% when 'Bash' %}
-                <i class="fi fi-br-terminal cat-pill-icon"></i>
-              {% when 'Scripts' %}
-                <i class="fi fi-br-code-simple cat-pill-icon"></i>
-              {% else %}
-                <i class="fi fi-br-folder-open cat-pill-icon"></i>
-            {% endcase %}
-            <span>{{ cat_name }}</span>
-            <span class="cat-pill-count">{{ cat_posts_count }}</span>
-          </button>
-        {% endif %}
-      {% endfor %}
-
-      {%- comment -%} Dynamically render pills for any new category {%- endcomment -%}
-      {% for category in site.categories %}
-        {% assign extra_name = category | first %}
-        {% assign extra_posts_count = category.last.size | default: 0 %}
-        {% unless rendered_pills contains extra_name or excluded_folders contains extra_name %}
-          {% if extra_posts_count > 0 %}
-            <button type="button" class="cat-pill" data-filter="{{ extra_name | downcase }}" role="tab" aria-selected="false">
-              <i class="fi fi-br-folder-open cat-pill-icon"></i>
-              <span>{{ extra_name }}</span>
-              <span class="cat-pill-count">{{ extra_posts_count }}</span>
-            </button>
-          {% endif %}
-        {% endunless %}
-      {% endfor %}
-    </div>
-  </div>
-
-  <button type="button" class="category-scroll-btn btn-next" id="cat-scroll-next" aria-label="Scroll categories right" title="Scroll right">
-    <i class="fi fi-br-angle-right"></i>
-  </button>
-</div>
-
-<!-- Post Cards List -->
-<div id="post-list" class="flex-grow-1 px-xl-1">
+<!-- ==========================================================================
+     POSTS DATA FOR ULTRA-FAST INSTANT CLIENT-SIDE SEARCH
+     ========================================================================== -->
+<script type="application/json" id="posts-raw-data">
+[
   {% for post in posts %}
-    <article class="card-wrapper card" data-categories="{% if post.categories %}{{ post.categories | join: '||' | downcase }}{% endif %}">
-      <a href="{{ post.url | relative_url }}" class="post-preview row g-0 flex-md-row-reverse" data-post-path="{{ post.url }}">
-        {% assign card_body_col = '12' %}
-
-        {% if post.image %}
-          {% assign src = post.image.path | default: post.image %}
-
-          {% if post.media_subpath %}
-            {% unless src contains '://' %}
-              {% assign src = post.media_subpath
-                | append: '/'
-                | append: src
-                | replace: '///', '/'
-                | replace: '//', '/'
-              %}
-            {% endunless %}
-          {% endif %}
-
-          {% if post.image.lqip %}
-            {% assign lqip = post.image.lqip %}
-
-            {% if post.media_subpath %}
-              {% unless lqip contains 'data:' %}
-                {% assign lqip = post.media_subpath
-                  | append: '/'
-                  | append: lqip
-                  | replace: '///', '/'
-                  | replace: '//', '/'
-                %}
-              {% endunless %}
-            {% endif %}
-
-            {% assign lqip_attr = 'lqip="' | append: lqip | append: '"' %}
-          {% endif %}
-
-          {% assign alt = post.image.alt | xml_escape | default: 'Preview Image' %}
-
-          <div class="col-md-5">
-            <img src="{{ src }}" alt="{{ alt }}" {{ lqip_attr }} loading="lazy">
-          </div>
-
-          {% assign card_body_col = '7' %}
-        {% endif %}
-
-        <div class="col-md-{{ card_body_col }}">
-          <div class="card-body d-flex flex-column">
-            <h1 class="card-title my-2 mt-md-0">{{ post.title }}</h1>
-
-            <div class="card-text content mt-0 mb-3">
-              <p>{% include post-summary.html %}</p>
-            </div>
-
-            <div class="post-meta flex-grow-1 d-flex align-items-end flex-wrap">
-              <div class="me-auto">
-                <i class="fi fi-br-calendar fa-fw me-1"></i>
-                {% include datetime.html date=post.date lang=lang %}
-
-                {% if post.categories.size > 0 %}
-                  <i class="fi fi-br-folder-open fa-fw me-1"></i>
-                  <span class="categories">
-                    {% for category in post.categories %}
-                      {{ category }}
-                      {%- unless forloop.last -%},{%- endunless -%}
-                    {% endfor %}
-                  </span>
-                {% endif %}
-              </div>
-
-              {% if post.pin %}
-                <div class="pin ms-1">
-                  <i class="fi fi-br-thumbtack fa-fw"></i>
-                  <span>{{ site.data.locales[lang].post.pin_prompt }}</span>
-                </div>
-              {% endif %}
-            </div>
-          </div>
-        </div>
-      </a>
-    </article>
+  {
+    "title": {{ post.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "category": {{ post.categories.first | default: "General" | jsonify }},
+    "categories": {{ post.categories | jsonify }},
+    "tags": {{ post.tags | jsonify }},
+    "date": {{ post.date | date: "%b %d, %Y" | jsonify }},
+    "desc": {{ post.description | default: post.excerpt | strip_html | truncatewords: 20 | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
   {% endfor %}
-</div>
+]
+</script>
 
-<!-- Empty Filter State -->
-<div id="category-filter-empty" class="text-center py-5 d-none text-muted" style="display: none !important;">
-  <p class="mb-2 fs-6">No write-ups found matching this category.</p>
-  <button type="button" class="btn btn-sm btn-outline-primary mt-2" id="reset-filter-btn">
-    <i class="fi fi-br-apps me-1"></i> View all {{ posts.size }} write-ups
-  </button>
-</div>
-
-<!-- Dynamic Modern Pagination Component -->
-<div id="pagination-container" class="pagination-container">
-  <nav class="pagination-bar" id="pagination-bar" aria-label="Page navigation">
-    <button type="button" class="page-nav-action" id="prev-page-btn" aria-label="Previous page">
-      <i class="fi fi-br-angle-left"></i>
-      <span>Prev</span>
-    </button>
-    <div id="page-numbers-slot" class="d-inline-flex align-items-center gap-1"></div>
-    <button type="button" class="page-nav-action" id="next-page-btn" aria-label="Next page">
-      <span>Next</span>
-      <i class="fi fi-br-angle-right"></i>
-    </button>
-  </nav>
-  <div class="pagination-info" id="pagination-info"></div>
-</div>
-
+<!-- ==========================================================================
+     INTERACTIVE JAVASCRIPT CONTROLLER
+     ========================================================================== -->
 <script>
   (function () {
-    const POSTS_PER_PAGE = 6;
+    const POSTS_PER_PAGE = 8;
     let currentFilter = 'all';
     let currentPage = 1;
+    let allPostsData = [];
     let matchingCards = [];
 
-    function initHomePage() {
-      const filterBar = document.getElementById('category-filter-bar');
-      const filterBtns = Array.from(document.querySelectorAll('.cat-pill[data-filter]'));
-      const postCards = Array.from(document.querySelectorAll('#post-list article.card-wrapper'));
-      const emptyNotice = document.getElementById('category-filter-empty');
-      const paginationContainer = document.getElementById('pagination-container');
-      const pageNumbersSlot = document.getElementById('page-numbers-slot');
-      const paginationInfo = document.getElementById('pagination-info');
-      const prevBtn = document.getElementById('prev-page-btn');
-      const nextBtn = document.getElementById('next-page-btn');
-      const postList = document.getElementById('post-list');
+    // Parse raw posts data safely
+    try {
+      const dataEl = document.getElementById('posts-raw-data');
+      if (dataEl) allPostsData = JSON.parse(dataEl.textContent);
+    } catch (e) {
+      console.warn('Could not parse posts data for command search', e);
+    }
 
-      const scrollPrev = document.getElementById('cat-scroll-prev');
-      const scrollNext = document.getElementById('cat-scroll-next');
-
-      if (!postCards.length) return;
-
-      if (filterBar) {
-        if (scrollPrev) {
-          scrollPrev.addEventListener('click', function () {
-            filterBar.scrollBy({ left: -200, behavior: 'smooth' });
-          });
+    /* ── 1. Workspace Intro / Boot Sequence ── */
+    function initWorkspaceIntro() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+      try {
+        if (sessionStorage.getItem('tactical-workspace-seen')) {
+          return;
         }
-        if (scrollNext) {
-          scrollNext.addEventListener('click', function () {
-            filterBar.scrollBy({ left: 200, behavior: 'smooth' });
-          });
-        }
+      } catch (e) {}
+
+      const panel = document.getElementById('workspace-intro-panel');
+      const stageText = document.getElementById('intro-stage-text');
+      const stagePercent = document.getElementById('intro-stage-percent');
+      const progressBar = document.getElementById('intro-progress-bar');
+      const skipBtn = document.getElementById('btn-skip-intro');
+
+      if (!panel) return;
+
+      document.documentElement.dataset.workspaceIntro = 'active';
+
+      function closeIntro() {
+        delete document.documentElement.dataset.workspaceIntro;
+        try {
+          sessionStorage.setItem('tactical-workspace-seen', '1');
+        } catch (e) {}
       }
 
-      function postMatches(card, filter) {
-        if (!filter || filter === 'all') return true;
-        const raw = card.getAttribute('data-categories') || '';
-        const cats = raw.toLowerCase().split('||').map(function (c) { return c.trim(); });
-        const target = filter.toLowerCase().trim();
-        const targetSlug = target.replace(/[\s_]+/g, '-');
+      if (skipBtn) skipBtn.addEventListener('click', closeIntro);
 
-        return cats.some(function (c) {
-          const cSlug = c.replace(/[\s_]+/g, '-');
-          return c === target || cSlug === targetSlug || c.indexOf(target) !== -1;
+      const stages = [
+        { time: 100, pct: 30, text: 'Initializing offensive workspace...' },
+        { time: 420, pct: 65, text: 'Loading 112 exploit writeups...' },
+        { time: 820, pct: 90, text: 'Synchronizing attack graph telemetry...' },
+        { time: 1150, pct: 100, text: 'SYSTEM READY' },
+        { time: 1450, pct: 100, text: 'SYSTEM READY', finish: true }
+      ];
+
+      stages.forEach(function (s) {
+        setTimeout(function () {
+          if (!document.documentElement.dataset.workspaceIntro) return;
+          if (stagePercent) stagePercent.textContent = s.pct + '%';
+          if (progressBar) progressBar.style.width = s.pct + '%';
+          if (stageText) stageText.textContent = s.text;
+          if (s.finish) closeIntro();
+        }, s.time);
+      });
+    }
+
+    /* ── 2. Tag Rail & Grid Filtering ── */
+    function initFiltering() {
+      const tagPills = Array.from(document.querySelectorAll('.tag-pill[data-filter]'));
+      const postCards = Array.from(document.querySelectorAll('#main-post-grid .post-card'));
+      const emptyNotice = document.getElementById('filter-empty-notice');
+      const resetBtn = document.getElementById('btn-reset-tags');
+
+      function filterMatches(card, filter) {
+        if (!filter || filter === 'all') return true;
+        const cats = (card.getAttribute('data-categories') || '').toLowerCase();
+        const f = filter.toLowerCase().trim();
+        return cats.indexOf(f) !== -1;
+      }
+
+      function updateMatchingCards() {
+        matchingCards = postCards.filter(function (card) {
+          return filterMatches(card, currentFilter);
         });
       }
 
-      function renderPageView(shouldScroll) {
-        const totalMatching = matchingCards.length;
-        const totalPages = Math.max(1, Math.ceil(totalMatching / POSTS_PER_PAGE));
+      function renderGridPage(scrollToGrid) {
+        updateMatchingCards();
+        const total = matchingCards.length;
+        const totalPages = Math.max(1, Math.ceil(total / POSTS_PER_PAGE));
 
         if (currentPage > totalPages) currentPage = totalPages;
         if (currentPage < 1) currentPage = 1;
 
         const startIdx = (currentPage - 1) * POSTS_PER_PAGE;
         const endIdx = startIdx + POSTS_PER_PAGE;
-        const currentSlice = matchingCards.slice(startIdx, endIdx);
+        const slice = matchingCards.slice(startIdx, endIdx);
 
-        postCards.forEach(function (card) {
-          card.style.display = 'none';
-          card.classList.remove('post-fade-in');
-        });
+        postCards.forEach(function (c) { c.style.display = 'none'; });
+        slice.forEach(function (c) { c.style.display = 'flex'; });
 
-        currentSlice.forEach(function (card) {
-          card.style.display = '';
-          card.classList.add('post-fade-in');
-        });
-
-        if (totalMatching === 0) {
-          if (emptyNotice) {
-            emptyNotice.classList.remove('d-none');
-            emptyNotice.style.setProperty('display', 'block', 'important');
-          }
-          if (paginationContainer) paginationContainer.style.display = 'none';
-          return;
-        } else {
-          if (emptyNotice) {
-            emptyNotice.classList.add('d-none');
-            emptyNotice.style.setProperty('display', 'none', 'important');
-          }
-          if (paginationContainer) paginationContainer.style.display = '';
+        if (emptyNotice) {
+          emptyNotice.style.display = total === 0 ? 'block' : 'none';
         }
 
-        if (pageNumbersSlot) {
-          pageNumbersSlot.innerHTML = '';
+        renderPagination(totalPages, total);
 
-          function makePageBtn(num, label, isActive) {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'page-num-btn' + (isActive ? ' active' : '');
-            btn.textContent = label || num;
-            btn.setAttribute('aria-label', 'Page ' + num);
-            if (isActive) btn.setAttribute('aria-current', 'page');
-
-            btn.addEventListener('click', function (e) {
-              e.preventDefault();
-              if (currentPage !== num) {
-                currentPage = num;
-                renderPageView(true);
-              }
-            });
-            return btn;
-          }
-
-          function makeGap() {
-            const span = document.createElement('span');
-            span.className = 'page-gap';
-            span.textContent = '…';
-            return span;
-          }
-
-          if (totalPages <= 7) {
-            for (let i = 1; i <= totalPages; i++) {
-              pageNumbersSlot.appendChild(makePageBtn(i, i, i === currentPage));
+        if (scrollToGrid) {
+          const gridEl = document.getElementById('main-post-grid');
+          if (gridEl) {
+            const rect = gridEl.getBoundingClientRect();
+            if (rect.top < 0) {
+              window.scrollTo({ top: window.scrollY + rect.top - 80, behavior: 'smooth' });
             }
-          } else {
-            pageNumbersSlot.appendChild(makePageBtn(1, 1, currentPage === 1));
-            if (currentPage > 3) {
-              pageNumbersSlot.appendChild(makeGap());
-            }
-            const start = Math.max(2, currentPage - 1);
-            const end = Math.min(totalPages - 1, currentPage + 1);
-            for (let i = start; i <= end; i++) {
-              pageNumbersSlot.appendChild(makePageBtn(i, i, i === currentPage));
-            }
-            if (currentPage < totalPages - 2) {
-              pageNumbersSlot.appendChild(makeGap());
-            }
-            pageNumbersSlot.appendChild(makePageBtn(totalPages, totalPages, currentPage === totalPages));
-          }
-        }
-
-        if (prevBtn) prevBtn.disabled = (currentPage <= 1);
-        if (nextBtn) nextBtn.disabled = (currentPage >= totalPages);
-
-        if (paginationInfo) {
-          const shownStart = totalMatching === 0 ? 0 : startIdx + 1;
-          const shownEnd = Math.min(endIdx, totalMatching);
-          if (currentFilter === 'all') {
-            paginationInfo.textContent = 'Showing ' + shownStart + '–' + shownEnd + ' of ' + totalMatching + ' write-ups • Page ' + currentPage + ' of ' + totalPages;
-          } else {
-            paginationInfo.textContent = 'Showing ' + shownStart + '–' + shownEnd + ' of ' + totalMatching + ' in this category • Page ' + currentPage + ' of ' + totalPages;
-          }
-        }
-
-        if (shouldScroll && postList) {
-          const rect = postList.getBoundingClientRect();
-          if (rect.top < 60) {
-            window.scrollTo({
-              top: window.pageYOffset + rect.top - 70,
-              behavior: 'smooth'
-            });
           }
         }
       }
 
-      function applyFilter(filter, resetPage, shouldScroll) {
-        currentFilter = filter;
-        if (resetPage) currentPage = 1;
+      function renderPagination(totalPages, totalCount) {
+        const slot = document.getElementById('page-numbers-slot');
+        const prevBtn = document.getElementById('btn-prev-page');
+        const nextBtn = document.getElementById('btn-next-page');
+        const info = document.getElementById('pagination-info');
 
-        matchingCards = postCards.filter(function (card) {
-          return postMatches(card, filter);
-        });
+        if (!slot) return;
+        slot.innerHTML = '';
 
-        filterBtns.forEach(function (btn) {
-          const bf = (btn.getAttribute('data-filter') || '').toLowerCase().trim();
-          if (bf === filter.toLowerCase().trim()) {
-            btn.classList.add('active');
-            btn.setAttribute('aria-selected', 'true');
-            if (filterBar) {
-              const pillLeft = btn.offsetLeft - filterBar.offsetLeft;
-              const pillWidth = btn.offsetWidth;
-              const barWidth = filterBar.clientWidth;
-              filterBar.scrollTo({
-                left: pillLeft - (barWidth / 2) + (pillWidth / 2),
-                behavior: 'smooth'
-              });
+        if (prevBtn) prevBtn.disabled = currentPage <= 1;
+        if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+
+        if (info) {
+          info.textContent = 'Showing page ' + currentPage + ' of ' + totalPages + ' (' + totalCount + ' writeups)';
+        }
+
+        // Render page number buttons
+        const maxShown = 5;
+        let startPage = Math.max(1, currentPage - 2);
+        let endPage = Math.min(totalPages, startPage + maxShown - 1);
+
+        if (endPage - startPage < maxShown - 1) {
+          startPage = Math.max(1, endPage - maxShown + 1);
+        }
+
+        for (let i = startPage; i <= endPage; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'page-num-btn' + (i === currentPage ? ' active' : '');
+          btn.textContent = i;
+          btn.addEventListener('click', function () {
+            if (currentPage !== i) {
+              currentPage = i;
+              renderGridPage(true);
             }
-          } else {
-            btn.classList.remove('active');
-            btn.setAttribute('aria-selected', 'false');
-          }
-        });
-
-        renderPageView(shouldScroll);
+          });
+          slot.appendChild(btn);
+        }
       }
 
-      filterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-          e.preventDefault();
-          const filter = this.getAttribute('data-filter') || 'all';
-          applyFilter(filter, true, false);
-
-          try {
-            if (filter === 'all') {
-              if (window.location.hash) {
-                history.replaceState(null, '', window.location.pathname + window.location.search);
-              }
-            } else {
-              const slug = filter.replace(/\s+/g, '-');
-              history.replaceState(null, '', '#' + slug);
-            }
-          } catch (err) {}
-        });
-      });
-
+      // Prev / Next Page listeners
+      const prevBtn = document.getElementById('btn-prev-page');
+      const nextBtn = document.getElementById('btn-next-page');
       if (prevBtn) {
-        prevBtn.addEventListener('click', function (e) {
-          e.preventDefault();
+        prevBtn.addEventListener('click', function () {
           if (currentPage > 1) {
             currentPage--;
-            renderPageView(true);
+            renderGridPage(true);
           }
         });
       }
-
       if (nextBtn) {
-        nextBtn.addEventListener('click', function (e) {
-          e.preventDefault();
-          const totalPages = Math.ceil(matchingCards.length / POSTS_PER_PAGE);
-          if (currentPage < totalPages) {
-            currentPage++;
-            renderPageView(true);
-          }
+        nextBtn.addEventListener('click', function () {
+          currentPage++;
+          renderGridPage(true);
         });
       }
 
-      const resetBtn = document.getElementById('reset-filter-btn');
-      if (resetBtn) {
-        resetBtn.addEventListener('click', function (e) {
-          e.preventDefault();
-          const allBtn = document.querySelector('.cat-pill[data-filter="all"]');
-          if (allBtn) allBtn.click();
-        });
-      }
-
-      const viewModeCategoriesBtn = document.getElementById('btn-view-categories');
-      const viewModePostsBtn = document.getElementById('btn-view-posts');
-      const seriesCardsGrid = document.getElementById('series-cards-grid');
-      const seriesCards = Array.from(document.querySelectorAll('.folder-row'));
-      const activeCatHeader = document.getElementById('active-category-header');
-      const activeCatTitle = document.getElementById('active-cat-title');
-      const activeCatCount = document.getElementById('active-cat-count');
-      const backToCatsBtn = document.getElementById('btn-back-to-categories');
-      const categoryNavContainer = document.querySelector('.category-nav-container');
-
-      function updateGlider() {
-        const glider = document.getElementById('view-mode-glider');
-        if (!glider) return;
-        const activeBtn = document.querySelector('.view-mode-btn.active');
-        if (!activeBtn) {
-          glider.style.opacity = '0';
-          return;
-        }
-        const tabsContainer = activeBtn.parentElement;
-        const containerRect = tabsContainer.getBoundingClientRect();
-        const btnRect = activeBtn.getBoundingClientRect();
-
-        const leftOffset = btnRect.left - containerRect.left;
-        glider.style.width = btnRect.width + 'px';
-        glider.style.transform = 'translateX(' + leftOffset + 'px)';
-        glider.style.opacity = '1';
-      }
-
-      function setViewMode(mode, category, title, count) {
-        if (mode === 'categories') {
-          if (viewModeCategoriesBtn) {
-            viewModeCategoriesBtn.classList.add('active');
-            viewModeCategoriesBtn.setAttribute('aria-selected', 'true');
-          }
-          if (viewModePostsBtn) {
-            viewModePostsBtn.classList.remove('active');
-            viewModePostsBtn.setAttribute('aria-selected', 'false');
-          }
-          if (seriesCardsGrid) seriesCardsGrid.style.display = 'flex';
-          if (activeCatHeader) activeCatHeader.style.display = 'none';
-          if (categoryNavContainer) categoryNavContainer.style.display = 'none';
-          if (postList) postList.style.display = 'none';
-          if (paginationContainer) paginationContainer.style.display = 'none';
-          if (emptyNotice) emptyNotice.style.setProperty('display', 'none', 'important');
-
-          if (window.location.hash && window.location.hash !== '#categories') {
-            try {
-              history.replaceState(null, '', window.location.pathname + window.location.search);
-            } catch (e) {}
-          }
-        } else if (mode === 'category_detail') {
-          if (viewModeCategoriesBtn) {
-            viewModeCategoriesBtn.classList.remove('active');
-            viewModeCategoriesBtn.setAttribute('aria-selected', 'false');
-          }
-          if (viewModePostsBtn) {
-            viewModePostsBtn.classList.remove('active');
-            viewModePostsBtn.setAttribute('aria-selected', 'false');
-          }
-          if (seriesCardsGrid) seriesCardsGrid.style.display = 'none';
-          if (activeCatHeader) activeCatHeader.style.display = 'flex';
-          if (activeCatTitle) activeCatTitle.textContent = title || category;
-          if (activeCatCount) activeCatCount.textContent = count ? count + ' writeups' : 'Series Posts';
-          if (categoryNavContainer) categoryNavContainer.style.display = 'none';
-          if (postList) postList.style.display = '';
-          if (paginationContainer) paginationContainer.style.display = '';
-
-          applyFilter(category, true, false);
-          try {
-            const slug = category.replace(/[\s_]+/g, '-');
-            history.replaceState(null, '', '#' + slug);
-          } catch (e) {}
-        } else if (mode === 'all_posts') {
-          if (viewModeCategoriesBtn) {
-            viewModeCategoriesBtn.classList.remove('active');
-            viewModeCategoriesBtn.setAttribute('aria-selected', 'false');
-          }
-          if (viewModePostsBtn) {
-            viewModePostsBtn.classList.add('active');
-            viewModePostsBtn.setAttribute('aria-selected', 'true');
-          }
-          if (seriesCardsGrid) seriesCardsGrid.style.display = 'none';
-          if (activeCatHeader) activeCatHeader.style.display = 'none';
-          if (categoryNavContainer) categoryNavContainer.style.display = 'flex';
-          if (postList) postList.style.display = '';
-          if (paginationContainer) paginationContainer.style.display = '';
-
-          applyFilter('all', true, false);
-          try {
-            history.replaceState(null, '', '#all-posts');
-          } catch (e) {}
-        }
-        updateGlider();
-      }
-
-      window.addEventListener('resize', updateGlider);
-
-      if (viewModeCategoriesBtn) {
-        viewModeCategoriesBtn.addEventListener('click', function (e) {
-          e.preventDefault();
-          setViewMode('categories');
-        });
-      }
-
-      if (viewModePostsBtn) {
-        viewModePostsBtn.addEventListener('click', function (e) {
-          e.preventDefault();
-          setViewMode('all_posts');
-        });
-      }
-
-      if (backToCatsBtn) {
-        backToCatsBtn.addEventListener('click', function (e) {
-          e.preventDefault();
-          setViewMode('categories');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      }
-
-      seriesCards.forEach(function (card) {
-        card.addEventListener('click', function (e) {
-          e.preventDefault();
-          const cat = this.getAttribute('data-category') || '';
-          const title = this.getAttribute('data-title') || this.querySelector('.series-card-title').textContent;
-          const count = this.getAttribute('data-count') || '';
-          setViewMode('category_detail', cat, title, count);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Tag Pills click handler
+      tagPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          tagPills.forEach(function (p) { p.classList.remove('active'); });
+          this.classList.add('active');
+          currentFilter = this.getAttribute('data-filter') || 'all';
+          currentPage = 1;
+          renderGridPage(false);
         });
       });
 
-      let initialHash = (window.location.hash || '').replace(/^#/, '').toLowerCase().trim();
-      if (initialHash === 'all-posts' || initialHash === 'all') {
-        setViewMode('all_posts');
-      } else if (initialHash) {
-        const matchedSeries = seriesCards.find(function (c) {
-          const cat = (c.getAttribute('data-category') || '').toLowerCase().trim();
-          const catSlug = cat.replace(/[\s_]+/g, '-');
-          return cat === initialHash || catSlug === initialHash;
-        });
-
-        if (matchedSeries) {
-          const cat = matchedSeries.getAttribute('data-category');
-          const title = matchedSeries.getAttribute('data-title') || matchedSeries.querySelector('.folder-title').textContent;
-          const count = matchedSeries.getAttribute('data-count') || '';
-          setViewMode('category_detail', cat, title, count);
-        } else {
-          const matchedBtn = filterBtns.find(function (b) {
-            const bf = (b.getAttribute('data-filter') || '').toLowerCase().trim();
-            const bfSlug = bf.replace(/[\s_]+/g, '-');
-            return bf === initialHash || bfSlug === initialHash;
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          tagPills.forEach(function (p) {
+            if (p.getAttribute('data-filter') === 'all') p.classList.add('active');
+            else p.classList.remove('active');
           });
-          if (matchedBtn) {
-            const bf = matchedBtn.getAttribute('data-filter') || 'all';
-            const title = matchedBtn.querySelector('span') ? matchedBtn.querySelector('span').textContent : bf;
-            setViewMode('category_detail', bf, title);
-          } else {
-            setViewMode('categories');
-          }
-        }
-      } else {
-        setViewMode('categories');
+          currentFilter = 'all';
+          currentPage = 1;
+          renderGridPage(false);
+        });
       }
 
-      setTimeout(updateGlider, 40);
-      window.addEventListener('load', updateGlider);
+      // Initial Render
+      renderGridPage(false);
     }
 
+    /* ── 3. CLI Command Search Controller ── */
+    function initCommandSearch() {
+      const input = document.getElementById('command-input');
+      const output = document.getElementById('command-output');
+      const clearBtn = document.getElementById('command-clear');
+      const statusText = document.getElementById('cmd-status-text');
+      const resultsList = document.getElementById('search-results-list');
+      const quickPills = document.getElementById('cmd-quick-pills');
+      const focusBtn = document.getElementById('btn-focus-cli');
+
+      if (!input || !output) return;
+
+      if (focusBtn) {
+        focusBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          input.focus();
+          input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+
+      const commands = {
+        'help': function () {
+          statusText.textContent = 'AVAILABLE COMMANDS:';
+          resultsList.innerHTML = [
+            '<div style="font-family: var(--tac-mono); font-size: 12px; color: var(--tac-muted); line-height: 1.8;">',
+            '  <div><strong style="color: var(--tac-green);">cd roadmaps</strong> - Navigate to Curated Roadmaps &amp; Resources (125 items)</div>',
+            '  <div><strong style="color: var(--tac-green);">cd cve</strong> - Scroll to CVE Radar Feed</div>',
+            '  <div><strong style="color: var(--tac-green);">cd thanks</strong> - View Knowledge Contributors &amp; Researchers (6 researchers)</div>',
+            '  <div><strong style="color: var(--tac-green);">cd series</strong> - Switch to Series Folders View</div>',
+            '  <div><strong style="color: var(--tac-green);">cd writeups</strong> - Switch to Writeups Grid View</div>',
+            '  <div><strong style="color: var(--tac-green);">clear</strong> - Clear search input and dismiss output</div>',
+            '  <div><strong style="color: var(--tac-green);">&lt;any text&gt;</strong> - Real-time instant search across all 112 writeups</div>',
+            '</div>'
+          ].join('');
+          output.style.display = 'block';
+        },
+        'cd roadmaps': function () { window.location.href = '/roadmaps/'; },
+        'cd resources': function () { window.location.href = '/roadmaps/'; },
+        'cd thanks': function () { window.location.href = '/thanks/'; },
+        'cd contributors': function () { window.location.href = '/thanks/'; },
+        'cd cve': function () {
+          const radar = document.querySelector('.cve-radar-container') || document.getElementById('cve-radar');
+          if (radar) radar.scrollIntoView({ behavior: 'smooth' });
+          else window.location.href = '/#cve-radar';
+          closeOutput();
+        },
+        'cd series': function () {
+          const tabFolders = document.getElementById('tab-btn-folders');
+          if (tabFolders) tabFolders.click();
+          closeOutput();
+        },
+        'cd writeups': function () {
+          const tabGrid = document.getElementById('tab-btn-grid');
+          if (tabGrid) tabGrid.click();
+          closeOutput();
+        },
+        'clear': function () {
+          input.value = '';
+          closeOutput();
+        }
+      };
+
+      function closeOutput() {
+        output.style.display = 'none';
+        if (clearBtn) clearBtn.style.display = 'none';
+        if (statusText) statusText.textContent = 'Ready';
+        if (resultsList) resultsList.innerHTML = '';
+      }
+
+      function executeSearch(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) {
+          closeOutput();
+          return;
+        }
+
+        if (clearBtn) clearBtn.style.display = 'block';
+
+        // Check if query matches a predefined command
+        if (commands[q]) {
+          commands[q]();
+          return;
+        }
+
+        // Check if query starts with "cd "
+        if (q.startsWith('cd ')) {
+          statusText.textContent = 'Unknown navigation target: ' + q;
+          resultsList.innerHTML = '<div style="font-family: var(--tac-mono); font-size: 11px; color: var(--tac-faint);">Type <strong>help</strong> to see valid targets.</div>';
+          output.style.display = 'block';
+          return;
+        }
+
+        // Live text search across allPostsData
+        const matches = allPostsData.filter(function (p) {
+          const title = (p.title || '').toLowerCase();
+          const desc = (p.desc || '').toLowerCase();
+          const cat = (p.category || '').toLowerCase();
+          const tags = Array.isArray(p.tags) ? p.tags.join(' ').toLowerCase() : '';
+          return title.indexOf(q) !== -1 || desc.indexOf(q) !== -1 || cat.indexOf(q) !== -1 || tags.indexOf(q) !== -1;
+        });
+
+        statusText.innerHTML = 'Found <span class="cmd-status-query">' + matches.length + '</span> matching writeup' + (matches.length === 1 ? '' : 's');
+
+        if (matches.length === 0) {
+          resultsList.innerHTML = '<div style="font-family: var(--tac-mono); font-size: 12px; color: var(--tac-faint); padding: 0.8rem 0;">No matching writeups found for "' + query + '".</div>';
+        } else {
+          resultsList.innerHTML = matches.slice(0, 8).map(function (p) {
+            return [
+              '<a href="' + p.url + '" class="search-result-card">',
+              '  <div class="res-meta">',
+              '    <span class="res-cat">' + p.category + '</span>',
+              '    <span>' + p.date + '</span>',
+              '  </div>',
+              '  <h3 class="res-title">' + p.title + '</h3>',
+              '  <p class="res-desc">' + p.desc + '</p>',
+              '</a>'
+            ].join('');
+          }).join('');
+        }
+
+        output.style.display = 'block';
+      }
+
+      input.addEventListener('input', function () {
+        executeSearch(this.value);
+      });
+
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeOutput();
+        } else if (e.key === 'Enter') {
+          const val = this.value.trim().toLowerCase();
+          if (commands[val]) {
+            e.preventDefault();
+            commands[val]();
+          }
+        }
+      });
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          input.value = '';
+          closeOutput();
+          input.focus();
+        });
+      }
+
+      // Quick pills click listener
+      if (quickPills) {
+        quickPills.addEventListener('click', function (e) {
+          const chip = e.target.closest('.cmd-chip');
+          if (chip) {
+            const cmd = chip.getAttribute('data-cmd');
+            input.value = cmd;
+            executeSearch(cmd);
+          }
+        });
+      }
+    }
+
+    /* ── 4. View Switcher (Grid vs Folders) ── */
+    function initViewSwitcher() {
+      const tabGrid = document.getElementById('tab-btn-grid');
+      const tabFolders = document.getElementById('tab-btn-folders');
+      const gridView = document.getElementById('posts-grid-view');
+      const foldersView = document.getElementById('folders-view');
+      const tagRail = document.getElementById('tag-rail-container');
+      const folderRows = Array.from(document.querySelectorAll('.folder-row[data-category]'));
+
+      if (!tabGrid || !tabFolders) return;
+
+      tabGrid.addEventListener('click', function () {
+        tabGrid.classList.add('active');
+        tabFolders.classList.remove('active');
+        if (gridView) gridView.style.display = 'block';
+        if (foldersView) foldersView.style.display = 'none';
+        if (tagRail) tagRail.style.display = 'block';
+      });
+
+      tabFolders.addEventListener('click', function () {
+        tabFolders.classList.add('active');
+        tabGrid.classList.remove('active');
+        if (gridView) gridView.style.display = 'none';
+        if (foldersView) foldersView.style.display = 'flex';
+        if (tagRail) tagRail.style.display = 'none';
+      });
+
+      // When clicking a folder, switch to grid filtered by that category!
+      folderRows.forEach(function (row) {
+        row.addEventListener('click', function () {
+          const cat = this.getAttribute('data-category');
+          tabGrid.click();
+          const matchingPill = document.querySelector('.tag-pill[data-filter="' + cat + '"]');
+          if (matchingPill) {
+            matchingPill.click();
+          }
+          const gridEl = document.getElementById('main-post-grid');
+          if (gridEl) gridEl.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    // Launch all interactive controllers on DOM ready
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initHomePage);
+      document.addEventListener('DOMContentLoaded', function () {
+        initWorkspaceIntro();
+        initFiltering();
+        initCommandSearch();
+        initViewSwitcher();
+      });
     } else {
-      initHomePage();
+      initWorkspaceIntro();
+      initFiltering();
+      initCommandSearch();
+      initViewSwitcher();
     }
   })();
 </script>
