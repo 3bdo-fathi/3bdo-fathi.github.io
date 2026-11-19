@@ -69,6 +69,10 @@ layout: compress
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
           </a>
 
+          <button type="button" class="shortcuts-trigger-btn" id="btn-trigger-shortcuts" aria-label="Keyboard Shortcuts" title="Tactical Keyboard Shortcuts (?)">
+            <kbd>?</kbd>
+          </button>
+
           <button type="button" class="theme-toggle-btn mode-toggle-btn" data-action="toggle-theme" aria-label="Toggle Theme" title="Toggle Theme">
             <i class="fas fa-sun" style="font-size: 14px;"></i>
           </button>
@@ -155,7 +159,59 @@ layout: compress
       </button>
     </aside>
 
-    <!-- Global Reading Progress & Mobile Drawer Controller -->
+    <!-- Tactical Keyboard Shortcuts Modal -->
+    <div class="shortcuts-modal-overlay" id="shortcuts-modal" aria-hidden="true" role="dialog" aria-label="Tactical Keyboard Shortcuts">
+      <div class="shortcuts-modal-box">
+        <div class="shortcuts-header">
+          <div class="shortcuts-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M8 16h8"/></svg>
+            <span>TACTICAL SHORTCUTS // HUD</span>
+          </div>
+          <button type="button" class="shortcuts-close-btn" id="btn-close-shortcuts" aria-label="Close Shortcuts Modal">&times;</button>
+        </div>
+        <table class="shortcuts-table">
+          <tbody>
+            <tr>
+              <td><kbd class="kbd-badge">Ctrl+K</kbd> / <kbd class="kbd-badge">/</kbd></td>
+              <td>Focus Search &amp; CLI Command Bar</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-badge">?</kbd></td>
+              <td>Toggle this keyboard shortcuts cheat-sheet</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-badge">T</kbd></td>
+              <td>Toggle Tactical Dark / Light mode</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-badge">G</kbd> then <kbd class="kbd-badge">H</kbd></td>
+              <td>Navigate to Home Laboratory</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-badge">G</kbd> then <kbd class="kbd-badge">R</kbd></td>
+              <td>Open Curated Roadmaps (125 resources)</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-badge">G</kbd> then <kbd class="kbd-badge">T</kbd></td>
+              <td>View Knowledge Contributors (6 researchers)</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-badge">G</kbd> then <kbd class="kbd-badge">A</kbd></td>
+              <td>Browse Writeups Archive &amp; Timeline</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-badge">Esc</kbd></td>
+              <td>Dismiss active modal or search results</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top: 1.2rem; font: 11px var(--tac-mono); color: var(--tac-faint); text-align: center;">
+          Press <kbd class="kbd-badge">Esc</kbd> anytime to dismiss.
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Reading Progress, Mobile Drawer & Keyboard Shortcuts Controller -->
     <script>
       (function() {
         const progressBar = document.getElementById('global-progress-bar');
@@ -185,6 +241,102 @@ layout: compress
             mobileDrawer.classList.toggle('open');
           });
         }
+
+        // Global Tactical Shortcuts & Modal Logic
+        const shortcutsModal = document.getElementById('shortcuts-modal');
+        const triggerBtn = document.getElementById('btn-trigger-shortcuts');
+        const closeBtn = document.getElementById('btn-close-shortcuts');
+
+        function toggleShortcuts() {
+          if (!shortcutsModal) return;
+          shortcutsModal.classList.toggle('active');
+        }
+
+        if (triggerBtn) triggerBtn.addEventListener('click', toggleShortcuts);
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function() {
+            if (shortcutsModal) shortcutsModal.classList.remove('active');
+          });
+        }
+        if (shortcutsModal) {
+          shortcutsModal.addEventListener('click', function(e) {
+            if (e.target === shortcutsModal) {
+              shortcutsModal.classList.remove('active');
+            }
+          });
+        }
+
+        let gKeyPressed = false;
+        let gTimeout = null;
+
+        window.addEventListener('keydown', function(e) {
+          const activeEl = document.activeElement;
+          const isInput = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.isContentEditable);
+
+          if (e.key === 'Escape') {
+            if (shortcutsModal && shortcutsModal.classList.contains('active')) {
+              shortcutsModal.classList.remove('active');
+              return;
+            }
+          }
+
+          if (isInput) return;
+
+          if (e.key === '?' || (e.shiftKey && e.key === '/')) {
+            e.preventDefault();
+            toggleShortcuts();
+            return;
+          }
+
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            const cmdInput = document.getElementById('command-input');
+            if (cmdInput) {
+              cmdInput.focus();
+              cmdInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+              window.location.href = '/?focus=cli';
+            }
+            return;
+          }
+
+          if (e.key === '/') {
+            e.preventDefault();
+            const cmdInput = document.getElementById('command-input');
+            if (cmdInput) {
+              cmdInput.focus();
+              cmdInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+              window.location.href = '/?focus=cli';
+            }
+            return;
+          }
+
+          if (e.key.toLowerCase() === 't') {
+            e.preventDefault();
+            const toggleBtn = document.querySelector('.theme-toggle-btn');
+            if (toggleBtn) toggleBtn.click();
+            return;
+          }
+
+          // Key sequence: g then [h, r, t, a]
+          if (e.key.toLowerCase() === 'g') {
+            gKeyPressed = true;
+            clearTimeout(gTimeout);
+            gTimeout = setTimeout(function() { gKeyPressed = false; }, 1000);
+            return;
+          }
+
+          if (gKeyPressed) {
+            gKeyPressed = false;
+            clearTimeout(gTimeout);
+            const key = e.key.toLowerCase();
+            if (key === 'h') { window.location.href = '/'; }
+            else if (key === 'r') { window.location.href = '/roadmaps/'; }
+            else if (key === 't') { window.location.href = '/thanks/'; }
+            else if (key === 'a') { window.location.href = '/archives/'; }
+          }
+        });
       })();
     </script>
   </body>

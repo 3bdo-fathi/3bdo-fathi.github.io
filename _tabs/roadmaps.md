@@ -13,7 +13,7 @@ hide_stats: true
   }
 
   .hub-container {
-    max-width: 920px;
+    max-width: 1140px;
     margin: 0.5rem auto 3.5rem;
     font-size: 0.95rem;
   }

@@ -1253,7 +1253,33 @@ layout: default
 </div>
 
 <!-- ==========================================================================
-     HERO SECTION // TACTICAL LAB HUD (Inspired by 0x7ouda.sh)
+     LIVE THREAT INTELLIGENCE STREAM MARQUEE (Automated Multi-Source Feed)
+     ========================================================================== -->
+<div class="intel-stream-bar" aria-label="Real-time Threat Intelligence Feed">
+  <div class="intel-badge">
+    <span class="intel-pulse"></span>
+    <span>INTEL STREAM // LIVE</span>
+  </div>
+  <div class="intel-marquee">
+    <div class="intel-marquee-inner">
+      {% if site.data.security_news and site.data.security_news.news %}
+        {% for item in site.data.security_news.news limit: 14 %}
+          <a href="{{ item.link | default: item.url }}" target="_blank" rel="noopener noreferrer" class="intel-item">
+            <span class="intel-source">[{{ item.source | default: "INTEL" }}]</span>
+            <span class="intel-headline">{{ item.title }}</span>
+            <span class="intel-arrow">&#8599;</span>
+          </a>
+          <span class="intel-sep">&bull;</span>
+        {% endfor %}
+      {% else %}
+        <span class="intel-item">Monitoring 30+ global threat intel sources &bull; Zero-day feeds active</span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     HERO SECTION // TACTICAL LAB HUD (Interactive Attack Graph Telemetry)
      ========================================================================== -->
 <section class="hero-lab" aria-label="Offensive Security Lab">
   <div class="hero-copy">
@@ -1307,7 +1333,7 @@ layout: default
   <div class="investigation">
     <div class="scene-label">
       <span class="scene-cross">+</span>
-      <span>ATTACK GRAPH TELEMETRY &amp; LAB RADAR</span>
+      <span>ATTACK GRAPH TELEMETRY &amp; LAB RADAR (CLICK NODE TO FILTER)</span>
       <span class="scene-cross">+</span>
     </div>
 
@@ -1334,34 +1360,39 @@ layout: default
 
       <line x1="300" y1="160" x2="540" y2="90" stroke="#b0d394" stroke-width="1.5" stroke-opacity="0.8" class="radar-sweep-beam"/>
 
-      <g transform="translate(70, 230)">
-        <circle r="14" fill="#1b201a" stroke="#b0d394" stroke-width="1.5"/>
-        <circle r="5" fill="#b0d394" class="node-pulse"/>
-        <text y="28" text-anchor="middle" fill="#a4ada0" font-size="10" font-family="monospace">RECON</text>
+      <!-- Node 1: Recon (Filters OSINT) -->
+      <g transform="translate(70, 230)" class="hud-attack-node" data-filter="osint" tabindex="0" role="button" aria-label="Filter Reconnaissance &amp; OSINT Writeups">
+        <circle r="15" class="hud-node-bg"/>
+        <circle r="5" class="hud-node-core node-pulse"/>
+        <text y="28" text-anchor="middle" class="hud-node-txt">RECON</text>
       </g>
 
-      <g transform="translate(170, 130)">
-        <circle r="14" fill="#1b201a" stroke="#b0d394" stroke-width="1.5"/>
-        <circle r="5" fill="#b0d394"/>
-        <text y="28" text-anchor="middle" fill="#a4ada0" font-size="10" font-family="monospace">ACCESS</text>
+      <!-- Node 2: Initial Access (Filters Penetration Testing) -->
+      <g transform="translate(170, 130)" class="hud-attack-node" data-filter="penetration testing" tabindex="0" role="button" aria-label="Filter Web Pentest &amp; Initial Access Writeups">
+        <circle r="15" class="hud-node-bg"/>
+        <circle r="5" class="hud-node-core"/>
+        <text y="28" text-anchor="middle" class="hud-node-txt">ACCESS</text>
       </g>
 
-      <g transform="translate(290, 200)">
-        <circle r="14" fill="#1b201a" stroke="#b0d394" stroke-width="1.5"/>
-        <circle r="5" fill="#b0d394" class="node-pulse"/>
-        <text y="28" text-anchor="middle" fill="#a4ada0" font-size="10" font-family="monospace">KERBEROS</text>
+      <!-- Node 3: Kerberos Abuse (Filters Active Directory) -->
+      <g transform="translate(290, 200)" class="hud-attack-node" data-filter="network security" tabindex="0" role="button" aria-label="Filter Active Directory &amp; Kerberos Writeups">
+        <circle r="15" class="hud-node-bg"/>
+        <circle r="5" class="hud-node-core node-pulse"/>
+        <text y="28" text-anchor="middle" class="hud-node-txt">KERBEROS</text>
       </g>
 
-      <g transform="translate(410, 110)">
-        <circle r="14" fill="#1b201a" stroke="#b0d394" stroke-width="1.5"/>
-        <circle r="5" fill="#b0d394"/>
-        <text y="28" text-anchor="middle" fill="#a4ada0" font-size="10" font-family="monospace">PIVOT</text>
+      <!-- Node 4: Pivoting (Filters Network & HTB) -->
+      <g transform="translate(410, 110)" class="hud-attack-node" data-filter="hack the box" tabindex="0" role="button" aria-label="Filter HTB Lab Walkthroughs">
+        <circle r="15" class="hud-node-bg"/>
+        <circle r="5" class="hud-node-core"/>
+        <text y="28" text-anchor="middle" class="hud-node-txt">PIVOT</text>
       </g>
 
-      <g transform="translate(520, 180)">
-        <circle r="18" fill="#1b201a" stroke="#dcc28c" stroke-width="2"/>
-        <circle r="6" fill="#dcc28c" class="node-pulse"/>
-        <text y="32" text-anchor="middle" fill="#dcc28c" font-size="10" font-weight="bold" font-family="monospace">DA / ROOT</text>
+      <!-- Node 5: Domain Admin (Filters All / Privilege Escalation) -->
+      <g transform="translate(520, 180)" class="hud-attack-node" data-filter="all" tabindex="0" role="button" aria-label="Reset Filter to All Writeups">
+        <circle r="18" class="hud-node-bg" style="stroke: #dcc28c;"/>
+        <circle r="6" class="hud-node-core node-pulse" style="fill: #dcc28c;"/>
+        <text y="32" text-anchor="middle" class="hud-node-txt" style="fill: #dcc28c;">DA / ROOT</text>
       </g>
     </svg>
 
@@ -1757,13 +1788,67 @@ layout: default
         });
       }
 
+      const hudNodes = Array.from(document.querySelectorAll('.hud-attack-node'));
+
+      function syncHudNodes(filter) {
+        hudNodes.forEach(function (n) {
+          if (filter !== 'all' && n.getAttribute('data-filter') === filter) {
+            n.classList.add('active');
+          } else {
+            n.classList.remove('active');
+          }
+        });
+      }
+
       tagPills.forEach(function (pill) {
         pill.addEventListener('click', function () {
           tagPills.forEach(function (p) { p.classList.remove('active'); });
           this.classList.add('active');
           currentFilter = this.getAttribute('data-filter') || 'all';
+          syncHudNodes(currentFilter);
           currentPage = 1;
           renderGridPage(false);
+        });
+      });
+
+      hudNodes.forEach(function (node) {
+        function activateNode() {
+          const filter = node.getAttribute('data-filter');
+          if (!filter) return;
+
+          // Switch view if in folders tab
+          const tabGrid = document.getElementById('tab-btn-grid');
+          if (tabGrid && !tabGrid.classList.contains('active')) {
+            tabGrid.click();
+          }
+
+          // Trigger corresponding pill
+          const matchingPill = tagPills.find(function (p) {
+            return p.getAttribute('data-filter') === filter;
+          });
+
+          if (matchingPill) {
+            tagPills.forEach(function (p) { p.classList.remove('active'); });
+            matchingPill.classList.add('active');
+            currentFilter = filter;
+            syncHudNodes(filter);
+            currentPage = 1;
+            renderGridPage(false);
+          }
+
+          // Smooth scroll to results
+          const gridEl = document.getElementById('main-post-grid');
+          if (gridEl) {
+            gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+
+        node.addEventListener('click', activateNode);
+        node.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activateNode();
+          }
         });
       });
 
@@ -1774,6 +1859,7 @@ layout: default
             else p.classList.remove('active');
           });
           currentFilter = 'all';
+          syncHudNodes('all');
           currentPage = 1;
           renderGridPage(false);
         });
@@ -1793,6 +1879,13 @@ layout: default
       const focusBtn = document.getElementById('btn-focus-cli');
 
       if (!input || !output) return;
+
+      if (window.location.search && new URLSearchParams(window.location.search).get('focus') === 'cli') {
+        setTimeout(function() {
+          input.focus();
+          input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 200);
+      }
 
       if (focusBtn) {
         focusBtn.addEventListener('click', function (e) {

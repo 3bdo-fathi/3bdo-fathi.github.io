@@ -598,3 +598,463 @@ main,
   padding: 0.8rem 1rem;
   border-bottom: 1px solid var(--tac-border);
 }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   ADVANCED TACTICAL PLATFORM ENHANCEMENTS
+   Live Threat Intel Marquee, Attack HUD Interactive Nodes, Keyboard Modal,
+   Sticky Article TOC, and macOS Terminal Code Window Frames
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Live Threat Intel Marquee Ticker ── */
+.intel-stream-bar {
+  display: flex;
+  align-items: center;
+  background: var(--tac-surface);
+  border: 1px solid var(--tac-border);
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  height: 42px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.intel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--tac-elevated);
+  border-right: 1px solid var(--tac-border);
+  padding: 0 1.1rem;
+  font: 700 11px var(--tac-mono);
+  color: var(--tac-green);
+  white-space: nowrap;
+  flex-shrink: 0;
+  height: 100%;
+}
+
+.intel-pulse {
+  width: 7px;
+  height: 7px;
+  background: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #22c55e;
+  animation: beaconPulse 1.6s infinite;
+}
+
+@keyframes beaconPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.85); }
+}
+
+.intel-marquee {
+  flex-grow: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent);
+}
+
+.intel-marquee-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  animation: marqueeLoop 50s linear infinite;
+  padding-left: 1rem;
+}
+
+.intel-marquee:hover .intel-marquee-inner {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeLoop {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.intel-item {
+  color: var(--tac-muted);
+  font: 12px var(--tac-mono);
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: color 0.2s;
+}
+
+.intel-item:hover {
+  color: var(--tac-green);
+}
+
+.intel-source {
+  color: var(--tac-faint);
+  font-weight: 600;
+}
+
+.intel-sep {
+  color: var(--tac-border-strong);
+}
+
+/* ── 2. Interactive Attack HUD Nodes ── */
+.hud-attack-node {
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  outline: none;
+}
+
+.hud-attack-node:hover {
+  transform: scale(1.2);
+}
+
+.hud-attack-node .hud-node-bg {
+  fill: #1b201a;
+  stroke: #718265;
+  stroke-width: 1.5px;
+  transition: all 0.25s;
+}
+
+.hud-attack-node:hover .hud-node-bg,
+.hud-attack-node.active .hud-node-bg {
+  stroke: var(--tac-green);
+  fill: #243320;
+  filter: drop-shadow(0 0 10px var(--tac-green));
+}
+
+.hud-attack-node .hud-node-core {
+  fill: var(--tac-green);
+}
+
+.hud-attack-node .hud-node-txt {
+  fill: var(--tac-faint);
+  font: 10px var(--tac-mono);
+  font-weight: 600;
+  transition: fill 0.2s;
+}
+
+.hud-attack-node:hover .hud-node-txt,
+.hud-attack-node.active .hud-node-txt {
+  fill: var(--tac-text);
+  font-weight: 700;
+}
+
+/* ── 3. Hacker Keyboard Shortcuts Modal ── */
+.shortcuts-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(11, 15, 11, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.shortcuts-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.shortcuts-modal-box {
+  background: var(--tac-surface);
+  border: 1px solid var(--tac-border-strong);
+  border-radius: 12px;
+  width: 90%;
+  max-width: 520px;
+  padding: 1.8rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  font-family: var(--tac-mono);
+}
+
+.shortcuts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.4rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--tac-border);
+}
+
+.shortcuts-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--tac-green);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.shortcuts-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--tac-faint);
+  font-size: 1.4rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.shortcuts-close-btn:hover {
+  color: var(--tac-text);
+}
+
+.shortcuts-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.shortcuts-table tr {
+  border-bottom: 1px solid var(--tac-border);
+}
+
+.shortcuts-table td {
+  padding: 0.7rem 0.4rem;
+  font-size: 0.85rem;
+}
+
+.shortcuts-table td:first-child {
+  white-space: nowrap;
+  padding-right: 1.2rem;
+}
+
+.kbd-badge {
+  display: inline-block;
+  background: var(--tac-elevated);
+  border: 1px solid var(--tac-border-strong);
+  color: var(--tac-green);
+  padding: 0.2rem 0.55rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  box-shadow: 0 2px 0 var(--tac-border);
+}
+
+.shortcuts-trigger-btn {
+  background: var(--tac-surface);
+  border: 1px solid var(--tac-border);
+  border-radius: 6px;
+  color: var(--tac-muted);
+  font: 11px var(--tac-mono);
+  padding: 4px 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.shortcuts-trigger-btn kbd {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tac-green);
+}
+
+.shortcuts-trigger-btn:hover {
+  border-color: var(--tac-border-glow);
+  background: var(--tac-elevated);
+}
+
+/* ── 4. Article Editorial Layout with Sticky Dynamic TOC ── */
+.article-editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  position: relative;
+}
+
+@media (min-width: 1120px) {
+  .article-editorial-grid {
+    grid-template-columns: 1fr 270px;
+    align-items: flex-start;
+  }
+}
+
+.article-main-col {
+  min-width: 0;
+}
+
+.toc-sticky-sidebar {
+  display: none;
+}
+
+@media (min-width: 1120px) {
+  .toc-sticky-sidebar {
+    display: block;
+    position: sticky;
+    top: 5rem;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding-left: 1.2rem;
+    border-left: 1px solid var(--tac-border);
+  }
+}
+
+.toc-title {
+  font: 700 11px var(--tac-mono);
+  color: var(--tac-green);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.toc-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font: 12px/1.6 var(--tac-mono);
+}
+
+.toc-nav-list li {
+  margin-bottom: 0.5rem;
+}
+
+.toc-link {
+  color: var(--tac-faint);
+  text-decoration: none !important;
+  display: block;
+  padding: 0.2rem 0;
+  transition: all 0.2s;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toc-link:hover {
+  color: var(--tac-text);
+  transform: translateX(3px);
+}
+
+.toc-link.active {
+  color: var(--tac-green);
+  font-weight: 700;
+}
+
+/* ── 5. Next & Previous Article Cards ── */
+.post-next-prev-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+  margin: 3.5rem 0 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--tac-border);
+}
+
+@media (min-width: 700px) {
+  .post-next-prev-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.post-nav-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--tac-surface);
+  border: 1px solid var(--tac-border);
+  border-radius: 10px;
+  padding: 1.2rem 1.4rem;
+  text-decoration: none !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.post-nav-card:hover {
+  border-color: var(--tac-border-glow);
+  transform: translateY(-2px);
+  background: var(--tac-elevated);
+}
+
+.post-nav-lbl {
+  font: 10px var(--tac-mono);
+  color: var(--tac-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.post-nav-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tac-text);
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* ── 6. macOS Terminal Code Window Header ── */
+.code-window-frame {
+  margin: 1.8rem 0;
+  background: #0d120d;
+  border: 1px solid var(--tac-border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.code-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 1rem;
+  background: #141a14;
+  border-bottom: 1px solid var(--tac-border);
+  font: 11px var(--tac-mono);
+  color: var(--tac-faint);
+}
+
+.code-window-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.code-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.code-dot-red { background: #ff5f56; }
+.code-dot-yellow { background: #ffbd2e; }
+.code-dot-green { background: #27c93f; }
+
+.code-copy-btn {
+  background: transparent;
+  border: 1px solid var(--tac-border);
+  color: var(--tac-muted);
+  font: 10px var(--tac-mono);
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.code-copy-btn:hover {
+  color: var(--tac-green);
+  border-color: var(--tac-border-glow);
+}
+
+html[data-mode="light"] .code-window-frame,
+html[data-bs-theme="light"] .code-window-frame {
+  background: #0d120d;
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+html[data-mode="light"] .code-window-bar,
+html[data-bs-theme="light"] .code-window-bar {
+  background: #1a221a;
+  border-bottom-color: #2b382b;
+  color: #8fa08e;
+}
+

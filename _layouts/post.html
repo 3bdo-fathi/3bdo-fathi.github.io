@@ -93,11 +93,22 @@ tail_includes:
     </div>
   {% endif %}
 
-  <div class="content">
-    {% include series-nav.html %}
-    {{ content }}
-    {% include flags-summary.html %}
-    {% include series-nav-bottom.html %}
+  <div class="article-editorial-grid">
+    <div class="article-main-col">
+      <div class="content" id="article-prose-content">
+        {% include series-nav.html %}
+        {{ content }}
+        {% include flags-summary.html %}
+        {% include series-nav-bottom.html %}
+      </div>
+    </div>
+    <aside class="toc-sticky-sidebar" id="toc-sticky-sidebar" aria-label="Table of Contents">
+      <div class="toc-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+        <span>TOC // INDEX</span>
+      </div>
+      <ul class="toc-nav-list" id="dynamic-toc-list"></ul>
+    </aside>
   </div>
 
   {% include copy-answer.html %}
@@ -390,6 +401,172 @@ tail_includes:
               }, 2000);
             });
           });
+        }
+      })();
+    </script>
+
+    <!-- Adjacent Missions Navigation (Cyber Grid) -->
+    <nav class="post-next-prev-grid" aria-label="Adjacent Missions">
+      {% if page.previous %}
+        <a href="{{ page.previous.url | relative_url }}" class="post-nav-card" title="Previous Mission: {{ page.previous.title | xml_escape }}">
+          <span class="post-nav-lbl">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            <span>PREVIOUS MISSION</span>
+          </span>
+          <h3 class="post-nav-title">{{ page.previous.title }}</h3>
+        </a>
+      {% else %}
+        <div class="post-nav-card" style="opacity: 0.45;">
+          <span class="post-nav-lbl">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            <span>FIRST MISSION</span>
+          </span>
+          <h3 class="post-nav-title">Genesis of Lab Archives</h3>
+        </div>
+      {% endif %}
+
+      {% if page.next %}
+        <a href="{{ page.next.url | relative_url }}" class="post-nav-card" style="text-align: right;" title="Next Mission: {{ page.next.title | xml_escape }}">
+          <span class="post-nav-lbl" style="justify-content: flex-end;">
+            <span>NEXT MISSION</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          </span>
+          <h3 class="post-nav-title">{{ page.next.title }}</h3>
+        </a>
+      {% else %}
+        <div class="post-nav-card" style="opacity: 0.45; text-align: right;">
+          <span class="post-nav-lbl" style="justify-content: flex-end;">
+            <span>LATEST MISSION</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          </span>
+          <h3 class="post-nav-title">Frontier of Research</h3>
+        </div>
+      {% endif %}
+    </nav>
+
+    <!-- Tactical Post Enhancements: Dynamic TOC & macOS Terminal Code Windows -->
+    <script>
+      (function() {
+        // 1. Dynamic Table of Contents Generator
+        function initTOC() {
+          const content = document.getElementById('article-prose-content');
+          const tocList = document.getElementById('dynamic-toc-list');
+          const tocSidebar = document.getElementById('toc-sticky-sidebar');
+          if (!content || !tocList || !tocSidebar) return;
+
+          const headings = Array.from(content.querySelectorAll('h2, h3')).filter(function(h) {
+            return !h.hasAttribute('data-toc-skip') &&
+                   !h.closest('#toc-bar') &&
+                   !h.closest('.series-nav-container') &&
+                   !h.closest('.post-support-card') &&
+                   !h.closest('.post-dedication-bar');
+          });
+
+          if (headings.length < 2) {
+            tocSidebar.style.display = 'none';
+            return;
+          }
+
+          tocList.innerHTML = '';
+          headings.forEach(function(h, idx) {
+            if (!h.id) {
+              h.id = 'sec-' + idx + '-' + h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            }
+            const li = document.createElement('li');
+            if (h.tagName.toLowerCase() === 'h3') {
+              li.style.paddingLeft = '0.9rem';
+              li.style.fontSize = '11px';
+            }
+            const a = document.createElement('a');
+            a.href = '#' + h.id;
+            a.className = 'toc-link';
+            a.textContent = h.textContent.replace(/^[#\s]+/, '').trim();
+            li.appendChild(a);
+            tocList.appendChild(li);
+          });
+
+          // Scroll spy for TOC highlight
+          const links = Array.from(tocList.querySelectorAll('.toc-link'));
+          if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(function(entries) {
+              entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                  const id = entry.target.id;
+                  links.forEach(function(l) {
+                    if (l.getAttribute('href') === '#' + id) {
+                      l.classList.add('active');
+                    } else {
+                      l.classList.remove('active');
+                    }
+                  });
+                }
+              });
+            }, { rootMargin: '0px 0px -65% 0px' });
+
+            headings.forEach(function(h) { observer.observe(h); });
+          }
+        }
+
+        // 2. macOS Terminal Code Blocks Enhancement
+        function initTerminalWindows() {
+          const codeBlocks = document.querySelectorAll('#article-prose-content .highlighter-rouge, #article-prose-content figure.highlight');
+          codeBlocks.forEach(function(block) {
+            if (block.closest('.code-window-frame')) return;
+
+            let lang = 'TERMINAL';
+            const classes = Array.from(block.classList);
+            const langClass = classes.find(function(c) { return c.startsWith('language-'); });
+            if (langClass) {
+              lang = langClass.replace('language-', '').toUpperCase();
+            } else {
+              const codeEl = block.querySelector('code[data-lang]');
+              if (codeEl) lang = codeEl.getAttribute('data-lang').toUpperCase();
+            }
+
+            const frame = document.createElement('div');
+            frame.className = 'code-window-frame';
+
+            const bar = document.createElement('div');
+            bar.className = 'code-window-bar';
+            bar.innerHTML = [
+              '<div class="code-window-dots">',
+              '  <span class="code-dot code-dot-red"></span>',
+              '  <span class="code-dot code-dot-yellow"></span>',
+              '  <span class="code-dot code-dot-green"></span>',
+              '</div>',
+              '<span style="font-weight: 600; letter-spacing: 0.05em; font-size: 11px;">' + lang + '</span>',
+              '<button type="button" class="code-copy-btn">',
+              '  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+              '  <span>COPY</span>',
+              '</button>'
+            ].join('');
+
+            block.parentNode.insertBefore(frame, block);
+            frame.appendChild(bar);
+            frame.appendChild(block);
+
+            const copyBtn = bar.querySelector('.code-copy-btn');
+            if (copyBtn) {
+              copyBtn.addEventListener('click', function() {
+                const codeSnippet = block.querySelector('code') ? block.querySelector('code').innerText : block.innerText;
+                navigator.clipboard.writeText(codeSnippet.trim()).then(function() {
+                  const prevHtml = copyBtn.innerHTML;
+                  copyBtn.innerHTML = '<span style="color: var(--tac-green); font-weight: 700;">COPIED!</span>';
+                  setTimeout(function() { copyBtn.innerHTML = prevHtml; }, 2000);
+                });
+              });
+            }
+          });
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function() {
+            initTOC();
+            initTerminalWindows();
+          });
+        } else {
+          initTOC();
+          initTerminalWindows();
         }
       })();
     </script>

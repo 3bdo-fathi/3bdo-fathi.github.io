@@ -15,7 +15,7 @@ hide_stats: true
 
   .thanks-simple-wrap {
     width: 100%;
-    max-width: 840px;
+    max-width: 1040px;
     margin: 0 auto 3.5rem;
     padding: 0 0.25rem;
     box-sizing: border-box;
