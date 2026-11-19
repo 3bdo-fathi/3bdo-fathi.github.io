@@ -1095,222 +1095,179 @@ html[data-bs-theme="light"] .code-window-bar {
   to { stroke-dashoffset: 0; }
 }
 
-/* ── 9. Global Threat Intelligence & CVE Radar Grid ── */
-.cve-radar-section {
-  margin: 5rem 0 3.5rem;
-  padding: 2.2rem 2rem;
+/* ── 9. Lead Mission Spotlight Banner ── */
+.lead-mission-banner {
+  margin: 2rem 0 2.8rem;
   background: var(--tac-surface);
   border: 1px solid var(--tac-border);
-  border-radius: 12px;
-  position: relative;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  position: relative;
+  transition: border-color 0.25s, box-shadow 0.25s;
 }
 
-.cve-radar-section::before {
-  content: "";
+.lead-mission-banner:hover {
+  border-color: var(--tac-border-glow);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5), 0 0 25px rgba(176, 211, 148, 0.08);
+}
+
+.lead-banner-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 960px) {
+  .lead-banner-inner {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: stretch;
+  }
+}
+
+.lead-cover-side {
+  position: relative;
+  min-height: 250px;
+  background: #0d110e;
+  overflow: hidden;
+}
+
+.lead-cover-anchor {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+}
+
+.lead-cover-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lead-mission-banner:hover .lead-cover-media {
+  transform: scale(1.03);
+}
+
+.lead-cover-badge {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--tac-green), transparent);
-}
-
-.cve-radar-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-  padding-bottom: 1.4rem;
-  border-bottom: 1px solid var(--tac-border);
-}
-
-.cve-beacon {
+  top: 1rem;
+  left: 1rem;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--tac-elevated);
-  border: 1px solid var(--tac-border);
-  padding: 0.25rem 0.65rem;
+  background: rgba(16, 20, 16, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(176, 211, 148, 0.3);
+  padding: 0.3rem 0.75rem;
   border-radius: 20px;
-  margin-bottom: 0.65rem;
+  font: 700 10px var(--tac-mono);
+  color: var(--tac-green);
+  letter-spacing: 0.08em;
+  z-index: 2;
 }
 
-.cve-beacon-dot {
+.lead-beacon {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #ef4444;
-  box-shadow: 0 0 8px #ef4444;
-  animation: beaconPulse 1.4s infinite;
+  background: var(--tac-green);
+  box-shadow: 0 0 8px var(--tac-green);
+  animation: beaconPulse 1.6s infinite;
 }
 
-.cve-beacon-txt {
-  font: 700 10px var(--tac-mono);
-  color: var(--tac-faint);
-  letter-spacing: 0.08em;
-}
-
-.cve-radar-title {
-  font-size: 1.4rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--tac-text);
-  margin: 0 0 0.4rem;
-}
-
-.cve-radar-subtitle {
-  font-size: 0.88rem;
-  color: var(--tac-muted);
-  max-width: 680px;
-  line-height: 1.5;
-  margin: 0;
-}
-
-.cve-sync-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font: 11px var(--tac-mono);
-  color: var(--tac-faint);
-  background: var(--tac-elevated);
-  border: 1px solid var(--tac-border);
-  padding: 0.35rem 0.75rem;
-  border-radius: 6px;
-}
-
-.cve-cards-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-@media (min-width: 720px) {
-  .cve-cards-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1080px) {
-  .cve-cards-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.cve-telemetry-card {
-  background: var(--tac-elevated);
-  border: 1px solid var(--tac-border);
-  border-radius: 8px;
-  padding: 1.25rem;
+.lead-content-side {
+  padding: 2.2rem 2.4rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
+  justify-content: center;
 }
 
-.cve-telemetry-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--tac-border-glow);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 20px rgba(176, 211, 148, 0.08);
-}
-
-.cve-card-top {
+.lead-meta-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.cve-src-badge {
-  font: 700 10px var(--tac-mono);
+  gap: 0.6rem;
+  font: 11px var(--tac-mono);
   color: var(--tac-faint);
-  letter-spacing: 0.05em;
+  margin-bottom: 0.9rem;
+  flex-wrap: wrap;
 }
 
-.cve-tag-badge {
-  font: 700 9px var(--tac-mono);
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
+.lead-cat-pill {
+  color: var(--tac-green);
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
-.cve-tag-badge.tag-crit {
-  background: rgba(239, 68, 68, 0.12);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+.lead-sep {
+  color: var(--tac-border-strong);
 }
 
-.cve-tag-badge.tag-warn {
-  background: rgba(245, 158, 11, 0.12);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.3);
+.lead-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0 0 0.85rem;
+  letter-spacing: -0.02em;
 }
 
-.cve-tag-badge.tag-info {
-  background: rgba(16, 185, 129, 0.12);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.3);
-}
-
-.cve-card-title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1.4;
-  margin: 0 0 0.6rem;
-}
-
-.cve-card-title a {
+.lead-title a {
   color: var(--tac-text);
   text-decoration: none !important;
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 0.35rem;
   transition: color 0.2s;
 }
 
-.cve-card-title a:hover {
+.lead-title a:hover {
   color: var(--tac-green);
 }
 
-.cve-card-desc {
-  font-size: 0.82rem;
+.lead-excerpt {
+  font-size: 0.92rem;
   color: var(--tac-muted);
-  line-height: 1.55;
-  margin: 0 0 1rem;
-  flex-grow: 1;
+  line-height: 1.65;
+  margin: 0 0 1.6rem;
 }
 
-.cve-card-foot {
+.lead-action-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 0.75rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1.2rem;
   border-top: 1px solid var(--tac-border);
-  font: 11px var(--tac-mono);
 }
 
-.cve-date {
-  color: var(--tac-faint);
-}
-
-.cve-direct-link {
-  color: var(--tac-green);
-  text-decoration: none !important;
+.lead-read-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  font-weight: 700;
-  transition: transform 0.2s;
+  gap: 0.5rem;
+  background: var(--tac-elevated);
+  border: 1px solid var(--tac-border-strong);
+  color: var(--tac-green);
+  padding: 0.55rem 1.15rem;
+  border-radius: 7px;
+  font: 700 12px var(--tac-mono);
+  text-decoration: none !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.cve-direct-link:hover {
-  transform: translateX(2px);
+.lead-read-btn:hover {
+  background: var(--tac-green);
+  color: #0c100c;
+  border-color: var(--tac-green);
+  transform: translateX(3px);
+}
+
+.lead-tags {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: 11px var(--tac-mono);
+  color: var(--tac-faint);
 }
 
 /* ── 10. Phosphor Scrollbar & Selection Polish ── */

@@ -1309,8 +1309,8 @@ layout: default
         <span class="hero-stat-lbl">Researchers</span>
       </div>
       <div class="hero-stat-item">
-        <span class="hero-stat-val stat-accent">ACTIVE</span>
-        <span class="hero-stat-lbl">CVE Radar</span>
+        <span class="hero-stat-val stat-accent">100%</span>
+        <span class="hero-stat-lbl">Open Tradecraft</span>
       </div>
     </div>
 
@@ -1441,9 +1441,9 @@ layout: default
 
     <div class="cmd-quick-pills" id="cmd-quick-pills">
       <button type="button" class="cmd-chip" data-cmd="cd roadmaps">cd roadmaps</button>
-      <button type="button" class="cmd-chip" data-cmd="cd cve">cd cve</button>
-      <button type="button" class="cmd-chip" data-cmd="cd thanks">cd thanks</button>
+      <button type="button" class="cmd-chip" data-cmd="cd writeups">cd writeups</button>
       <button type="button" class="cmd-chip" data-cmd="cd series">cd series</button>
+      <button type="button" class="cmd-chip" data-cmd="cd thanks">cd thanks</button>
       <button type="button" class="cmd-chip" data-cmd="help">help</button>
       <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
     </div>
@@ -1451,6 +1451,58 @@ layout: default
     <div class="search-results-list" id="search-results-list"></div>
   </div>
 </section>
+
+<!-- ==========================================================================
+     LATEST MISSION SPOTLIGHT (Lead Editorial Dissection)
+     ========================================================================== -->
+{% assign lead_post = posts.first %}
+{% if lead_post %}
+  {% assign lead_cat = lead_post.categories.first | default: "Field Research" %}
+  {% assign lead_img = lead_post.image.path | default: lead_post.image | default: "/assets/images/default-cover.png" %}
+  <section class="lead-mission-banner" aria-label="Latest Research Mission">
+    <div class="lead-banner-inner">
+      <div class="lead-cover-side">
+        <a href="{{ lead_post.url | relative_url }}" class="lead-cover-anchor">
+          <img src="{{ lead_img }}" alt="{{ lead_post.title | xml_escape }}" class="lead-cover-media" />
+          <div class="lead-cover-badge">
+            <span class="lead-beacon"></span>
+            <span>LATEST DISSECTION</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="lead-content-side">
+        <div class="lead-meta-row">
+          <span class="lead-cat-pill">{{ lead_cat }}</span>
+          <span class="lead-sep">&bull;</span>
+          <time datetime="{{ lead_post.date | date_to_xmlschema }}">{{ lead_post.date | date: "%b %d, %Y" }}</time>
+          <span class="lead-sep">&bull;</span>
+          <span class="lead-read-time">{% include read-time.html content=lead_post.content %}</span>
+        </div>
+
+        <h2 class="lead-title">
+          <a href="{{ lead_post.url | relative_url }}">{{ lead_post.title }}</a>
+        </h2>
+
+        <p class="lead-excerpt">
+          {{ lead_post.description | default: lead_post.excerpt | strip_html | truncatewords: 28 }}
+        </p>
+
+        <div class="lead-action-row">
+          <a href="{{ lead_post.url | relative_url }}" class="lead-read-btn">
+            <span>Dissect Full Mission</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <div class="lead-tags">
+            {% for t in lead_post.tags limit: 3 %}
+              <span class="lead-tag">#{{ t }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}
 
 <!-- ==========================================================================
      SECTION NAVIGATION TABS BAR
@@ -1607,63 +1659,6 @@ layout: default
     {% endif %}
   {% endfor %}
 </div>
-
-<!-- ==========================================================================
-     GLOBAL THREAT INTELLIGENCE & CVE RADAR MATRIX
-     ========================================================================== -->
-<section id="cve-radar" class="cve-radar-section" aria-label="Global Threat Intelligence and CVE Radar">
-  <div class="cve-radar-header">
-    <div class="cve-radar-title-group">
-      <div class="cve-beacon">
-        <span class="cve-beacon-dot"></span>
-        <span class="cve-beacon-txt">LIVE TELEMETRY // 30 FEEDS</span>
-      </div>
-      <h2 class="cve-radar-title">GLOBAL THREAT INTEL &amp; CVE RADAR</h2>
-      <p class="cve-radar-subtitle">
-        Real-time offensive intelligence surveillance tracking Zero-Days, active exploit chains, and adversary infrastructure across global security feeds.
-      </p>
-    </div>
-    <div class="cve-radar-controls">
-      <span class="cve-sync-badge">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-        <span>SYNCED: {{ site.data.security_news.last_updated | default: "LIVE" }}</span>
-      </span>
-    </div>
-  </div>
-
-  <div class="cve-cards-grid" id="cve-cards-grid">
-    {% if site.data.security_news and site.data.security_news.news %}
-      {% for item in site.data.security_news.news limit: 9 %}
-        <article class="cve-telemetry-card">
-          <div class="cve-card-top">
-            <span class="cve-src-badge">[{{ item.source | default: "INTEL" }}]</span>
-            {% assign tag_clean = item.tag | default: "Advisory" %}
-            <span class="cve-tag-badge {% if tag_clean contains 'Zero-Day' or tag_clean contains 'Exploit' %}tag-crit{% elsif tag_clean contains 'Ransomware' %}tag-warn{% else %}tag-info{% endif %}">
-              {{ tag_clean }}
-            </span>
-          </div>
-
-          <h3 class="cve-card-title">
-            <a href="{{ item.link | default: item.url }}" target="_blank" rel="noopener noreferrer">
-              <span>{{ item.title }}</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
-            </a>
-          </h3>
-
-          <p class="cve-card-desc">{{ item.desc | strip_html | truncatewords: 18 }}</p>
-
-          <div class="cve-card-foot">
-            <span class="cve-date">{{ item.date | default: "Recent" }}</span>
-            <a href="{{ item.link | default: item.url }}" target="_blank" rel="noopener noreferrer" class="cve-direct-link">
-              <span>Dissect</span>
-              <span>&#8599;</span>
-            </a>
-          </div>
-        </article>
-      {% endfor %}
-    {% endif %}
-  </div>
-</section>
 
 <!-- ==========================================================================
      POSTS DATA FOR ULTRA-FAST INSTANT CLIENT-SIDE SEARCH
@@ -1974,10 +1969,9 @@ layout: default
           resultsList.innerHTML = [
             '<div style="font-family: var(--tac-mono); font-size: 12px; color: var(--tac-muted); line-height: 1.8;">',
             '  <div><strong style="color: var(--tac-green);">cd roadmaps</strong> - Navigate to Curated Roadmaps &amp; Resources (126 items)</div>',
-            '  <div><strong style="color: var(--tac-green);">cd cve</strong> - Scroll to CVE Radar Feed</div>',
-            '  <div><strong style="color: var(--tac-green);">cd thanks</strong> - View Knowledge Contributors &amp; Researchers (6 researchers)</div>',
-            '  <div><strong style="color: var(--tac-green);">cd series</strong> - Switch to Series Folders View</div>',
             '  <div><strong style="color: var(--tac-green);">cd writeups</strong> - Switch to Writeups Grid View</div>',
+            '  <div><strong style="color: var(--tac-green);">cd series</strong> - Switch to Series Folders View</div>',
+            '  <div><strong style="color: var(--tac-green);">cd thanks</strong> - View Knowledge Contributors &amp; Researchers (6 researchers)</div>',
             '  <div><strong style="color: var(--tac-green);">clear</strong> - Clear search input and dismiss output</div>',
             '  <div><strong style="color: var(--tac-green);">&lt;any text&gt;</strong> - Real-time instant search across all 112 writeups</div>',
             '</div>'
@@ -1988,12 +1982,6 @@ layout: default
         'cd resources': function () { window.location.href = '/roadmaps/'; },
         'cd thanks': function () { window.location.href = '/thanks/'; },
         'cd contributors': function () { window.location.href = '/thanks/'; },
-        'cd cve': function () {
-          const radar = document.querySelector('.cve-radar-container') || document.getElementById('cve-radar');
-          if (radar) radar.scrollIntoView({ behavior: 'smooth' });
-          else window.location.href = '/#cve-radar';
-          closeOutput();
-        },
         'cd series': function () {
           const tabFolders = document.getElementById('tab-btn-folders');
           if (tabFolders) tabFolders.click();
