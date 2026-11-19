@@ -1058,3 +1058,301 @@ html[data-bs-theme="light"] .code-window-bar {
   color: #8fa08e;
 }
 
+/* ── 7. Tactical SFX Active State ── */
+.shortcuts-trigger-btn.sfx-active {
+  border-color: var(--tac-green);
+  color: var(--tac-green);
+  background: rgba(176, 211, 148, 0.12);
+  box-shadow: 0 0 10px rgba(176, 211, 148, 0.2);
+}
+
+/* ── 8. Rotating Radar Sweep Beam & Flowing Attack Paths ── */
+.radar-rotating-group {
+  transform-origin: 300px 160px;
+  animation: radarRotation 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes radarRotation {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.path-main {
+  stroke: #b0d394;
+  stroke-dasharray: 6 8;
+  animation: attackPathFlow 1.6s linear infinite;
+}
+
+.path-branch {
+  stroke: #718265;
+  stroke-dasharray: 4 6;
+  animation: attackPathFlow 2.8s linear infinite reverse;
+}
+
+@keyframes attackPathFlow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ── 9. Global Threat Intelligence & CVE Radar Grid ── */
+.cve-radar-section {
+  margin: 5rem 0 3.5rem;
+  padding: 2.2rem 2rem;
+  background: var(--tac-surface);
+  border: 1px solid var(--tac-border);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+.cve-radar-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--tac-green), transparent);
+}
+
+.cve-radar-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--tac-border);
+}
+
+.cve-beacon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--tac-elevated);
+  border: 1px solid var(--tac-border);
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  margin-bottom: 0.65rem;
+}
+
+.cve-beacon-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+  animation: beaconPulse 1.4s infinite;
+}
+
+.cve-beacon-txt {
+  font: 700 10px var(--tac-mono);
+  color: var(--tac-faint);
+  letter-spacing: 0.08em;
+}
+
+.cve-radar-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--tac-text);
+  margin: 0 0 0.4rem;
+}
+
+.cve-radar-subtitle {
+  font-size: 0.88rem;
+  color: var(--tac-muted);
+  max-width: 680px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.cve-sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: 11px var(--tac-mono);
+  color: var(--tac-faint);
+  background: var(--tac-elevated);
+  border: 1px solid var(--tac-border);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+}
+
+.cve-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 720px) {
+  .cve-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .cve-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.cve-telemetry-card {
+  background: var(--tac-elevated);
+  border: 1px solid var(--tac-border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.cve-telemetry-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--tac-border-glow);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 20px rgba(176, 211, 148, 0.08);
+}
+
+.cve-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.cve-src-badge {
+  font: 700 10px var(--tac-mono);
+  color: var(--tac-faint);
+  letter-spacing: 0.05em;
+}
+
+.cve-tag-badge {
+  font: 700 9px var(--tac-mono);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cve-tag-badge.tag-crit {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.cve-tag-badge.tag-warn {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.cve-tag-badge.tag-info {
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.cve-card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 0.6rem;
+}
+
+.cve-card-title a {
+  color: var(--tac-text);
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  transition: color 0.2s;
+}
+
+.cve-card-title a:hover {
+  color: var(--tac-green);
+}
+
+.cve-card-desc {
+  font-size: 0.82rem;
+  color: var(--tac-muted);
+  line-height: 1.55;
+  margin: 0 0 1rem;
+  flex-grow: 1;
+}
+
+.cve-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--tac-border);
+  font: 11px var(--tac-mono);
+}
+
+.cve-date {
+  color: var(--tac-faint);
+}
+
+.cve-direct-link {
+  color: var(--tac-green);
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 700;
+  transition: transform 0.2s;
+}
+
+.cve-direct-link:hover {
+  transform: translateX(2px);
+}
+
+/* ── 10. Phosphor Scrollbar & Selection Polish ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--tac-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tac-border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tac-green);
+}
+
+::selection {
+  background: rgba(176, 211, 148, 0.3);
+  color: #ffffff;
+}
+
+/* ── 11. Post Card 3D Lift & Optical Focus ── */
+.post-card {
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, border-color 0.28s ease !important;
+}
+
+.post-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(176, 211, 148, 0.4) !important;
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.6), 0 0 25px rgba(176, 211, 148, 0.08) !important;
+}
+
+.post-card:hover .publication-cover {
+  transform: scale(1.035);
+}
+
+.publication-cover {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+

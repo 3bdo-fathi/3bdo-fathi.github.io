@@ -1352,13 +1352,27 @@ layout: default
       <rect width="600" height="320" fill="url(#tac-grid)"/>
       <ellipse cx="300" cy="160" rx="260" ry="140" fill="url(#radar-glow)"/>
 
-      <g fill="none" stroke="#718265" stroke-width="1.5" stroke-dasharray="4 4">
-        <path d="M 70 230 L 170 130 L 290 200 L 410 110 L 520 180"/>
-        <path d="M 170 130 L 260 70 L 410 110" opacity="0.6"/>
-        <path d="M 290 200 L 370 260 L 520 180" opacity="0.6"/>
+      <!-- Concentric Radar Range Rings -->
+      <ellipse cx="300" cy="160" rx="80" ry="42" fill="none" stroke="#718265" stroke-opacity="0.25" stroke-dasharray="3 3"/>
+      <ellipse cx="300" cy="160" rx="160" ry="85" fill="none" stroke="#718265" stroke-opacity="0.2" stroke-dasharray="4 4"/>
+      <ellipse cx="300" cy="160" rx="240" ry="128" fill="none" stroke="#718265" stroke-opacity="0.15"/>
+
+      <!-- Radar Axes Crosshairs -->
+      <line x1="40" y1="160" x2="560" y2="160" stroke="#718265" stroke-opacity="0.12" stroke-dasharray="2 4"/>
+      <line x1="300" y1="20" x2="300" y2="300" stroke="#718265" stroke-opacity="0.12" stroke-dasharray="2 4"/>
+
+      <!-- Rotating Radar Sweep Group -->
+      <g class="radar-rotating-group">
+        <line x1="300" y1="160" x2="540" y2="160" stroke="#b0d394" stroke-width="1.8" stroke-opacity="0.85" filter="drop-shadow(0 0 6px #b0d394)"/>
+        <path d="M 300 160 L 536 125 A 240 128 0 0 1 540 160 Z" fill="#b0d394" fill-opacity="0.12"/>
       </g>
 
-      <line x1="300" y1="160" x2="540" y2="90" stroke="#b0d394" stroke-width="1.5" stroke-opacity="0.8" class="radar-sweep-beam"/>
+      <!-- Flowing Attack Path Connections -->
+      <g fill="none" stroke-width="1.6" class="attack-paths-flow">
+        <path d="M 70 230 L 170 130 L 290 200 L 410 110 L 520 180" class="path-main"/>
+        <path d="M 170 130 L 260 70 L 410 110" opacity="0.5" class="path-branch"/>
+        <path d="M 290 200 L 370 260 L 520 180" opacity="0.5" class="path-branch"/>
+      </g>
 
       <!-- Node 1: Recon (Filters OSINT) -->
       <g transform="translate(70, 230)" class="hud-attack-node" data-filter="osint" tabindex="0" role="button" aria-label="Filter Reconnaissance &amp; OSINT Writeups">
@@ -1595,6 +1609,63 @@ layout: default
 </div>
 
 <!-- ==========================================================================
+     GLOBAL THREAT INTELLIGENCE & CVE RADAR MATRIX
+     ========================================================================== -->
+<section id="cve-radar" class="cve-radar-section" aria-label="Global Threat Intelligence and CVE Radar">
+  <div class="cve-radar-header">
+    <div class="cve-radar-title-group">
+      <div class="cve-beacon">
+        <span class="cve-beacon-dot"></span>
+        <span class="cve-beacon-txt">LIVE TELEMETRY // 30 FEEDS</span>
+      </div>
+      <h2 class="cve-radar-title">GLOBAL THREAT INTEL &amp; CVE RADAR</h2>
+      <p class="cve-radar-subtitle">
+        Real-time offensive intelligence surveillance tracking Zero-Days, active exploit chains, and adversary infrastructure across global security feeds.
+      </p>
+    </div>
+    <div class="cve-radar-controls">
+      <span class="cve-sync-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+        <span>SYNCED: {{ site.data.security_news.last_updated | default: "LIVE" }}</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="cve-cards-grid" id="cve-cards-grid">
+    {% if site.data.security_news and site.data.security_news.news %}
+      {% for item in site.data.security_news.news limit: 9 %}
+        <article class="cve-telemetry-card">
+          <div class="cve-card-top">
+            <span class="cve-src-badge">[{{ item.source | default: "INTEL" }}]</span>
+            {% assign tag_clean = item.tag | default: "Advisory" %}
+            <span class="cve-tag-badge {% if tag_clean contains 'Zero-Day' or tag_clean contains 'Exploit' %}tag-crit{% elsif tag_clean contains 'Ransomware' %}tag-warn{% else %}tag-info{% endif %}">
+              {{ tag_clean }}
+            </span>
+          </div>
+
+          <h3 class="cve-card-title">
+            <a href="{{ item.link | default: item.url }}" target="_blank" rel="noopener noreferrer">
+              <span>{{ item.title }}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </h3>
+
+          <p class="cve-card-desc">{{ item.desc | strip_html | truncatewords: 18 }}</p>
+
+          <div class="cve-card-foot">
+            <span class="cve-date">{{ item.date | default: "Recent" }}</span>
+            <a href="{{ item.link | default: item.url }}" target="_blank" rel="noopener noreferrer" class="cve-direct-link">
+              <span>Dissect</span>
+              <span>&#8599;</span>
+            </a>
+          </div>
+        </article>
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+<!-- ==========================================================================
      POSTS DATA FOR ULTRA-FAST INSTANT CLIENT-SIDE SEARCH
      ========================================================================== -->
 <script type="application/json" id="posts-raw-data">
@@ -1802,6 +1873,7 @@ layout: default
 
       tagPills.forEach(function (pill) {
         pill.addEventListener('click', function () {
+          if (window.TacticalSFX) window.TacticalSFX.click();
           tagPills.forEach(function (p) { p.classList.remove('active'); });
           this.classList.add('active');
           currentFilter = this.getAttribute('data-filter') || 'all';
@@ -1813,6 +1885,7 @@ layout: default
 
       hudNodes.forEach(function (node) {
         function activateNode() {
+          if (window.TacticalSFX) window.TacticalSFX.node();
           const filter = node.getAttribute('data-filter');
           if (!filter) return;
 

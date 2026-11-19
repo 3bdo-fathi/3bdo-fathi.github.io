@@ -548,6 +548,7 @@ tail_includes:
             const copyBtn = bar.querySelector('.code-copy-btn');
             if (copyBtn) {
               copyBtn.addEventListener('click', function() {
+                if (window.TacticalSFX) window.TacticalSFX.copy();
                 const codeSnippet = block.querySelector('code') ? block.querySelector('code').innerText : block.innerText;
                 navigator.clipboard.writeText(codeSnippet.trim()).then(function() {
                   const prevHtml = copyBtn.innerHTML;
