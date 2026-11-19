@@ -187,3 +187,30 @@ For corporate security teams, threat hunters, and system administrators:
 Chapter 7 demonstrates that pseudonymous online communities provide a direct window into the thoughts, actions, and slip-ups of investigative targets. By mining deleted Reddit histories, parsing Discord snowflakes, and tracing Telegram message forwards, an investigator bridges anonymous handles to real-world identities.
 
 In **Chapter 8: Email Addresses**, we dissect the fundamental currency of the internet: SMTP socket validation, Gravatar MD5 reversing, Holehe account discovery, and breach database pivoting.
+
+---
+
+## Practical Forums, Telegram & Discord Intelligence Cheat-Sheet
+
+| Platform / Vector | Command / Tool / URL | Investigative Purpose |
+| :--- | :--- | :--- |
+| **Reddit Raw User API** | `https://www.reddit.com/user/<username>/submitted.json` | Extracts complete submission history, subreddits, timestamps, and deleted post stubs |
+| **Telegram Group Archival** | `telepathy --target target_channel --export csv` | Exports complete Telegram channel chat history, user rosters, and media attachments |
+| **Pastebin & Leak Monitoring** | `site:pastebin.com 'target_domain.com' | 'password'` | Uncovers plaintext configuration files, database credentials, and developer dumps |
+| **Discord Server Scrape** | `discord-chat-exporter-cli export -t <TOKEN> -c <CHANNEL_ID>` | Exports structured transcripts and message attachments from public/joined Discord guilds |
+| **Forum Engine Pivoting** | `site:targetforum.com/members/ 'target_alias'` | Pins target forum account creation date, reputation score, and signature hyperlinks |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Investigating Online Communities, Chat Services, and Message Boards*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **Telepathy Project**: *Python Telegram OSINT & Archive Toolkit*. [https://github.com/jordanwildon/Telepathy](https://github.com/jordanwildon/Telepathy).
+* **Reddit Developer API**: *Reddit Data API Documentation & JSON Endpoints*. [https://www.reddit.com/dev/api/](https://www.reddit.com/dev/api/).
+* **Bellingcat Guides**: *Investigative Approaches to Monitoring Telegram & Ephemeral Chat Networks*. [https://www.bellingcat.com/resources/how-tos/](https://www.bellingcat.com/resources/how-tos/).
+* **Citizen Lab Research**: *Digital Espionage, Threat Networks and Online Communities*. [https://citizenlab.ca/](https://citizenlab.ca/).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

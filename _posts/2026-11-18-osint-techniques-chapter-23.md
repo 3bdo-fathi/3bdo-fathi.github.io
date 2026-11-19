@@ -181,3 +181,30 @@ For corporate jet operators, maritime captains, and privacy-conscious executives
 Chapter 23 demonstrates that open source intelligence extends beyond the internet into the electromagnetic spectrum. By leveraging low-cost Software Defined Radios, an investigator can intercept aviation transponders and maritime navigation signals directly from the physical environment.
 
 In **Chapter 24: OSINT Workflow & Investigative Reporting**, we conclude our exhaustive series by synthesizing all disciplines into a professional intelligence lifecycle, mastering chain-of-custody preservation, cognitive bias mitigation, and executive briefing formats.
+
+---
+
+## Practical Software-Defined Radio & SIGINT Tracking Cheat-Sheet
+
+| Signal Vector | Command / Tool Configuration | Intelligence Capability |
+| :--- | :--- | :--- |
+| **Capture ADS-B Aircraft Transponders** | `dump1090 --net --interactive` | Captures Mode-S aircraft transponder broadcasts on 1090MHz, displaying real-time flight vectors |
+| **Decode 433MHz Wireless Devices** | `rtl_433 -F json` | Decodes wireless weather stations, tire pressure monitors, and remote telemetry transmitters |
+| **Track Marine AIS Vessels** | `rtl_ais -h 127.0.0.1 -p 10110` | Receives Automatic Identification System radio packets from ships and vessels on 162MHz |
+| **Global HF WebSDR Monitoring** | `WebSDR.org` | Enables real-time radio spectrum listening via crowdsourced SDR receivers across the globe |
+| **Record Raw RF Spectrum** | `rtl_sdr -f 144.800M -s 2.4M -n 24000000 capture.iq` | Archives raw I/Q radio frequency spectrum data for offline demodulation and signal analysis |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Radio Frequency Interception and Signal Intelligence*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **RTL-SDR Community**: *Software Defined Radio Technical Guides and Receiver Architectures*. [https://www.rtl-sdr.com/](https://www.rtl-sdr.com/).
+* **ADS-B Exchange**: *Co-op Aircraft Tracking Network and Open Data Feeds*. [https://www.adsbexchange.com/](https://www.adsbexchange.com/).
+* **MarineTraffic Platform**: *Global Ship Tracking and Vessel Traffic Intelligence*. [https://www.marinetraffic.com/](https://www.marinetraffic.com/).
+* **GNU Radio Project**: *The Free & Open Source Software Development Toolkit for SDR*. [https://www.gnuradio.org/](https://www.gnuradio.org/).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

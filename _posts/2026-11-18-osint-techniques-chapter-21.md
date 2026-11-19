@@ -188,3 +188,30 @@ For mobile application developers and enterprise security engineers:
 Chapter 21 demonstrates that mobile applications are the richest source of unredacted consumer intelligence. By mastering Android emulation, system certificate injection, and Frida dynamic instrumentation, an investigator can intercept traffic that never surfaces on the traditional web.
 
 In **Chapter 22: Methodology & Automation with Recon-ng**, we return to command-line automation: structuring modular reconnaissance, database schemas, and automated report generation with Recon-ng v5.
+
+---
+
+## Practical Android OSINT Emulation & App Triage Cheat-Sheet
+
+| Investigation Step | ADB / Terminal Command | Investigative Objective |
+| :--- | :--- | :--- |
+| **List Third-Party Apps** | `adb shell pm list packages -3` | Enumerates all user-installed social media and messaging applications |
+| **Extract App SQLite Databases** | `adb pull /data/data/com.target.app/databases/ ./databases/` | Extracts cached message logs, contact tables, and geo-location tokens for offline review |
+| **Universal SSL Unpinning** | `frida --codeshare pcipolloni/universal-android-ssl-pinning-bypass-with-frida -f com.target.app -U` | Bypasses certificate pinning to intercept private HTTPS traffic in Burp Suite |
+| **Query SQLite Without Extraction** | `adb shell sqlite3 /data/data/com.target.app/databases/app.db '.tables'` | Directly queries application database schemas via root terminal shell |
+| **Extract SharedPreferences** | `adb pull /data/data/com.target.app/shared_prefs/ ./prefs/` | Mines plaintext authentication tokens, session cookies, and user IDs |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Android Emulation and Mobile Application Intelligence*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **Genymotion**: *Android Virtual Devices for Mobile Security and OSINT Testing*. [https://www.genymotion.com/](https://www.genymotion.com/).
+* **OWASP MASTG**: *Mobile Application Security Testing Guide (Android Security)*. [https://mas.owasp.org/MASTG/](https://mas.owasp.org/MASTG/).
+* **Magisk Project**: *Systemless Root and CA Trust Store Management*. [https://topjohnwu.github.io/Magisk/](https://topjohnwu.github.io/Magisk/).
+* **Frida Toolkit**: *Dynamic Instrumentation Toolkit for Mobile App Hooking*. [https://frida.re/docs/android/](https://frida.re/docs/android/).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

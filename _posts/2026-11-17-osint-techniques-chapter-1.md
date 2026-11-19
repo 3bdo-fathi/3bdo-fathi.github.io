@@ -238,3 +238,28 @@ For corporate security teams, executives, and high-risk individuals seeking to m
 Chapter 1 underscores that investigative success is fundamentally tethered to workstation discipline. A compromised workstation renders even the most advanced search techniques dangerous to the investigator and useless in court.
 
 In **Chapter 2: Linux Investigation VMs**, we move from host hardening to architecting dedicated, disposable Linux virtual environments, exploring the legacy of Buscador, modern distributions like CSI Linux and Trace Labs OSINT VM, and automated hypervisor isolation workflows.
+---
+
+## Practical Workstation Hardening & OpSec Cheat-Sheet
+
+| Operational Control | Configuration / Command | Security Objective |
+| :--- | :--- | :--- |
+| **Disable WebRTC IP Leaks** | `media.peerconnection.enabled = false` in Firefox `about:config` | Prevents STUN lookups from leaking real local and public IP addresses past VPNs |
+| **Canvas & Font Spoofing** | `privacy.resistFingerprinting = true` in Firefox `about:config` | Injects synthetic noise into HTML5 canvas renders and normalizes system font enumeration |
+| **Verify Egress IP Address** | `curl -s https://api.ipify.org` & `curl -s https://ipinfo.io/json` | Confirms outbound traffic routes strictly through the designated VPN/proxy gateway |
+| **Audit STUN Leakage** | `tshark -i any -f "udp port 3478 or udp port 19302"` | Sniffs local network interfaces for unauthorized STUN/TURN traversal packets |
+| **DNS Leak Verification** | `dig +short whoami.akamai.net` | Validates that recursive DNS queries originate from the VPN resolver, not local ISP |
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Open Source Intelligence Techniques: Resources for Searching and Analyzing Online Information* (6th Edition). [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **Electronic Frontier Foundation (EFF)**: *Cover Your Tracks - Browser Fingerprinting & Tracking Protection Auditing*. [https://coveryourtracks.eff.org/](https://coveryourtracks.eff.org/).
+* **BrowserLeaks Research**: *WebRTC Leaks, Canvas Fingerprinting & Hardware Concurrency Testing*. [https://browserleaks.com/webrtc](https://browserleaks.com/webrtc).
+* **Bellingcat Digital Forensics**: *Guides to Online Research, Digital Security, and Verification*. [https://www.bellingcat.com/resources/](https://www.bellingcat.com/resources/).
+* **NIST Special Publication 800-61 Rev. 2**: *Computer Security Incident Handling Guide*. [https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final](https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

@@ -166,3 +166,30 @@ For high-profile executives, investigators, and vulnerable individuals:
 Chapter 10 proves that real-world legal and physical footprints are extensively indexed by commercial data brokers and county governments. By pivoting between public aggregators, property deeds, and voter rolls, an investigator can pinpoint physical locations with forensic accuracy.
 
 In **Chapter 11: Telephone Numbers**, we dissect the telecommunications infrastructure: E.164 formatting, HLR routing queries, carrier lookups, and reverse search automation.
+
+---
+
+## Practical People Search Engines & Identity Dossiers Cheat-Sheet
+
+| Data Vector | Service / Query Pattern | Intelligence Objective |
+| :--- | :--- | :--- |
+| **Address & Phone Aggregators** | `site:truepeoplesearch.com/results?name='First Last'&citystatezip='State'` | Aggregates multi-decade historical physical addresses and registered landlines |
+| **Associate & Kinship Mapping** | `site:fastpeoplesearch.com 'First Last'` | Correlates known co-residents, family members, and business partners |
+| **Voter Registry Verification** | `site:voterrecords.com 'First Last'` | Extracts voter registration date, political party affiliation, and birth year |
+| **Deceased & Probate Indexes** | `familysearch.org/search/collection/1202535` | Verifies Social Security Death Index (SSDI) records and probate notices |
+| **Opt-Out Privacy Audits** | `inteltechniques.com/data/workbook.pdf` | Maintains operational compliance by checking whether personal data brokers expose staff |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *People Search Engines & Data Broker Removal Strategies*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **National Association of Counties (NACo)**: *Public Records & County Courthouse Portals Directory*. [https://www.naco.org/](https://www.naco.org/).
+* **Electronic Privacy Information Center (EPIC)**: *Data Brokers and Personal Information Privacy*. [https://epic.org/](https://epic.org/).
+* **Federal Trade Commission (FTC)**: *Data Brokers: A Call for Transparency and Accountability*. [https://www.ftc.gov/](https://www.ftc.gov/).
+* **SANS Reading Room**: *Open Source Intelligence for Personnel Security and Background Triage*. [https://www.sans.org/](https://www.sans.org/).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

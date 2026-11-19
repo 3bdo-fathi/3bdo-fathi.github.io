@@ -167,3 +167,30 @@ For backend developers, API architects, and DevSecOps teams:
 Chapter 20 proves that the most critical intelligence is often transmitted directly into your browser, concealed only by the visual rendering layer. By inspecting DevTools Network streams, replaying requests via curl, and filtering JSON with jq, an investigator bypasses front-end obfuscation entirely.
 
 In **Chapter 21: Android Emulation for OSINT**, we advance to mobile environments: setting up Android virtual machines, bypassing dynamic SSL certificate pinning with Frida, and intercepting mobile-only API traffic in Burp Suite.
+
+---
+
+## Practical API Interception & Endpoints Discovery Cheat-Sheet
+
+| Interception Vector | Command / Tool Configuration | Security Outcome |
+| :--- | :--- | :--- |
+| **GraphQL Schema Introspection** | `curl -X POST https://target/graphql -H 'Content-Type: application/json' -d '{"query": "{__schema{types{name}}}"}'` | Dumps entire backend schema, exposing hidden internal endpoints and user types |
+| **Non-Proxying HTTP Sniff** | `mitmproxy -p 8080 --anticache` | Captures all mobile and browser network traffic without caching stale responses |
+| **Hidden Endpoint Fuzzing** | `ffuf -u 'https://api.target.com/v1/FUZZ' -w endpoints.txt -mc 200,401,403` | Identifies hidden internal APIs, developer routes, and undocumented staging portals |
+| **Mobile API Replay** | `curl -X GET 'https://api.target.com/user/10' -H 'Authorization: Bearer <TOKEN>'` | Replays intercepted mobile application API calls in terminal for automated analysis |
+| **Exposed JWT Audit** | `jwt_tool <TOKEN> -t https://api.target.com -rh 'Authorization: Bearer'` | Audits JSON Web Tokens for weak HMAC secrets, none-algorithm, and privilege bypass |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *API Sniffing and Web Exploration for Investigative Intelligence*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **OWASP Foundation**: *OWASP API Security Top 10 Project*. [https://owasp.org/www-project-api-security/](https://owasp.org/www-project-api-security/).
+* **mitmproxy Project**: *An interactive, SSL/TLS-capable intercepting HTTP proxy*. [https://mitmproxy.org/](https://mitmproxy.org/).
+* **PortSwigger Web Security**: *API Testing & Information Disclosure Methodologies*. [https://portswigger.net/web-security/api-testing](https://portswigger.net/web-security/api-testing).
+* **GraphQL Foundation**: *GraphQL Security Testing Best Practices & Introspection Guidelines*. [https://graphql.org/learn/best-practices/](https://graphql.org/learn/best-practices/).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

@@ -203,3 +203,30 @@ For blue teams, enterprise administrators, and investigative leads:
 Chapter 2 demonstrates that a robust Linux virtual machine is the ultimate sandbox for digital investigations. By leveraging hypervisor isolation, snapshot trees, and automated CLI toolchains, analysts can operate aggressively against hostile targets without endangering their host environment.
 
 In **Chapter 3: Search Engines & Advanced Dorking**, we dive into the core discipline of open source intelligence: exploiting search engine architectures, mastering Google Dorks, deciphering Bing/Yandex algorithmic variance, and querying historical archives via the Wayback CDX API.
+
+---
+
+## Practical Linux VM Forensics & Isolation Cheat-Sheet
+
+| Operational Control | Command / Configuration | Security Objective |
+| :--- | :--- | :--- |
+| **Create Immutable Snapshot** | `VBoxManage snapshot 'OSINT-VM' take 'CleanBaseline'` | Preserves clean baseline state before executing live investigations |
+| **Disposable Investigation Run** | `docker run -it --rm -v $(pwd):/work csilinux/core` | Spawns isolated container and deletes ephemeral artifacts upon exit |
+| **Disable Discovery Daemons** | `sudo systemctl stop cups avahi-daemon` | Prevents local host hostname and network broadcasts on foreign networks |
+| **Audit VM Host Shared Folders** | `df -h | grep -i vboxsf` | Verifies target VM cannot accidentally write onto the host operating system |
+| **Enforce Dedicated Tor Routing** | `sudo torify curl https://check.torproject.org/api/ip` | Forces application traffic through local Tor SOCKS5 daemon without leaks |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Open Source Intelligence Techniques: Resources for Searching and Analyzing Online Information (6th Edition)*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **CSI Linux Project**: *Cyber Security & OSINT Linux Distribution Documentation*. [https://csilinux.com/](https://csilinux.com/).
+* **Trace Labs OSINT VM**: *Specialized Investigation Virtual Machine and Setup Guide*. [https://www.tracelabs.org/initiatives/osint-vm](https://www.tracelabs.org/initiatives/osint-vm).
+* **NIST SP 800-86**: *Guide to Integrating Forensic Techniques into Incident Response*. [https://csrc.nist.gov/publications/detail/sp/800-86/final](https://csrc.nist.gov/publications/detail/sp/800-86/final).
+* **VirtualBox Manual**: *VirtualBox Architecture: Virtual Networking, Isolation and Storage Immutability*. [https://www.virtualbox.org/manual/](https://www.virtualbox.org/manual/).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

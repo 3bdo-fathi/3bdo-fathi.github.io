@@ -208,3 +208,30 @@ For corporate legal teams, privacy officers, and whistleblowers:
 Chapter 13 proves that documents are rich forensic artifacts that frequently reveal more about their creators than the text intended for publication. By mastering ExifTool, parsing PDF object streams, and testing for redaction flaws, an investigator can uncover internal organizational truths.
 
 In **Chapter 14: Photographs & Reverse Image Search**, we advance to visual forensic intelligence: camera sensor PRNU fingerprinting, Error Level Analysis (ELA), and cutting-edge facial recognition engines.
+
+---
+
+## Practical Document Forensics & Metadata Extraction Cheat-Sheet
+
+| Forensic Operation | Terminal Command / Tool | Investigative Benefit |
+| :--- | :--- | :--- |
+| **Comprehensive Metadata Dump** | `exiftool -a -u -g1 target.pdf` | Extracts author names, operating systems, printer serials, and revision timestamps |
+| **Extract Embedded Attachments** | `pdfdetach -list target.pdf && pdfdetach -saveall target.pdf` | Carves hidden binary attachments, spreadsheets, and scripts embedded in PDF objects |
+| **Automated Document Harvester** | `foca --domain target.com --extensions pdf,docx,xlsx` | Crawls target domain, extracts all public documents, and builds organizational IT profile |
+| **Decompress Office XML** | `unzip -p target.docx docProps/core.xml | xmllint --format -` | Extracts raw creator, lastModifiedBy, and revision count directly from XML headers |
+| **Strip Metadata for OpSec** | `exiftool -all= target.jpg` | Zeroes out all internal EXIF, XMP, and IPTC headers prior to public file release |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Document Analysis and Metadata Forensics*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **Phil Harvey**: *ExifTool Documentation and Tag Database*. [https://exiftool.org/](https://exiftool.org/).
+* **ElevenPaths**: *FOCA (Fingerprinting Organizations with Collected Archives)*. [https://github.com/ElevenPaths/FOCA](https://github.com/ElevenPaths/FOCA).
+* **NIST SP 800-88 Rev. 1**: *Guidelines for Media Sanitization and Metadata Purging*. [https://csrc.nist.gov/publications/detail/sp/800-88/rev-1/final](https://csrc.nist.gov/publications/detail/sp/800-88/rev-1/final).
+* **ISO 32000-1**: *Document Management - Portable Document Format (PDF 1.7)*. [https://www.iso.org/standard/51502.html](https://www.iso.org/standard/51502.html).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

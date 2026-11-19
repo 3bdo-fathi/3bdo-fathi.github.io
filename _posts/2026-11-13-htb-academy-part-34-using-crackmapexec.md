@@ -255,6 +255,8 @@ hint the password is at the format of 'InlanefreightXX!' where 'XX' is a digit
 ('01', '02',.., '99'). So lets create a wordlist of all of the 99 options.
 We will generate the wordlist using the following bash script – to a file called
 'passwords.txt':
+
+```bash
 #!/bin/bash
 
 # Create a file named passwords.txt
@@ -262,16 +264,14 @@ output_file="passwords.txt"
 
 # Loop from 01 to 99 and write each password to the file
 for i in $(seq -w 1 99); do
-```bash
-echo "Inlanefreight${i}!" >> $output_file
-```
+    echo "Inlanefreight${i}!" >> "$output_file"
 done
 
 # Confirm the file has been created
-```bash
 echo "Passwords written to $output_file"
-I called the script 'inlane_maker.sh':
 ```
+
+I called the script 'inlane_maker.sh':
 
 ![Figure 8.1 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/using-crackmapexec/p008_01.jpg)
 *_Figure 8.1 — Lab execution and output verification (Page 8)_*
@@ -2517,18 +2517,17 @@ password to them all is 'Welcome1'.
 
 Lets use the following bash script to create a txt file called 'interns.txt' that
 contains all of those interns:
+
+```bash
 #!/bin/bash
 
 output_file="interns.txt"
 
 for i in {1..33}; do
-```bash
-echo "intern${i}" >> $output_file
-```
+    echo "intern${i}" >> "$output_file"
 done
 
 # Confirm the file has been created
-```bash
 echo "interns written to $output_file"
 ```
 

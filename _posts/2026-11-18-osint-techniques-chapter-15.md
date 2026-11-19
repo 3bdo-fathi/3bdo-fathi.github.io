@@ -178,3 +178,30 @@ For corporate media departments, whistleblowers, and privacy-conscious users:
 Chapter 15 demonstrates that video files are dynamic evidentiary records. By decomposing containers into keyframes, calculating acoustic blast deltas, and analyzing electrical network frequencies, an investigator can authenticate or debunk video evidence with mathematical certainty.
 
 In **Chapter 16: Domain Names & DNS**, we return to network infrastructure: historical WHOIS mining, Certificate Transparency logs, and scalable subdomain enumeration pipelines.
+
+---
+
+## Practical Video Container Forensics & Keyframe Triage Cheat-Sheet
+
+| Operation / Vector | Command / Syntax Example | Analytical Purpose |
+| :--- | :--- | :--- |
+| **Automated Keyframe Extraction** | `ffmpeg -i input.mp4 -vf 'select=gt(scene\,0.4)' -vsync vfr frames/f_%04d.png` | Extracts high-resolution still images on scene changes for automated reverse image search |
+| **Streaming Metadata Dump** | `yt-dlp --dump-json 'VIDEO_URL' | jq '{date: .upload_date, uploader: .uploader_id}'` | Extracts true upload timestamp (UTC), uploader ID, tags, and internal stream resolutions |
+| **Isolate Audio for ENF** | `ffmpeg -i input.mp4 -vn -af 'bandpass=f=50:width_type=h:w=2' enf_audio.wav` | Filters background 50Hz / 60Hz power grid hum for frequency chronolocation matching |
+| **Inspect Container Atom Hierarchy** | `atomicparsley input.mp4 -t` | Dumps MP4 container atom tree (moov, trak, mdat) to identify spliced or edited headers |
+| **Extract Subtitle Telemetry** | `ffmpeg -i input.mp4 -map 0:s:0 telemetry.srt` | Extracts GPS and sensor telemetry embedded into drone or bodycam subtitle channels |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Video Analysis and Live Stream Forensics*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **FFmpeg Project**: *FFmpeg Multimedia Framework Documentation & Filter Graphs*. [https://ffmpeg.org/documentation.html](https://ffmpeg.org/documentation.html).
+* **yt-dlp Project**: *Command-line audio/video downloader and streaming metadata extractor*. [https://github.com/yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp).
+* **Grigoras, Catalin**: *Applications of ENF Analysis in Forensic Authentication of Digital Audio and Video*. [https://www.aes.org/e-lib/browse.cfm?elib=14436](https://www.aes.org/e-lib/browse.cfm?elib=14436).
+* **Bellingcat Digital Forensics**: *Video Verification and Keyframe Analysis Workflows*. [https://www.bellingcat.com/resources/how-tos/](https://www.bellingcat.com/resources/how-tos/).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

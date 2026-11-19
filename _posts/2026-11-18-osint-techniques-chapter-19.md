@@ -236,3 +236,30 @@ For blue teams, web application firewall (WAF) administrators, and API designers
 Chapter 19 proves that custom scripting elevates an OSINT analyst from a passive user of tools to an active builder of intelligence capabilities. By mastering asynchronous execution, proxy multiplexing, and structured data serialization, an analyst can adapt to any technical obstacle.
 
 In **Chapter 20: API Sniffing & Web Exploitation**, we deconstruct modern web applications: inspecting DevTools Network streams, reverse-engineering undocumented GraphQL APIs, and automating curl/jq data harvesting.
+
+---
+
+## Practical Python OSINT Scripting & Automation Cheat-Sheet
+
+| Automation Task | Python Code / Library Snippet | Operational Outcome |
+| :--- | :--- | :--- |
+| **JSON API Fetching** | `requests.get(url, headers={'User-Agent': '...'}, timeout=10).json()` | Extracts structured JSON objects from undocumented web application endpoints |
+| **HTML DOM Scraping** | `BeautifulSoup(res.text, 'html.parser').find_all('a', href=True)` | Parses target web pages for external URLs, scripts, and embedded metadata comments |
+| **Bulk Email Harvesting** | `re.findall(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}', text)` | Mines all formatted email addresses from raw text responses with regex |
+| **Asynchronous Mass Probing** | `asyncio.gather(*[fetch(url, session) for url in url_list])` | Executes hundreds of HTTP requests concurrently without thread overhead |
+| **Exporting Case Data** | `pandas.DataFrame(data).to_csv('evidence.csv', index=False)` | Generates structured CSV and Excel dossiers for courtroom and client presentation |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Custom Scripting and Automation for OSINT Analysts*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **Requests Library**: *Requests: HTTP for Humans Documentation*. [https://requests.readthedocs.io/](https://requests.readthedocs.io/).
+* **Beautiful Soup 4**: *Screen-scraping and HTML parsing with Python*. [https://www.crummy.com/software/BeautifulSoup/bs4/doc/](https://www.crummy.com/software/BeautifulSoup/bs4/doc/).
+* **Scrapy Framework**: *Collaborative Framework for Extracting Data from Websites*. [https://scrapy.org/](https://scrapy.org/).
+* **SANS Institute**: *Automating OSINT Collection with Python*. [https://www.sans.org/](https://www.sans.org/).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

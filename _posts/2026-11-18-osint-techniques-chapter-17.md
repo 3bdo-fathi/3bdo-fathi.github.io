@@ -185,3 +185,30 @@ For cloud architects, network administrators, and enterprise defenders:
 Chapter 17 demonstrates that IP addresses, BGP routing, and cryptographic TLS handshakes reveal the physical and logical realities of internet infrastructure. By combining BGP table analysis, passive Shodan scanning, and JARM fingerprinting, an investigator can track infrastructure across the globe.
 
 In **Chapter 18: Government & Corporate Records**, we pivot from network infrastructure to corporate legal entities: OpenCorporates APIs, SEC EDGAR 10-K mining, and global maritime shipping bills of lading.
+
+---
+
+## Practical IP Intelligence & BGP Routing Cheat-Sheet
+
+| Intelligence Vector | Tool / Command Syntax | Actionable Finding |
+| :--- | :--- | :--- |
+| **BGP Routing & ASN Lookup** | `whois -h whois.radb.net <IP_ADDRESS>` | Identifies Autonomous System Number (ASN), routing organization, and CIDR prefix block |
+| **Shodan Threat Footprint** | `shodan host <IP_ADDRESS>` | Enumerates exposed open ports, running banners, TLS certificates, and CVE vulnerabilities |
+| **IP Geolocation & Hosting Category** | `curl -s 'https://ipinfo.io/<IP_ADDRESS>/json'` | Resolves geographic coordinates, ASN name, and flags whether IP is Datacenter or Residential |
+| **Route Hop & Peering Trace** | `mtr --report --report-cycles=10 <TARGET_HOST>` | Maps packet routing latency, transit providers, and geographic egress gateways |
+| **Reverse DNS PTR Resolution** | `dig +short -x <IP_ADDRESS>` | Resolves canonical pointer record pointing to internal hostname conventions |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *IP Address Intelligence and Network Infrastructure Mapping*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **Shodan Platform**: *Search Engine for Internet-Connected Devices and Threat Intelligence*. [https://www.shodan.io/](https://www.shodan.io/).
+* **Censys Search**: *Internet-Wide Scanning and Attack Surface Discovery Platform*. [https://censys.com/](https://censys.com/).
+* **CAIDA**: *Center for Applied Internet Data Analysis - AS Relationships and BGP Topology*. [https://www.caida.org/](https://www.caida.org/).
+* **RIPE NCC**: *RIPE Database & Looking Glass Routing Information Service (RIS)*. [https://www.ripe.net/](https://www.ripe.net/).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

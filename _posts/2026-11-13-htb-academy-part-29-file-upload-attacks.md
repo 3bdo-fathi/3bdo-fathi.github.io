@@ -326,6 +326,7 @@ The script will save the output in a file 'web-extensions-double.txt':
 *_Figure 10.1 — Lab execution and output verification (Page 10)_*
 
 
+```bash
 #!/bin/bash
 
 # Input and output files
@@ -333,20 +334,17 @@ INPUT_FILE="web-extensions.txt"
 OUTPUT_FILE="web-extensions-double.txt"
 
 # Clear the output file if it exists
-> $OUTPUT_FILE
+> "$OUTPUT_FILE"
 
 # Loop through each line (extension) in the input file
 while read -r EXT; do
-```bash
-echo "$EXT.png" >> $OUTPUT_FILE
-echo "$EXT.jpg" >> $OUTPUT_FILE
-echo "$EXT.jpeg" >> $OUTPUT_FILE
-echo "$EXT.gif" >> $OUTPUT_FILE
-```
+    echo "$EXT.png" >> "$OUTPUT_FILE"
+    echo "$EXT.jpg" >> "$OUTPUT_FILE"
+    echo "$EXT.jpeg" >> "$OUTPUT_FILE"
+    echo "$EXT.gif" >> "$OUTPUT_FILE"
 done < "$INPUT_FILE"
 
 # Notify user
-```bash
 echo "Results written to $OUTPUT_FILE"
 ```
 we will call this script 'double_ext_maker .sh'

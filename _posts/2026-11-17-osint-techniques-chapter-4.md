@@ -208,3 +208,30 @@ For individuals and organizations seeking to lock down their Facebook attack sur
 Chapter 4 illustrates that Facebook's immense relational graph can be traversed systematically using numeric identifiers and lightweight mobile endpoints. By pivoting through mutual connections, public group interactions, and tagged assets, an investigator can bypass interface restrictions.
 
 In **Chapter 5: Twitter / X OSINT**, we explore real-time intelligence gathering, mastering advanced temporal search queries, geospatial radius bounding, and extracting client-source metadata.
+
+---
+
+## Practical Facebook Entity Resolution & Social Graph Cheat-Sheet
+
+| Investigation Step | Methodology / Command | Analytical Outcome |
+| :--- | :--- | :--- |
+| **Resolve Numeric Graph ID** | `curl -s 'https://www.facebook.com/vanity_name' | grep -o 'entity_id=[0-9]*'` | Extracts permanent immutable Facebook entity ID bypassing future vanity URL changes |
+| **High-Res Profile Picture** | `https://graph.facebook.com/<Numeric_ID>/picture?type=large&width=720&height=720` | Fetches maximum resolution uncompressed profile photo for facial biometric analysis |
+| **Exact Keyword Search** | `https://www.facebook.com/search/posts/?q=%22exact+phrase%22` | Queries public status updates containing target phrases or threat indicators |
+| **Public Video Metadata** | `yt-dlp --dump-json 'https://www.facebook.com/watch/?v=<Video_ID>'` | Extracts exact server upload timestamp, duration, uploader ID, and audio stream |
+| **Mutual Friends Graph Probe** | `https://www.facebook.com/browse/mutual_friends/?uid=<ID1>&node=<ID2>` | Isolates intersecting mutual associations across separate operational target accounts |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Facebook Toolchain and Search Architectures*. [https://inteltechniques.com/tools/Facebook.html](https://inteltechniques.com/tools/Facebook.html).
+* **Meta for Developers**: *Graph API Overview and Object Node Architecture*. [https://developers.facebook.com/docs/graph-api/](https://developers.facebook.com/docs/graph-api/).
+* **Bellingcat**: *Investigating Social Media Networks and Public Facebook Groups*. [https://www.bellingcat.com/resources/](https://www.bellingcat.com/resources/).
+* **SANS Institute**: *Finding Answers with Social Media Intelligence and Graph Analysis*. [https://www.sans.org/blog/](https://www.sans.org/blog/).
+* **Electronic Frontier Foundation (EFF)**: *Protecting Yourself Against Social Media Tracking and Correlation*. [https://www.eff.org/](https://www.eff.org/).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

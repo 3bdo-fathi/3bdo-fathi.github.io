@@ -174,3 +174,30 @@ For corporate executives, high-net-worth founders, and compliance officers:
 Chapter 18 proves that regulatory compliance and legal filings create an immutable public paper trail. By leveraging OpenCorporates APIs, mining SEC EDGAR disclosures, and analyzing maritime bills of lading, an investigator can deconstruct complex corporate ownership structures.
 
 In **Chapter 19: Custom Python Tools**, we transition into software automation: authoring asynchronous scrapers, implementing rate-limit jitter, and building proxy-rotated intelligence pipelines.
+
+---
+
+## Practical Corporate Registries & Regulatory Filings Cheat-Sheet
+
+| Registry / Portal | Search Vector / Query | Intelligence Yield |
+| :--- | :--- | :--- |
+| **SEC EDGAR (United States)** | `sec.gov/edgar/searchedgar/companysearch` | Provides 10-K annual reports, insider ownership, beneficial owners, and executive rosters |
+| **OpenCorporates Global Registry** | `opencorporates.com/companies?q=Target+Name` | Correlates cross-border corporate parent/subsidiary relationships and officer histories |
+| **UK Companies House** | `find-and-update.company-information.service.gov.uk` | Supplies free downloadable filings, registered addresses, and directors' dates of birth |
+| **Offshore Leaks Database (ICIJ)** | `offshoreleaks.icij.org` | Maps offshore companies, trusts, and beneficial owners from Panama/Pandora Papers |
+| **UCC Lien & Financial Filings** | `State Secretary of State Business Portals` | Discloses commercial loans, equipment leases, and collateralized corporate debt |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Government and Corporate Records Investigation*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **U.S. Securities and Exchange Commission**: *SEC EDGAR Company Filings Database*. [https://www.sec.gov/edgar](https://www.sec.gov/edgar).
+* **OpenCorporates**: *The Open Database of the Corporate World*. [https://opencorporates.com/](https://opencorporates.com/).
+* **UK Companies House**: *Official Register of Companies in the United Kingdom*. [https://find-and-update.company-information.service.gov.uk/](https://find-and-update.company-information.service.gov.uk/).
+* **OCCRP Aleph Platform**: *Organized Crime and Corruption Reporting Project Data Archive*. [https://aleph.occrp.org/](https://aleph.occrp.org/).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

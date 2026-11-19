@@ -172,32 +172,26 @@ one by one.
 
 There are few workarounds:
 Method 1: we can use the following script:
+
+```bash
 #!/bin/bash
 
-TARGET="//`<target-IP>`"
-SHARES=$(smbclient -N -L $TARGET | grep 'Disk' | awk '{print
-$1}')
+TARGET="//<target-IP>"
+SHARES=$(smbclient -N -L "$TARGET" | grep 'Disk' | awk '{print $1}')
 
-```bash
 echo "Shares on $TARGET:"
 echo "$SHARES"
-```
 
 for SHARE in $SHARES; do
-```bash
-echo "Checking accessibility of share: $SHARE"
-smbclient -N -c exit $TARGET/$SHARE &> /dev/null
-```
-if [ $? -eq 0 ]; then
-```bash
-echo "Accessible: $SHARE"
-else
-```bash
-```
-echo "Not accessible: $SHARE"
-```
-fi
+    echo "Checking accessibility of share: $SHARE"
+    smbclient -N -c exit "$TARGET/$SHARE" &> /dev/null
+    if [ $? -eq 0 ]; then
+        echo "Accessible: $SHARE"
+    else
+        echo "Not accessible: $SHARE"
+    fi
 done
+```
 lets put it in a file called 'accessible', enable user permissions and run it:
 *do notice that the target IP is hard coded, make sure to modify it when
 necessary). *

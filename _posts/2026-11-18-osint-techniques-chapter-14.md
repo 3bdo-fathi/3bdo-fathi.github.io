@@ -166,3 +166,30 @@ For individuals and security professionals seeking to protect their biometric pr
 Chapter 14 demonstrates that visual assets are among the most informative vectors in modern digital investigations. By leveraging reverse image algorithms, biometric facial embeddings, and forensic ELA inspection, an analyst can deconstruct an image's origin and verify its authenticity.
 
 In **Chapter 15: Video Analysis & Forensics**, we advance to temporal media: FFmpeg keyframe extraction, audio spectrogram analysis, and Electrical Network Frequency (ENF) grid chronolocation.
+
+---
+
+## Practical Image Forensics & Reverse Search Cheat-Sheet
+
+| Technique / Vector | Tool / Command Syntax | Forensic Objective |
+| :--- | :--- | :--- |
+| **Extract GPS Coordinates** | `exiftool -GPSPosition -c '%.6f' target.jpg` | Outputs exact decimal latitude and longitude embedded by camera sensors |
+| **Facial Biometric Matching** | `pimeyes.com | search4faces.com` | Searches facial biometric vector indexes across the public internet |
+| **Scene & Object Attribution** | `yandex.com/images/search` | Executes high-accuracy scene, vehicle, and military hardware matching |
+| **Historical Image Tracking** | `tineye.com` | Identifies earliest recorded date of image publication and historical modifications |
+| **Error Level Analysis (ELA)** | `fotoforensics.com` | Detects digital photo manipulation, cloned pixels, and spliced image sections |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Photograph Analysis and Image Search Strategies*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **Bellingcat Guides**: *How to Use Reverse Image Search for Verification & Identification*. [https://www.bellingcat.com/resources/how-tos/](https://www.bellingcat.com/resources/how-tos/).
+* **FotoForensics**: *Error Level Analysis & Compression Artifact Forensics*. [https://fotoforensics.com/](https://fotoforensics.com/).
+* **TinEye Engine**: *Reverse Image Search and Crawling Architecture*. [https://tineye.com/](https://tineye.com/).
+* **SANS Institute**: *Digital Image Forensics & Integrity Verification*. [https://www.sans.org/](https://www.sans.org/).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

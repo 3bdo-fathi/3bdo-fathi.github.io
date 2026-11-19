@@ -208,3 +208,30 @@ For corporate enterprise defenders and SOC managers:
 Chapter 22 proves that automation and relational database management transform scattered OSINT findings into cohesive, actionable intelligence. By standardizing module execution and chaining data flows, an investigator operates with maximum speed and consistency.
 
 In **Chapter 23: Radio Frequency & SIGINT**, we expand beyond internet networks into open-source Signals Intelligence: Software Defined Radios (RTL-SDR), ADS-B aircraft flight decoding, and maritime AIS vessel tracking.
+
+---
+
+## Practical Recon-ng Modular Intelligence Automation Cheat-Sheet
+
+| Recon-ng Command | Operational Syntax | Intelligence Function |
+| :--- | :--- | :--- |
+| **Initialize Case Workspace** | `workspaces create Case_TargetInvestigation` | Builds an isolated relational SQLite database container for current engagement |
+| **Add Target Seeds** | `db insert domains targetcorp.com` | Injects initial domain or entity seed values into the reconnaissance database |
+| **Execute Modular Worker** | `modules load recon/domains-hosts/certificate_transparency && run` | Harvests subdomains via SSL transparency logs and automatically stores them in db |
+| **Enrich Discovered Hosts** | `modules load recon/hosts-hosts/resolve && run` | Resolves discovered subdomains to active IP addresses using multi-threaded DNS |
+| **Case Intelligence Summary** | `dashboard && show hosts` | Outputs interactive visual metrics and structured table of all discovered assets |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Automated Reconnaissance Frameworks and Recon-ng*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **Recon-ng Framework**: *Tim Tomes (lanmaster53) Official Recon-ng Repository*. [https://github.com/lanmaster53/recon-ng](https://github.com/lanmaster53/recon-ng).
+* **SANS Institute**: *Mastering Recon-ng for Modern Open-Source Intelligence*. [https://www.sans.org/](https://www.sans.org/).
+* **Black Hat Briefings**: *Recon-ng: Next Generation Web Reconnaissance*. [https://www.blackhat.com/](https://www.blackhat.com/).
+* **NIST SP 800-115**: *Technical Guide to Information Security Testing and Assessment*. [https://csrc.nist.gov/publications/detail/sp/800-115/final](https://csrc.nist.gov/publications/detail/sp/800-115/final).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

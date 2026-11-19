@@ -186,6 +186,34 @@ However, great technical power demands unyielding ethical discipline. **Always o
 
 ---
 
+---
+
+## Practical Evidence Preservation & Chain of Custody Cheat-Sheet
+
+| Evidence Stage | Methodology / Command | Legal / Forensic Purpose |
+| :--- | :--- | :--- |
+| **Cryptographic Hash Verification** | `sha256sum evidence_file.png > evidence.sha256` | Calculates immutable cryptographic SHA-256 fingerprint to prove evidence was never altered |
+| **Complete DOM & Asset Archival** | `singlefile --browser-executable $(which chromium) 'URL' evidence.html` | Saves entire webpage (DOM, styles, inline images, fonts) into a single timestamped file |
+| **Forensic Browser Timeline Audit** | `hindsight.py -i /path/to/Chrome/Profile -o ./timeline/` | Extracts forensically verified browser history, cache records, and download logs |
+| **Maintain Git Commit History** | `git log --pretty=format:'%h - %an, %ar : %s'` | Maintains tamper-evident audit trail of investigative notes, revisions, and analytical milestones |
+| **Strict Chain of Custody Log** | `Evidence Log Sheet (Case ID, Item ID, Hash, Custodian, Date)` | Ensures investigative findings withstand legal scrutiny and formal courtroom cross-examination |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **United Nations Human Rights (OHCHR)**: *Berkeley Protocol on Digital Open Source Investigations*. [https://www.ohchr.org/en/publications/policy-and-methodological-publications/berkeley-protocol-digital-open-source](https://www.ohchr.org/en/publications/policy-and-methodological-publications/berkeley-protocol-digital-open-source).
+* **Michael Bazzell, IntelTechniques**: *Open Source Intelligence Techniques: Resources for Searching and Analyzing Online Information (6th Edition)*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **Bellingcat Digital Forensics**: *The Art of Open Source Investigation and Evidence Verification Standards*. [https://www.bellingcat.com/](https://www.bellingcat.com/).
+* **SingleFile Project**: *CLI and Web Extension for Saving Complete Web Pages*. [https://github.com/gildas-lormeau/SingleFile](https://github.com/gildas-lormeau/SingleFile).
+* **NIST Forensic Science**: *Digital Evidence Forensics Standards & Chain of Custody Guidelines*. [https://www.nist.gov/forensic-science](https://www.nist.gov/forensic-science).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*
+
+
 ## Complete Series Index
 
 * [Chapter 1: Prepare Your Computer](/posts/osint-techniques-chapter-1/)

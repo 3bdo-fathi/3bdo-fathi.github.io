@@ -190,3 +190,30 @@ For executives, journalists, and security practitioners:
 Chapter 11 proves that telephone numbers bridge the gap between virtual identities and physical telecom infrastructure. By leveraging E.164 normalization, HLR carrier routing, and messaging address book synchronization, an investigator can identify the human behind the number.
 
 In **Chapter 12: Online Maps & GEOINT**, we enter the world of geospatial intelligence: solar azimuth calculations, shadow triangulation, multi-provider satellite analysis, and architectural landmark mapping.
+
+---
+
+## Practical Telephony Forensics & Carrier Resolution Cheat-Sheet
+
+| Analytical Phase | Tool / Command Syntax | Investigative Output |
+| :--- | :--- | :--- |
+| **PhoneInfoga Deep Recon** | `phoneinfoga scan -n +1234567890` | Extracts international country code, telecom provider, line type, and Google footprints |
+| **Authoritative Carrier Lookup** | `curl -X GET 'https://lookups.twilio.com/v1/PhoneNumbers/<NUM>?Type=carrier' -u ACxxx:auth` | Returns true carrier Type Allocation Code (TAC) and distinguishes Mobile from VoIP |
+| **Crowdsourced Caller ID** | `sync.me | truecaller.com web search` | Identifies crowdsourced contact names, spam reports, and profile pictures |
+| **NPA-NXX Geographic Mapping** | `nationalnanpa.com/enas/npaQuery.do` | Maps telephone area code and central exchange prefix to original switchboard rate center |
+| **Reverse Whitepages Search** | `site:whitepages.com/phone/<NUM>` | Retrieves historical landline subscriber billing records and street addresses |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Telephone Search Tools and Reverse Lookup Strategies*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **PhoneInfoga**: *Advanced Information Gathering & OSINT Tool for Phone Numbers*. [https://github.com/sundowndev/PhoneInfoga](https://github.com/sundowndev/PhoneInfoga).
+* **Twilio Lookup API**: *Carrier Identification and Line Type Verification API Documentation*. [https://www.twilio.com/docs/lookup/api](https://www.twilio.com/docs/lookup/api).
+* **NANPA Administration**: *North American Numbering Plan Administration Code Databases*. [https://www.nationalnanpa.com/](https://www.nationalnanpa.com/).
+* **ITU-T Recommendation E.164**: *The International Public Telecommunication Numbering Plan*. [https://www.itu.int/rec/T-REC-E.164](https://www.itu.int/rec/T-REC-E.164).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

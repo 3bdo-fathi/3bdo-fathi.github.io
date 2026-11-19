@@ -179,3 +179,30 @@ For privacy-conscious individuals and enterprise security teams:
 Chapter 8 proves that an email address is far more than a messaging endpoint—it is the central connecting node of an individual's digital presence. By leveraging SMTP socket checks, Gravatar MD5 reversing, and Holehe multi-platform probing, an analyst can map an entire digital footprint from a single string.
 
 In **Chapter 9: Usernames**, we expand our reconnaissance to pseudonyms, mastering cross-platform handle enumeration, false-positive elimination, and automated profile clustering.
+
+---
+
+## Practical Email Intelligence & Infrastructure Verification Cheat-Sheet
+
+| Intelligence Phase | Tool / Command Example | Actionable Output |
+| :--- | :--- | :--- |
+| **Account Registration Probe** | `holehe target@domain.com` | Probes 120+ web services in parallel to confirm if target email is registered |
+| **Google Workspace Recon** | `ghunt email target@gmail.com` | Dumps Google ID, associated Google Maps reviews, photos, and calendar schedule |
+| **SMTP Mailbox Validation** | `swaks --to target@domain.com --from test@org.com --server mail.domain.com` | Executes VRFY / RCPT TO handshakes to confirm if the mailbox physically exists |
+| **Breach History Query** | `curl -s 'https://haveibeenpwned.com/api/v3/breachedaccount/<email>' -H 'hibp-api-key: <KEY>'` | Returns historical data breaches containing target credentials and account details |
+| **DNS Mail Routing Triage** | `dig +short domain.com MX && dig +short domain.com TXT` | Enumerates mail gateway hosts, SPF authorized IP ranges, and DMARC enforcement |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Email Search Techniques and Reverse Lookup Engines*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **Holehe Project**: *Email Account Registration Discovery Engine*. [https://github.com/megadose/holehe](https://github.com/megadose/holehe).
+* **GHunt Project**: *Google Account OSINT Suite Documentation*. [https://github.com/mxrch/GHunt](https://github.com/mxrch/GHunt).
+* **Have I Been Pwned**: *Troy Hunt Breach Database & API Architecture*. [https://haveibeenpwned.com/API/v3](https://haveibeenpwned.com/API/v3).
+* **IETF RFC 5321**: *Simple Mail Transfer Protocol (SMTP) Specifications*. [https://datatracker.ietf.org/doc/html/rfc5321](https://datatracker.ietf.org/doc/html/rfc5321).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

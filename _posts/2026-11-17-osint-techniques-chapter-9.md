@@ -199,3 +199,30 @@ For individuals and security professionals seeking to protect their identity:
 Chapter 9 illustrates that a username is a uniquely resilient thread connecting disparate online platforms. By leveraging high-speed enumeration engines, validating response bodies, and clustering avatar metadata, an analyst can assemble a comprehensive target profile from a single handle.
 
 In **Chapter 10: People Search Engines**, we pivot to real-world identity aggregation: public records, voter registries, property deed databases, and data broker opt-out protocols.
+
+---
+
+## Practical Username Enumeration & Moniker Correlation Cheat-Sheet
+
+| Tool / Engine | Command / Query Format | Investigative Output |
+| :--- | :--- | :--- |
+| **Sherlock Multi-Platform** | `sherlock target_alias --timeout 10 --folder-output ./results` | Scans 400+ social and developer websites for target alias presence |
+| **Maigret Recursive Triage** | `maigret target_alias -a --pdf --html` | Parses target profile pages recursively, extracting full names, IDs, and avatars |
+| **WhatsMyName Engine** | `python3 whatsmyname.py -u target_alias` | Matches target alias against curated and verified community regex signatures |
+| **GitHub Commit Forensics** | `curl -s 'https://api.github.com/users/target_alias/events/public' | grep 'email'` | Extracts author email addresses and commit PGP signatures from public activities |
+| **Keybase Identity Tree** | `curl -s 'https://keybase.io/_/api/1.0/user/lookup.json?usernames=target_alias'` | Resolves cryptographically linked Twitter, GitHub, Mastodon, and Bitcoin addresses |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Username Intelligence and Search Methodologies*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **Sherlock Project**: *Hunt down social media accounts by username across social networks*. [https://github.com/sherlock-project/sherlock](https://github.com/sherlock-project/sherlock).
+* **WhatsMyName Project**: *Curated Repository of Username Enumeration Signatures*. [https://github.com/WebBreacher/WhatsMyName](https://github.com/WebBreacher/WhatsMyName).
+* **Maigret Project**: *Collect a dossier on a person by username from a huge number of sites*. [https://github.com/soxoj/maigret](https://github.com/soxoj/maigret).
+* **SANS Institute**: *Pivoting on Monikers and Nicknames in Digital Forensics*. [https://www.sans.org/](https://www.sans.org/).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

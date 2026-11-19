@@ -189,3 +189,30 @@ For network architects, DNS administrators, and corporate security teams:
 Chapter 16 proves that domain reconnaissance is the bedrock of attack surface management. By leveraging authoritative DNS queries, historical WHOIS archives, and Certificate Transparency log mining, an investigator can map an enterprise footprint comprehensively.
 
 In **Chapter 17: IP Addresses & Networks**, we advance from domain names to raw network infrastructure: BGP routing tables, ASN mapping, passive Shodan scanning, and SSL JARM/JA3 fingerprinting.
+
+---
+
+## Practical Domain Name & Passive DNS Intelligence Cheat-Sheet
+
+| Enumeration Vector | Command / Tool Syntax | Intelligence Objective |
+| :--- | :--- | :--- |
+| **Authoritative WHOIS Query** | `whois -h whois.iana.org target.com` | Identifies registrar, creation dates, DNSSEC status, and nameserver delegation |
+| **Certificate Transparency Mining** | `curl -s 'https://crt.sh/?q=%25.target.com&output=json' | jq -r '.[].name_value' | sort -u` | Discovers hidden subdomains and internal staging hosts via public SSL logs |
+| **Comprehensive Zone Check** | `dig +nocmd target.com ANY +multiline +noall +answer` | Pulls active A, AAAA, MX, TXT, SOA, and CNAME resource records |
+| **Subdomain Passive DNS Scan** | `sublist3r -d target.com -o subdomains.txt` | Aggregates passive DNS records from Netcraft, Virustotal, ThreatCrowd, and SSL certs |
+| **Historical Reverse IP Triage** | `securitytrails.com / viewdns.info reverse ip` | Maps co-hosted virtual hosts sharing the same historical IP address space |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Domain Names, DNS Forensics and Network Records*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **crt.sh (Sectigo)**: *Certificate Transparency Log Search Engine*. [https://crt.sh/](https://crt.sh/).
+* **IANA Registries**: *Root Zone Database & TLD Information*. [https://www.iana.org/domains/root/db](https://www.iana.org/domains/root/db).
+* **SecurityTrails Research**: *Passive DNS & Domain Historical Data Architecture*. [https://securitytrails.com/](https://securitytrails.com/).
+* **IETF RFC 1035**: *Domain Names - Implementation and Specification*. [https://datatracker.ietf.org/doc/html/rfc1035](https://datatracker.ietf.org/doc/html/rfc1035).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

@@ -183,3 +183,30 @@ For corporate security leaders, HR executives, and security awareness managers:
 Chapter 6 demonstrates the synergy between professional and personal social media reconnaissance. LinkedIn outlines the organizational battleground and technology stack, while Instagram exposes human routines, visual badges, and personal habits.
 
 In **Chapter 7: Online Communities**, we delve into decentralized platforms, investigating Reddit via the Pushshift/PullPush APIs, parsing Discord server telemetry, and scraping Telegram channels.
+
+---
+
+## Practical Corporate & Media Platform Reconnaissance Cheat-Sheet
+
+| Target Platform | Command / Search Operator | Intelligence Objective |
+| :--- | :--- | :--- |
+| **LinkedIn Staff Enumeration** | `site:linkedin.com/in/ 'Target Organization' ('Cyber Security' | 'Engineer')` | Maps corporate hierarchy, engineering roles, and operational personnel |
+| **Corporate Roster Generation** | `crosslinked -f '{first}.{last}@targetcorp.com' 'Target Corp'` | Parses LinkedIn search results and automatically outputs formatted email address lists |
+| **Instagram Obscured Contact** | `toutatis -u target_username -s <SESSION_ID>` | Extracts masked phone numbers and partial email addresses associated with Instagram ID |
+| **TikTok Account Metadata** | `curl -s 'https://www.tiktok.com/@target_handle' | grep -o '"uniqueId":".*?"'` | Extracts target bio, verified status, unique ID, and external linked URLs |
+| **Location Tag Pivoting** | `site:instagram.com/explore/locations/ 'Target Facility'` | Surfaces user-submitted photos taken inside restricted or private facilities |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Social Media Search Tools & Investigative Methodologies*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **CrossLinked**: *LinkedIn Enterprise Employee Enumeration Tool*. [https://github.com/m8r0wn/crosslinked](https://github.com/m8r0wn/crosslinked).
+* **Toutatis**: *Instagram Information Gathering and Mobile API Extraction*. [https://github.com/megadose/toutatis](https://github.com/megadose/toutatis).
+* **SANS Institute**: *Conducting OSINT on Business Networks and Personnel*. [https://www.sans.org/blog/](https://www.sans.org/blog/).
+* **OWASP Foundation**: *WSTG-INFO-002: Information Gathering and People Enumeration*. [https://owasp.org/www-project-web-security-testing-guide/](https://owasp.org/www-project-web-security-testing-guide/).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

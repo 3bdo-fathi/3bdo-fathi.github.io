@@ -201,3 +201,30 @@ For webmasters, DevSecOps engineers, and corporate security teams:
 Chapter 3 proves that mastery of search syntax transforms standard search engines into formidable passive intelligence platforms. By understanding indexing mechanics, leveraging Boolean operators, and interrogating historical archives, an investigator can uncover data hidden in plain sight.
 
 In **Chapter 4: Facebook OSINT**, we turn our attention to social media intelligence, deconstructing the Facebook Graph, mastering numeric UID extraction via mobile endpoints, and mapping hidden interpersonal networks.
+
+---
+
+## Practical Advanced Search Dorking & Index Pivoting Cheat-Sheet
+
+| Dork Pattern / Operator | Syntax Example | Intelligence Objective |
+| :--- | :--- | :--- |
+| **Exposed Sensitive Documents** | `site:target.com filetype:pdf (confidential | internal | proprietary)` | Extracts leaked internal whitepapers, memos, and architectural documents |
+| **Open Directory Listing** | `site:target.com intitle:'index of' (backup | db | sql | private)` | Finds unindexed root folders exposing compressed databases or code archives |
+| **Exposed Administrative Portals** | `site:target.com inurl:(admin | login | portal | dashboard)` | Maps exposed administrative login interfaces and employee intranet portals |
+| **Wayback CDX API Query** | `curl -s 'https://web.archive.org/cdx/search/cdx?url=target.com/*&output=json&fl=original'` | Enumerates historical URLs scraped across the entire target domain lifespan |
+| **Baidu / Yandex Western Query** | `site:target.com yandex_query` | Surfaces cached or unindexed resources hidden by Western search filter algorithms |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Search Engine Strategies and Operators*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **Google Search Central**: *Google Search Operators Documentation*. [https://developers.google.com/search/docs/monitor-debug/search-operators/overview](https://developers.google.com/search/docs/monitor-debug/search-operators/overview).
+* **Google Hacking Database (GHDB)**: *Exploit-DB Official Google Dork Repository*. [https://www.exploit-db.com/google-hacking-database](https://www.exploit-db.com/google-hacking-database).
+* **Internet Archive**: *Wayback Machine CDX Server API Reference*. [https://archive.org/help/wayback_api.php](https://archive.org/help/wayback_api.php).
+* **Bellingcat Guides**: *Using Search Operators for Open Source Verification*. [https://www.bellingcat.com/resources/how-tos/](https://www.bellingcat.com/resources/how-tos/).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*

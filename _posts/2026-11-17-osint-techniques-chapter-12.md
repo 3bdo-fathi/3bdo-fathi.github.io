@@ -159,3 +159,30 @@ For individuals and organizations seeking to prevent unauthorized physical track
 Chapter 12 demonstrates that any photograph or video taken on Earth contains an indelible geographic fingerprint. By mastering solar chronolocation, leveraging multi-provider satellite passes, and executing spatial database queries, an investigator can turn visual pixels into GPS coordinates.
 
 In **Chapter 13: Documents & Metadata**, we enter the forensic digital realm: extracting hidden author trails, analyzing PDF internal object streams, and recovering flawed redactions.
+
+---
+
+## Practical Geospatial Intelligence & Chronolocation Cheat-Sheet
+
+| Intelligence Phase | Tool / Operator Example | Operational Benefit |
+| :--- | :--- | :--- |
+| **Solar Chronolocation** | `SunCalc.org (Elevation & Azimuth calculation)` | Measures cast shadow length and angle to calculate exact time and date of image capture |
+| **Multispectral Satellite Triage** | `Sentinel Hub EO Browser (ESA Sentinel-2)` | Provides 10-meter resolution satellite imagery refreshed every 5 days for temporal comparison |
+| **Historical Infrastructure Slider** | `Google Earth Pro Desktop (Historical Imagery)` | Visualizes terrain, road construction, and building developments across multi-year timeline |
+| **Overpass Turbo Geospatial Query** | `[out:json]; node['amenity'='place_of_worship'](around:2000,lat,lon); out;` | Filters geographic features (mosques, churches, water towers) within precise radius |
+| **Street-Level Panoramas** | `Mapillary / KartaView open imagery` | Supplies dashcam and street-level photography in regions devoid of Google Street View |
+
+
+---
+
+## Authoritative References & Verified Investigative Sources
+
+* **Michael Bazzell, IntelTechniques**: *Online Maps, Satellite Imagery and Geospatial Intelligence*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
+* **Bellingcat Guides**: *The Beginner's Guide to Social Media Verification & Geolocation*. [https://www.bellingcat.com/resources/how-tos/](https://www.bellingcat.com/resources/how-tos/).
+* **European Space Agency (ESA)**: *Copernicus Open Access Hub & Sentinel Data Systems*. [https://scihub.copernicus.eu/](https://scihub.copernicus.eu/).
+* **OpenStreetMap Foundation**: *Overpass API Query Language Specifications*. [https://wiki.openstreetmap.org/wiki/Overpass_API](https://wiki.openstreetmap.org/wiki/Overpass_API).
+* **USGS EarthExplorer**: *Satellite, Aerial, and Land Cover Data Archives*. [https://earthexplorer.usgs.gov/](https://earthexplorer.usgs.gov/).
+
+---
+
+*Author: Abdulrahman M. Fathi (0x3bdo) • Cyber Security Engineer & Penetration Tester*
