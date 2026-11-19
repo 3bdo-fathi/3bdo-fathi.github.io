@@ -489,18 +489,18 @@ hide_stats: true
       <!-- Tabs -->
       <div class="hub-tabs">
         <button type="button" class="hub-tab-btn active" data-type="all">
-          All <span class="hub-tab-count">(125)</span>
+          All <span class="hub-tab-count">(126)</span>
         </button>
         <button type="button" class="hub-tab-btn" data-type="roadmap">
           <i class="fi fi-br-route"></i> Roadmaps <span class="hub-tab-count">(21)</span>
         </button>
         <button type="button" class="hub-tab-btn" data-type="resource">
-          <i class="fi fi-br-boxes"></i> Resources <span class="hub-tab-count">(104)</span>
+          <i class="fi fi-br-boxes"></i> Resources <span class="hub-tab-count">(105)</span>
         </button>
       </div>
 
       <div class="hub-meta">
-        <span>Showing <strong id="visible-count">125</strong> items</span>
+        <span>Showing <strong id="visible-count">126</strong> items</span>
         <button type="button" id="btn-reset" class="hub-reset">Reset</button>
       </div>
     </div>
@@ -973,6 +973,23 @@ hide_stats: true
       </div>
       <div class="clean-card-action">
         <a href="https://0x7ouda.github.io/" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="foundations" data-keywords="egypt security salaries egyptsecsalaries cybersecurity pay compensation benchmark market rates levels soc penetration testing appsec career egypt verified anonymous salary data egypt security salaries (egyptsecsalaries) verified, anonymous cybersecurity salary benchmark and market compensation intelligence for security professionals across egypt.">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Security Foundations</span>
+          <h3 class="clean-card-title">
+            <a href="https://egyptsecsalaries.com/" target="_blank" rel="noopener noreferrer">Egypt Security Salaries (Market Compensation Benchmark)</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Verified, anonymous cybersecurity salary benchmark and market compensation intelligence for security professionals across Egypt.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://egyptsecsalaries.com/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
         </a>
       </div>
