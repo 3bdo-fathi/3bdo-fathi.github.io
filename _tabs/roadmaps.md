@@ -489,18 +489,18 @@ hide_stats: true
       <!-- Tabs -->
       <div class="hub-tabs">
         <button type="button" class="hub-tab-btn active" data-type="all">
-          All <span class="hub-tab-count">(124)</span>
+          All <span class="hub-tab-count">(125)</span>
         </button>
         <button type="button" class="hub-tab-btn" data-type="roadmap">
           <i class="fi fi-br-route"></i> Roadmaps <span class="hub-tab-count">(21)</span>
         </button>
         <button type="button" class="hub-tab-btn" data-type="resource">
-          <i class="fi fi-br-boxes"></i> Resources <span class="hub-tab-count">(103)</span>
+          <i class="fi fi-br-boxes"></i> Resources <span class="hub-tab-count">(104)</span>
         </button>
       </div>
 
       <div class="hub-meta">
-        <span>Showing <strong id="visible-count">124</strong> items</span>
+        <span>Showing <strong id="visible-count">125</strong> items</span>
         <button type="button" id="btn-reset" class="hub-reset">Reset</button>
       </div>
     </div>
@@ -956,6 +956,23 @@ hide_stats: true
       </div>
       <div class="clean-card-action">
         <a href="https://7orvs.github.io/" target="_blank" rel="noopener noreferrer" class="clean-btn">
+          <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
+        </a>
+      </div>
+    </article>
+    <article class="clean-card" data-type="resource" data-category="foundations" data-keywords="0x7ouda mahmoud yaqout digital forensics dfir incident response memory forensics threat hunting soc blue team 0x7ouda.sh research lab (mahmoud yaqout) deep-dive digital forensics, incident response, and memory forensics investigations by mahmoud yaqout.">
+      <div class="clean-row-main">
+        <div class="clean-row-header">
+          <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
+          <span class="card-cat-pill">Security Foundations</span>
+          <h3 class="clean-card-title">
+            <a href="https://0x7ouda.github.io/" target="_blank" rel="noopener noreferrer">0x7ouda.sh Research Lab (Mahmoud Yaqout)</a>
+          </h3>
+        </div>
+        <p class="clean-card-desc">Deep-dive digital forensics, incident response, and memory forensics investigations by Mahmoud Yaqout.</p>
+      </div>
+      <div class="clean-card-action">
+        <a href="https://0x7ouda.github.io/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
         </a>
       </div>

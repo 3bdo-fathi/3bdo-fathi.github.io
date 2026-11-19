@@ -93,3 +93,21 @@
     - "Pivoting"
   resource_title: "Active Directory Lab Articles"
   resource_url: "/categories/penetration-testing/"
+
+- id: "mahmoud-yaqout"
+  name: "Mahmoud Yaqout"
+  handle: "@0x7ouda"
+  profile_link: "https://www.linkedin.com/in/0x7ouda"
+  title: "DFIR Researcher & SOC Analyst"
+  category: "Security Researchers"
+  spotlight: false
+  contribution: "Authoring deep-dive digital forensics, incident response (DFIR), memory forensics, and threat hunting research investigations."
+  why_it_matters: "Provides high-value threat artifact dissections, memory dump analysis workflows, and hands-on investigation writeups on live cyber attack traces."
+  topics:
+    - "Digital Forensics"
+    - "Incident Response"
+    - "Threat Hunting"
+    - "Memory Forensics"
+  resource_title: "0x7ouda Research Blog"
+  resource_url: "https://0x7ouda.github.io/"
+
