@@ -1752,13 +1752,17 @@ hide_stats: true
           if (response.ok) return response.json();
           throw new Error('Network error');
         })
-        .then(function() {
-          status.style.display = 'block';
-          status.style.background = 'rgba(34, 197, 94, 0.12)';
-          status.style.border = '1px solid rgba(34, 197, 94, 0.35)';
-          status.style.color = '#4ade80';
-          status.innerHTML = '<strong>Thank you! جزاك الله خيراً</strong> Your details were received successfully.';
-          form.reset();
+        .then(function(data) {
+          if (data && (data.success === 'true' || data.success === true)) {
+            status.style.display = 'block';
+            status.style.background = 'rgba(34, 197, 94, 0.12)';
+            status.style.border = '1px solid rgba(34, 197, 94, 0.35)';
+            status.style.color = '#4ade80';
+            status.innerHTML = '<strong>Thank you! جزاك الله خيراً</strong> Your details were received successfully.';
+            form.reset();
+          } else {
+            throw new Error((data && data.message) || 'Submission error');
+          }
         })
         .catch(function() {
           status.style.display = 'block';
@@ -1851,18 +1855,22 @@ hide_stats: true
           if (res.ok) return res.json();
           throw new Error('Failed');
         })
-        .then(function() {
-          status.style.display = 'block';
-          status.style.background = 'rgba(34, 197, 94, 0.12)';
-          status.style.border = '1px solid rgba(34, 197, 94, 0.35)';
-          status.style.color = '#4ade80';
-          status.innerHTML = '<strong>Thank you!</strong> Nomination successfully received. It will be reviewed and added to the Wall of Honor.';
-          form.reset();
-          if (btnLabel) btnLabel.textContent = 'Submitted';
-          setTimeout(function() {
-            closeModal();
-            if (btnLabel) btnLabel.textContent = 'Submit Nomination';
-          }, 2400);
+        .then(function(data) {
+          if (data && (data.success === 'true' || data.success === true)) {
+            status.style.display = 'block';
+            status.style.background = 'rgba(34, 197, 94, 0.12)';
+            status.style.border = '1px solid rgba(34, 197, 94, 0.35)';
+            status.style.color = '#4ade80';
+            status.innerHTML = '<strong>Thank you!</strong> Nomination successfully received. It will be reviewed and added to the Wall of Honor.';
+            form.reset();
+            if (btnLabel) btnLabel.textContent = 'Submitted';
+            setTimeout(function() {
+              closeModal();
+              if (btnLabel) btnLabel.textContent = 'Submit Nomination';
+            }, 2400);
+          } else {
+            throw new Error((data && data.message) || 'Submission error');
+          }
         })
         .catch(function() {
           status.style.display = 'block';
