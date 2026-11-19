@@ -114,13 +114,20 @@ hide_stats: true
   }
 
   .hub-tab-btn.active {
-    background: #0284c7;
+    background: var(--tac-green, #34d399);
+    color: #090c0a !important;
+    font-weight: 700;
+  }
+
+  html[data-mode="light"] .hub-tab-btn.active,
+  html[data-bs-theme="light"] .hub-tab-btn.active {
+    background: #059669;
     color: #ffffff !important;
   }
 
   .hub-tab-count {
     font-size: 0.74rem;
-    opacity: 0.8;
+    opacity: 0.85;
   }
 
   /* Search Input */
@@ -153,9 +160,9 @@ hide_stats: true
 
   .hub-search-input:focus {
     outline: none;
-    border-color: #38bdf8;
+    border-color: var(--tac-green, #34d399);
     background: rgba(255, 255, 255, 0.06);
-    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+    box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2);
   }
 
   html[data-mode="light"] .hub-search-input,
@@ -163,6 +170,12 @@ hide_stats: true
     background: #ffffff;
     border-color: #cbd5e1;
     color: #0f172a;
+  }
+
+  html[data-mode="light"] .hub-search-input:focus,
+  html[data-bs-theme="light"] .hub-search-input:focus {
+    border-color: #059669;
+    box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2);
   }
 
   .hub-search-clear {
@@ -218,21 +231,22 @@ hide_stats: true
   }
 
   html[data-mode="light"] .hub-cat-btn:hover {
-    border-color: #0284c7;
+    border-color: #059669;
     color: #0f172a;
   }
 
   .hub-cat-btn.active {
-    background: rgba(56, 189, 248, 0.12);
-    border-color: #38bdf8;
-    color: #38bdf8 !important;
+    background: rgba(52, 211, 153, 0.12);
+    border-color: var(--tac-green, #34d399);
+    color: var(--tac-green, #34d399) !important;
     font-weight: 600;
   }
 
-  html[data-mode="light"] .hub-cat-btn.active {
-    background: rgba(2, 132, 199, 0.1);
-    border-color: #0284c7;
-    color: #0284c7 !important;
+  html[data-mode="light"] .hub-cat-btn.active,
+  html[data-bs-theme="light"] .hub-cat-btn.active {
+    background: rgba(5, 150, 105, 0.1);
+    border-color: #059669;
+    color: #059669 !important;
   }
 
   /* Status Bar */
@@ -248,7 +262,7 @@ hide_stats: true
   .hub-reset {
     background: transparent;
     border: none;
-    color: #38bdf8;
+    color: var(--tac-green, #34d399);
     font-size: 0.78rem;
     cursor: pointer;
     text-decoration: underline;
@@ -279,8 +293,8 @@ hide_stats: true
 
   .clean-card:hover {
     background: rgba(255, 255, 255, 0.035);
-    border-color: rgba(56, 189, 248, 0.28);
-    border-left-color: #38bdf8;
+    border-color: rgba(52, 211, 153, 0.35);
+    border-left-color: var(--tac-green, #34d399);
     transform: translateX(3px);
   }
 
@@ -296,8 +310,8 @@ hide_stats: true
   html[data-bs-theme="light"] .clean-card:hover {
     background: #f8fafc;
     border-color: #cbd5e1;
-    border-left-color: #0284c7;
-    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.06);
+    border-left-color: #059669;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.08);
     transform: translateX(3px);
   }
 
@@ -330,15 +344,15 @@ hide_stats: true
   }
 
   .card-type-pill.type-rm {
-    background: rgba(56, 189, 248, 0.12);
-    color: #38bdf8;
-    border: 1px solid rgba(56, 189, 248, 0.25);
+    background: rgba(52, 211, 153, 0.12);
+    color: var(--tac-green, #34d399);
+    border: 1px solid rgba(52, 211, 153, 0.28);
   }
 
   .card-type-pill.type-res {
-    background: rgba(52, 211, 153, 0.12);
-    color: #34d399;
-    border: 1px solid rgba(52, 211, 153, 0.25);
+    background: rgba(52, 211, 153, 0.08);
+    color: #94a3b8;
+    border: 1px solid rgba(255, 255, 255, 0.12);
   }
 
   .card-cat-pill {
@@ -360,7 +374,7 @@ hide_stats: true
   }
 
   .clean-card-title a:hover {
-    color: #38bdf8 !important;
+    color: var(--tac-green, #34d399) !important;
   }
 
   html[data-mode="light"] .clean-card-title a {
@@ -368,7 +382,7 @@ hide_stats: true
   }
 
   html[data-mode="light"] .clean-card-title a:hover {
-    color: #0284c7 !important;
+    color: #059669 !important;
   }
 
   .clean-card-desc {
@@ -394,31 +408,32 @@ hide_stats: true
     gap: 0.35rem;
     font-size: 0.78rem;
     font-weight: 600;
-    color: #38bdf8 !important;
+    color: var(--tac-green, #34d399) !important;
     text-decoration: none !important;
     padding: 0.32rem 0.75rem;
     border-radius: 6px;
-    background: rgba(56, 189, 248, 0.08);
-    border: 1px solid rgba(56, 189, 248, 0.2);
+    background: rgba(52, 211, 153, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.25);
     white-space: nowrap;
     transition: all 0.15s ease;
   }
 
   .clean-btn:hover {
-    background: #0284c7;
-    color: #ffffff !important;
-    border-color: #0284c7;
+    background: var(--tac-green, #34d399);
+    color: #090c0a !important;
+    border-color: var(--tac-green, #34d399);
   }
 
   html[data-mode="light"] .clean-btn {
-    color: #0284c7 !important;
-    background: rgba(2, 132, 199, 0.06);
-    border-color: rgba(2, 132, 199, 0.18);
+    color: #059669 !important;
+    background: rgba(5, 150, 105, 0.06);
+    border-color: rgba(5, 150, 105, 0.2);
   }
 
   html[data-mode="light"] .clean-btn:hover {
-    background: #0284c7;
+    background: #059669;
     color: #ffffff !important;
+    border-color: #059669;
   }
 
   @media (max-width: 640px) {
@@ -450,8 +465,8 @@ hide_stats: true
     text-align: center;
     padding: 1.25rem;
     border-radius: 8px;
-    background: rgba(56, 189, 248, 0.03);
-    border: 1px solid rgba(56, 189, 248, 0.15);
+    background: rgba(52, 211, 153, 0.03);
+    border: 1px solid rgba(52, 211, 153, 0.18);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -468,10 +483,18 @@ hide_stats: true
     padding: 0.35rem 0.85rem;
     border-radius: 6px;
     font-size: 0.8rem;
-    font-weight: 600;
-    background: #0284c7;
-    color: #ffffff !important;
+    font-weight: 700;
+    background: var(--tac-green, #34d399);
+    color: #090c0a !important;
+    border: 1px solid var(--tac-green, #34d399);
     text-decoration: none !important;
+  }
+
+  html[data-mode="light"] .hub-footer-btn,
+  html[data-bs-theme="light"] .hub-footer-btn {
+    background: #059669;
+    color: #ffffff !important;
+    border-color: #059669;
   }
 </style>
 

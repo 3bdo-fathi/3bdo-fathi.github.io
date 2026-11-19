@@ -4,23 +4,52 @@
    ============================================================================== */
 
 :root {
-  --tac-bg: #101310;
-  --tac-surface: #161a16;
-  --tac-elevated: #1c211c;
-  --tac-border: #2b322a;
-  --tac-border-strong: #394333;
-  --tac-border-glow: #698655;
-  --tac-text: #eaece3;
-  --tac-muted: #a4ada0;
-  --tac-faint: #899580;
-  --tac-green: #b0d394;
-  --tac-green-glow: rgba(176, 211, 148, 0.15);
-  --tac-green-dim: #23301f;
-  --tac-accent-warn: #dcc28c;
-  --tac-danger: #e6a39b;
+  --tac-bg: #090c0a;
+  --tac-surface: #111613;
+  --tac-elevated: #18201b;
+  --tac-border: #202922;
+  --tac-border-strong: #2c382f;
+  --tac-border-glow: #34d399;
+  --tac-text: #f3f4f6;
+  --tac-muted: #9ca3af;
+  --tac-faint: #6b7280;
+  --tac-green: #34d399;
+  --tac-green-glow: rgba(52, 211, 153, 0.18);
+  --tac-green-dim: #13281c;
+  --tac-accent-warn: #fbbf24;
+  --tac-danger: #f87171;
   --tac-mono: "IBM Plex Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   --tac-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --tac-container: 1240px;
+
+  /* Global Chirpy Theme Variables Mapped to Obsidian Emerald */
+  --main-bg: var(--tac-bg) !important;
+  --main-border-color: var(--tac-border) !important;
+  --text-color: var(--tac-text) !important;
+  --text-muted-color: var(--tac-muted) !important;
+  --text-muted-highlight-color: var(--tac-text) !important;
+  --heading-color: var(--tac-text) !important;
+  --label-color: var(--tac-muted) !important;
+  --blockquote-border-color: var(--tac-green) !important;
+  --blockquote-text-color: var(--tac-text) !important;
+  --link-color: var(--tac-green) !important;
+  --link-underline-color: var(--tac-green) !important;
+  --button-bg: var(--tac-surface) !important;
+  --btn-border-color: var(--tac-border) !important;
+  --btn-backtotop-color: var(--tac-green) !important;
+  --btn-backtotop-border-color: var(--tac-border) !important;
+  --btn-share-color: var(--tac-muted) !important;
+  --btn-share-hover-color: var(--tac-green) !important;
+  --card-bg: var(--tac-surface) !important;
+  --card-header-bg: var(--tac-elevated) !important;
+  --card-border-color: var(--tac-border) !important;
+  --card-box-shadow: none !important;
+  --sidebar-active-color: var(--tac-green) !important;
+  --toc-highlight-color: var(--tac-green) !important;
+  --tb-border-color: var(--tac-border) !important;
+  --tag-border: var(--tac-border) !important;
+  --tag-shadow: none !important;
+  --tag-hover: var(--tac-elevated) !important;
 }
 
 html[data-mode="light"],
@@ -30,15 +59,27 @@ html[data-bs-theme="light"] {
   --tac-elevated: #f1f5f9;
   --tac-border: #e2e8f0;
   --tac-border-strong: #cbd5e1;
-  --tac-border-glow: #15803d;
+  --tac-border-glow: #059669;
   --tac-text: #0f172a;
   --tac-muted: #475569;
   --tac-faint: #64748b;
-  --tac-green: #15803d;
-  --tac-green-glow: rgba(21, 128, 61, 0.1);
-  --tac-green-dim: #dcfce7;
-  --tac-accent-warn: #b45309;
-  --tac-danger: #b91c1c;
+  --tac-green: #059669;
+  --tac-green-glow: rgba(5, 150, 105, 0.12);
+  --tac-green-dim: #ecfdf5;
+  --tac-accent-warn: #d97706;
+  --tac-danger: #dc2626;
+
+  --main-bg: var(--tac-bg) !important;
+  --main-border-color: var(--tac-border) !important;
+  --text-color: var(--tac-text) !important;
+  --text-muted-color: var(--tac-muted) !important;
+  --heading-color: var(--tac-text) !important;
+  --link-color: var(--tac-green) !important;
+  --link-underline-color: var(--tac-green) !important;
+  --card-bg: var(--tac-surface) !important;
+  --card-border-color: var(--tac-border) !important;
+  --sidebar-active-color: var(--tac-green) !important;
+  --toc-highlight-color: var(--tac-green) !important;
 }
 
 /* ── Hard Overrides to Eliminate Chirpy Sidebars Site-Wide ── */
@@ -707,8 +748,8 @@ main,
 }
 
 .hud-attack-node .hud-node-bg {
-  fill: #1b201a;
-  stroke: #718265;
+  fill: #111613;
+  stroke: #2c382f;
   stroke-width: 1.5px;
   transition: all 0.25s;
 }
@@ -716,8 +757,8 @@ main,
 .hud-attack-node:hover .hud-node-bg,
 .hud-attack-node.active .hud-node-bg {
   stroke: var(--tac-green);
-  fill: #243320;
-  filter: drop-shadow(0 0 10px var(--tac-green));
+  fill: #13281c;
+  filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.5));
 }
 
 .hud-attack-node .hud-node-core {
@@ -1062,8 +1103,8 @@ html[data-bs-theme="light"] .code-window-bar {
 .shortcuts-trigger-btn.sfx-active {
   border-color: var(--tac-green);
   color: var(--tac-green);
-  background: rgba(176, 211, 148, 0.12);
-  box-shadow: 0 0 10px rgba(176, 211, 148, 0.2);
+  background: var(--tac-green-glow);
+  box-shadow: 0 0 10px var(--tac-green-glow);
 }
 
 /* ── 8. Rotating Radar Sweep Beam & Flowing Attack Paths ── */
@@ -1079,13 +1120,13 @@ html[data-bs-theme="light"] .code-window-bar {
 }
 
 .path-main {
-  stroke: #b0d394;
+  stroke: var(--tac-green);
   stroke-dasharray: 6 8;
   animation: attackPathFlow 1.6s linear infinite;
 }
 
 .path-branch {
-  stroke: #718265;
+  stroke: var(--tac-border-strong);
   stroke-dasharray: 4 6;
   animation: attackPathFlow 2.8s linear infinite reverse;
 }
@@ -1109,7 +1150,7 @@ html[data-bs-theme="light"] .code-window-bar {
 
 .lead-mission-banner:hover {
   border-color: var(--tac-border-glow);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5), 0 0 25px rgba(176, 211, 148, 0.08);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5), 0 0 25px var(--tac-green-glow);
 }
 
 .lead-banner-inner {
@@ -1127,7 +1168,7 @@ html[data-bs-theme="light"] .code-window-bar {
 .lead-cover-side {
   position: relative;
   min-height: 250px;
-  background: #0d110e;
+  background: var(--tac-bg);
   overflow: hidden;
 }
 
@@ -1157,10 +1198,10 @@ html[data-bs-theme="light"] .code-window-bar {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(16, 20, 16, 0.85);
+  background: rgba(9, 12, 10, 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(176, 211, 148, 0.3);
+  border: 1px solid rgba(52, 211, 153, 0.3);
   padding: 0.3rem 0.75rem;
   border-radius: 20px;
   font: 700 10px var(--tac-mono);
@@ -1290,7 +1331,7 @@ html[data-bs-theme="light"] .code-window-bar {
 }
 
 ::selection {
-  background: rgba(176, 211, 148, 0.3);
+  background: rgba(52, 211, 153, 0.25);
   color: #ffffff;
 }
 
@@ -1301,8 +1342,8 @@ html[data-bs-theme="light"] .code-window-bar {
 
 .post-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(176, 211, 148, 0.4) !important;
-  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.6), 0 0 25px rgba(176, 211, 148, 0.08) !important;
+  border-color: rgba(52, 211, 153, 0.4) !important;
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.6), 0 0 25px rgba(52, 211, 153, 0.1) !important;
 }
 
 .post-card:hover .publication-cover {

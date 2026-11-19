@@ -92,9 +92,9 @@ hide_stats: true
   .profile-handle {
     font-size: 0.82rem;
     font-weight: 700;
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: var(--tac-green, #34d399);
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.25);
     padding: 0.2rem 0.65rem;
     border-radius: 8px;
     font-family: var(--font-family-monospace, monospace);
@@ -129,7 +129,7 @@ hide_stats: true
   }
 
   .profile-meta i {
-    color: #38bdf8;
+    color: var(--tac-green, #34d399);
     font-size: 0.85rem;
   }
 
@@ -168,16 +168,25 @@ hide_stats: true
   }
 
   .profile-btn-primary {
-    background: #0284c7;
-    border-color: #0284c7;
-    color: #ffffff !important;
-    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+    background: var(--tac-green, #34d399);
+    border-color: var(--tac-green, #34d399);
+    color: #090c0a !important;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(52, 211, 153, 0.25);
   }
 
   .profile-btn-primary:hover {
-    background: #0369a1;
-    border-color: #0369a1;
-    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.4);
+    background: #10b981;
+    border-color: #10b981;
+    color: #090c0a !important;
+    box-shadow: 0 6px 18px rgba(52, 211, 153, 0.4);
+  }
+
+  html[data-mode="light"] .profile-btn-primary,
+  html[data-bs-theme="light"] .profile-btn-primary {
+    background: #059669;
+    border-color: #059669;
+    color: #ffffff !important;
   }
 
   html[data-mode="light"] .profile-btn {
@@ -227,7 +236,7 @@ hide_stats: true
   }
 
   .section-heading i {
-    color: #38bdf8;
+    color: var(--tac-green, #34d399);
     font-size: 1rem;
   }
 
@@ -270,7 +279,7 @@ hide_stats: true
 
   .focus-box:hover {
     transform: translateY(-2px);
-    border-color: rgba(56, 189, 248, 0.35);
+    border-color: rgba(52, 211, 153, 0.35);
     background: rgba(255, 255, 255, 0.035);
   }
 
@@ -283,8 +292,8 @@ hide_stats: true
 
   html[data-mode="light"] .focus-box:hover,
   html[data-bs-theme="light"] .focus-box:hover {
-    border-color: #0284c7;
-    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1);
+    border-color: #059669;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.1);
     background: #f8fafc;
   }
 
@@ -298,13 +307,13 @@ hide_stats: true
 
   .focus-box-top i {
     font-size: 1.15rem;
-    color: #38bdf8;
+    color: var(--tac-green, #34d399);
     flex-shrink: 0;
   }
 
   html[data-mode="light"] .focus-box-top i,
   html[data-bs-theme="light"] .focus-box-top i {
-    color: #0284c7;
+    color: #059669;
   }
 
   .focus-box-title {
@@ -354,7 +363,7 @@ hide_stats: true
 
   .series-link-card:hover {
     background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(56, 189, 248, 0.35);
+    border-color: rgba(52, 211, 153, 0.35);
     transform: translateX(3px);
   }
 
@@ -366,7 +375,7 @@ hide_stats: true
 
   html[data-mode="light"] .series-link-card:hover,
   html[data-bs-theme="light"] .series-link-card:hover {
-    border-color: #0284c7;
+    border-color: #059669;
     background: #f8fafc;
   }
 
@@ -399,15 +408,15 @@ hide_stats: true
   }
 
   .series-link-card:hover i.fi-br-arrow-right {
-    color: #38bdf8;
+    color: var(--tac-green, #34d399);
     transform: translateX(2px);
   }
 
   /* ── Dedication Box ── */
   .dedication-card {
     border-radius: 9px;
-    background: rgba(56, 189, 248, 0.03);
-    border: 1px solid rgba(56, 189, 248, 0.15);
+    background: rgba(52, 211, 153, 0.03);
+    border: 1px solid rgba(52, 211, 153, 0.18);
     padding: 1.35rem 1.5rem;
     text-align: center;
     margin-top: 2rem;

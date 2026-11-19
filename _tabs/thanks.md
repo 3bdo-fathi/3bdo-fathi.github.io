@@ -681,12 +681,12 @@ hide_stats: true
     font-family: var(--font-family-monospace, monospace);
     font-size: clamp(0.78rem, 2.5vw, 0.88rem);
     font-weight: 750;
-    color: #38bdf8;
+    color: var(--tac-green, #34d399);
     word-break: break-all;
   }
 
   html[data-mode="light"] .ipa-address-text {
-    color: #0284c7;
+    color: #059669;
   }
 
   .copy-btn-sm {
@@ -924,8 +924,8 @@ hide_stats: true
   }
 
   .f-select:focus {
-    border-color: #38bdf8;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    border-color: var(--tac-green, #34d399);
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
     outline: none;
   }
 
@@ -947,13 +947,13 @@ hide_stats: true
     background-color: #ffffff;
     border-color: #cbd5e1;
     color: #0f172a !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   }
 
   html[data-mode="light"] .f-select:focus,
   html[data-bs-theme="light"] .f-select:focus {
-    border-color: #0284c7;
-    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
   }
 
   html[data-mode="light"] .f-select option,
@@ -1541,7 +1541,7 @@ hide_stats: true
         <div class="f-row">
           <div>
             <label class="f-label-highlight" for="visibility-preference-select">
-              <svg class="u-ico u-ico-sm" style="color: #38bdf8;" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+              <svg class="u-ico u-ico-sm" style="color: var(--tac-green, #34d399);" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
               <span>Recognition Type &amp; Visibility</span>
             </label>
             <select id="visibility-preference-select" name="visibility_preference" class="f-select">

@@ -100,9 +100,9 @@ hide_stats: true
   }
 
   html[data-mode="light"] .channel-pill:hover {
-    border-color: #0284c7;
+    border-color: #059669;
     background: #f8fafc;
-    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.1);
+    box-shadow: 0 3px 10px rgba(5, 150, 105, 0.1);
   }
 
   .channel-left {
@@ -165,7 +165,7 @@ hide_stats: true
   }
 
   .channel-pill:hover .channel-arrow {
-    color: #38bdf8;
+    color: var(--tac-green, #34d399);
     transform: translateX(2px);
   }
 
@@ -205,7 +205,7 @@ hide_stats: true
   }
 
   .form-title i {
-    color: #38bdf8;
+    color: var(--tac-green, #34d399);
     font-size: 1rem;
   }
 
@@ -273,16 +273,16 @@ hide_stats: true
   .form-input:focus,
   .form-textarea:focus {
     outline: none;
-    border-color: #38bdf8;
+    border-color: var(--tac-green, #34d399);
     background: rgba(255, 255, 255, 0.06);
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
   }
 
   html[data-mode="light"] .form-input:focus,
   html[data-mode="light"] .form-textarea:focus {
-    border-color: #0284c7;
+    border-color: #059669;
     background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
   }
 
   .form-textarea {
@@ -307,19 +307,32 @@ hide_stats: true
     padding: 0.55rem 1.35rem;
     border-radius: 8px;
     font-size: 0.88rem;
-    font-weight: 600;
-    background: #0284c7;
-    border: 1px solid #0284c7;
-    color: #ffffff;
+    font-weight: 700;
+    background: var(--tac-green, #34d399);
+    border: 1px solid var(--tac-green, #34d399);
+    color: #090c0a;
     cursor: pointer;
     transition: all 0.18s ease;
   }
 
   .submit-btn:hover {
-    background: #0369a1;
-    border-color: #0369a1;
-    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    background: #10b981;
+    border-color: #10b981;
+    box-shadow: 0 4px 12px rgba(52, 211, 153, 0.3);
     transform: translateY(-1px);
+  }
+
+  html[data-mode="light"] .submit-btn,
+  html[data-bs-theme="light"] .submit-btn {
+    background: #059669;
+    border-color: #059669;
+    color: #ffffff;
+  }
+
+  html[data-mode="light"] .submit-btn:hover,
+  html[data-bs-theme="light"] .submit-btn:hover {
+    background: #047857;
+    border-color: #047857;
   }
 
   .submit-btn:disabled {
@@ -345,19 +358,19 @@ hide_stats: true
     border-radius: 8px;
     font-size: 0.82rem;
     font-weight: 600;
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.08);
-    border: 1px solid rgba(56, 189, 248, 0.22);
+    color: var(--tac-green, #34d399);
+    background: rgba(52, 211, 153, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.22);
     text-decoration: none !important;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .direct-email-link-pill:hover {
-    background: rgba(56, 189, 248, 0.16);
-    border-color: rgba(56, 189, 248, 0.45);
+    background: rgba(52, 211, 153, 0.16);
+    border-color: rgba(52, 211, 153, 0.45);
     color: #ffffff;
     transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.2);
+    box-shadow: 0 4px 14px rgba(52, 211, 153, 0.2);
   }
 
   .direct-email-link-pill i {
@@ -369,15 +382,15 @@ hide_stats: true
   }
 
   html[data-mode="light"] .direct-email-link-pill {
-    background: rgba(2, 132, 199, 0.08);
-    border-color: rgba(2, 132, 199, 0.25);
-    color: #0284c7;
+    background: rgba(5, 150, 105, 0.08);
+    border-color: rgba(5, 150, 105, 0.25);
+    color: #059669;
   }
 
   html[data-mode="light"] .direct-email-link-pill:hover {
-    background: #0284c7;
+    background: #059669;
     color: #ffffff;
-    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25);
   }
 
   /* Status Alert */
@@ -420,7 +433,7 @@ hide_stats: true
     <!-- Direct Email -->
     <a href="mailto:abdulrahmanmohamedfathi@gmail.com" class="channel-pill">
       <div class="channel-left">
-        <span class="channel-icon" style="color: #38bdf8;"><i class="fi fi-br-envelope"></i></span>
+        <span class="channel-icon" style="color: var(--tac-green, #34d399);"><i class="fi fi-br-envelope"></i></span>
         <div class="channel-meta">
           <span class="channel-label">Email</span>
           <span class="channel-value">abdulrahmanmohamedfathi@gmail.com</span>

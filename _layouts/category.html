@@ -9,9 +9,9 @@ layout: page
 {% assign cat_slug = page.title | slugify %}
 
 {% assign icon_class = "fi fi-br-folder-open" %}
-{% assign accent_color = "#38bdf8" %}
-{% assign accent_bg = "rgba(56, 189, 248, 0.12)" %}
-{% assign accent_border = "rgba(56, 189, 248, 0.28)" %}
+{% assign accent_color = "#34d399" %}
+{% assign accent_bg = "rgba(52, 211, 153, 0.12)" %}
+{% assign accent_border = "rgba(52, 211, 153, 0.28)" %}
 
 {% if cat_name == 'Hack The Box' or cat_name == 'HTB Academy' %}
   {% assign icon_class = "fi fi-br-box" %}
@@ -76,7 +76,7 @@ layout: page
   }
 
   .cat-back-link:hover {
-    color: var(--accent, #38bdf8);
+    color: var(--accent, #34d399);
     transform: translateX(-3px);
   }
 
@@ -230,7 +230,7 @@ layout: page
 
   html[data-mode="light"] .cat-post-card:hover,
   html[data-bs-theme="light"] .cat-post-card:hover {
-    border-color: #0284c7;
+    border-color: #059669;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
   }
 
