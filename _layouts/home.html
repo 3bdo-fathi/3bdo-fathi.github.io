@@ -11,9 +11,9 @@ layout: default
 {% include post-stats-styles.html %}
 
 <!-- ==========================================================================
-     TACTICAL CYBER LAB ARCHITECTURE & STYLES (Inspired by 0x7ouda.sh)
-     High-contrast Obsidian / Phosphor Palette, Terminal Command Search,
-     Attack Graph HUD, Cinematic 16:9 Post Grid, and Folders Switcher
+     TACTICAL CYBER LAB ARCHITECTURE & STYLES (100% 0x7ouda.sh Full-Width Style)
+     No sidebars on homepage, centered 1240px canvas, Top Terminal Header,
+     Attack Graph HUD, CLI Command Bar, Tag Rail, and 3-Column Cinematic Cards
      ========================================================================== -->
 <style>
   :root {
@@ -49,6 +49,36 @@ layout: default
     --tac-green-glow: rgba(21, 128, 61, 0.1);
     --tac-green-dim: #dcfce7;
     --tac-accent-warn: #b45309;
+  }
+
+  /* ── 0. Eliminate Sidebars on Homepage (Pure Centered Layout like 0x7ouda.sh) ── */
+  #sidebar,
+  #panel-wrapper,
+  #topbar-wrapper,
+  #tail-wrapper {
+    display: none !important;
+  }
+
+  #main-wrapper {
+    margin-left: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  #main-wrapper > .container {
+    max-width: 1240px !important;
+    width: 100% !important;
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+    margin: 0 auto !important;
+  }
+
+  main {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
   }
 
   /* ── Fullscreen Workspace Intro / Boot Sequence ── */
@@ -171,20 +201,170 @@ layout: default
     border-color: var(--tac-green);
   }
 
-  /* ── 1. Hero Lab Section ── */
+  /* ── 1. Top Tactical Header (Replaces Chirpy Topbar & Sidebar on Home) ── */
+  .tactical-header {
+    padding: 1.4rem 0 1.2rem;
+    border-bottom: 1px solid var(--tac-border);
+    margin-bottom: 1.5rem;
+  }
+
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .tac-brand {
+    font-family: var(--tac-mono);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--tac-text);
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    letter-spacing: -0.02em;
+  }
+
+  .tac-brand .tac-prompt {
+    color: var(--tac-green);
+    margin-right: 0.35rem;
+    font-weight: 800;
+  }
+
+  .tac-brand .tac-cursor {
+    color: var(--tac-green);
+    animation: blinkCursor 1s infinite;
+  }
+
+  .tac-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--tac-border-strong);
+  }
+
+  .tac-socials {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .tac-socials a {
+    color: var(--tac-faint);
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+    text-decoration: none !important;
+  }
+
+  .tac-socials a:hover {
+    color: var(--tac-green);
+  }
+
+  .header-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .header-nav {
+    display: none;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 768px) {
+    .header-nav {
+      display: flex;
+    }
+  }
+
+  .header-nav-link {
+    font: 12px var(--tac-mono);
+    color: var(--tac-muted);
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+
+  .header-nav-link:hover {
+    color: var(--tac-text);
+    background: var(--tac-elevated);
+  }
+
+  .nav-count-badge {
+    font-size: 0.65rem;
+    color: var(--tac-green);
+    background: var(--tac-green-glow);
+    padding: 0.1rem 0.4rem;
+    border-radius: 10px;
+    border: 1px solid var(--tac-border);
+  }
+
+  .header-whoami {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font: 12px var(--tac-mono);
+    color: var(--tac-green);
+    background: var(--tac-green-glow);
+    border: 1px solid var(--tac-border-strong);
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    text-decoration: none !important;
+    transition: all 0.2s;
+  }
+
+  .header-whoami:hover {
+    background: var(--tac-elevated);
+    border-color: var(--tac-border-glow);
+    color: var(--tac-text);
+  }
+
+  .tac-theme-toggle {
+    background: var(--tac-surface);
+    border: 1px solid var(--tac-border);
+    color: var(--tac-muted);
+    border-radius: 6px;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tac-theme-toggle:hover {
+    color: var(--tac-text);
+    border-color: var(--tac-border-strong);
+  }
+
+  /* ── 2. Hero Lab Section ── */
   .hero-lab {
-    padding: 1.8rem 0 2rem;
+    padding: 2.2rem 0 2.5rem;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2rem;
-    margin-bottom: 1.5rem;
+    gap: 2.5rem;
+    margin-bottom: 2rem;
   }
 
   @media (min-width: 992px) {
     .hero-lab {
       grid-template-columns: 1.15fr 0.85fr;
       align-items: center;
-      gap: 2.2rem;
+      gap: 3rem;
     }
   }
 
@@ -197,24 +377,24 @@ layout: default
     color: var(--tac-green);
     background: var(--tac-green-glow);
     border: 1px solid var(--tac-border-strong);
-    padding: 0.25rem 0.7rem;
+    padding: 0.25rem 0.75rem;
     border-radius: 20px;
-    margin-bottom: 1rem;
+    margin-bottom: 1.2rem;
     letter-spacing: 0.08em;
   }
 
   .hero-statement {
-    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
     font-weight: 800;
-    line-height: 1.15;
+    line-height: 1.12;
     letter-spacing: -0.04em;
     color: var(--tac-text);
-    margin: 0 0 1rem;
+    margin: 0 0 1.2rem;
   }
 
   .hero-word {
     display: inline-block;
-    margin-right: 0.35rem;
+    margin-right: 0.4rem;
   }
 
   .hero-word-accent {
@@ -222,19 +402,19 @@ layout: default
   }
 
   .hero-subtext {
-    font-size: 0.95rem;
-    line-height: 1.7;
+    font-size: 1.05rem;
+    line-height: 1.75;
     color: var(--tac-muted);
     max-width: 58ch;
-    margin-bottom: 1.4rem;
+    margin-bottom: 1.6rem;
   }
 
   .hero-stats-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.2rem;
-    margin-bottom: 1.4rem;
-    padding: 0.8rem 0;
+    gap: 1.8rem;
+    margin-bottom: 1.6rem;
+    padding: 1rem 0;
     border-top: 1px dashed var(--tac-border);
     border-bottom: 1px dashed var(--tac-border);
   }
@@ -245,7 +425,7 @@ layout: default
   }
 
   .hero-stat-val {
-    font-size: 1.3rem;
+    font-size: 1.4rem;
     font-weight: 700;
     font-family: var(--tac-mono);
     color: var(--tac-text);
@@ -257,7 +437,7 @@ layout: default
   }
 
   .hero-stat-lbl {
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     font-family: var(--tac-mono);
     color: var(--tac-faint);
     text-transform: uppercase;
@@ -267,16 +447,16 @@ layout: default
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.85rem;
   }
 
   .hero-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.55rem 1.15rem;
+    padding: 0.65rem 1.3rem;
     border-radius: 8px;
-    font-size: 0.82rem;
+    font-size: 0.85rem;
     font-weight: 600;
     font-family: var(--tac-mono);
     text-decoration: none !important;
@@ -310,15 +490,15 @@ layout: default
     transform: translateY(-2px);
   }
 
-  /* ── 2. Attack Graph Telemetry Scene (Investigation HUD) ── */
+  /* ── 3. Attack Graph Telemetry Scene (Investigation HUD) ── */
   .investigation {
     background: linear-gradient(160deg, var(--tac-surface), var(--tac-bg));
     border: 1px solid var(--tac-border-strong);
     border-radius: 12px;
-    padding: 0.9rem;
+    padding: 1.1rem;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
   }
 
   .scene-label {
@@ -341,14 +521,14 @@ layout: default
     width: 100%;
     height: auto;
     display: block;
-    margin: 0.8rem 0;
+    margin: 1rem 0;
   }
 
   .scene-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.6rem 0.5rem 0.2rem;
+    padding: 0.7rem 0.5rem 0.2rem;
     border-top: 1px solid var(--tac-border);
     font: 9px var(--tac-mono);
     color: var(--tac-faint);
@@ -357,7 +537,7 @@ layout: default
   .scene-telemetry {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.45rem;
   }
 
   .telemetry-pulse {
@@ -393,9 +573,9 @@ layout: default
     50% { opacity: 0.4; }
   }
 
-  /* ── 3. Interactive CLI Command Search Bar ── */
+  /* ── 4. Interactive CLI Command Search Bar ── */
   .command-search {
-    margin: 1.2rem 0 1.8rem;
+    margin: 1.5rem 0 2.2rem;
     position: relative;
   }
 
@@ -415,8 +595,8 @@ layout: default
   .command-field {
     display: flex;
     align-items: center;
-    gap: 0.8rem;
-    padding: 0.75rem 1.1rem;
+    gap: 0.9rem;
+    padding: 0.85rem 1.25rem;
     cursor: text;
     margin: 0;
     width: 100%;
@@ -435,7 +615,7 @@ layout: default
     border: none;
     outline: none;
     font-family: var(--tac-mono);
-    font-size: 0.88rem;
+    font-size: 0.92rem;
     color: var(--tac-text);
   }
 
@@ -458,13 +638,12 @@ layout: default
     color: var(--tac-text);
   }
 
-  /* Command Output Dropdown */
   .command-output {
     background: var(--tac-surface);
     border: 1px solid var(--tac-border-strong);
     border-radius: 10px;
-    margin-top: 0.5rem;
-    padding: 1.2rem;
+    margin-top: 0.6rem;
+    padding: 1.3rem;
     box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
     font-family: var(--tac-font);
     max-height: 480px;
@@ -489,8 +668,8 @@ layout: default
   .cmd-quick-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 0.8rem;
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
   }
 
   .cmd-chip {
@@ -498,7 +677,7 @@ layout: default
     border: 1px solid var(--tac-border);
     color: var(--tac-muted);
     font: 11px var(--tac-mono);
-    padding: 0.25rem 0.6rem;
+    padding: 0.28rem 0.65rem;
     border-radius: 4px;
     cursor: pointer;
     transition: all 0.2s;
@@ -512,12 +691,12 @@ layout: default
   .search-results-list {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.55rem;
   }
 
   .search-result-card {
     display: block;
-    padding: 0.85rem 1rem;
+    padding: 0.9rem 1.1rem;
     background: var(--tac-elevated);
     border: 1px solid var(--tac-border);
     border-radius: 8px;
@@ -559,15 +738,15 @@ layout: default
     line-height: 1.5;
   }
 
-  /* ── 4. Section Navigation Tabs Bar ── */
+  /* ── 5. Section Navigation Tabs Bar ── */
   .section-nav {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.6rem;
-    margin-bottom: 1.4rem;
+    gap: 0.75rem;
+    margin-bottom: 1.6rem;
   }
 
-  @media (min-width: 600px) {
+  @media (min-width: 650px) {
     .section-nav {
       grid-template-columns: repeat(4, 1fr);
     }
@@ -578,7 +757,7 @@ layout: default
     align-items: center;
     justify-content: center;
     gap: 0.55rem;
-    padding: 0.75rem 0.6rem;
+    padding: 0.85rem 0.8rem;
     background: var(--tac-surface);
     border: 1px solid var(--tac-border);
     border-radius: 8px;
@@ -626,22 +805,22 @@ layout: default
     border-radius: 12px;
   }
 
-  /* ── 5. Tag Rail Filter (Instant Client-side) ── */
+  /* ── 6. Tag Rail Filter (Instant Client-side) ── */
   .tag-rail {
     position: relative;
-    margin-bottom: 1.6rem;
+    margin-bottom: 2rem;
     overflow: hidden;
   }
 
   .tag-rail-track {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.5rem;
     overflow-x: auto;
     scroll-behavior: smooth;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-    padding: 0.2rem 0;
+    padding: 0.25rem 0;
   }
 
   .tag-rail-track::-webkit-scrollbar {
@@ -653,7 +832,7 @@ layout: default
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.38rem 0.85rem;
+    padding: 0.42rem 0.95rem;
     border-radius: 20px;
     background: var(--tac-surface);
     border: 1px solid var(--tac-border);
@@ -678,18 +857,25 @@ layout: default
     font-weight: 600;
   }
 
-  /* ── 6. Cinematic Post Cards Grid (0x7ouda 2-column Architecture) ── */
+  /* ── 7. Cinematic Post Cards Grid (3 Columns on Large Screens, 2 on Tablet, 1 on Mobile) ── */
   .post-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.4rem;
-    margin-bottom: 2.2rem;
+    gap: 1.6rem;
+    margin-bottom: 2.5rem;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 680px) and (max-width: 1049px) {
     .post-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.4rem;
+      gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1050px) {
+    .post-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.6rem;
     }
   }
 
@@ -753,7 +939,7 @@ layout: default
   }
 
   .post-card-body {
-    padding: 1.3rem;
+    padding: 1.4rem;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
@@ -775,9 +961,9 @@ layout: default
   }
 
   .post-card-title {
-    font-size: 1.18rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.32;
     letter-spacing: -0.025em;
     margin: 0.5rem 0 0.6rem;
   }
@@ -815,7 +1001,7 @@ layout: default
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
-    margin-bottom: 1rem;
+    margin-bottom: 1.1rem;
   }
 
   .card-tags span {
@@ -829,7 +1015,7 @@ layout: default
 
   .card-meta {
     border-top: 1px solid var(--tac-border);
-    padding-top: 0.8rem;
+    padding-top: 0.85rem;
     margin-top: auto;
     display: flex;
     justify-content: space-between;
@@ -838,19 +1024,19 @@ layout: default
     color: var(--tac-faint);
   }
 
-  /* ── 7. Folders / Series Stack (Redesigned for Tactical Theme) ── */
+  /* ── 8. Folders / Series Stack ── */
   .folders-stack {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    margin-bottom: 2rem;
+    gap: 0.85rem;
+    margin-bottom: 2.5rem;
   }
 
   .folder-row {
     background: var(--tac-surface);
     border: 1px solid var(--tac-border);
     border-radius: 10px;
-    padding: 1.1rem 1.4rem;
+    padding: 1.2rem 1.6rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -868,11 +1054,11 @@ layout: default
   .folder-main {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 1.1rem;
   }
 
   .folder-ico {
-    font-size: 1.25rem;
+    font-size: 1.35rem;
     color: var(--tac-green);
     display: flex;
     align-items: center;
@@ -884,7 +1070,7 @@ layout: default
   }
 
   .folder-title {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     font-weight: 700;
     color: var(--tac-text);
   }
@@ -904,13 +1090,13 @@ layout: default
     transform: translateX(3px);
   }
 
-  /* ── 8. Tactical Pagination ── */
+  /* ── 9. Tactical Pagination ── */
   .pagination-container {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.75rem;
-    margin: 2.5rem 0 3rem;
+    margin: 2.5rem 0 3.5rem;
   }
 
   .pagination-bar {
@@ -919,8 +1105,8 @@ layout: default
     background: var(--tac-surface);
     border: 1px solid var(--tac-border);
     border-radius: 8px;
-    padding: 0.35rem 0.5rem;
-    gap: 0.35rem;
+    padding: 0.4rem 0.6rem;
+    gap: 0.4rem;
   }
 
   .page-nav-action {
@@ -929,7 +1115,7 @@ layout: default
     color: var(--tac-muted);
     font: 12px var(--tac-mono);
     font-weight: 600;
-    padding: 0.4rem 0.75rem;
+    padding: 0.4rem 0.85rem;
     border-radius: 6px;
     cursor: pointer;
     display: inline-flex;
@@ -949,8 +1135,8 @@ layout: default
   }
 
   .page-num-btn {
-    min-width: 32px;
-    height: 32px;
+    min-width: 34px;
+    height: 34px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -980,6 +1166,69 @@ layout: default
     font: 11px var(--tac-mono);
     color: var(--tac-faint);
   }
+
+  /* ── 10. Tactical Footer (Matches 0x7ouda.sh) ── */
+  .tactical-footer {
+    padding: 3rem 0 4rem;
+    border-top: 1px solid var(--tac-border);
+    margin-top: 3rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .footer-brand-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer-brand {
+    font: 700 1.3rem var(--tac-mono);
+    color: var(--tac-text);
+    text-decoration: none !important;
+  }
+
+  .footer-tagline {
+    font-size: 0.85rem;
+    color: var(--tac-muted);
+    margin: 0;
+  }
+
+  .footer-links-col {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+  }
+
+  .footer-link {
+    font: 12px var(--tac-mono);
+    color: var(--tac-muted);
+    text-decoration: none !important;
+    transition: color 0.2s;
+  }
+
+  .footer-link:hover {
+    color: var(--tac-green);
+  }
+
+  .footer-colophon {
+    width: 100%;
+    margin-top: 2rem;
+    padding-top: 1.4rem;
+    border-top: 1px dashed var(--tac-border);
+    font: 11px var(--tac-mono);
+    color: var(--tac-faint);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
 </style>
 
 <!-- ==========================================================================
@@ -1002,6 +1251,61 @@ layout: default
     <span class="intro-footnote">RED TEAMING // AD EXPLOITATION // THREAT ARCHIVE</span>
   </div>
 </div>
+
+<!-- ==========================================================================
+     TOP TACTICAL HEADER (Replaces Chirpy Left Sidebar on Home)
+     ========================================================================== -->
+<header class="tactical-header" role="banner">
+  <div class="header-inner">
+    <div class="brand-group">
+      <a href="/" class="tac-brand" aria-label="0x3bdo Security, home">
+        <span class="tac-prompt">&gt;</span>
+        <span class="tac-handle">0x3bdo</span>
+        <span class="tac-cursor">_</span>
+      </a>
+      <span class="tac-divider" aria-hidden="true"></span>
+      <div class="tac-socials">
+        <a href="https://github.com/3bdo-fathi" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-4 1-4-2-6-2m12 5v-3.5c0-1 .1-1.6-.5-2.3 3-.3 6-1.5 6-6.5 0-1.4-.5-2.5-1.3-3.4.1-.4.6-1.7-.1-3.3 0 0-1-.3-3.6 1.3a12 12 0 0 0-6.5 0C6 2.7 5 3 5 3c-.7 1.6-.2 2.9-.1 3.3C4 7.2 3.5 8.3 3.5 9.7c0 5 3 6.2 6 6.5-.5.5-.7 1.2-.7 2.3V22"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/3bdo-fathi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://twitter.com/3bdofathii" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X" title="Twitter / X">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+        </a>
+        <a href="https://t.me/c0d3_0x" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram Channel">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 10-4 4 6 6 4-16-18 7 4 2 2 6 3-4"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="header-nav-group">
+      <nav class="header-nav">
+        <a href="/roadmaps/" class="header-nav-link">
+          <span>Roadmaps</span>
+          <span class="nav-count-badge">125</span>
+        </a>
+        <a href="/thanks/" class="header-nav-link">
+          <span>Contributors</span>
+          <span class="nav-count-badge">6</span>
+        </a>
+        <a href="/archives/" class="header-nav-link">Archives</a>
+        <a href="/contact-me/" class="header-nav-link">Contact</a>
+      </nav>
+
+      <a href="/about/" class="header-whoami">
+        <span class="whoami-symbol">$</span>
+        <span>whoami_</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+
+      <button type="button" class="tac-theme-toggle mode-toggle-btn" data-action="toggle-theme" aria-label="Toggle Theme" title="Toggle Theme">
+        <i class="fas fa-sun" style="font-size: 14px;"></i>
+      </button>
+    </div>
+  </div>
+</header>
 
 <!-- ==========================================================================
      HERO SECTION // TACTICAL LAB HUD (Inspired by 0x7ouda.sh)
@@ -1074,49 +1378,41 @@ layout: default
         </radialGradient>
       </defs>
 
-      <!-- Background Grid & Subtle Radar Halo -->
       <rect width="600" height="320" fill="url(#tac-grid)"/>
       <ellipse cx="300" cy="160" rx="260" ry="140" fill="url(#radar-glow)"/>
 
-      <!-- Attack Graph Connections -->
       <g fill="none" stroke="#718265" stroke-width="1.5" stroke-dasharray="4 4">
         <path d="M 70 230 L 170 130 L 290 200 L 410 110 L 520 180"/>
         <path d="M 170 130 L 260 70 L 410 110" opacity="0.6"/>
         <path d="M 290 200 L 370 260 L 520 180" opacity="0.6"/>
       </g>
 
-      <!-- Sweeping Radar Beam -->
       <line x1="300" y1="160" x2="540" y2="90" stroke="#b0d394" stroke-width="1.5" stroke-opacity="0.8" class="radar-sweep-beam"/>
 
-      <!-- Node 1: Recon -->
       <g transform="translate(70, 230)">
         <circle r="14" fill="#1b201a" stroke="#b0d394" stroke-width="1.5"/>
         <circle r="5" fill="#b0d394" class="node-pulse"/>
         <text y="28" text-anchor="middle" fill="#a4ada0" font-size="10" font-family="monospace">RECON</text>
       </g>
 
-      <!-- Node 2: Initial Access -->
       <g transform="translate(170, 130)">
         <circle r="14" fill="#1b201a" stroke="#b0d394" stroke-width="1.5"/>
         <circle r="5" fill="#b0d394"/>
         <text y="28" text-anchor="middle" fill="#a4ada0" font-size="10" font-family="monospace">ACCESS</text>
       </g>
 
-      <!-- Node 3: Kerberos Abuse -->
       <g transform="translate(290, 200)">
         <circle r="14" fill="#1b201a" stroke="#b0d394" stroke-width="1.5"/>
         <circle r="5" fill="#b0d394" class="node-pulse"/>
         <text y="28" text-anchor="middle" fill="#a4ada0" font-size="10" font-family="monospace">KERBEROS</text>
       </g>
 
-      <!-- Node 4: Pivoting -->
       <g transform="translate(410, 110)">
         <circle r="14" fill="#1b201a" stroke="#b0d394" stroke-width="1.5"/>
         <circle r="5" fill="#b0d394"/>
         <text y="28" text-anchor="middle" fill="#a4ada0" font-size="10" font-family="monospace">PIVOT</text>
       </g>
 
-      <!-- Node 5: Domain Admin -->
       <g transform="translate(520, 180)">
         <circle r="18" fill="#1b201a" stroke="#dcc28c" stroke-width="2"/>
         <circle r="6" fill="#dcc28c" class="node-pulse"/>
@@ -1147,14 +1443,12 @@ layout: default
     </label>
   </form>
 
-  <!-- Output Box -->
   <div id="command-output" class="command-output" style="display: none;">
     <div class="cmd-status-row">
       <span id="cmd-status-text">Ready</span>
       <span>Press [Esc] to exit</span>
     </div>
 
-    <!-- Quick Command Suggestions -->
     <div class="cmd-quick-pills" id="cmd-quick-pills">
       <button type="button" class="cmd-chip" data-cmd="cd roadmaps">cd roadmaps</button>
       <button type="button" class="cmd-chip" data-cmd="cd cve">cd cve</button>
@@ -1217,14 +1511,14 @@ layout: default
 </div>
 
 <!-- ==========================================================================
-     CINEMATIC POST CARDS GRID (Inspired by 0x7ouda.sh 2-column Architecture)
+     CINEMATIC POST CARDS GRID (3 Columns on Large Screens, 2 on Tablet, 1 on Mobile)
      ========================================================================== -->
 <div id="posts-grid-view">
   <div class="post-grid" id="main-post-grid">
     {% for post in posts %}
       {% assign post_cat = post.categories.first | default: "General" %}
       {% assign post_img = post.image.path | default: post.image | default: "/assets/images/default-cover.png" %}
-      {% assign post_desc = post.description | default: post.excerpt | strip_html | truncatewords: 22 %}
+      {% assign post_desc = post.description | default: post.excerpt | strip_html | truncatewords: 20 %}
 
       <article class="post-card" data-categories="{% if post.categories %}{{ post.categories | join: '||' | downcase }}{% endif %}" data-title="{{ post.title | downcase }}">
         <div class="card-cover">
@@ -1278,13 +1572,11 @@ layout: default
     {% endfor %}
   </div>
 
-  <!-- Empty Filter Notice -->
   <div id="filter-empty-notice" style="display: none; text-align: center; padding: 3rem 1rem; color: var(--tac-muted); font-family: var(--tac-mono);">
     <p>No writeups found matching this selection.</p>
     <button type="button" class="hero-btn hero-btn-primary" id="btn-reset-tags">View All ({{ posts.size }})</button>
   </div>
 
-  <!-- Modern Tactical Pagination -->
   <div class="pagination-container" id="tactical-pagination">
     <nav class="pagination-bar" aria-label="Page navigation">
       <button type="button" class="page-nav-action" id="btn-prev-page">
@@ -1327,6 +1619,32 @@ layout: default
 </div>
 
 <!-- ==========================================================================
+     TACTICAL FOOTER (Inspired by 0x7ouda.sh)
+     ========================================================================== -->
+<footer class="tactical-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-brand-col">
+      <a href="/" class="footer-brand">&gt; 0x3bdo_</a>
+      <p class="footer-tagline">Breaching barriers. Documenting tradecraft. Open offensive knowledge.</p>
+    </div>
+
+    <div class="footer-links-col">
+      <a href="/about/" class="footer-link">About Lab</a>
+      <a href="/roadmaps/" class="footer-link">Roadmaps &amp; Resources</a>
+      <a href="/thanks/" class="footer-link">Contributors</a>
+      <a href="/archives/" class="footer-link">Archives</a>
+      <a href="/contact-me/" class="footer-link">Contact</a>
+      <a href="/feed.xml" class="footer-link">RSS Feed</a>
+    </div>
+
+    <div class="footer-colophon">
+      <span>&copy; {{ site.time | date: "%Y" }} 0x3bdo Security. Independent Offensive Research.</span>
+      <span>Designed with Tactical Cyber HUD</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ==========================================================================
      POSTS DATA FOR ULTRA-FAST INSTANT CLIENT-SIDE SEARCH
      ========================================================================== -->
 <script type="application/json" id="posts-raw-data">
@@ -1350,13 +1668,12 @@ layout: default
      ========================================================================== -->
 <script>
   (function () {
-    const POSTS_PER_PAGE = 8;
+    const POSTS_PER_PAGE = 9;
     let currentFilter = 'all';
     let currentPage = 1;
     let allPostsData = [];
     let matchingCards = [];
 
-    // Parse raw posts data safely
     try {
       const dataEl = document.getElementById('posts-raw-data');
       if (dataEl) allPostsData = JSON.parse(dataEl.textContent);
@@ -1481,7 +1798,6 @@ layout: default
           info.textContent = 'Showing page ' + currentPage + ' of ' + totalPages + ' (' + totalCount + ' writeups)';
         }
 
-        // Render page number buttons
         const maxShown = 5;
         let startPage = Math.max(1, currentPage - 2);
         let endPage = Math.min(totalPages, startPage + maxShown - 1);
@@ -1505,7 +1821,6 @@ layout: default
         }
       }
 
-      // Prev / Next Page listeners
       const prevBtn = document.getElementById('btn-prev-page');
       const nextBtn = document.getElementById('btn-next-page');
       if (prevBtn) {
@@ -1523,7 +1838,6 @@ layout: default
         });
       }
 
-      // Tag Pills click handler
       tagPills.forEach(function (pill) {
         pill.addEventListener('click', function () {
           tagPills.forEach(function (p) { p.classList.remove('active'); });
@@ -1546,7 +1860,6 @@ layout: default
         });
       }
 
-      // Initial Render
       renderGridPage(false);
     }
 
@@ -1628,13 +1941,11 @@ layout: default
 
         if (clearBtn) clearBtn.style.display = 'block';
 
-        // Check if query matches a predefined command
         if (commands[q]) {
           commands[q]();
           return;
         }
 
-        // Check if query starts with "cd "
         if (q.startsWith('cd ')) {
           statusText.textContent = 'Unknown navigation target: ' + q;
           resultsList.innerHTML = '<div style="font-family: var(--tac-mono); font-size: 11px; color: var(--tac-faint);">Type <strong>help</strong> to see valid targets.</div>';
@@ -1642,7 +1953,6 @@ layout: default
           return;
         }
 
-        // Live text search across allPostsData
         const matches = allPostsData.filter(function (p) {
           const title = (p.title || '').toLowerCase();
           const desc = (p.desc || '').toLowerCase();
@@ -1656,7 +1966,7 @@ layout: default
         if (matches.length === 0) {
           resultsList.innerHTML = '<div style="font-family: var(--tac-mono); font-size: 12px; color: var(--tac-faint); padding: 0.8rem 0;">No matching writeups found for "' + query + '".</div>';
         } else {
-          resultsList.innerHTML = matches.slice(0, 8).map(function (p) {
+          resultsList.innerHTML = matches.slice(0, 9).map(function (p) {
             return [
               '<a href="' + p.url + '" class="search-result-card">',
               '  <div class="res-meta">',
@@ -1697,7 +2007,6 @@ layout: default
         });
       }
 
-      // Quick pills click listener
       if (quickPills) {
         quickPills.addEventListener('click', function (e) {
           const chip = e.target.closest('.cmd-chip');
@@ -1737,7 +2046,6 @@ layout: default
         if (tagRail) tagRail.style.display = 'none';
       });
 
-      // When clicking a folder, switch to grid filtered by that category!
       folderRows.forEach(function (row) {
         row.addEventListener('click', function () {
           const cat = this.getAttribute('data-category');
@@ -1752,7 +2060,6 @@ layout: default
       });
     }
 
-    // Launch all interactive controllers on DOM ready
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', function () {
         initWorkspaceIntro();
