@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-11-18 20:10 UTC",
+  "last_updated": "2026-11-19 05:12 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,114 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "PHP Warns of Critical Security Flaws Affecting All Supported Versions, Fixes Coming November 19",
+      "link": "https://thehackernews.com/2026/11/php-warns-of-critical-security-flaws.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Zero-Day / Exploit",
+      "desc": "The maintainers of the PHP programming language on Wednesday issued an advisory announcing an upcoming security release that addresses critical flaws. The release is scheduled for Novembe...",
+      "date": "Nov 19, 2026",
+      "iso_date": "2026-11-19T10:03:46+05:30",
+      "timestamp": 1795062826
+    },
+    {
+      "title": "Palo Alto Networks to Buy AI Startup Applied Compute for $4.5 Billion",
+      "link": "https://www.securityweek.com/palo-alto-networks-to-buy-ai-startup-applied-compute-for-4-5-billion/",
+      "source": "SecurityWeek",
+      "source_code": "SecurityWeek",
+      "badge_class": "src-secweek",
+      "tag": "Cloud Security",
+      "desc": "The all-stock deal will give the cybersecurity company a platform for fine-tuning and running open-weight AI models in public and sovereign clouds. The post Palo Alto Networks to Buy AI S...",
+      "date": "Nov 19, 2026",
+      "iso_date": "2026-11-19T03:25:23+00:00",
+      "timestamp": 1795058723
+    },
+    {
+      "title": "Ukraine, FBI arrest ransomware gang members tied to $40M in ransoms",
+      "link": "https://www.bleepingcomputer.com/news/security/ukraine-fbi-arrest-ransomware-gang-members-tied-to-40m-in-ransoms/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Ransomware",
+      "desc": "Ukrainian authorities, working with the FBI, have arrested four suspected members of an international ransomware organization linked to more than $40.5 million in ransom payments from at ...",
+      "date": "Nov 18, 2026",
+      "iso_date": "2026-11-18T18:08:33-05:00",
+      "timestamp": 1795043313
+    },
+    {
+      "title": "Russia's Cold Relic APT Turns One Cloud Breach Into Another",
+      "link": "https://www.darkreading.com/cyberattacks-data-breaches/cold-relic-turns-one-cloud-breach-into-another",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "Data Breach",
+      "desc": "The Russia-linked threat group is using data stolen from one victim to target others via convincing impersonations and social engineering attacks.",
+      "date": "Nov 18, 2026",
+      "iso_date": "2026-11-18T21:59:46+00:00",
+      "timestamp": 1795039186
+    },
+    {
+      "title": "Coinbase blocks $4.7 million in transfers to Elon Musk deepfake scam",
+      "link": "https://www.bleepingcomputer.com/news/security/coinbase-blocks-47-million-in-transfers-to-elon-musk-deepfake-scam/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "AI Security",
+      "desc": "Coinbase says it blocked $4.7 million in cryptocurrency transfers to scammers promoting a fake giveaway using an AI-generated deepfake of Elon Musk during a Tesla livestream that attracte...",
+      "date": "Nov 18, 2026",
+      "iso_date": "2026-11-18T15:49:32-05:00",
+      "timestamp": 1795034972
+    },
+    {
+      "title": "Strike Graph Launches Integration AI to Automate Continuous Compliance Evidence Using Any Existing Tool",
+      "link": "https://www.darkreading.com/cyber-risk/strike-graph-launches-integration-ai-to-automate-continuous-compliance-evidence-using-any-existing-tool",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "AI Security",
+      "desc": "New agentic AI solution leverages APIs to collect compliance evidence from systems and applies it to over 30 frameworks with no duplicate work.",
+      "date": "Nov 18, 2026",
+      "iso_date": "2026-11-18T20:45:49+00:00",
+      "timestamp": 1795034749
+    },
+    {
+      "title": "Judge signs off on sale of Spirit Airlines’ data to Google",
+      "link": "https://therecord.media/judge-signs-off-google-purchase-spirit-airlines-data",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "AI Security",
+      "desc": "Google can take possession of defunct Spirit Airlines' data for $10 million, a federal bankruptcy judge has ruled. The tech giant agreed to protections as it plans to use the data in AI p...",
+      "date": "Nov 18, 2026",
+      "iso_date": "2026-11-18T20:39:00+00:00",
+      "timestamp": 1795034340
+    },
+    {
+      "title": "AttackIQ Research Reveals How Iranian Cyber Groups Hand Off Network Access to Enable Destructive Attacks",
+      "link": "https://www.darkreading.com/threat-intelligence/attackiq-research-reveals-iranian-cyber-groups",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "Ransomware",
+      "desc": "Analysis of 20 Iranian state-sponsored threat groups details how espionage, ransomware, and hacktivism intersect in state-backed cyber campaigns.",
+      "date": "Nov 18, 2026",
+      "iso_date": "2026-11-18T20:38:42+00:00",
+      "timestamp": 1795034322
+    },
+    {
+      "title": "Trump administration officials size-up a bad stretch for tech",
+      "link": "https://therecord.media/tech-disruptions-house-homeland-committee-testimony",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "AI Security",
+      "desc": "Homeland Security Secretary Markwayne Mullin said the administration will reach out to industry to get companies to share more information about big patches before they take effect.",
+      "date": "Nov 18, 2026",
+      "iso_date": "2026-11-18T20:00:00+00:00",
+      "timestamp": 1795032000
+    },
     {
       "title": "Data breach impacts 40 Irish credit unions in reported IT provider hack",
       "link": "https://www.bleepingcomputer.com/news/security/data-breach-impacts-40-irish-credit-unions-in-reported-it-provider-hack/",
@@ -145,18 +253,6 @@
       "timestamp": 1795014010
     },
     {
-      "title": "British hacker gets 6 year sentence for $11.6M crypto theft scheme",
-      "link": "https://therecord.media/british-hacker-gets-six-year-sentence-scattered-spider",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "Cyber Intelligence",
-      "desc": "Tyler Robert Buchanan, 24, of Dundee, Scotland, was previously described as the suspected ringleader of the hacking collective, which Microsoft called “one of the most dangerous financial...",
-      "date": "Nov 18, 2026",
-      "iso_date": "2026-11-18T14:48:00+00:00",
-      "timestamp": 1795013280
-    },
-    {
       "title": "New EggStreme Malware Variant Goes Silent to Evade Security Tools in Government Attacks",
       "link": "https://thehackernews.com/2026/11/eggstreme-hackers-rebuild-malware-with.html",
       "source": "The Hacker News",
@@ -179,18 +275,6 @@
       "date": "Nov 18, 2026",
       "iso_date": "2026-11-18T14:00:00+00:00",
       "timestamp": 1795010400
-    },
-    {
-      "title": "Ice hockey governing body website defaced amid dispute over Russia's exclusion",
-      "link": "https://therecord.media/russia-hockey-cyberattack-championships",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "Cyber Espionage",
-      "desc": "The International Ice Hockey Federation (IIHF) confirmed a cyberattack on its website after hackers replaced its homepage with a pro-Russian message criticizing the country's exclusion fr...",
-      "date": "Nov 18, 2026",
-      "iso_date": "2026-11-18T13:45:00+00:00",
-      "timestamp": 1795009500
     },
     {
       "title": "Russian APT Poses as Employee of Hacked Firm to Breach Another US Organization",
@@ -265,6 +349,18 @@
       "timestamp": 1795003200
     },
     {
+      "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+      "link": "https://www.cisa.gov/news-events/alerts/2026/11/18/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Alerts",
+      "source_code": "CISA",
+      "badge_class": "src-cisa",
+      "tag": "Zero-Day / Exploit",
+      "desc": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.&nbsp; CVE-2024-10441 Synology DiskStation Manager (...",
+      "date": "Nov 18, 2026",
+      "iso_date": "2026-11-18T12:00:00+00:00",
+      "timestamp": 1795003200
+    },
+    {
       "title": "Java4Shell Flaw (CVE-2026-114938) Enables Pre-Auth RCE in Jira, Jenkins, Keycloak and More",
       "link": "https://thehackernews.com/2026/11/java4shell-cve-2026-114938-enables-pre.html",
       "source": "The Hacker News",
@@ -275,102 +371,6 @@
       "date": "Nov 18, 2026",
       "iso_date": "2026-11-18T17:25:49+05:30",
       "timestamp": 1795002949
-    },
-    {
-      "title": "Dizigom illegal streaming service with 21M monthly visits shuts down",
-      "link": "https://www.bleepingcomputer.com/news/security/dizigom-illegal-streaming-service-with-21m-monthly-visits-shuts-down/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "AI Security",
-      "desc": "The Alliance for Creativity and Entertainment (ACE) has announced the shutdown of Dizigom, one of Turkey's largest piracy sites, after a settlement agreement with the site's operators. [...]",
-      "date": "Nov 18, 2026",
-      "iso_date": "2026-11-18T06:50:25-05:00",
-      "timestamp": 1795002625
-    },
-    {
-      "title": "Chrome 158 Patches 204 Vulnerabilities",
-      "link": "https://www.securityweek.com/chrome-158-patches-204-vulnerabilities/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Google handed out $11,000 for five externally reported flaws but has yet to determine the amounts to be paid for 36 bugs. The post Chrome 158 Patches 204 Vulnerabilities appeared first on...",
-      "date": "Nov 18, 2026",
-      "iso_date": "2026-11-18T11:43:22+00:00",
-      "timestamp": 1795002202
-    },
-    {
-      "title": "Quality Isn’t The Main Worry About AI Pentesting — Data Privacy and Production Safety Are",
-      "link": "https://thehackernews.com/2026/11/quality-isnt-main-worry-about-ai.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "AI Security",
-      "desc": "AI is speeding up how software is built, which means more code, more changes, and more chances for vulnerabilities to reach production. It's speeding up how attackers find and exploit the...",
-      "date": "Nov 18, 2026",
-      "iso_date": "2026-11-18T16:33:57+05:30",
-      "timestamp": 1794999837
-    },
-    {
-      "title": "Apache warns of Roller RCE vulnerability exploited in attacks",
-      "link": "https://www.bleepingcomputer.com/news/security/apache-warns-of-roller-rce-vulnerability-exploited-in-attacks/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Apache has released security updates to address a critical Roller flaw that threat actors are exploiting to gain code execution on vulnerable servers. [...]",
-      "date": "Nov 18, 2026",
-      "iso_date": "2026-11-18T05:35:05-05:00",
-      "timestamp": 1794998105
-    },
-    {
-      "title": "Microsoft announces Windows Server 2028 with hardened security",
-      "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-announces-windows-server-2028-with-hardened-security/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Cyber Intelligence",
-      "desc": "Microsoft has announced Windows Server 2028, the next major release of its server operating system, at the Ignite 2026 conference on Tuesday. [...]",
-      "date": "Nov 18, 2026",
-      "iso_date": "2026-11-18T04:24:31-05:00",
-      "timestamp": 1794993871
-    },
-    {
-      "title": "British Scattered Spider hacker sentenced to 6 years in prison",
-      "link": "https://www.bleepingcomputer.com/news/security/british-scattered-spider-hacker-sentenced-to-6-years-in-prison/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Cyber Intelligence",
-      "desc": "A leader of the Scattered Spider cybercrime collective has been sentenced to six years in prison in the United States for stealing millions in cryptocurrency and conspiring to hack a doze...",
-      "date": "Nov 18, 2026",
-      "iso_date": "2026-11-18T03:24:18-05:00",
-      "timestamp": 1794990258
-    },
-    {
-      "title": "Attackers Used Optimizely to A/B Test Malware on Top Websites",
-      "link": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
-      "source": "Krebs on Security",
-      "source_code": "Krebs",
-      "badge_class": "src-krebs",
-      "tag": "Zero-Day / Exploit",
-      "desc": "At least 178 top web destinations unwittingly served a variety of malware exploits against visitors over the past 24 hours thanks to a security vulnerability involving Optimizely, a compa...",
-      "date": "Nov 18, 2026",
-      "iso_date": "2026-11-18T02:52:04+00:00",
-      "timestamp": 1794970324
-    },
-    {
-      "title": "Critical Java4Shell flaw allows RCE attacks on major Java applications",
-      "link": "https://www.bleepingcomputer.com/news/security/critical-java4shell-flaw-allows-rce-attacks-on-major-java-applications/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "A critical vulnerability dubbed Java4Shell in OpenJDK, the open-source implementation of Java, can allow unauthenticated attackers to remotely execute code on popular enterprise applicati...",
-      "date": "Nov 17, 2026",
-      "iso_date": "2026-11-17T18:04:21-05:00",
-      "timestamp": 1794956661
     }
   ]
 }
