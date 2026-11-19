@@ -1354,6 +1354,10 @@ layout: default
       <rect width="600" height="320" fill="url(#tac-grid)"/>
       <ellipse cx="300" cy="160" rx="260" ry="140" fill="url(#radar-glow)"/>
 
+      <!-- Sonar Radar Ping Concentric Pulses -->
+      <circle cx="300" cy="160" r="10" fill="none" stroke="#34d399" class="radar-sonar-wave" />
+      <circle cx="300" cy="160" r="10" fill="none" stroke="#34d399" class="radar-sonar-wave radar-sonar-wave-2" />
+
       <!-- Concentric Radar Range Rings -->
       <ellipse cx="300" cy="160" rx="80" ry="42" fill="none" stroke="#34d399" stroke-opacity="0.2" stroke-dasharray="3 3"/>
       <ellipse cx="300" cy="160" rx="160" ry="85" fill="none" stroke="#34d399" stroke-opacity="0.16" stroke-dasharray="4 4"/>
@@ -1781,7 +1785,10 @@ layout: default
         const slice = matchingCards.slice(startIdx, endIdx);
 
         postCards.forEach(function (c) { c.style.display = 'none'; });
-        slice.forEach(function (c) { c.style.display = 'flex'; });
+        slice.forEach(function (c) {
+          c.style.display = 'flex';
+          c.classList.add('revealed');
+        });
 
         if (emptyNotice) {
           emptyNotice.style.display = total === 0 ? 'block' : 'none';
@@ -2135,18 +2142,49 @@ layout: default
       });
     }
 
+    /* ── 5. Scroll-Driven Reveal Motion ── */
+    function initScrollReveal() {
+      const targets = document.querySelectorAll('.post-card, .clean-card, .lead-mission-banner, .folder-row');
+      if (!targets.length) return;
+
+      if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        targets.forEach(function (el) { el.classList.add('revealed'); });
+        return;
+      }
+
+      document.documentElement.classList.add('tac-motion-ready');
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -30px 0px'
+      });
+
+      targets.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', function () {
         initWorkspaceIntro();
         initFiltering();
         initCommandSearch();
         initViewSwitcher();
+        initScrollReveal();
       });
     } else {
       initWorkspaceIntro();
       initFiltering();
       initCommandSearch();
       initViewSwitcher();
+      initScrollReveal();
     }
   })();
 </script>

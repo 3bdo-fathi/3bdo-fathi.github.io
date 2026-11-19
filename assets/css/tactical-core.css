@@ -90,6 +90,55 @@ body {
   margin: 0 !important;
   padding: 0 !important;
   overflow-x: hidden !important;
+  position: relative !important;
+}
+
+/* ── Ambient Tactical Glow Orbs (Subtle Cyber Atmosphere) ── */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.14;
+  will-change: transform;
+}
+
+body::before {
+  width: 580px;
+  height: 580px;
+  top: -160px;
+  left: -160px;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.45) 0%, rgba(52, 211, 153, 0) 70%);
+  animation: ambientOrbFloat 24s ease-in-out infinite alternate;
+}
+
+body::after {
+  width: 680px;
+  height: 680px;
+  bottom: -220px;
+  right: -220px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.35) 0%, rgba(16, 185, 129, 0) 70%);
+  animation: ambientOrbFloatAlt 28s ease-in-out infinite alternate;
+}
+
+[data-mode="light"] body::before,
+[data-mode="light"] body::after {
+  opacity: 0.07;
+}
+
+@keyframes ambientOrbFloat {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(90px, 60px, 0) scale(1.12); }
+  100% { transform: translate3d(40px, 110px, 0) scale(0.96); }
+}
+
+@keyframes ambientOrbFloatAlt {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-80px, -60px, 0) scale(1.15); }
+  100% { transform: translate3d(-40px, -100px, 0) scale(0.92); }
 }
 
 #sidebar,
@@ -106,6 +155,8 @@ body {
   width: 100% !important;
   padding: 0 !important;
   background: transparent !important;
+  position: relative !important;
+  z-index: 1 !important;
 }
 
 #main-wrapper > .container,
@@ -1352,5 +1403,228 @@ html[data-bs-theme="light"] .code-window-bar {
 
 .publication-cover {
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+
+/* ── 12. Cyber Motion & Tactical Animation Suite ── */
+
+/* Staggered Hero Section Entrance */
+@keyframes tacFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-kicker { animation: tacFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+.hero-statement { animation: tacFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+.hero-subtext { animation: tacFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both; }
+.hero-stats-row { animation: tacFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
+.hero-actions { animation: tacFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both; }
+.investigation { animation: tacFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both; }
+
+/* Holographic Shimmer on Accent Text */
+.hero-word-accent {
+  background: linear-gradient(120deg, #34d399 0%, #a7f3d0 35%, #10b981 70%, #6ee7b7 100%) !important;
+  background-size: 200% auto !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: holographicShimmer 6s ease-in-out infinite alternate !important;
+  display: inline-block;
+}
+
+@keyframes holographicShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 100% center; }
+}
+
+/* Radar Sonar Concentric Wave Pulses */
+.radar-sonar-wave {
+  transform-origin: 300px 160px;
+  animation: sonarWavePulse 4.2s cubic-bezier(0.2, 0.8, 0.35, 1) infinite;
+  pointer-events: none;
+}
+
+.radar-sonar-wave-2 {
+  animation-delay: 2.1s;
+}
+
+@keyframes sonarWavePulse {
+  0% {
+    r: 10px;
+    stroke-width: 2.2px;
+    stroke-opacity: 0.8;
+  }
+  65% {
+    stroke-width: 1.2px;
+    stroke-opacity: 0.3;
+  }
+  100% {
+    r: 255px;
+    stroke-width: 0.4px;
+    stroke-opacity: 0;
+  }
+}
+
+/* Telemetry Scene Laser Scanline */
+.investigation::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(52, 211, 153, 0.65) 50%, transparent 100%);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.75);
+  pointer-events: none;
+  animation: telemetryScanline 6.5s linear infinite;
+  z-index: 2;
+}
+
+@keyframes telemetryScanline {
+  0% { transform: translateY(0); opacity: 0; }
+  8% { opacity: 0.9; }
+  92% { opacity: 0.9; }
+  100% { transform: translateY(380px); opacity: 0; }
+}
+
+/* Interactive Laser Border on Command Search */
+.command-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.command-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(52, 211, 153, 0.85) 50%, transparent 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  background-size: 200% 100%;
+  animation: laserBorderSweep 3.5s linear infinite;
+  z-index: 1;
+}
+
+.command-bar:focus-within::after,
+.command-bar:hover::after {
+  opacity: 1;
+}
+
+@keyframes laserBorderSweep {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Tactile Micro-Interactions on Buttons & Badges */
+.hero-btn,
+.clean-btn,
+.btn-tactical,
+.tag-pill,
+.lead-read-btn {
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+              background-color 0.18s ease,
+              border-color 0.18s ease,
+              box-shadow 0.18s ease !important;
+}
+
+.hero-btn:active,
+.clean-btn:active,
+.btn-tactical:active,
+.tag-pill:active,
+.lead-read-btn:active {
+  transform: scale(0.96) !important;
+}
+
+.hero-btn svg,
+.clean-btn svg,
+.btn-tactical svg,
+.lead-read-btn svg {
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hero-btn:hover svg,
+.clean-btn:hover svg,
+.btn-tactical:hover svg,
+.lead-read-btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* Scroll-Driven Smooth Reveal for Cards & Banners */
+.post-card,
+.clean-card,
+.lead-mission-banner,
+.folder-row {
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease !important;
+}
+
+.tac-motion-ready .post-card:not(.revealed),
+.tac-motion-ready .clean-card:not(.revealed),
+.tac-motion-ready .lead-mission-banner:not(.revealed),
+.tac-motion-ready .folder-row:not(.revealed) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.tac-motion-ready .post-card.revealed,
+.tac-motion-ready .clean-card.revealed,
+.tac-motion-ready .lead-mission-banner.revealed,
+.tac-motion-ready .folder-row.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tac-motion-ready .post-card.revealed:hover,
+.post-card:hover {
+  transform: translateY(-4px) !important;
+}
+
+.tac-motion-ready .folder-row.revealed:hover,
+.folder-row:hover {
+  transform: translateY(-2px) !important;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .hero-kicker,
+  .hero-statement,
+  .hero-subtext,
+  .hero-stats-row,
+  .hero-actions,
+  .investigation,
+  .investigation::after,
+  .radar-sonar-wave,
+  .command-bar::after,
+  .hero-word-accent,
+  .radar-rotating-group,
+  .path-main,
+  .path-branch {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .tac-motion-ready .post-card:not(.revealed),
+  .tac-motion-ready .clean-card:not(.revealed),
+  .tac-motion-ready .lead-mission-banner:not(.revealed),
+  .tac-motion-ready .folder-row:not(.revealed) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
