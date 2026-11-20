@@ -14,17 +14,17 @@
   html:not([data-mode="light"]):not([data-bs-theme="light"]) .mermaid-wrapper,
   html[data-mode="dark"] .mermaid-wrapper,
   html[data-bs-theme="dark"] .mermaid-wrapper {
-    background: #000000 !important;
-    border: 1px solid #2f3336 !important;
-    box-shadow: 0 4px 16px rgba(1, 4, 9, 0.4) !important;
+    background: #111613 !important;
+    border: 1px solid #202922 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
   }
 
   /* Light mode */
   html[data-mode="light"] .mermaid-wrapper,
   html[data-bs-theme="light"] .mermaid-wrapper {
     background: #ffffff !important;
-    border: 1px solid #dde2ea !important;
-    box-shadow: 0 2px 8px rgba(140, 149, 159, 0.12) !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
   }
 
   .mermaid-wrapper svg {
@@ -32,7 +32,7 @@
     height: auto !important;
     display: block !important;
     margin: 0 auto !important;
-    font-family: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-family: 'JetBrains Mono', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   }
 
   /* Smooth loading pulse */
@@ -64,38 +64,38 @@
         startOnLoad: false,
         theme: 'dark',
         securityLevel: 'loose',
-        fontFamily: "'Atkinson Hyperlegible', sans-serif",
+        fontFamily: "'JetBrains Mono', 'Inter', sans-serif",
         themeVariables: {
           darkMode: true,
-          background: '#000000',
-          mainBkg: '#000000',
-          nodeBorder: '#2f3336',
-          lineColor: '#1d9bf0',
-          primaryColor: '#16181c',
-          primaryTextColor: '#f4f6fa',
-          primaryBorderColor: '#1d9bf0',
-          secondaryColor: '#000000',
-          secondaryTextColor: '#f4f6fa',
-          secondaryBorderColor: '#2f3336',
-          tertiaryColor: '#000000',
-          tertiaryTextColor: '#e7e9ea',
-          tertiaryBorderColor: '#2f3336',
-          actorBkg: '#16181c',
-          actorBorder: '#1d9bf0',
-          actorTextColor: '#f4f6fa',
-          actorLineColor: '#1d9bf0',
-          signalColor: '#1d9bf0',
-          signalTextColor: '#f4f6fa',
-          labelBoxBkgColor: '#000000',
-          labelBoxBorderColor: '#2f3336',
-          labelTextColor: '#f4f6fa',
-          loopTextColor: '#f4f6fa',
-          noteBkgColor: '#16181c',
-          noteBorderColor: '#1d9bf0',
-          noteTextColor: '#f4f6fa',
-          activationBorderColor: '#16181c',
-          activationBorderColor: '#1d9bf0',
-          sequenceNumberColor: '#000000'
+          background: '#111613',
+          mainBkg: '#111613',
+          nodeBorder: '#34d399',
+          lineColor: '#34d399',
+          primaryColor: '#18201b',
+          primaryTextColor: '#f3f4f6',
+          primaryBorderColor: '#34d399',
+          secondaryColor: '#111613',
+          secondaryTextColor: '#f3f4f6',
+          secondaryBorderColor: '#202922',
+          tertiaryColor: '#111613',
+          tertiaryTextColor: '#9ca3af',
+          tertiaryBorderColor: '#202922',
+          actorBkg: '#18201b',
+          actorBorder: '#34d399',
+          actorTextColor: '#f3f4f6',
+          actorLineColor: '#34d399',
+          signalColor: '#34d399',
+          signalTextColor: '#f3f4f6',
+          labelBoxBkgColor: '#111613',
+          labelBoxBorderColor: '#202922',
+          labelTextColor: '#f3f4f6',
+          loopTextColor: '#f3f4f6',
+          noteBkgColor: '#18201b',
+          noteBorderColor: '#34d399',
+          noteTextColor: '#f3f4f6',
+          activationBkgColor: '#18201b',
+          activationBorderColor: '#34d399',
+          sequenceNumberColor: '#111613'
         }
       };
     } else {
@@ -103,37 +103,37 @@
         startOnLoad: false,
         theme: 'default',
         securityLevel: 'loose',
-        fontFamily: "'Atkinson Hyperlegible', sans-serif",
+        fontFamily: "'JetBrains Mono', 'Inter', sans-serif",
         themeVariables: {
           darkMode: false,
           background: '#ffffff',
-          mainBkg: '#f4f6fa',
-          nodeBorder: '#dde2ea',
-          lineColor: '#1e3fc2',
-          primaryColor: '#f4f6fa',
-          primaryTextColor: '#1d2128',
-          primaryBorderColor: '#1e3fc2',
+          mainBkg: '#f8fafc',
+          nodeBorder: '#059669',
+          lineColor: '#059669',
+          primaryColor: '#f0fdf4',
+          primaryTextColor: '#111827',
+          primaryBorderColor: '#059669',
           secondaryColor: '#ffffff',
-          secondaryTextColor: '#1d2128',
-          secondaryBorderColor: '#dde2ea',
+          secondaryTextColor: '#111827',
+          secondaryBorderColor: '#e5e7eb',
           tertiaryColor: '#ffffff',
           tertiaryTextColor: '#4b5563',
-          tertiaryBorderColor: '#dde2ea',
-          actorBkg: '#eef2fd',
-          actorBorder: '#1e3fc2',
-          actorTextColor: '#1d2128',
-          actorLineColor: '#1e3fc2',
-          signalColor: '#1e3fc2',
-          signalTextColor: '#1d2128',
+          tertiaryBorderColor: '#e5e7eb',
+          actorBkg: '#f0fdf4',
+          actorBorder: '#059669',
+          actorTextColor: '#111827',
+          actorLineColor: '#059669',
+          signalColor: '#059669',
+          signalTextColor: '#111827',
           labelBoxBkgColor: '#ffffff',
-          labelBoxBorderColor: '#dde2ea',
-          labelTextColor: '#1d2128',
-          loopTextColor: '#1d2128',
-          noteBkgColor: '#eef2fd',
-          noteBorderColor: '#1e3fc2',
-          noteTextColor: '#1d2128',
-          activationBkgColor: '#eef2fd',
-          activationBorderColor: '#1e3fc2',
+          labelBoxBorderColor: '#e5e7eb',
+          labelTextColor: '#111827',
+          loopTextColor: '#111827',
+          noteBkgColor: '#f0fdf4',
+          noteBorderColor: '#059669',
+          noteTextColor: '#111827',
+          activationBkgColor: '#f0fdf4',
+          activationBorderColor: '#059669',
           sequenceNumberColor: '#ffffff'
         }
       };
