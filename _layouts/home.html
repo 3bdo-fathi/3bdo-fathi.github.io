@@ -1330,12 +1330,18 @@ layout: default
 {% assign lead_post = posts.first %}
 {% if lead_post %}
   {% assign lead_cat = lead_post.categories.first | default: "Field Research" %}
-  {% assign lead_img = lead_post.image.path | default: lead_post.image | default: "/assets/images/default-cover.png" %}
+  {% assign lead_img = lead_post.image.dark | default: lead_post.image.path | default: lead_post.image | default: "/assets/images/default-cover.png" %}
+  {% assign lead_img_light = lead_post.image.light | default: lead_post.image_light %}
   <section class="lead-mission-banner" aria-label="Latest Research Mission">
     <div class="lead-banner-inner">
       <div class="lead-cover-side">
         <a href="{{ lead_post.url | relative_url }}" class="lead-cover-anchor">
-          <img src="{{ lead_img }}" alt="{{ lead_post.title | xml_escape }}" class="lead-cover-media" />
+          {% if lead_img_light %}
+            <img src="{{ lead_img }}" alt="{{ lead_post.title | xml_escape }}" class="lead-cover-media dark img-dark" />
+            <img src="{{ lead_img_light }}" alt="{{ lead_post.title | xml_escape }}" class="lead-cover-media light img-light" />
+          {% else %}
+            <img src="{{ lead_img }}" alt="{{ lead_post.title | xml_escape }}" class="lead-cover-media" />
+          {% endif %}
           <div class="lead-cover-badge">
             <span class="lead-beacon"></span>
             <span>LATEST DISSECTION</span>
@@ -1431,13 +1437,19 @@ layout: default
   <div class="post-grid" id="main-post-grid">
     {% for post in posts %}
       {% assign post_cat = post.categories.first | default: "General" %}
-      {% assign post_img = post.image.path | default: post.image | default: "/assets/images/default-cover.png" %}
+      {% assign post_img = post.image.dark | default: post.image.path | default: post.image | default: "/assets/images/default-cover.png" %}
+      {% assign post_img_light = post.image.light | default: post.image_light %}
       {% assign post_desc = post.description | default: post.excerpt | strip_html | truncatewords: 20 %}
 
       <article class="post-card" data-categories="{% if post.categories %}{{ post.categories | join: '||' | downcase }}{% endif %}" data-title="{{ post.title | downcase }}">
         <div class="card-cover">
           <a href="{{ post.url | relative_url }}">
-            <img class="publication-cover" src="{{ post_img }}" alt="{{ post.title | xml_escape }}" loading="lazy" />
+            {% if post_img_light %}
+              <img class="publication-cover dark img-dark" src="{{ post_img }}" alt="{{ post.title | xml_escape }}" loading="lazy" />
+              <img class="publication-cover light img-light" src="{{ post_img_light }}" alt="{{ post.title | xml_escape }}" loading="lazy" />
+            {% else %}
+              <img class="publication-cover" src="{{ post_img }}" alt="{{ post.title | xml_escape }}" loading="lazy" />
+            {% endif %}
           </a>
           <div class="card-cover-meta">
             <span class="meta-cat">{{ post_cat }}</span>

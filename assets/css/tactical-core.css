@@ -1144,22 +1144,76 @@ figure img:hover {
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1), 0 0 12px rgba(5, 150, 105, 0.12) !important;
 }
 
-/* ── Dual Dark/Light Image Mode Toggle ── */
-[data-mode="dark"] .img-light,
-[data-bs-theme="dark"] .img-light {
+/* ── Comprehensive Dual-Theme Image Support (Dark & Light Mode) ── */
+/* 1. Dark Mode: Hide all light-mode assets */
+html:not([data-mode="light"]):not([data-bs-theme="light"]) .light,
+html:not([data-mode="light"]):not([data-bs-theme="light"]) .img-light,
+html:not([data-mode="light"]):not([data-bs-theme="light"]) img.light,
+html:not([data-mode="light"]):not([data-bs-theme="light"]) img.img-light,
+html:not([data-mode="light"]):not([data-bs-theme="light"]) img[src*="#gh-light-mode-only"],
+html:not([data-mode="light"]):not([data-bs-theme="light"]) img[src$="#light"],
+html:not([data-mode="light"]):not([data-bs-theme="light"]) p:has(> img.light:only-child),
+html:not([data-mode="light"]):not([data-bs-theme="light"]) p:has(> img.img-light:only-child),
+html:not([data-mode="light"]):not([data-bs-theme="light"]) p:has(> img[src*="#gh-light-mode-only"]:only-child),
+html:not([data-mode="light"]):not([data-bs-theme="light"]) p:has(> img[src$="#light"]:only-child),
+html[data-mode="dark"] .light,
+html[data-mode="dark"] .img-light,
+html[data-mode="dark"] img.light,
+html[data-mode="dark"] img.img-light,
+html[data-mode="dark"] img[src*="#gh-light-mode-only"],
+html[data-mode="dark"] img[src$="#light"],
+html[data-mode="dark"] p:has(> img.light:only-child),
+html[data-mode="dark"] p:has(> img.img-light:only-child),
+html[data-mode="dark"] p:has(> img[src*="#gh-light-mode-only"]:only-child),
+html[data-mode="dark"] p:has(> img[src$="#light"]:only-child),
+html[data-bs-theme="dark"] .light,
+html[data-bs-theme="dark"] .img-light,
+html[data-bs-theme="dark"] img.light,
+html[data-bs-theme="dark"] img.img-light,
+html[data-bs-theme="dark"] img[src*="#gh-light-mode-only"],
+html[data-bs-theme="dark"] img[src$="#light"],
+html[data-bs-theme="dark"] p:has(> img.light:only-child),
+html[data-bs-theme="dark"] p:has(> img.img-light:only-child),
+html[data-bs-theme="dark"] p:has(> img[src*="#gh-light-mode-only"]:only-child),
+html[data-bs-theme="dark"] p:has(> img[src$="#light"]:only-child) {
   display: none !important;
 }
 
-[data-mode="light"] .img-dark,
-[data-bs-theme="light"] .img-dark {
+/* 2. Light Mode: Hide all dark-mode assets */
+html[data-mode="light"] .dark,
+html[data-mode="light"] .img-dark,
+html[data-mode="light"] img.dark,
+html[data-mode="light"] img.img-dark,
+html[data-mode="light"] img[src*="#gh-dark-mode-only"],
+html[data-mode="light"] img[src$="#dark"],
+html[data-mode="light"] p:has(> img.dark:only-child),
+html[data-mode="light"] p:has(> img.img-dark:only-child),
+html[data-mode="light"] p:has(> img[src*="#gh-dark-mode-only"]:only-child),
+html[data-mode="light"] p:has(> img[src$="#dark"]:only-child),
+html[data-bs-theme="light"] .dark,
+html[data-bs-theme="light"] .img-dark,
+html[data-bs-theme="light"] img.dark,
+html[data-bs-theme="light"] img.img-dark,
+html[data-bs-theme="light"] img[src*="#gh-dark-mode-only"],
+html[data-bs-theme="light"] img[src$="#dark"],
+html[data-bs-theme="light"] p:has(> img.dark:only-child),
+html[data-bs-theme="light"] p:has(> img.img-dark:only-child),
+html[data-bs-theme="light"] p:has(> img[src*="#gh-dark-mode-only"]:only-child),
+html[data-bs-theme="light"] p:has(> img[src$="#dark"]:only-child) {
   display: none !important;
 }
 
 /* ── Theme Invert Filter for Transparent Dark-Background Diagrams ── */
-[data-mode="light"] img.theme-invert,
-[data-bs-theme="light"] img.theme-invert,
-[data-mode="light"] .diagram-invert img,
-[data-bs-theme="light"] .diagram-invert img {
+html[data-mode="light"] img.theme-invert,
+html[data-mode="light"] img.theme-adapt,
+html[data-mode="light"] img[src*="#invert"],
+html[data-mode="light"] .diagram-invert img,
+html[data-mode="light"] .theme-invert,
+html[data-bs-theme="light"] img.theme-invert,
+html[data-bs-theme="light"] img.theme-adapt,
+html[data-bs-theme="light"] img[src*="#invert"],
+html[data-bs-theme="light"] .diagram-invert img,
+html[data-bs-theme="light"] .theme-invert {
   filter: invert(0.92) hue-rotate(180deg) contrast(1.05);
 }
 

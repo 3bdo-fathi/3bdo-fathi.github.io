@@ -95,6 +95,13 @@ In this installment, we conduct an exhaustive technical deep-dive into **Stack-B
 * **Reliable Pointer Selection**: Searches executable modules for reliable `JMP ESP` instructions that lack SafeSEH, ASLR, and DEP protections.
 * **MSFvenom Shellcode Generation**: Generates encoded Windows reverse shell payloads that avoid bad characters and fit within available buffer space.
 
+## Visual Exploitation Architecture & Telemetry
+
+The lab workflow diagram adapts dynamically to the active visual mode:
+
+![HTB CPTS Binary Exploitation Workflow](/assets/images/topics/htb-cpts.png){: .dark }
+![HTB CPTS Binary Exploitation Workflow](/assets/images/topics/htb-cpts-light.png){: .light }
+
 ## Executive Summary & Assessment Scope
 
 Exploiting memory corruption flaws on Windows x86 requires structured debugging tradecraft and an understanding of operating system binary protections. Overwriting the instruction pointer grants full execution control over the application.
