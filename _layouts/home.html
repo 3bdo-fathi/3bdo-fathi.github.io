@@ -11,9 +11,9 @@ layout: default
 {% include post-stats-styles.html %}
 
 <!-- ==========================================================================
-     TACTICAL CYBER LAB ARCHITECTURE & STYLES (100% 0x7ouda.sh Full-Width Style)
+     TACTICAL CYBER LAB ARCHITECTURE & STYLES
      No sidebars on homepage, centered 1240px canvas, Top Terminal Header,
-     Attack Graph HUD, CLI Command Bar, Tag Rail, and 3-Column Cinematic Cards
+     CLI Command Bar, Tag Rail, and 3-Column Cinematic Cards
      ========================================================================== -->
 <style>
   :root {
@@ -53,7 +53,7 @@ layout: default
     --tac-danger: #dc2626;
   }
 
-  /* ── 0. Eliminate Sidebars on Homepage (Pure Centered Layout like 0x7ouda.sh) ── */
+  /* ── 0. Eliminate Sidebars on Homepage (Pure Centered Layout) ── */
   #sidebar,
   #panel-wrapper,
   #topbar-wrapper,
@@ -1120,7 +1120,7 @@ layout: default
     color: var(--tac-faint);
   }
 
-  /* ── 10. Tactical Footer (Matches 0x7ouda.sh) ── */
+  /* ── 10. Tactical Footer ── */
   .tactical-footer {
     padding: 3rem 0 4rem;
     border-top: 1px solid var(--tac-border);
@@ -1247,7 +1247,7 @@ layout: default
     </h1>
 
     <p class="hero-subtext">
-      Practical exploit analysis, Active Directory attack paths, memory forensics dissections, and 112 hands-on technical writeups published for the offensive security community.
+      Practical exploit analysis, Active Directory attack paths, reverse engineering breakdowns, and 112 hands-on technical writeups published for the offensive security community.
     </p>
 
     <div class="hero-actions">
@@ -1256,7 +1256,7 @@ layout: default
         <span>Command CLI Search</span>
       </a>
       <a href="/roadmaps/" class="hero-btn hero-btn-secondary">
-        <span>126 Curated Roadmaps</span>
+        <span>125 Curated Roadmaps</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
       </a>
       <a href="/about/" class="hero-btn hero-btn-secondary">
@@ -1272,12 +1272,12 @@ layout: default
         <div class="metric-sub">OSINT &bull; AD &bull; Mobile &bull; HTB</div>
       </div>
       <div class="metric-card">
-        <div class="metric-val">126</div>
+        <div class="metric-val">125</div>
         <div class="metric-name">Curated Roadmaps</div>
         <div class="metric-sub">Syllabi, Certs &amp; Labs</div>
       </div>
       <div class="metric-card">
-        <div class="metric-val">6</div>
+        <div class="metric-val">5</div>
         <div class="metric-name">Researchers</div>
         <div class="metric-sub">Knowledge Contributors</div>
       </div>
@@ -1393,13 +1393,13 @@ layout: default
   <a href="/roadmaps/" class="section-tab">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h13l4-3.5L18 6Z"/><path d="M12 13v8"/></svg>
     <span>Roadmaps</span>
-    <span class="tab-badge">126</span>
+    <span class="tab-badge">125</span>
   </a>
 
   <a href="/thanks/" class="section-tab">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
     <span>Contributors</span>
-    <span class="tab-badge">6</span>
+    <span class="tab-badge">5</span>
   </a>
 </nav>
 
@@ -1792,10 +1792,10 @@ layout: default
           statusText.textContent = 'AVAILABLE COMMANDS:';
           resultsList.innerHTML = [
             '<div style="font-family: var(--tac-mono); font-size: 12px; color: var(--tac-muted); line-height: 1.8;">',
-            '  <div><strong style="color: var(--tac-green);">cd roadmaps</strong> - Navigate to Curated Roadmaps &amp; Resources (126 items)</div>',
+            '  <div><strong style="color: var(--tac-green);">cd roadmaps</strong> - Navigate to Curated Roadmaps &amp; Resources (125 items)</div>',
             '  <div><strong style="color: var(--tac-green);">cd writeups</strong> - Switch to Writeups Grid View</div>',
             '  <div><strong style="color: var(--tac-green);">cd series</strong> - Switch to Series Folders View</div>',
-            '  <div><strong style="color: var(--tac-green);">cd thanks</strong> - View Knowledge Contributors &amp; Researchers (6 researchers)</div>',
+            '  <div><strong style="color: var(--tac-green);">cd thanks</strong> - View Knowledge Contributors &amp; Researchers (5 researchers)</div>',
             '  <div><strong style="color: var(--tac-green);">clear</strong> - Clear search input and dismiss output</div>',
             '  <div><strong style="color: var(--tac-green);">&lt;any text&gt;</strong> - Real-time instant search across all 112 writeups</div>',
             '</div>'

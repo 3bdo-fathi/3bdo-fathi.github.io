@@ -1,5 +1,5 @@
 /* ==============================================================================
-   TACTICAL CYBER CORE STYLESHEET (Inspired by 0x7ouda.sh & Cyber Lab Aesthetic)
+   TACTICAL CYBER CORE STYLESHEET (Cyber Lab Aesthetic)
    Pure CSS Design Tokens, Clean Centered Architecture, No Chirpy Sidebars
    ============================================================================== */
 
@@ -665,7 +665,7 @@ html[data-bs-theme="light"] .site-header.scrolled {
   color: var(--tac-faint);
 }
 
-/* ── Post Reading & Editorial Layout Styles (Like 0x7ouda writeups) ── */
+/* ── Post Reading & Editorial Layout Styles (Tactical Editorial Layout) ── */
 .article-container {
   max-width: 960px;
   margin: 2rem auto 4rem;
