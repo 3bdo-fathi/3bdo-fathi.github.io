@@ -207,6 +207,8 @@ In **[Chapter 4: Pretexting - How to Become Anyone](/posts/social-engineering-ar
 3. Loftus, Elizabeth F. *Eyewitness Testimony*. Harvard University Press, 1996.
 4. Bartlett, Frederic C. *Remembering: An Experimental and Social Study*. Cambridge University Press, 1932.
 5. Glasser, William. *Choice Theory: A New Psychology of Personal Freedom*. Harper Perennial, 1999.
+6. [FBI — Elicitation Techniques (counterintelligence awareness brochure)](https://www.fbi.gov/file-repository/elicitation-brochure.pdf/view)
+7. [MITRE ATT&CK — T1598: Phishing for Information](https://attack.mitre.org/techniques/T1598/)
 
 ---
 

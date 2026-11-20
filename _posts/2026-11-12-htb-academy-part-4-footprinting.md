@@ -1557,6 +1557,6 @@ Modern enterprise security programs must implement proactive, layered defense-in
 
 - [HTB Academy: Footprinting Module](https://academy.hackthebox.com/module/112) — *Official Hack The Box curriculum track*
 - [Nmap Official Documentation & Book](https://nmap.org/book/man.html) — *Fyodor's official reference for network scanning and NSE scripts*
-- [HackTricks: Pentesting Network Services](https://book.hacktricks.xyz/network-services-pentesting) — *In-depth cheat sheets for foot printing individual ports*
+- [HackTricks: Pentesting Network Services](https://book.hacktricks.wiki/en/network-services-pentesting/index.html) — *In-depth cheat sheets for foot printing individual ports*
 - [RFC 793: Transmission Control Protocol](https://www.ietf.org/rfc/rfc793.txt) — *Core TCP protocol specification*
 

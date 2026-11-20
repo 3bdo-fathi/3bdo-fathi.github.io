@@ -351,7 +351,7 @@ In the next installment, we explore [Chapter 2: Permissions Architecture](/posts
 3. Stone, Maddie, and Horn, Jann. *CVE-2019-2215: Bad Binder - Android in-the-wild 0-day*. Google Project Zero Research, 2019.
 4. [AOSP Documentation - Kernel Security Architecture & Binder Driver](https://source.android.com/docs/core/architecture/hidl/binder-ipc)
 5. Levin, Jonathan. *Android Internals: A Confectioner's Cookbook*. Technologeeks, 2014.
-6. [OWASP Mobile Application Security Verification Standard (MASVS-PLATFORM)](https://mas.owasp.org/)
+6. [OWASP Mobile Application Security Verification Standard (MASVS-PLATFORM)](https://mas.owasp.org/MASVS/09-MASVS-PLATFORM/)
 
 ---
 

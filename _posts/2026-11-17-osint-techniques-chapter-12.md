@@ -179,7 +179,7 @@ In **Chapter 13: Documents & Metadata**, we enter the forensic digital realm: ex
 
 * **Michael Bazzell, IntelTechniques**: *Online Maps, Satellite Imagery and Geospatial Intelligence*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
 * **Bellingcat Guides**: *The Beginner's Guide to Social Media Verification & Geolocation*. [https://www.bellingcat.com/resources/how-tos/](https://www.bellingcat.com/resources/how-tos/).
-* **European Space Agency (ESA)**: *Copernicus Open Access Hub & Sentinel Data Systems*. [https://scihub.copernicus.eu/](https://scihub.copernicus.eu/).
+* **European Space Agency (ESA)**: *Copernicus Data Space Ecosystem (successor to the Open Access Hub, retired in 2023) for Sentinel imagery*. [https://dataspace.copernicus.eu/](https://dataspace.copernicus.eu/).
 * **OpenStreetMap Foundation**: *Overpass API Query Language Specifications*. [https://wiki.openstreetmap.org/wiki/Overpass_API](https://wiki.openstreetmap.org/wiki/Overpass_API).
 * **USGS EarthExplorer**: *Satellite, Aerial, and Land Cover Data Archives*. [https://earthexplorer.usgs.gov/](https://earthexplorer.usgs.gov/).
 

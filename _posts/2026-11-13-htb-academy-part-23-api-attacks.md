@@ -762,6 +762,6 @@ Modern enterprise security programs must implement proactive, layered defense-in
 
 - [HTB Academy: API Attacks](https://academy.hackthebox.com/module/160) — *Official Hack The Box curriculum track*
 - [OWASP API Security Top 10 (2023)](https://owasp.org/API-Security/editions/2023/en/0x00-header/) — *Authoritative standard for API threat vectors*
-- [Postman API Security Testing Guide](https://learning.postman.com/docs/api-governance/api-security/) — *Standard testing workflows*
+- [Postman API Governance & Security Rules](https://learning.postman.com/docs/api-governance/api-governance-overview/) — *Spec linting and security rule workflows*
 - [PortSwigger: API Testing](https://portswigger.net/web-security/api-testing) — *Web Security Academy interactive modules*
 

@@ -528,7 +528,7 @@ Modern enterprise security programs must implement proactive, layered defense-in
 ## Authoritative References & Recommended Reading
 
 - [HTB Academy: Hacking WordPress](https://academy.hackthebox.com/module/17) — *Official Hack The Box curriculum track*
-- [WPScan Vulnerability Database](https://wpscan.com/vulnerabilities) — *Authoritative repository of WordPress core, plugin, and theme vulnerabilities*
+- [WPScan Vulnerability Database](https://wpscan.com/) — *Authoritative repository of WordPress core, plugin, and theme vulnerabilities*
 - [WordPress Developer Resources: Hardening WordPress](https://wordpress.org/documentation/article/hardening-wordpress/) — *Official WordPress security recommendations*
-- [OWASP WordPress Security Implementation](https://owasp.org/www-community/vulnerabilities/WordPress_Security) — *OWASP community guide to WordPress hardening*
+- [WordPress Developer Docs — Hardening WordPress](https://developer.wordpress.org/advanced-administration/security/hardening/) — *Official WordPress hardening guide*
 

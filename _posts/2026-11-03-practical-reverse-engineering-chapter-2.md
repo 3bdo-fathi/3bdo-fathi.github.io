@@ -556,7 +556,7 @@ In [**Chapter 3: The Windows Kernel & Rootkits**](/posts/practical-reverse-engin
 
 ### 2. Official Platform & Architecture Specifications
 * **ARM Developer Suite**: *Procedure Call Standard for the ARM Architecture (AAPCS)*. [ARM Architecture Specifications](https://developer.arm.com/documentation/ihi0042/latest/).
-* **Linux Kernel Documentation**: *ARM Memory Management & Cache Coherency Architecture*. [https://www.kernel.org/doc/html/latest/arm/](https://www.kernel.org/doc/html/latest/arm/).
+* **Linux Kernel Documentation**: *ARM Memory Management & Cache Coherency Architecture*. [https://docs.kernel.org/arch/arm/index.html](https://docs.kernel.org/arch/arm/index.html).
 
 ### 3. MITRE ATT&CK Mobile & Enterprise Mapping
 * **T1418**: Software Discovery (Probing architecture features and ARM NEON coprocessor presence).

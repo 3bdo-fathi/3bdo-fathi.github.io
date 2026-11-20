@@ -187,7 +187,7 @@ In **Chapter 11: Telephone Numbers**, we dissect the telecommunications infrastr
 * **Michael Bazzell, IntelTechniques**: *People Search Engines & Data Broker Removal Strategies*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
 * **National Association of Counties (NACo)**: *Public Records & County Courthouse Portals Directory*. [https://www.naco.org/](https://www.naco.org/).
 * **Electronic Privacy Information Center (EPIC)**: *Data Brokers and Personal Information Privacy*. [https://epic.org/](https://epic.org/).
-* **Federal Trade Commission (FTC)**: *Data Brokers: A Call for Transparency and Accountability*. [https://www.ftc.gov/](https://www.ftc.gov/).
+* **Federal Trade Commission (FTC)**: *Data Brokers: A Call for Transparency and Accountability (2014)*. [https://www.ftc.gov/reports/data-brokers-call-transparency-accountability-report-federal-trade-commission-may-2014](https://www.ftc.gov/reports/data-brokers-call-transparency-accountability-report-federal-trade-commission-may-2014).
 * **SANS Reading Room**: *Open Source Intelligence for Personnel Security and Background Triage*. [https://www.sans.org/](https://www.sans.org/).
 
 ---

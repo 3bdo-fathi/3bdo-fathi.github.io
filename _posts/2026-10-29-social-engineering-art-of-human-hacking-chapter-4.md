@@ -174,6 +174,9 @@ In **[Chapter 5: Mind Tricks - Psychological Principles Used in Social Engineeri
 3. Ekman, Paul, & Frank, Mark G. *"Lies That Fail."* In *Lying and Deception in Everyday Life*, Guilford Press, 1993.
 4. United States Federal Trade Commission (FTC). *Pretexting: Your Personal Information Revealed*.
 5. United States Congress. *Telephone Records and Privacy Protection Act of 2006* (P.L. 109-476).
+6. [MITRE ATT&CK — T1656: Impersonation](https://attack.mitre.org/techniques/T1656/)
+7. [U.S. Congress — H.R. 4709, Telephone Records and Privacy Protection Act of 2006](https://www.congress.gov/bill/109th-congress/house-bill/4709)
+8. [UK NCSC — Phishing attacks: defending your organisation](https://www.ncsc.gov.uk/guidance/phishing)
 
 ---
 

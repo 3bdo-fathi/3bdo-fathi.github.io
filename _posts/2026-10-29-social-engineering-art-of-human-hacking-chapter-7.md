@@ -212,6 +212,9 @@ In **[Chapter 8: Real-World Case Studies](/posts/social-engineering-art-of-human
 3. Long, Johnny. *No-Tech Hacking: A Guide to Social Engineering, Dumpster Diving, and Shoulder Surfing*. Syngress, 2008.
 4. Wood, Robin. *CeWL: Custom Word List Generator*. DigiNinja.
 5. [The Open Organisation of Lockpickers (TOOOL) Guide & Reference](https://toool.us/)
+6. [TrustedSec — Social-Engineer Toolkit (SET) source & documentation](https://github.com/trustedsec/social-engineer-toolkit)
+7. [DigiNinja — CeWL: Custom Word List Generator](https://github.com/digininja/CeWL)
+8. [CUPP — Common User Passwords Profiler](https://github.com/Mebus/cupp)
 
 ---
 

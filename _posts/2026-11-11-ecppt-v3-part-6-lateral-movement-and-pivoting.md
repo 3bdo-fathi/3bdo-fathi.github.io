@@ -259,14 +259,14 @@ flowchart LR
 ## Categorized References & Authoritative Sources
 
 ### 1. Tunneling & Routing Repositories
-* **Ligolo-ng Repository & User Documentation**: [https://github.com/nico-cha/ligolo-ng](https://github.com/nico-cha/ligolo-ng).
+* **Ligolo-ng Repository & User Documentation**: [https://github.com/nicocha30/ligolo-ng](https://github.com/nicocha30/ligolo-ng).
 * **Chisel by Jaime Pillora**: Fast TCP/UDP tunnel over HTTP with SSH encryption. [https://github.com/jpillora/chisel](https://github.com/jpillora/chisel).
 * **Proxychains-ng (New Generation)**: Dynamic SOCKS proxy router. [https://github.com/rofl0r/proxychains-ng](https://github.com/rofl0r/proxychains-ng).
 
 ### 2. Lateral Movement Tooling
 * **Evil-WinRM by Hackplayers**: The ultimate WinRM shell for offensive operations. [https://github.com/Hackplayers/evil-winrm](https://github.com/Hackplayers/evil-winrm).
 * **Impacket WMIExec & PsExec**: High-fidelity lateral movement scripts. [https://github.com/fortra/impacket](https://github.com/fortra/impacket).
-* **SANS Institute: Pivoting and Port Forwarding Cheat Sheet**: [https://www.sans.org/posters/pivoting-and-port-forwarding/](https://www.sans.org/posters/pivoting-and-port-forwarding/).
+* **SANS Institute: Posters & Cheat Sheets (incl. pivoting / port forwarding)**: [https://www.sans.org/posters/](https://www.sans.org/posters/).
 
 ### 3. MITRE ATT&CK Enterprise Techniques
 * **T1090**: Proxy (Multi-hop Proxies, External/Internal Proxies). [https://attack.mitre.org/techniques/T1090/](https://attack.mitre.org/techniques/T1090/).

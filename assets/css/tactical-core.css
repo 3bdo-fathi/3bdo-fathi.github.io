@@ -82,9 +82,10 @@ html[data-bs-theme="light"] {
   --toc-highlight-color: var(--tac-green) !important;
 }
 
-/* ── Smooth Navigation & View Transitions ── */
+/* ── Smooth Navigation & View Transitions (Eliminate Native Wheel Stutter) ── */
+:root,
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto !important;
 }
 
 @view-transition {
@@ -129,7 +130,7 @@ body {
   position: relative !important;
 }
 
-/* ── Ambient Tactical Glow Orbs (Subtle Cyber Atmosphere) ── */
+/* ── Ambient Tactical Glow Orbs (High-Performance GPU Gradients, Zero Scroll Lag) ── */
 body::before,
 body::after {
   content: "";
@@ -137,8 +138,7 @@ body::after {
   pointer-events: none;
   z-index: 0;
   border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.14;
+  opacity: 0.12;
   will-change: transform;
 }
 
@@ -147,7 +147,7 @@ body::before {
   height: 580px;
   top: -160px;
   left: -160px;
-  background: radial-gradient(circle, rgba(52, 211, 153, 0.45) 0%, rgba(52, 211, 153, 0) 70%);
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.35) 0%, rgba(52, 211, 153, 0.15) 30%, rgba(52, 211, 153, 0.04) 55%, transparent 70%);
   animation: ambientOrbFloat 24s ease-in-out infinite alternate;
 }
 
@@ -156,13 +156,13 @@ body::after {
   height: 680px;
   bottom: -220px;
   right: -220px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.35) 0%, rgba(16, 185, 129, 0) 70%);
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, rgba(16, 185, 129, 0.12) 30%, rgba(16, 185, 129, 0.03) 55%, transparent 70%);
   animation: ambientOrbFloatAlt 28s ease-in-out infinite alternate;
 }
 
 [data-mode="light"] body::before,
 [data-mode="light"] body::after {
-  opacity: 0.07;
+  opacity: 0.06;
 }
 
 @keyframes ambientOrbFloat {
@@ -846,7 +846,7 @@ article {
   line-height: 1.85;
 }
 
-.content h1, .article-prose h1, article h1 {
+.content h1, .article-prose h1, article:not(.post-card, .clean-card, .person-card) h1 {
   font-family: var(--tac-font) !important;
   font-size: clamp(1.8rem, 4vw, 2.35rem) !important;
   font-weight: 800 !important;
@@ -857,7 +857,7 @@ article {
   line-height: 1.25 !important;
 }
 
-.content h2, .article-prose h2, article h2 {
+.content h2, .article-prose h2, article:not(.post-card, .clean-card, .person-card) h2 {
   font-family: var(--tac-font) !important;
   font-size: clamp(1.35rem, 3vw, 1.75rem) !important;
   font-weight: 750 !important;
@@ -873,7 +873,7 @@ article {
   gap: 0.5rem !important;
 }
 
-.content h2::before, .article-prose h2::before, article h2::before {
+.content h2::before, .article-prose h2::before, article:not(.post-card, .clean-card, .person-card) h2::before {
   content: "#";
   color: var(--tac-green);
   font-family: var(--tac-mono);
@@ -881,7 +881,7 @@ article {
   font-size: 0.85em;
 }
 
-.content h3, .article-prose h3, article h3 {
+.content h3, .article-prose h3, article:not(.post-card, .clean-card, .person-card) h3 {
   font-family: var(--tac-font) !important;
   font-size: clamp(1.15rem, 2.5vw, 1.35rem) !important;
   font-weight: 700 !important;
@@ -891,24 +891,24 @@ article {
   color: var(--tac-text) !important;
 }
 
-.content p, .article-prose p, article p {
+.content p, .article-prose p, article:not(.post-card, .clean-card, .person-card) p {
   font-size: 1.02rem;
   line-height: 1.85;
   color: var(--tac-text);
   margin-bottom: 1.45rem;
 }
 
-.content strong, .article-prose strong, article strong {
+.content strong, .article-prose strong, article:not(.post-card, .clean-card, .person-card) strong {
   font-weight: 750;
   color: var(--tac-text);
 }
 
-.content ul, .article-prose ul, article ul {
+.content ul, .article-prose ul, article:not(.post-card, .clean-card, .person-card) ul {
   padding-left: 1.4rem;
   margin-bottom: 1.5rem;
 }
 
-.content ul li, .article-prose ul li, article ul li {
+.content ul li, .article-prose ul li, article:not(.post-card, .clean-card, .person-card) ul li {
   margin-bottom: 0.5rem;
   line-height: 1.75;
 }
@@ -992,7 +992,7 @@ table.rouge-table td.rouge-gutter {
 /* ── Universal Tactical Tables ── */
 .content table:not(.rouge-table),
 .article-prose table:not(.rouge-table),
-article table:not(.rouge-table),
+article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table),
 .table-wrapper table:not(.rouge-table),
 table.table:not(.rouge-table) {
   display: block !important;
@@ -1011,14 +1011,14 @@ table.table:not(.rouge-table) {
 
 .content table:not(.rouge-table) thead,
 .article-prose table:not(.rouge-table) thead,
-article table:not(.rouge-table) thead,
+article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table) thead,
 table.table:not(.rouge-table) thead {
   background: var(--tac-elevated) !important;
 }
 
 .content table:not(.rouge-table) th,
 .article-prose table:not(.rouge-table) th,
-article table:not(.rouge-table) th,
+article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table) th,
 table.table:not(.rouge-table) th {
   padding: 0.85rem 1.15rem !important;
   font-family: var(--tac-mono) !important;
@@ -1039,7 +1039,7 @@ table.table:not(.rouge-table) th {
 
 .content table:not(.rouge-table) td,
 .article-prose table:not(.rouge-table) td,
-article table:not(.rouge-table) td,
+article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table) td,
 table.table:not(.rouge-table) td {
   padding: 0.75rem 1.15rem !important;
   font-size: 0.92rem !important;
@@ -1051,19 +1051,19 @@ table.table:not(.rouge-table) td {
 
 .content table:not(.rouge-table) tr:last-child td,
 .article-prose table:not(.rouge-table) tr:last-child td,
-article table:not(.rouge-table) tr:last-child td {
+article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table) tr:last-child td {
   border-bottom: none !important;
 }
 
 .content table:not(.rouge-table) tbody tr:nth-child(even),
 .article-prose table:not(.rouge-table) tbody tr:nth-child(even),
-article table:not(.rouge-table) tbody tr:nth-child(even) {
+article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table) tbody tr:nth-child(even) {
   background: rgba(52, 211, 153, 0.02) !important;
 }
 
 .content table:not(.rouge-table) tbody tr:hover,
 .article-prose table:not(.rouge-table) tbody tr:hover,
-article table:not(.rouge-table) tbody tr:hover {
+article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table) tbody tr:hover {
   background: rgba(52, 211, 153, 0.06) !important;
 }
 
@@ -1093,9 +1093,9 @@ article table:not(.rouge-table) tbody tr:hover {
   border-bottom-color: #f3f4f6 !important;
 }
 
-/* ── Modern Images & Figures ── */
+/* ── Modern Images & Figures (Dark & Light Mode Adaptive) ── */
 .content img,
-article img,
+article:not(.post-card, .clean-card, .person-card) img,
 .post-cover-wrapper img,
 .publication-cover,
 figure img {
@@ -1110,10 +1110,79 @@ figure img {
 }
 
 .content img:hover,
-article img:hover,
+article:not(.post-card, .clean-card, .person-card) img:hover,
 figure img:hover {
   border-color: rgba(52, 211, 153, 0.45) !important;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(52, 211, 153, 0.12) !important;
+}
+
+/* ── Light Mode Image Adaptation ── */
+[data-mode="light"] .content img,
+[data-bs-theme="light"] .content img,
+[data-mode="light"] article:not(.post-card, .clean-card, .person-card) img,
+[data-bs-theme="light"] article:not(.post-card, .clean-card, .person-card) img,
+[data-mode="light"] .post-cover-wrapper img,
+[data-bs-theme="light"] .post-cover-wrapper img,
+[data-mode="light"] .preview-img,
+[data-bs-theme="light"] .preview-img,
+[data-mode="light"] .publication-cover,
+[data-bs-theme="light"] .publication-cover,
+[data-mode="light"] figure img,
+[data-bs-theme="light"] figure img {
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  background: #ffffff !important;
+}
+
+[data-mode="light"] .content img:hover,
+[data-bs-theme="light"] .content img:hover,
+[data-mode="light"] .post-cover-wrapper img:hover,
+[data-bs-theme="light"] .post-cover-wrapper img:hover,
+[data-mode="light"] figure img:hover,
+[data-bs-theme="light"] figure img:hover {
+  border-color: #059669 !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1), 0 0 12px rgba(5, 150, 105, 0.12) !important;
+}
+
+/* ── Dual Dark/Light Image Mode Toggle ── */
+[data-mode="dark"] .img-light,
+[data-bs-theme="dark"] .img-light {
+  display: none !important;
+}
+
+[data-mode="light"] .img-dark,
+[data-bs-theme="light"] .img-dark {
+  display: none !important;
+}
+
+/* ── Theme Invert Filter for Transparent Dark-Background Diagrams ── */
+[data-mode="light"] img.theme-invert,
+[data-bs-theme="light"] img.theme-invert,
+[data-mode="light"] .diagram-invert img,
+[data-bs-theme="light"] .diagram-invert img {
+  filter: invert(0.92) hue-rotate(180deg) contrast(1.05);
+}
+
+/* ── Tactical Diagram Frame (Crisp backing in both modes) ── */
+.diagram-frame,
+.tac-diagram-box {
+  background: var(--tac-surface);
+  border: 1px solid var(--tac-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+[data-mode="light"] .diagram-frame,
+[data-bs-theme="light"] .diagram-frame,
+[data-mode="light"] .tac-diagram-box,
+[data-bs-theme="light"] .tac-diagram-box {
+  background: #f8fafc;
+  border-color: #e2e8f0;
 }
 
 figure {
@@ -1640,9 +1709,17 @@ html[data-bs-theme="light"] .code-window-bar {
 
 .lead-cover-side {
   position: relative;
-  min-height: 250px;
   background: var(--tac-bg);
   overflow: hidden;
+  /* Covers are 1200x630: keep the whole image (and its baked-in title) visible on narrow screens */
+  aspect-ratio: 1200 / 630;
+}
+
+@media (min-width: 960px) {
+  .lead-cover-side {
+    aspect-ratio: auto;
+    min-height: 250px;
+  }
 }
 
 .lead-cover-anchor {
@@ -1932,15 +2009,16 @@ html[data-bs-theme="light"] .code-window-bar {
   transform: translateX(3px);
 }
 
-/* Scroll-Driven Smooth Reveal for Cards & Banners */
+/* ── High-Performance Smooth Reveal for Cards & Banners (No Scroll Stutter) ── */
 .post-card,
 .clean-card,
 .lead-mission-banner,
 .folder-row {
-  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+  transition: opacity 0.35s ease,
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.25s ease,
               box-shadow 0.25s ease !important;
+  will-change: transform, opacity;
 }
 
 .tac-motion-ready .post-card:not(.revealed),
@@ -1948,7 +2026,7 @@ html[data-bs-theme="light"] .code-window-bar {
 .tac-motion-ready .lead-mission-banner:not(.revealed),
 .tac-motion-ready .folder-row:not(.revealed) {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translate3d(0, 8px, 0);
 }
 
 .tac-motion-ready .post-card.revealed,
@@ -1956,7 +2034,7 @@ html[data-bs-theme="light"] .code-window-bar {
 .tac-motion-ready .lead-mission-banner.revealed,
 .tac-motion-ready .folder-row.revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .tac-motion-ready .post-card.revealed:hover,
@@ -1967,6 +2045,350 @@ html[data-bs-theme="light"] .code-window-bar {
 .tac-motion-ready .folder-row.revealed:hover,
 .folder-row:hover {
   transform: translateY(-2px) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   DISTINCTIVE OFFENSIVE SECURITY LAB COMPONENTS (Breaking Out of Standard Chirpy)
+   Kill Chain Pipeline, Lab Target HUD, Tactical Cyber Callouts, Lightbox Inspector
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Cyber Kill Chain & Attack Pipeline Component ── */
+.tactical-attack-chain {
+  display: flex;
+  align-items: stretch;
+  gap: 0.65rem;
+  margin: 2rem 0;
+  padding: 1.15rem;
+  background: var(--tac-surface);
+  border: 1px solid var(--tac-border);
+  border-radius: 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+[data-mode="light"] .tactical-attack-chain,
+[data-bs-theme="light"] .tactical-attack-chain {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.attack-chain-step {
+  flex: 1;
+  min-width: 140px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--tac-border);
+  border-radius: 8px;
+  padding: 0.85rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.22s ease;
+}
+
+.attack-chain-step.active {
+  background: rgba(52, 211, 153, 0.08);
+  border-color: var(--tac-green);
+  box-shadow: 0 0 16px rgba(52, 211, 153, 0.12);
+}
+
+.attack-chain-step .step-phase {
+  font-size: 0.68rem;
+  font-family: var(--tac-mono);
+  color: var(--tac-faint);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.attack-chain-step.active .step-phase {
+  color: var(--tac-green);
+}
+
+.attack-chain-step .step-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--tac-text);
+  margin-top: 0.35rem;
+}
+
+.attack-chain-step .step-mitre {
+  font-size: 0.66rem;
+  font-family: var(--tac-mono);
+  color: var(--tac-faint);
+  margin-top: 0.35rem;
+}
+
+[data-mode="light"] .attack-chain-step {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+[data-mode="light"] .attack-chain-step.active {
+  background: #ecfdf5;
+  border-color: #059669;
+}
+
+[data-mode="light"] .attack-chain-step.active .step-phase {
+  color: #059669;
+}
+
+/* ── 2. Lab Target & Threat Telemetry HUD ── */
+.lab-target-hud {
+  margin: 2rem 0;
+  background: var(--tac-surface);
+  border: 1px solid var(--tac-border-strong);
+  border-left: 3px solid var(--tac-green);
+  border-radius: 10px;
+  padding: 1.25rem 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.2rem;
+}
+
+[data-mode="light"] .lab-target-hud,
+[data-bs-theme="light"] .lab-target-hud {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  border-left-color: #059669;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hud-label {
+  font-size: 0.68rem;
+  font-family: var(--tac-mono);
+  color: var(--tac-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hud-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--tac-text);
+  font-family: var(--tac-mono);
+}
+
+.hud-value.accent-green { color: var(--tac-green); }
+.hud-value.accent-red { color: #f87171; }
+.hud-value.accent-amber { color: #fbbf24; }
+
+[data-mode="light"] .hud-value.accent-green { color: #059669; }
+[data-mode="light"] .hud-value.accent-red { color: #dc2626; }
+[data-mode="light"] .hud-value.accent-amber { color: #d97706; }
+
+/* ── 3. High-Impact Tactical Cyber Callouts ── */
+.tac-callout {
+  margin: 1.8rem 0;
+  border-radius: 8px;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid var(--tac-border);
+  position: relative;
+}
+
+.tac-callout-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--tac-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.tac-callout-body {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.tac-callout.callout-exploit {
+  border-left: 3px solid #ef4444;
+  background: rgba(239, 68, 68, 0.06);
+}
+.tac-callout.callout-exploit .tac-callout-header { color: #f87171; }
+
+[data-mode="light"] .tac-callout.callout-exploit {
+  background: #fef2f2;
+  border-color: #fecaca;
+  border-left-color: #ef4444;
+}
+[data-mode="light"] .tac-callout.callout-exploit .tac-callout-header { color: #dc2626; }
+
+.tac-callout.callout-defense {
+  border-left: 3px solid #3b82f6;
+  background: rgba(59, 130, 246, 0.06);
+}
+.tac-callout.callout-defense .tac-callout-header { color: #60a5fa; }
+
+[data-mode="light"] .tac-callout.callout-defense {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  border-left-color: #3b82f6;
+}
+[data-mode="light"] .tac-callout.callout-defense .tac-callout-header { color: #2563eb; }
+
+.tac-callout.callout-tactic {
+  border-left: 3px solid var(--tac-green);
+  background: rgba(52, 211, 153, 0.06);
+}
+.tac-callout.callout-tactic .tac-callout-header { color: var(--tac-green); }
+
+[data-mode="light"] .tac-callout.callout-tactic {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  border-left-color: #059669;
+}
+[data-mode="light"] .tac-callout.callout-tactic .tac-callout-header { color: #059669; }
+
+.tac-callout.callout-ioc {
+  border-left: 3px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.06);
+}
+.tac-callout.callout-ioc .tac-callout-header { color: #fbbf24; }
+
+[data-mode="light"] .tac-callout.callout-ioc {
+  background: #fffbeb;
+  border-color: #fde68a;
+  border-left-color: #f59e0b;
+}
+[data-mode="light"] .tac-callout.callout-ioc .tac-callout-header { color: #d97706; }
+
+/* ── 4. Tactical Image Lightbox / Full-Screen Inspector ── */
+.tac-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.tac-lightbox.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.tac-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 8, 6, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+[data-mode="light"] .tac-lightbox-backdrop,
+[data-bs-theme="light"] .tac-lightbox-backdrop {
+  background: rgba(15, 23, 42, 0.75);
+}
+
+.tac-lightbox-container {
+  position: relative;
+  z-index: 2;
+  max-width: 92vw;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--tac-surface);
+  border: 1px solid var(--tac-border-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  transform: scale(0.96);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tac-lightbox.active .tac-lightbox-container {
+  transform: scale(1);
+}
+
+[data-mode="light"] .tac-lightbox-container,
+[data-bs-theme="light"] .tac-lightbox-container {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+}
+
+.tac-lightbox-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1.15rem;
+  background: var(--tac-elevated);
+  border-bottom: 1px solid var(--tac-border);
+  font-family: var(--tac-mono);
+  font-size: 0.75rem;
+}
+
+[data-mode="light"] .tac-lightbox-topbar,
+[data-bs-theme="light"] .tac-lightbox-topbar {
+  background: #f1f5f9;
+  border-bottom-color: #e2e8f0;
+}
+
+.tac-lightbox-title {
+  color: var(--tac-green);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+[data-mode="light"] .tac-lightbox-title,
+[data-bs-theme="light"] .tac-lightbox-title {
+  color: #059669;
+}
+
+.tac-lightbox-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--tac-muted);
+  cursor: pointer;
+  padding: 0 0.4rem;
+  transition: color 0.15s ease;
+}
+
+.tac-lightbox-close:hover {
+  color: var(--tac-text);
+}
+
+.tac-lightbox-img-wrap {
+  padding: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: calc(92vh - 52px);
+  overflow: auto;
+}
+
+.tac-lightbox-img-wrap img {
+  max-width: 100%;
+  max-height: calc(92vh - 76px);
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+[data-mode="light"] .tac-lightbox-img-wrap img,
+[data-bs-theme="light"] .tac-lightbox-img-wrap img {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.content img:not(.no-zoom),
+.post-cover-wrapper img:not(.no-zoom) {
+  cursor: zoom-in;
 }
 
 /* Accessibility: Reduced Motion */

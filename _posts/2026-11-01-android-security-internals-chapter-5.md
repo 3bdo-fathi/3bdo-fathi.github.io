@@ -250,10 +250,10 @@ In [Chapter 6: Network Security and PKI](/posts/android-security-internals-chapt
 
 1. Elenkov, Nikolay. *Android Security Internals*. No Starch Press, 2015. Chapter 5: "Cryptographic Providers," pp. 115–144.
 2. [Android Developers - Cryptography Architecture Overview](https://developer.android.com/guide/topics/security/cryptography)
-3. [Android Security Team - Some Thoughts on Android's SecureRandom (Official CVE-2013-7372 Disclosure)](https://android-developers.googleblog.com/2013/08/some-thoughts-on-android-securerandom.html)
+3. [Android Security Team - Some Thoughts on Android's SecureRandom (Official CVE-2013-7372 Disclosure)](https://android-developers.googleblog.com/2013/08/some-securerandom-thoughts.html)
 4. [NIST SP 800-90A Rev. 1: Recommendation for Random Number Generation Using Deterministic Random Bit Generators](https://csrc.nist.gov/publications/detail/sp/800-90a/rev-1/final)
 5. [Conscrypt GitHub Repository (Google BoringSSL JNI Provider)](https://github.com/google/conscrypt)
-6. [OWASP Mobile Application Security Verification Standard (MASVS-CRYPTO)](https://mas.owasp.org/)
+6. [OWASP Mobile Application Security Verification Standard (MASVS-CRYPTO)](https://mas.owasp.org/MASVS/06-MASVS-CRYPTO/)
 
 ---
 

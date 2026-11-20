@@ -200,7 +200,7 @@ In **Chapter 12: Online Maps & GEOINT**, we enter the world of geospatial intell
 | **PhoneInfoga Deep Recon** | `phoneinfoga scan -n +1234567890` | Extracts international country code, telecom provider, line type, and Google footprints |
 | **Authoritative Carrier Lookup** | `curl -X GET 'https://lookups.twilio.com/v1/PhoneNumbers/<NUM>?Type=carrier' -u ACxxx:auth` | Returns true carrier Type Allocation Code (TAC) and distinguishes Mobile from VoIP |
 | **Crowdsourced Caller ID** | `sync.me | truecaller.com web search` | Identifies crowdsourced contact names, spam reports, and profile pictures |
-| **NPA-NXX Geographic Mapping** | `nationalnanpa.com/enas/npaQuery.do` | Maps telephone area code and central exchange prefix to original switchboard rate center |
+| **NPA-NXX Geographic Mapping** | `nanpa.com` (NPA / central-office code reports) | Maps telephone area code and central exchange prefix to original switchboard rate center |
 | **Reverse Whitepages Search** | `site:whitepages.com/phone/<NUM>` | Retrieves historical landline subscriber billing records and street addresses |
 
 
@@ -211,7 +211,7 @@ In **Chapter 12: Online Maps & GEOINT**, we enter the world of geospatial intell
 * **Michael Bazzell, IntelTechniques**: *Telephone Search Tools and Reverse Lookup Strategies*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
 * **PhoneInfoga**: *Advanced Information Gathering & OSINT Tool for Phone Numbers*. [https://github.com/sundowndev/PhoneInfoga](https://github.com/sundowndev/PhoneInfoga).
 * **Twilio Lookup API**: *Carrier Identification and Line Type Verification API Documentation*. [https://www.twilio.com/docs/lookup/api](https://www.twilio.com/docs/lookup/api).
-* **NANPA Administration**: *North American Numbering Plan Administration Code Databases*. [https://www.nationalnanpa.com/](https://www.nationalnanpa.com/).
+* **NANPA Administration**: *North American Numbering Plan Administration Code Databases*. [https://www.nanpa.com/](https://www.nanpa.com/).
 * **ITU-T Recommendation E.164**: *The International Public Telecommunication Numbering Plan*. [https://www.itu.int/rec/T-REC-E.164](https://www.itu.int/rec/T-REC-E.164).
 
 ---

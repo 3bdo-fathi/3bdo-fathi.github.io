@@ -220,7 +220,7 @@ In **Chapter 4: Facebook OSINT**, we turn our attention to social media intellig
 ## Authoritative References & Verified Investigative Sources
 
 * **Michael Bazzell, IntelTechniques**: *Search Engine Strategies and Operators*. [https://inteltechniques.com/book1.html](https://inteltechniques.com/book1.html).
-* **Google Search Central**: *Google Search Operators Documentation*. [https://developers.google.com/search/docs/monitor-debug/search-operators/overview](https://developers.google.com/search/docs/monitor-debug/search-operators/overview).
+* **Google Search Central**: *Google Search Operators Documentation*. [https://developers.google.com/search/docs/monitor-debug/search-operators](https://developers.google.com/search/docs/monitor-debug/search-operators).
 * **Google Hacking Database (GHDB)**: *Exploit-DB Official Google Dork Repository*. [https://www.exploit-db.com/google-hacking-database](https://www.exploit-db.com/google-hacking-database).
 * **Internet Archive**: *Wayback Machine CDX Server API Reference*. [https://archive.org/help/wayback_api.php](https://archive.org/help/wayback_api.php).
 * **Bellingcat Guides**: *Using Search Operators for Open Source Verification*. [https://www.bellingcat.com/resources/how-tos/](https://www.bellingcat.com/resources/how-tos/).

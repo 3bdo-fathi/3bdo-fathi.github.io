@@ -1253,7 +1253,7 @@ Modern enterprise security programs must implement proactive, layered defense-in
 ## Authoritative References & Recommended Reading
 
 - [HTB Academy: Attacking Common Services](https://academy.hackthebox.com/module/116) — *Official Hack The Box curriculum track*
-- [HackTricks: Pentesting Services](https://book.hacktricks.xyz/network-services-pentesting) — *Complete protocol enumeration and attack cheat sheet*
+- [HackTricks: Pentesting Services](https://book.hacktricks.wiki/en/network-services-pentesting/index.html) — *Complete protocol enumeration and attack cheat sheet*
 - [Impacket Network Protocols Toolkit](https://github.com/fortra/impacket) — *Standard Python library for network protocol manipulation*
 - [Nmap NSE Script Reference](https://nmap.org/nsedoc/) — *Official NSE scripts for service probing*
 

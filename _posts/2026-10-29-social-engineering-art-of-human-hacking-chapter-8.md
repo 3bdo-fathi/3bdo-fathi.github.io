@@ -207,6 +207,8 @@ In the final installment, **[Chapter 9: Prevention and Mitigation](/posts/social
 2. Mitnick, Kevin D., & Simon, William L. *The Art of Deception: Controlling the Human Element of Security*. Chapter 4: "The Reverse Sting." Wiley, 2002.
 3. Social Security Administration (SSA). *Program Operations Manual System (POMS)*. Official Government Repository.
 4. Kennedy, Dave. *FastTrack & Social-Engineer Toolkit Case Studies*. TrustedSec.
+5. [MITRE ATT&CK — T1656: Impersonation](https://attack.mitre.org/techniques/T1656/)
+6. [CISA — Avoiding Social Engineering and Phishing Attacks](https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks)
 
 ---
 

@@ -135,10 +135,10 @@ To neutralize the attack vectors demonstrated throughout this module, security e
 
 | Technique ID | Technique Name | Tactic | Applied Offensive / Defensive Context |
 | :--- | :--- | :--- | :--- |
-| [`TA0043`](https://attack.mitre.org/techniques/TA0043/) | **Reconnaissance** | `Initial Phase` | Gathering victim intelligence and footprinting targets |
-| [`TA0001`](https://attack.mitre.org/techniques/TA0001/) | **Initial Access** | `Execution Phase` | Exploiting discovered weaknesses to establish foot hold |
-| [`TA0004`](https://attack.mitre.org/techniques/TA0004/) | **Privilege Escalation** | `Post-Exploitation` | Elevating permissions to administrative tier |
-| [`TA0008`](https://attack.mitre.org/techniques/TA0008/) | **Lateral Movement** | `Post-Exploitation` | Expanding control across internal enterprise network |
+| [`TA0043`](https://attack.mitre.org/tactics/TA0043/) | **Reconnaissance** | `Initial Phase` | Gathering victim intelligence and footprinting targets |
+| [`TA0001`](https://attack.mitre.org/tactics/TA0001/) | **Initial Access** | `Execution Phase` | Exploiting discovered weaknesses to establish foot hold |
+| [`TA0004`](https://attack.mitre.org/tactics/TA0004/) | **Privilege Escalation** | `Post-Exploitation` | Elevating permissions to administrative tier |
+| [`TA0008`](https://attack.mitre.org/tactics/TA0008/) | **Lateral Movement** | `Post-Exploitation` | Expanding control across internal enterprise network |
 
 
 ### Identified Common Weakness Enumerations (CWE)

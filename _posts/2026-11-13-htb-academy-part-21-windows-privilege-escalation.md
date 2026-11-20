@@ -3872,6 +3872,6 @@ Modern enterprise security programs must implement proactive, layered defense-in
 
 - [HTB Academy: Windows Privilege Escalation](https://academy.hackthebox.com/module/67) — *Official Hack The Box curriculum track*
 - [LOLBAS Project: Living Off The Land Binaries and Scripts](https://lolbas-project.github.io/) — *Complete repository of built-in Windows privilege abuse tools*
-- [HackTricks: Windows Local Privilege Escalation](https://book.hacktricks.xyz/windows-hardening/windows-local-privilege-escalation) — *Methodical Windows exploitation checklist*
-- [PayloadsAllTheThings: Windows Privilege Escalation](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation) — *Practical commands and scripts*
+- [HackTricks: Windows Local Privilege Escalation](https://book.hacktricks.wiki/windows-hardening/windows-local-privilege-escalation) — *Methodical Windows exploitation checklist*
+- [PayloadsAllTheThings: Windows Privilege Escalation](https://swisskyrepo.github.io/InternalAllTheThings/redteam/escalation/windows-privilege-escalation/) — *Practical commands and scripts*
 

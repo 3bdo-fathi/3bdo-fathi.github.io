@@ -230,7 +230,11 @@ Congratulations! You have completed the comprehensive chapter-by-chapter breakdo
 2. National Institute of Standards and Technology (NIST). *Special Publication 800-53, Rev. 5: Security and Privacy Controls for Information Systems and Organizations*.
 3. SANS Institute. *Security Awareness Roadmap: Building an Enterprise Culture of Security*.
 4. Ponemon Institute. *Cost of Data Breach Global Benchmark Report*.
-5. Computer Security Institute (CSI) & Federal Bureau of Investigation (FBI). *Computer Crime and Security Survey*.
+5. Computer Security Institute (CSI) & Federal Bureau of Investigation (FBI). *Computer Crime and Security Survey* (discontinued; final edition 2010/2011).
+6. [NIST SP 800-50 Rev. 1 — Building a Cybersecurity and Privacy Learning Program (2024)](https://csrc.nist.gov/pubs/sp/800/50/r1/final)
+7. [IBM & Ponemon Institute — Cost of a Data Breach Report (current edition)](https://www.ibm.com/reports/data-breach)
+8. [CISA, NSA, FBI & MS-ISAC — Phishing Guidance: Stopping the Attack Cycle at Phase One](https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one)
+9. [UK NCSC — Phishing attacks: defending your organisation](https://www.ncsc.gov.uk/guidance/phishing)
 
 ---
 

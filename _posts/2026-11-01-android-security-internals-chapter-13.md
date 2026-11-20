@@ -24,7 +24,7 @@ We will trace the boot sequence into the standalone **Recovery OS**, unpack the 
 
 * **The Recovery OS**: Android devices host two independent operating systems: the primary Android OS (in `/boot`) and a lightweight, UI-less maintenance environment (in `/recovery`).
 * **Cryptographic OTA Verification**: Over-The-Air (OTA) update packages are encrypted/signed ZIP archives. The recovery kernel validates the cryptographic signature against trusted public keys embedded in its ramdisk (`/res/keys`) before executing update scripts.
-* **The Evolution of Rooting**: Root access transitioned across four distinct technological eras: traditional SUID binaries (Android 1-4.2), daemonized `su` (Android 4.3-7.0), systemless root via Magisk (Android 8-13), and kernel-space rooting via KernelSU/APatch (Android 13+).
+* **The Evolution of Rooting**: Root access transitioned across four distinct technological eras: traditional SUID binaries (Android 1-4.2), daemonized `su` (Android 4.3+), systemless root via SuperSU and later Magisk (Android 6.0+, still the most common approach), and kernel-based rooting via KernelSU/APatch (GKI kernels, Android 12+).
 * **Magisk & Mount Namespaces**: To bypass Verified Boot (`dm-verity`), Magisk leaves the physical `/system` partition untouched on flash, using Linux mount namespaces (`CLONE_NEWNS`) to dynamically overlay root binaries and modules into RAM.
 * **Hardware Attestation & Play Integrity**: Modern banking and enterprise applications evaluate device trust via Google's Play Integrity API and hardware-backed key attestation, verifying bootloader locks directly with the Titan M/TEE enclave.
 
@@ -107,26 +107,27 @@ The mechanics of obtaining administrative superuser privileges (UID `0`) evolved
 * Any app could spawn a root shell by executing `Runtime.getRuntime().exec("su")`.
 * **Broken By**: Android 4.3 mounting `/system` with the `nosuid` mount flag!
 
-### Era 2: Daemonized `su` & SuperSU (Android 4.3 - 7.0)
+### Era 2: Daemonized `su` & SuperSU (Android 4.3 - 6.0)
 * With setuid binaries neutralized, developers created **`daemonSU`**.
 * A standing root daemon ran continuously in the background, launched during early boot by patching `/init.rc`.
 * A lightweight client `/system/xbin/su` communicated with the daemon over a local UNIX domain socket.
 * The daemon performed **live in-memory patching of the kernel SELinux policy**, injecting rules to grant the `su` domain unrestricted permissions.
-* **Broken By**: Android Verified Boot (`dm-verity`), which detected any byte modified on `/system` and prevented boot!
+* **Broken By**: Android Verified Boot (`dm-verity`), which detects modifications to `/system`; it has been strictly enforced since Android 7.0, making any change to `/system` fail verification.
 
-### Era 3: Systemless Root & Magisk (Android 8.0 - 13.0)
-* Engineered by John Wu (topjohnwu), **Magisk** introduced **Systemless Root**:
+### Era 3: Systemless Root & Magisk (Android 6.0 - present)
+* Systemless root first appeared in SuperSU (2015) and was popularized by John Wu's (topjohnwu) **Magisk** (first released in 2016), which remains the most widely used root solution today:
 * Leaves `/system` completely untouched on physical flash to pass `dm-verity` hash tree checks.
 * Modifies only the `/boot` partition ramdisk to launch `magiskd`.
 * Utilizes **Linux Mount Namespaces** to transparently overlay root binaries, busybox tools, and custom modules into the root filesystem dynamically in RAM.
 * **Zygisk**: Injects code into the Zygote process, allowing modules to modify app behavior before sandbox privileges are dropped.
 
-### Era 4: Kernel-Space Root: KernelSU & APatch (Modern Android 13+)
+### Era 4: Kernel-Based Root: KernelSU & APatch (GKI devices, Android 12+)
 * Traditional userspace root frameworks are vulnerable to detection heuristics (inspecting `/proc/mounts`, checking for known package names, scanning `/system/bin`).
-* **KernelSU**: Integrates directly into custom Linux kernels.
-* Operates in **Ring 0 (kernel space)**, intercepting the `sys_execve()` system call.
-* When an authorized application executes `su`, the kernel directly swaps the process credentials (`uid = 0, gid = 0`) inside `task_struct` and switches SELinux domains silently.
-* Zero files are placed on the Android filesystem, rendering the root access completely invisible to userspace security scans!
+* **KernelSU**: Built into the kernel (or loaded as a kernel module on Generic Kernel Image (GKI) devices).
+* Runs in kernel space and hooks system calls such as `execve`, `faccessat`, and `stat` so that `su` only "exists" for apps the user has authorized.
+* When an authorized app executes `su`, the kernel swaps the process credentials (`uid = 0, gid = 0`) and switches its SELinux domain.
+* **APatch** reaches a similar result without kernel source code by patching the compiled kernel image (KernelPatch) from the boot image.
+* Because nothing is placed in the usual `su` paths, these approaches evade many userspace checks, but they are **not invisible**: the manager app, module mounts, kernel version strings, and behavioral side-channels can still be detected.
 
 ---
 
@@ -148,12 +149,12 @@ private static boolean checkBuildTags() {
 
 ### The Ultimate Frontier: Hardware-Backed Play Integrity
 
-Google's modern **Play Integrity API** evaluates device health against three tiers:
-1. `MEETS_BASIC_INTEGRITY`: Passes basic software-level checks.
-2. `MEETS_DEVICE_INTEGRITY`: Verifies bootloader locks and factory firmware.
-3. `MEETS_STRONG_INTEGRITY`: Evaluates a hardware cryptographic challenge signed directly by the **Titan M / ARM TrustZone hardware key**.
+Google's modern **Play Integrity API** (which replaced the SafetyNet Attestation API, fully shut down in 2025) reports device health in three tiers:
+1. `MEETS_BASIC_INTEGRITY`: Passes basic software-level checks; the bootloader may be unlocked.
+2. `MEETS_DEVICE_INTEGRITY`: A genuine, Play-certified device with a locked bootloader and factory firmware. On Android 13+ this verdict is now backed by hardware key attestation.
+3. `MEETS_STRONG_INTEGRITY`: Additionally requires hardware-backed proof of boot integrity from **Key Attestation** (keys held in the TEE or a StrongBox secure element such as Pixel's Titan M2) and, on Android 13+, a security patch from within the last year.
 
-Bypassing `MEETS_STRONG_INTEGRITY` on an unlocked device requires hardware key extraction or exploiting the cryptographic attestation chain—a testament to how formidable Android's modern hardware-anchored defense-in-depth architecture has become.
+Because the hardware verdicts are signed by attestation keys provisioned into the device's secure hardware at the factory, they cannot be forged by software running on a rooted device. Public "bypasses" typically rely on **leaked attestation keyboxes** from other devices, which Google revokes once detected, so these bypasses tend to be short-lived.
 
 ---
 

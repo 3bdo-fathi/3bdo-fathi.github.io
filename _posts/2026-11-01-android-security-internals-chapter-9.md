@@ -174,7 +174,7 @@ In [Chapter 10: Device Security](/posts/android-security-internals-chapter-10/),
 1. Elenkov, Nikolay. *Android Security Internals*. No Starch Press, 2015. Chapter 9: "Enterprise Security," pp. 215–250.
 2. [Android Developers - Device Administration API Overview](https://developer.android.com/guide/topics/admin/device-admin)
 3. [Android Enterprise - Work Profile Architecture](https://source.android.com/docs/devices/admin/managed-profiles)
-4. [Samsung KNOX Whitepaper - An Overview of KNOX Security Architecture](https://www.samsungknox.com/)
+4. [Samsung Knox Platform Whitepaper](https://docs.samsungknox.com/admin/fundamentals/whitepaper/)
 5. Securelist - *The Evolution of Android Ransomware and Device Admin Abuse*. Kaspersky Lab, 2016.
 
 ---

@@ -241,8 +241,12 @@ In **[Chapter 3: Elicitation](/posts/social-engineering-art-of-human-hacking-cha
 2. Long, Johnny. *Google Hacking for Penetration Testers*. Syngress, 2007.
 3. Berlo, David K. *The Process of Communication: An Introduction to Theory and Practice*. Holt, Rinehart & Winston, 1960.
 4. Shannon, Claude E., & Weaver, Warren. *The Mathematical Theory of Communication*. University of Illinois Press, 1949.
-5. [Maltego Official Community Documentation](https://www.maltego.com/)
-6. [Shodan Search Engine Knowledge Base](https://www.shodan.io/)
+5. [Maltego — link-analysis platform for OSINT investigations](https://www.maltego.com/)
+6. [Shodan — search engine for Internet-connected devices](https://www.shodan.io/)
+7. [MITRE ATT&CK — T1589: Gather Victim Identity Information](https://attack.mitre.org/techniques/T1589/)
+8. [MITRE ATT&CK — T1593: Search Open Websites/Domains](https://attack.mitre.org/techniques/T1593/)
+9. [Google Search Central — Search operators reference](https://developers.google.com/search/docs/monitor-debug/search-operators)
+10. [OSINT Framework — categorized index of free OSINT tools](https://osintframework.com/)
 
 ---
 

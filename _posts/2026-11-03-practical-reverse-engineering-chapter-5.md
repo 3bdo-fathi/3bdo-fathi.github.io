@@ -421,7 +421,7 @@ Binary analysis is not merely about reading disassembled instructions; it is abo
 | :--- | :--- | :--- |
 | **Control Flow Flattening (CFF)** | Symbolic execution of basic blocks to resolve switch states; patch dispatcher with direct jumps | `angr` (Python) + `Triton` SMT framework |
 | **Opaque Predicates** | Taint analysis & dead-code elimination; identify invariant arithmetic conditions (e.g., $x^2 \ge 0$) | `MiASM` or Ghidra P-Code optimization |
-| **Mixed Boolean-Arithmetic (MBA)**| SMT Equivalence checking via Z3 solver or AST rewriting simplification rules | `Arybo` / `D810` Ghidra plugin |
+| **Mixed Boolean-Arithmetic (MBA)**| SMT Equivalence checking via Z3 solver or AST rewriting simplification rules | `Arybo` / `D-810` (IDA Pro plugin) |
 | **Custom Virtual Machine (VM)** | Instruction trace extraction; locate bytecode fetch-decode-execute loop & handler table | `Triton` dynamic symbolic execution / `Qiling` |
 
 ---
@@ -444,7 +444,7 @@ Binary analysis is not merely about reading disassembled instructions; it is abo
 * **T1140**: Deobfuscate/Decode Files or Information (Runtime emulation and unpacking).
 
 ### 4. Hands-on Practice Labs & Verification Tooling
-* **D810 Ghidra Deobfuscation Plugin**: Advanced rule-based simplifier for de-flattening and MBA reduction. [https://github.com/e-Origin/D810](https://github.com/e-Origin/D810).
+* **D-810 (IDA Pro Deobfuscation Plugin)**: Rule-based Hex-Rays microcode optimizer for control-flow de-flattening and MBA simplification. [https://github.com/joydo/d810](https://github.com/joydo/d810).
 * **Qiling Framework**: Advanced cross-platform, cross-architecture binary emulation framework. [https://qiling.io/](https://qiling.io/).
 * **Quetz Keygenme (OpenSecurityTraining & Practical RE)**: Famous VM and MBA obfuscation training challenge.
 

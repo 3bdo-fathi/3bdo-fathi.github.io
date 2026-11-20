@@ -1506,6 +1506,6 @@ Modern enterprise security programs must implement proactive, layered defense-in
 
 - [HTB Academy: Pivoting, Tunneling, and Port Forwarding](https://academy.hackthebox.com/module/158) — *Official Hack The Box curriculum track*
 - [Chisel Fast TCP/UDP Tunneling Documentation](https://github.com/jpillora/chisel) — *Chisel HTTP-based tunnel implementation*
-- [Ligolo-ng Modern Tun/Tap Pivoting Tool](https://github.com/nico-cha/ligolo-ng) — *Modern multi-platform tunneling framework*
+- [Ligolo-ng Modern Tun/Tap Pivoting Tool](https://github.com/nicocha30/ligolo-ng) — *Modern multi-platform tunneling framework*
 - [RFC 4251: The Secure Shell (SSH) Protocol Architecture](https://www.ietf.org/rfc/rfc4251.txt) — *Technical SSH port forwarding standards*
 

@@ -1,3 +1,4 @@
+{% assign _rt_lang = include.lang | default: site.lang | default: 'en' %}
 {% assign words = include.content | strip_html | number_of_words: 'auto' %}
 {% assign wpm = 180 %}
 {% assign min_time = 1 %}
@@ -7,19 +8,19 @@
 {% endunless %}
 
 {% capture read_prompt %}
-  {{- site.data.locales[include.lang].post.read_time.prompt -}}
+  {{- site.data.locales[_rt_lang].post.read_time.prompt -}}
 {% endcapture %}
 
 <span
   class="readtime"
   data-bs-toggle="tooltip"
   data-bs-placement="bottom"
-  title="{{ words }} {{ site.data.locales[include.lang].post.words }}"
+  title="{{ words }} {{ site.data.locales[_rt_lang].post.words }}"
 >
   <em>
     {{- read_time -}}
     {{ ' ' }}
-    {{- site.data.locales[include.lang].post.read_time.unit -}}
+    {{- site.data.locales[_rt_lang].post.read_time.unit -}}
   </em>
   {%- if include.prompt and read_prompt != '' -%}
     {%- assign _prompt_words = read_prompt | number_of_words: 'auto' -%}

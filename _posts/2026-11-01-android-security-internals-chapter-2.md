@@ -322,7 +322,7 @@ In [Chapter 3: Package Management](/posts/android-security-internals-chapter-3/)
 1. Elenkov, Nikolay. *Android Security Internals*. No Starch Press, 2015. Chapter 2: "Permissions," pp. 21–50.
 2. Promon Security Research. *StrandHogg: A Critical Vulnerability in Android's Task Navigation*. Promon Labs, 2019.
 3. [Android Developers - PendingIntent Mutability & Security Best Practices](https://developer.android.com/about/versions/12/behavior-changes-12#pending-intent-mutability)
-4. [OWASP Mobile Security Testing Guide - Testing App Permissions (MASTG-PLATFORM-1)](https://mas.owasp.org/)
+4. [OWASP Mobile Security Testing Guide - Testing App Permissions (MASTG-PLATFORM-1)](https://mas.owasp.org/MASVS/09-MASVS-PLATFORM/)
 5. Enck, William, et al. *Understanding Android Security*. IEEE Security & Privacy, 2009.
 
 ---

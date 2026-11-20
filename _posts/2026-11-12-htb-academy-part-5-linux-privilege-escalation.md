@@ -579,6 +579,6 @@ Modern enterprise security programs must implement proactive, layered defense-in
 
 - [HTB Academy: Linux Privilege Escalation](https://academy.hackthebox.com/module/51) — *Official Hack The Box curriculum track*
 - [GTFOBins: Unix SUID / Sudo Reference](https://gtfobins.github.io/) — *Authoritative repository for Unix binary abuse*
-- [HackTricks: Linux Local Privilege Escalation](https://book.hacktricks.xyz/linux-hardening/privilege-escalation) — *Complete Linux post-exploitation methodology*
-- [PayloadsAllTheThings: Linux Privilege Escalation](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Methodology%20and%20Resources/Linux%20-%20Privilege%20Escalation) — *Practical privilege escalation commands*
+- [HackTricks: Linux Local Privilege Escalation](https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html) — *Complete Linux post-exploitation methodology*
+- [PayloadsAllTheThings: Linux Privilege Escalation](https://swisskyrepo.github.io/InternalAllTheThings/redteam/escalation/linux-privilege-escalation/) — *Practical privilege escalation commands*
 

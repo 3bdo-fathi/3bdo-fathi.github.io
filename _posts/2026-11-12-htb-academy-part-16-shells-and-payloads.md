@@ -1277,5 +1277,5 @@ Modern enterprise security programs must implement proactive, layered defense-in
 - [HTB Academy: Shells & Payloads](https://academy.hackthebox.com/module/115) — *Official Hack The Box curriculum track*
 - [RevShells: Interactive Reverse Shell Generator](https://www.revshells.com/) — *Exhaustive repository of multi-language reverse shell one-liners*
 - [PayloadsAllTheThings: Reverse Shells](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Reverse%20Shell%20Cheatsheet.md) — *Technical reverse and bind shell tradecraft*
-- [Rapid7 MSFvenom Payload Generation Guide](https://docs.rapid7.com/metasploit/msfvenom/) — *Metasploit payload compiler reference*
+- [Metasploit Docs — How to use msfvenom](https://docs.metasploit.com/docs/using-metasploit/basics/how-to-use-msfvenom.html) — *Metasploit payload compiler reference*
 

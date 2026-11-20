@@ -398,7 +398,7 @@ Until the next article, stay curious and keep learning.
 2. [Python Standard Library — `logging.handlers.RotatingFileHandler`](https://docs.python.org/3/library/logging.handlers.html#rotatingfilehandler)
 3. [MITRE ATT&CK Framework — T1056.001: Input Capture: Keylogging](https://attack.mitre.org/techniques/T1056/001/)
 4. [NIST SP 800-92 — Guide to Computer Security Log Management](https://csrc.nist.gov/publications/detail/sp/800-92/final)
-5. [CISA — Endpoint Detection and Response (EDR) Guidance](https://www.cisa.gov/resources-tools/services/endpoint-detection-and-response)
+5. [MITRE ATT&CK — T1056.001: Input Capture: Keylogging (detections & mitigations)](https://attack.mitre.org/techniques/T1056/001/)
 
 ---
 

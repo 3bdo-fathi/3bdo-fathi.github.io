@@ -229,7 +229,7 @@ In [Chapter 4: User Management](/posts/android-security-internals-chapter-4/), w
 2. [AOSP Documentation - Application Signing Schemes (v1, v2, v3, v4)](https://source.android.com/docs/security/features/apksigning)
 3. Forristal, Jeff. *FakeID: Android Security Vulnerability (CVE-2014-4451)*. Bluebox Security Research, 2014.
 4. GuardSquare Research. *Janus: Android APK Signature Bypass (CVE-2017-13156)*. GuardSquare, 2017.
-5. [OWASP Mobile Application Security Verification Standard (MASVS-CODE)](https://mas.owasp.org/)
+5. [OWASP Mobile Application Security Verification Standard (MASVS-CODE)](https://mas.owasp.org/MASVS/10-MASVS-CODE/)
 
 ---
 

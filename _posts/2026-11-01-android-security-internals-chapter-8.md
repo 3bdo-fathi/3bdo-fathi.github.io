@@ -134,7 +134,7 @@ In [Chapter 9: Enterprise Security](/posts/android-security-internals-chapter-9/
 1. Elenkov, Nikolay. *Android Security Internals*. No Starch Press, 2015. Chapter 8: "Online Account Management," pp. 191–214.
 2. [Android Developers - AccountManager API Guide](https://developer.android.com/reference/android/accounts/AccountManager)
 3. RFC 7636: *Proof Key for Code Exchange by OAuth Public Clients (PKCE)*. IETF, 2015.
-4. [OWASP Mobile Application Security Verification Standard (MASVS-AUTH)](https://mas.owasp.org/)
+4. [OWASP Mobile Application Security Verification Standard (MASVS-AUTH)](https://mas.owasp.org/MASVS/07-MASVS-AUTH/)
 5. Chin, Erika, et al. *Analyzing Inter-Application Communication in Android*. ACM MobiSys, 2011.
 
 ---

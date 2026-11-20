@@ -31,11 +31,11 @@ Let's dissect the science of hacking the human cognitive operating system.
 
 ## Key Takeaways
 
-* **The 7 Universal Microexpressions**: Dr. Paul Ekman's FACS research proves that emotional facial contractions last 1/25th of a second and are biologically universal across all humans.
+* **The 7 Microexpressions**: Dr. Paul Ekman's research describes brief, involuntary facial expressions (as short as 1/25th of a second, generally under half a second) for seven basic emotions. Useful as a cue to *ask more questions*, but not a reliable lie detector, and how universal they are is still debated.
 * **The Duchenne Smile**: Separating authentic happiness from calculated deception by tracking contractions of the *orbicularis oculi* (eye crinkles) versus the mouth.
 * **The Human Buffer Overflow (HBO)**: Exploiting cognitive latency by pairing the Law of Expectations, mental padding, and embedded commands to hijack decision-making.
 * **12 DoD Interrogation Tactics**: Adapting professional military and polygraph interrogation methods to lead targets to voluntary disclosure.
-* **Albert Mehrabian's 7-38-55 Rule**: In high-stakes communication, 7% of meaning comes from words, 38% from vocal tone, and 55% from body language.
+* **Albert Mehrabian's 7-38-55 Rule**: When someone's words *contradict* their tone and body language about how they *feel*, listeners trust the nonverbal signals (7% words, 38% tone, 55% face). Mehrabian himself warns it does not apply to communication in general.
 
 ![Microexpressions & The Human Buffer Overflow Equation](/assets/images/posts/social-engineering/ch5-human-buffer-overflow.png)
 
@@ -85,9 +85,11 @@ Once identified, Tony shifted his entire vocabulary and pace to match that mode,
 
 ## 2. Paul Ekman's 7 Universal Microexpressions
 
-In 1872, Charles Darwin postulated that human facial expressions were biological rather than cultural. A century later, **Dr. Paul Ekman** proved this across thousands of subjects worldwide, creating the **Facial Action Coding System (FACS)**.
+In 1872, Charles Darwin postulated that human facial expressions were biological rather than cultural. A century later, **Dr. Paul Ekman**'s cross-cultural studies (including with the isolated Fore people of Papua New Guinea) found strong agreement in how basic emotions are recognized, and with Wallace Friesen he published the **Facial Action Coding System (FACS)** in 1978.
 
-Unlike macroexpressions (which last several seconds and can be easily faked), **microexpressions are involuntary muscular twitches lasting between 1/25th and 1/15th of a second.**
+> **Scientific caveat:** Ekman's universality thesis is influential but contested. A 2019 review by Barrett et al. in *Psychological Science in the Public Interest* found that people do not reliably make the same facial movements for the same emotion across contexts and cultures, and research consistently shows humans detect deception only slightly better than chance. Treat expressions as signals worth probing, never as proof.
+
+Unlike macroexpressions (which typically last from half a second to several seconds and are easier to control), **microexpressions are involuntary, fleeting expressions, generally under half a second and sometimes as brief as 1/25th of a second.**
 
 | Microexpression | Muscular Cues | Tactical Social Engineering Context |
 | :--- | :--- | :--- |
@@ -145,6 +147,8 @@ Hadnagy references the classic Stroop experiment: reading words where the text s
 
 Developed in the 1970s by Richard Bandler and John Grinder, NLP models how language patterns affect thought structures. While Hadnagy cautions against pop-culture "mind control" myths, he emphasizes three highly practical NLP techniques:
 
+> **Scientific caveat:** NLP's core claims (for example, "preferred representational systems" revealed by eye movements) have not held up in controlled studies; reviews such as Witkowski (2010) found no empirical support. The techniques below are best understood as ordinary communication skills (tone, pacing, phrasing), not as a reliable way to control behavior.
+
 ### 1. Vocal Modulation & Pitch Direction
 In the English language, the ending pitch of a sentence dictates its cognitive category:
 * **Pitch rises at the end**  The brain registers a **Question** (*"Are you ready?"*).
@@ -201,10 +205,9 @@ Never demand the ultimate objective upfront. Elicit minor, seemingly trivial adm
 Without rapport, social engineering fails. Hadnagy identifies three essential steps:
 
 1. **Be Genuine About Wanting to Know People**: Targets instantly detect phony enthusiasm. Approach human beings with genuine curiosity about their perspective.
-2. **Mehrabian's Rule of Nonverbal Dominance**:
-   * **7%** Words (Verbal content)
-   * **38%** Vocal Tone (Pitch, cadence, resonance)
-   * **55%** Physiology (Posture, eye contact, microexpressions)
+2. **Keep Words, Tone, and Body Language Consistent** (Mehrabian's findings):
+   * When the three channels *disagree* about how you feel, listeners weight them roughly **7%** words, **38%** vocal tone, **55%** facial expression.
+   * The figures come from small 1967 lab studies of single words expressing like/dislike. Mehrabian stresses they do **not** mean that 93% of all communication is nonverbal; the practical lesson is that an incongruent tone or posture will undermine even a perfect script.
 3. **Reflective Responding**: Never parrot statements. Reframe the target's emotional state using non-committal empathy:
    * Target: *"Management is driving me crazy with these shift changes."*
    * Auditor: *"It sounds like you're completely overwhelmed by how unpredictable things have been lately."*
@@ -227,6 +230,11 @@ In **[Chapter 6: Influence - The Power of Persuasion](/posts/social-engineering-
 3. Bandler, Richard, & Grinder, John. *The Structure of Magic: A Book About Language and Therapy*. Science and Behavior Books, 1975.
 4. Mehrabian, Albert. *Silent Messages: Implicit Communication of Emotions and Attitudes*. Wadsworth Publishing, 1971.
 5. Li, Wen, et al. *"Neural and Behavioral Evidence for Affective Priming from Unconsciously Perceived Emotional Facial Expressions."* *Journal of Cognitive Neuroscience*, 2008.
+6. Barrett, Lisa Feldman, et al. *"Emotional Expressions Reconsidered: Challenges to Inferring Emotion From Human Facial Movements."* *Psychological Science in the Public Interest*, 20(1), 2019. [doi:10.1177/1529100619832930](https://doi.org/10.1177/1529100619832930)
+7. Bond, Charles F., & DePaulo, Bella M. *"Accuracy of Deception Judgments."* *Personality and Social Psychology Review*, 10(3), 2006 (meta-analysis: ~54% accuracy). [doi:10.1207/s15327957pspr1003_2](https://doi.org/10.1207/s15327957pspr1003_2)
+8. Witkowski, Tomasz. *"Thirty-Five Years of Research on Neuro-Linguistic Programming. NLP Research Data Base. State of the Art or Pseudoscientific Decoration?"* *Polish Psychological Bulletin*, 41(2), 2010. [doi:10.2478/v10059-010-0008-0](https://doi.org/10.2478/v10059-010-0008-0)
+9. Mehrabian, Albert. [*"Silent Messages" — the author's own note on the limits of the 7-38-55 rule*](https://www.kaaj.com/psych/smorder.html)
+10. Ekman, Paul, & Friesen, Wallace V. *Facial Action Coding System (FACS)*. Consulting Psychologists Press, 1978.
 
 ---
 

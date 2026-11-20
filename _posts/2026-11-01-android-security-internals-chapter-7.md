@@ -174,7 +174,7 @@ In [Chapter 8: Online Account Management](/posts/android-security-internals-chap
 2. [Android Developers - Hardware-backed Keystore Guide](https://developer.android.com/privacy-and-security/keystore)
 3. [AOSP Documentation - Keymaster & KeyMint Architecture](https://source.android.com/docs/security/features/keystore)
 4. Beniamini, Gal. *Extracting Qualcomm's KeyMaster Keys - Breaking the Encryption of Android Full Disk Encryption*. Project Zero Research, 2016.
-5. [AOSP Documentation - Android KeyStore 2.0 Rust Architecture](https://source.android.com/docs/security/features/keystore/keystore2)
+5. [AOSP Documentation - Hardware-backed Keystore (Keystore 2.0 / KeyMint)](https://source.android.com/docs/security/features/keystore)
 
 ---
 

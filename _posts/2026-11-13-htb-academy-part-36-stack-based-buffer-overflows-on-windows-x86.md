@@ -17,6 +17,63 @@ mermaid: true
 
 Welcome to **Part 36** of our hands-on walkthrough series covering the **Hack The Box (HTB) Academy Certified Penetration Testing Specialist (CPTS)** track. This series breaks down offensive tradecraft from initial enumeration to privilege escalation, network pivoting, and Active Directory exploitation, focused on underlying mechanics and practical remediation.
 
+<div class="lab-target-hud">
+  <div class="hud-item">
+    <span class="hud-label">Target Architecture</span>
+    <span class="hud-value accent-green">Windows x86 / 32-bit</span>
+  </div>
+  <div class="hud-item">
+    <span class="hud-label">Exploitation Class</span>
+    <span class="hud-value accent-red">Stack Buffer Overflow (EIP)</span>
+  </div>
+  <div class="hud-item">
+    <span class="hud-label">Mitigation Status</span>
+    <span class="hud-value accent-amber">No ASLR // No DEP // SafeSEH Off</span>
+  </div>
+  <div class="hud-item">
+    <span class="hud-label">Payload Delivery</span>
+    <span class="hud-value">JMP ESP Pointer Redirect</span>
+  </div>
+</div>
+
+<div class="tactical-attack-chain">
+  <div class="attack-chain-step active">
+    <span class="step-phase">Phase 01</span>
+    <span class="step-title">Fuzzing &amp; Crash</span>
+    <span class="step-mitre">T1499 // Service DoS</span>
+  </div>
+  <div class="attack-chain-step active">
+    <span class="step-phase">Phase 02</span>
+    <span class="step-title">EIP Control</span>
+    <span class="step-mitre">T1203 // Mem Corruption</span>
+  </div>
+  <div class="attack-chain-step active">
+    <span class="step-phase">Phase 03</span>
+    <span class="step-title">Bad Char Analysis</span>
+    <span class="step-mitre">Mona Bytearray</span>
+  </div>
+  <div class="attack-chain-step active">
+    <span class="step-phase">Phase 04</span>
+    <span class="step-title">JMP ESP Selection</span>
+    <span class="step-mitre">Unprotected DLL</span>
+  </div>
+  <div class="attack-chain-step active">
+    <span class="step-phase">Phase 05</span>
+    <span class="step-title">Shellcode Execution</span>
+    <span class="step-mitre">T1059 // Command Execution</span>
+  </div>
+</div>
+
+<div class="tac-callout callout-exploit">
+  <div class="tac-callout-header">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="7"/></svg>
+    <span>Exploit Engineering // EIP Hijacking Vector</span>
+  </div>
+  <div class="tac-callout-body">
+    Stack corruption relies on deterministic memory offsets. Any alteration in compiler optimization flags, stack canary deployment (<code>/GS</code>), or dynamic base allocation (ASLR) will invalidate static pointers.
+  </div>
+</div>
+
 In this installment, we conduct an exhaustive technical deep-dive into **Stack-Based Buffer Overflows on Windows x86** (Tier II • Medium • Offensive). We break down the underlying mechanics of x86 Windows binary exploitation, Immunity Debugger, Mona.py, EIP redirection, bad character filtering, finding JMP ESP in non-protected modules, and shellcode execution, dissect hands-on offensive vectors, analyze realistic defensive telemetry, and walk through the lab exercises step-by-step with practical methodology notes.
 
 ## Module Specifications & Target Architecture

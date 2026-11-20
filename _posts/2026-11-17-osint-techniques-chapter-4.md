@@ -227,7 +227,7 @@ In **Chapter 5: Twitter / X OSINT**, we explore real-time intelligence gathering
 ## Authoritative References & Verified Investigative Sources
 
 * **Michael Bazzell, IntelTechniques**: *Facebook Toolchain and Search Architectures*. [https://inteltechniques.com/tools/Facebook.html](https://inteltechniques.com/tools/Facebook.html).
-* **Meta for Developers**: *Graph API Overview and Object Node Architecture*. [https://developers.facebook.com/docs/graph-api/](https://developers.facebook.com/docs/graph-api/).
+* **Meta for Developers**: *Graph API Overview and Object Node Architecture*. [https://developers.facebook.com/docs/graph-api/overview](https://developers.facebook.com/docs/graph-api/overview).
 * **Bellingcat**: *Investigating Social Media Networks and Public Facebook Groups*. [https://www.bellingcat.com/resources/](https://www.bellingcat.com/resources/).
 * **SANS Institute**: *Finding Answers with Social Media Intelligence and Graph Analysis*. [https://www.sans.org/blog/](https://www.sans.org/blog/).
 * **Electronic Frontier Foundation (EFF)**: *Protecting Yourself Against Social Media Tracking and Correlation*. [https://www.eff.org/](https://www.eff.org/).

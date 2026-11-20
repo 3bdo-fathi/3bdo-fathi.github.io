@@ -3011,7 +3011,7 @@ Modern enterprise security programs must implement proactive, layered defense-in
 ## Authoritative References & Recommended Reading
 
 - [HTB Academy: Using CrackMapExec](https://academy.hackthebox.com/module/98) — *Official Hack The Box curriculum track*
-- [NetExec (Next Generation CrackMapExec) Documentation](https://www.netexec.org/) — *Modern fork and documentation of CME capabilities*
+- [NetExec (Next Generation CrackMapExec) Documentation](https://www.netexec.wiki/) — *Modern fork and documentation of CME capabilities*
 - [Impacket Library Repository](https://github.com/fortra/impacket) — *Underlying Python library powering network protocols*
 - [Microsoft LAPS Deployment Guide](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview) — *Local Administrator Password Solution*
 

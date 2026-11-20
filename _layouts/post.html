@@ -68,18 +68,22 @@ tail_includes:
     {% include post-stats-styles.html %}
     {% include post-stats-bar.html lang=lang content=content %}
 
-    <!-- Featured Cover Image -->
+    <!-- Featured Cover Image (Dark & Light Mode Adaptive) -->
     {% if page.image %}
-      {% capture src %}src="{{ page.image.path | default: page.image }}"{% endcapture %}
-      {% capture class %}class="preview-img{% if page.image.no_bg %}{{ ' no-bg' }}{% endif %}"{% endcapture %}
+      {% assign dark_cover = page.image.dark | default: page.image.path | default: page.image %}
+      {% assign light_cover = page.image.light | default: page.image_light %}
       {% capture alt %}alt="{{ page.image.alt | xml_escape | default: "Preview Image" }}"{% endcapture %}
-
       {% if page.image.lqip %}
         {%- capture lqip -%}lqip="{{ page.image.lqip }}"{%- endcapture -%}
       {% endif %}
 
       <figure class="post-cover-wrapper mt-4 mb-4 text-center">
-        <img {{ src }} {{ class }} {{ alt }} w="1200" h="630" {{ lqip }}>
+        {% if light_cover %}
+          <img src="{{ dark_cover }}" class="preview-img img-dark{% if page.image.no_bg %} no-bg{% endif %}" {{ alt }} w="1200" h="630" {{ lqip }}>
+          <img src="{{ light_cover }}" class="preview-img img-light{% if page.image.no_bg %} no-bg{% endif %}" {{ alt }} w="1200" h="630" {{ lqip }}>
+        {% else %}
+          <img src="{{ dark_cover }}" class="preview-img{% if page.image.no_bg %} no-bg{% endif %}" {{ alt }} w="1200" h="630" {{ lqip }}>
+        {% endif %}
         {%- if page.image.alt -%}
           <figcaption class="text-center pt-2 text-muted small">{{ page.image.alt }}</figcaption>
         {%- endif -%}

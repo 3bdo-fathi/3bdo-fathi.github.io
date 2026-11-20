@@ -199,6 +199,8 @@ In **[Chapter 7: The Tools of the Social Engineer](/posts/social-engineering-art
 3. Snow, David A., & Benford, Robert D. *"Ideology, Frame Resonance, and Participant Mobilization."* *International Social Movement Research*, 1988.
 4. Langer, Ellen J. *Mindfulness*. Da Capo Press, 1989.
 5. Gouldner, Alvin W. *"The Norm of Reciprocity: A Preliminary Statement."* *American Sociological Review*, 1960.
+6. Cialdini, Robert B. *Influence, New and Expanded: The Psychology of Persuasion*. Harper Business, 2021 (adds a seventh principle, **Unity**).
+7. [Influence at Work — Cialdini's 7 Principles of Persuasion](https://www.influenceatwork.com/7-principles-of-persuasion/)
 
 ---
 

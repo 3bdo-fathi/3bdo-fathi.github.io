@@ -257,8 +257,8 @@ In [Chapter 7: Credential Storage](/posts/android-security-internals-chapter-7/)
 1. Elenkov, Nikolay. *Android Security Internals*. No Starch Press, 2015. Chapter 6: "Network Security and PKI," pp. 145–170.
 2. [Android Developers - Network Security Configuration](https://developer.android.com/privacy-and-security/security-config)
 3. [Android Open Source Project - Conscrypt Java TLS Provider](https://github.com/google/conscrypt)
-4. [OWASP Mobile Security Testing Guide - Testing Network Communication (MASTG-NETW-1 to MASTG-NETW-4)](https://mas.owasp.org/)
-5. [PortSwigger Research - Bypassing Android 7.0+ Network Security Config](https://portswigger.net/)
+4. [OWASP Mobile Security Testing Guide - Testing Network Communication (MASTG-NETW-1 to MASTG-NETW-4)](https://mas.owasp.org/MASVS/08-MASVS-NETWORK/)
+5. [PortSwigger Docs - Configuring an Android device to work with Burp Suite (system CA install for Android 7.0+)](https://portswigger.net/burp/documentation/desktop/mobile/config-android-device)
 
 ---
 

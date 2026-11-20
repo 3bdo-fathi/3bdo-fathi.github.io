@@ -3,7 +3,7 @@ mermaid: true
 title: "From Dark Web Fame to Digital Attribution: The Story of How OPSEC Failures Can Destroy Years of Anonymity"
 date: 2026-05-28 12:14:00 +0300
 categories: [Cyber Security, Threat Intelligence]
-tags: [int3x, opsec, threat-intelligence, osint, quellostanco, cyber-attribution, bluekeep, egyptian-cyber-threat, cyber-security, dark-web]
+tags: [int3x, opsec, threat-intelligence, osint, quellostanco, cyber-attribution, egyptian-cyber-threat, cyber-security, dark-web]
 description: "A real-world case study on threat actor attribution, OSINT methodologies, and how operational security (OPSEC) failures exposed the INT3X cybercrime group."
 image:
   path: /assets/images/posts/threat-intel/opsec-attribution-cover.png
@@ -110,7 +110,7 @@ Further OSINT analysis of the exposed email address revealed an associated **Upw
 
 Using the attributed data collected throughout the investigation, along with a CTF challenge the actor had previously published a write-up about, researchers identified a **LinkedIn profile** containing his photo and additional personal details.
 
-Notably, the latest post on the profile referenced the same GitHub repository previously identified during the investigation. The profile also revealed a birth date of **26 March**.
+Notably, the latest post on the profile referenced the same GitHub repository previously identified during the investigation, and the profile's personal details were consistent with the other independent findings.
 
 ### Step 6: Direct Communication with Quellostanco
 
@@ -198,9 +198,12 @@ Until the next article, stay curious and keep learning.
 
 1. [DeXpose Research — Unmasking Quellostanco: How a Git Commit Exposed a Threat Actor](https://www.dexpose.io/unmasking-quellostanco-how-a-git-commit-exposed-a-threat-actor-targeting-egyptian-infrastructure/)
 2. [MITRE ATT&CK — T1589: Gather Victim Identity Information](https://attack.mitre.org/techniques/T1589/)
-3. [Bellingcat — Online Open Source Investigation Methods & OPSEC](https://www.bellingcat.com/resources/)
-4. [SANS Institute — Operational Security (OPSEC) for Security Researchers](https://www.sans.org/white-papers/)
-5. [CISA — Cyber Threat Intelligence & Attribution Guidelines](https://www.cisa.gov/cybersecurity-best-practices)
+3. [MITRE ATT&CK — T1593: Search Open Websites/Domains](https://attack.mitre.org/techniques/T1593/)
+4. [MITRE ATT&CK — T1597: Search Closed Sources (breach data, threat-intel vendors)](https://attack.mitre.org/techniques/T1597/)
+5. [Bellingcat — Online Investigations Toolkit](https://bellingcat.gitbook.io/toolkit)
+6. [UN OHCHR & UC Berkeley — Berkeley Protocol on Digital Open Source Investigations](https://www.ohchr.org/en/publications/policy-and-methodological-publications/berkeley-protocol-digital-open-source)
+7. [Git Documentation — `git config` (`user.name` / `user.email` are embedded in every commit)](https://git-scm.com/docs/git-config)
+8. [Have I Been Pwned — FAQ on stealer logs and combolists](https://haveibeenpwned.com/FAQs)
 
 ---
 

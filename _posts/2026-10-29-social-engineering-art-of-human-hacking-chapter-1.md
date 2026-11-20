@@ -285,7 +285,11 @@ In the next installment of this series, we will examine [Chapter 2: Information 
 4. Ekman, Paul. *Emotions Revealed: Recognizing Faces and Feelings to Improve Communication and Emotional Life*. Times Books, 2003.
 5. [Social-Engineer.org Official Framework & Knowledge Repository](https://www.social-engineer.org/)
 6. [NIST SP 800-53 Rev. 5: Security and Privacy Controls (AT: Awareness and Training)](https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final)
-   
+7. [Verizon Data Breach Investigations Report (DBIR) — annual statistics on the human element in breaches](https://www.verizon.com/business/resources/reports/dbir/)
+8. [MITRE ATT&CK — T1566: Phishing](https://attack.mitre.org/techniques/T1566/)
+9. [CISA — Avoiding Social Engineering and Phishing Attacks](https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks)
+10. [Social-Engineer.org — The Social Engineering Framework](https://www.social-engineer.org/framework/general-discussion/)
+
 ---
 
 ## Let's Connect

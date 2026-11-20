@@ -36,7 +36,7 @@ In this article, we'll break down each approach with clear definitions, real-wor
 
 ## Why This Matters
 
-According to the [Verizon 2024 Data Breach Investigations Report (DBIR)](https://www.verizon.com/business/resources/reports/dbir/), web application attacks remain one of the most common breach patterns. At the same time, development velocity has never been higher — CI/CD pipelines ship code daily, microservices multiply attack surfaces, and third-party dependencies introduce supply-chain risk.
+According to the [Verizon 2025 Data Breach Investigations Report (DBIR)](https://www.verizon.com/business/resources/reports/dbir/), exploitation of vulnerabilities was the initial access vector in about 20% of breaches (up 34% year over year), and attacks on web applications remain one of the most common breach patterns. At the same time, development velocity has never been higher — CI/CD pipelines ship code daily, microservices multiply attack surfaces, and third-party dependencies introduce supply-chain risk.
 
 The challenge is not finding *a* security tool. The challenge is choosing the right evidence at the right lifecycle stage:
 
@@ -356,7 +356,7 @@ This aligns with the layered verification approach recommended by [OWASP ASVS (A
 | **RASP** | — | Contrast Protect, Imperva RASP, Waratek |
 | **SCA / SBOM** | OSV-Scanner, Trivy, Syft, cdxgen | Snyk, Mend, Black Duck, GitHub Dependabot |
 | **Secrets** | Gitleaks, TruffleHog, detect-secrets | GitHub secret scanning, GitGuardian |
-| **IaC / containers** | Checkov, tfsec, KICS, Trivy, OPA/Conftest | Wiz, Prisma Cloud, Aqua, Snyk IaC |
+| **IaC / containers** | Checkov, Trivy (absorbed tfsec), KICS, OPA/Conftest | Wiz, Prisma Cloud, Aqua, Snyk IaC |
 | **API security** | OWASP ZAP, schemathesis, RESTler | 42Crunch, Noname/Akamai, Salt, Burp |
 
 Names change with acquisitions; treat the table as a starting map, not a buying recommendation.

@@ -1,0 +1,18 @@
+{%- comment -%}
+  Single source of truth for the counters shown in the nav, homepage and
+  roadmaps hub. Everything is computed at build time, so adding a post,
+  a roadmap card or a contributor updates every badge automatically.
+{%- endcomment -%}
+{%- assign stat_posts = site.posts | size -%}
+{%- assign stat_contributors = site.data.contributors | size -%}
+{%- assign _hub = site.tabs | where: 'url', '/roadmaps/' | first -%}
+{%- assign _hub_src = _hub.content | default: '' -%}
+{%- assign _needle_all = 'class="clean-card" data-type="' -%}
+{%- assign _needle_rm = 'class="clean-card" data-type="roadmap"' -%}
+{%- assign _needle_rs = 'class="clean-card" data-type="resource"' -%}
+{%- assign stat_hub_total = _hub_src | split: _needle_all | size | minus: 1 -%}
+{%- assign stat_hub_roadmaps = _hub_src | split: _needle_rm | size | minus: 1 -%}
+{%- assign stat_hub_resources = _hub_src | split: _needle_rs | size | minus: 1 -%}
+{%- if stat_hub_total < 0 -%}{%- assign stat_hub_total = 0 -%}{%- endif -%}
+{%- if stat_hub_roadmaps < 0 -%}{%- assign stat_hub_roadmaps = 0 -%}{%- endif -%}
+{%- if stat_hub_resources < 0 -%}{%- assign stat_hub_resources = 0 -%}{%- endif -%}

@@ -150,7 +150,7 @@ In [Chapter 13: System Updates and Root Access](/posts/android-security-internal
 1. Elenkov, Nikolay. *Android Security Internals*. No Starch Press, 2015. Chapter 12: "SELinux," pp. 319–348.
 2. [Android Open Source Project - Security-Enhanced Linux in Android](https://source.android.com/docs/security/features/selinux)
 3. Smalley, Stephen, and Craig, Robert. *Security Enhanced (SE) Android: Bringing Flexible MAC to Android*. NDSS, 2013.
-4. [AOSP Documentation - Project Treble SELinux Policy Architecture](https://source.android.com/docs/core/architecture/kernel/sepolicy)
+4. [AOSP Documentation - Security-Enhanced Linux in Android](https://source.android.com/docs/security/features/selinux)
 5. Tresys Technology. *SELinux by Example: Using Security Engineered Linux*. Prentice Hall, 2006.
 
 ---

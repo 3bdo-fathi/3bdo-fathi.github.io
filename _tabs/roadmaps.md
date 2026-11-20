@@ -5,6 +5,7 @@ title: Roadmaps & Resources
 permalink: /roadmaps/
 hide_stats: true
 ---
+{% include site-stats.html %}
 
 <style>
   /* Remove duplicate dynamic page title from layout */
@@ -512,18 +513,18 @@ hide_stats: true
       <!-- Tabs -->
       <div class="hub-tabs">
         <button type="button" class="hub-tab-btn active" data-type="all">
-          All <span class="hub-tab-count">(125)</span>
+          All <span class="hub-tab-count">({{ stat_hub_total }})</span>
         </button>
         <button type="button" class="hub-tab-btn" data-type="roadmap">
-          <i class="fi fi-br-route"></i> Roadmaps <span class="hub-tab-count">(21)</span>
+          <i class="fi fi-br-route"></i> Roadmaps <span class="hub-tab-count">({{ stat_hub_roadmaps }})</span>
         </button>
         <button type="button" class="hub-tab-btn" data-type="resource">
-          <i class="fi fi-br-boxes"></i> Resources <span class="hub-tab-count">(104)</span>
+          <i class="fi fi-br-boxes"></i> Resources <span class="hub-tab-count">({{ stat_hub_resources }})</span>
         </button>
       </div>
 
       <div class="hub-meta">
-        <span>Showing <strong id="visible-count">125</strong> items</span>
+        <span>Showing <strong id="visible-count">{{ stat_hub_total }}</strong> items</span>
         <button type="button" id="btn-reset" class="hub-reset">Reset</button>
       </div>
     </div>
@@ -1227,13 +1228,13 @@ hide_stats: true
           <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
           <span class="card-cat-pill">OSINT &amp; Intelligence</span>
           <h3 class="clean-card-title">
-            <a href="https://www.bellingcat.com/resources/how-tos/2021/04/09/investigating-the-internet-bellingcats-online-investigation-toolkit/" target="_blank" rel="noopener noreferrer">Bellingcat Online Investigation Toolkit</a>
+            <a href="https://bellingcat.gitbook.io/toolkit" target="_blank" rel="noopener noreferrer">Bellingcat Online Investigation Toolkit</a>
           </h3>
         </div>
         <p class="clean-card-desc">Digital forensics, geolocation, satellite imagery, and open-source investigative tools.</p>
       </div>
       <div class="clean-card-action">
-        <a href="https://www.bellingcat.com/resources/how-tos/2021/04/09/investigating-the-internet-bellingcats-online-investigation-toolkit/" target="_blank" rel="noopener noreferrer" class="clean-btn">
+        <a href="https://bellingcat.gitbook.io/toolkit" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
         </a>
       </div>
@@ -1261,13 +1262,13 @@ hide_stats: true
           <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
           <span class="card-cat-pill">PrivEsc &amp; Post-Exploit</span>
           <h3 class="clean-card-title">
-            <a href="https://book.hacktricks.xyz/" target="_blank" rel="noopener noreferrer">HackTricks Knowledge Base</a>
+            <a href="https://book.hacktricks.wiki/" target="_blank" rel="noopener noreferrer">HackTricks Knowledge Base</a>
           </h3>
         </div>
         <p class="clean-card-desc">Massive offensive security wiki covering web, network, cloud, and privilege escalation.</p>
       </div>
       <div class="clean-card-action">
-        <a href="https://book.hacktricks.xyz/" target="_blank" rel="noopener noreferrer" class="clean-btn">
+        <a href="https://book.hacktricks.wiki/" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
         </a>
       </div>
@@ -1652,13 +1653,13 @@ hide_stats: true
           <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
           <span class="card-cat-pill">Mobile AppSec</span>
           <h3 class="clean-card-title">
-            <a href="https://github.com/medusax/medusa" target="_blank" rel="noopener noreferrer">Medusa: Extensible Frida Mobile Framework</a>
+            <a href="https://github.com/Ch0pin/medusa" target="_blank" rel="noopener noreferrer">Medusa: Extensible Frida Mobile Framework</a>
           </h3>
         </div>
         <p class="clean-card-desc">Powerful Frida-based dynamic analysis framework for tracing and intercepting Android app behaviors.</p>
       </div>
       <div class="clean-card-action">
-        <a href="https://github.com/medusax/medusa" target="_blank" rel="noopener noreferrer" class="clean-btn">
+        <a href="https://github.com/Ch0pin/medusa" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
         </a>
       </div>
@@ -2632,19 +2633,19 @@ hide_stats: true
         </a>
       </div>
     </article>
-    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="android tamer live distribution linux mobile security testing lab environment">
+    <article class="clean-card" data-type="resource" data-category="mobile" data-keywords="apk-mitm https interception certificate pinning patch network security config apk repackage proxy burp">
       <div class="clean-row-main">
         <div class="clean-row-header">
           <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
           <span class="card-cat-pill">Mobile AppSec</span>
           <h3 class="clean-card-title">
-            <a href="https://androidtamer.com/" target="_blank" rel="noopener noreferrer">Android Tamer: Security Testing Platform</a>
+            <a href="https://github.com/niklashigi/apk-mitm" target="_blank" rel="noopener noreferrer">apk-mitm: Prepare APKs for HTTPS Inspection</a>
           </h3>
         </div>
-        <p class="clean-card-desc">Specialized live Linux distribution preloaded with Android and mobile security testing tools and environments.</p>
+        <p class="clean-card-desc">CLI that patches an APK (Network Security Config, common pinning implementations) and re-signs it so its HTTPS traffic can be intercepted without root.</p>
       </div>
       <div class="clean-card-action">
-        <a href="https://androidtamer.com/" target="_blank" rel="noopener noreferrer" class="clean-btn">
+        <a href="https://github.com/niklashigi/apk-mitm" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
         </a>
       </div>
@@ -2655,13 +2656,13 @@ hide_stats: true
           <span class="card-type-pill type-res"><i class="fi fi-br-boxes"></i> Resource</span>
           <span class="card-cat-pill">Mobile AppSec</span>
           <h3 class="clean-card-title">
-            <a href="https://github.com/Ariel-Alon/Ghidra-JNI-Analyzer" target="_blank" rel="noopener noreferrer">Ghidra JNI Analyzer for Android Native Libraries</a>
+            <a href="https://github.com/Ayrx/JNIAnalyzer" target="_blank" rel="noopener noreferrer">JNIAnalyzer: Ghidra Plugin for Android Native Libraries</a>
           </h3>
         </div>
         <p class="clean-card-desc">Ghidra plugin automating the recovery and annotation of JNI native functions inside Android shared libraries (.so).</p>
       </div>
       <div class="clean-card-action">
-        <a href="https://github.com/Ariel-Alon/Ghidra-JNI-Analyzer" target="_blank" rel="noopener noreferrer" class="clean-btn">
+        <a href="https://github.com/Ayrx/JNIAnalyzer" target="_blank" rel="noopener noreferrer" class="clean-btn">
           <span>Explore</span> <i class="fi fi-br-arrow-up-right"></i>
         </a>
       </div>
