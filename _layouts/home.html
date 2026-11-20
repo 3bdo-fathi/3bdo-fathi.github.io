@@ -1655,6 +1655,13 @@ layout: default
           c.classList.add('revealed');
         });
 
+        const gridEl = document.getElementById('main-post-grid');
+        if (gridEl) {
+          gridEl.classList.remove('view-fade-enter');
+          void gridEl.offsetWidth;
+          gridEl.classList.add('view-fade-enter');
+        }
+
         if (emptyNotice) {
           emptyNotice.style.display = total === 0 ? 'block' : 'none';
         }
@@ -1662,7 +1669,6 @@ layout: default
         renderPagination(totalPages, total);
 
         if (scrollToGrid) {
-          const gridEl = document.getElementById('main-post-grid');
           if (gridEl) {
             const rect = gridEl.getBoundingClientRect();
             if (rect.top < 0) {
@@ -1924,7 +1930,12 @@ layout: default
       tabGrid.addEventListener('click', function () {
         tabGrid.classList.add('active');
         tabFolders.classList.remove('active');
-        if (gridView) gridView.style.display = 'block';
+        if (gridView) {
+          gridView.style.display = 'block';
+          gridView.classList.remove('view-fade-enter');
+          void gridView.offsetWidth;
+          gridView.classList.add('view-fade-enter');
+        }
         if (foldersView) foldersView.style.display = 'none';
         if (tagRail) tagRail.style.display = 'block';
       });
@@ -1933,7 +1944,12 @@ layout: default
         tabFolders.classList.add('active');
         tabGrid.classList.remove('active');
         if (gridView) gridView.style.display = 'none';
-        if (foldersView) foldersView.style.display = 'flex';
+        if (foldersView) {
+          foldersView.style.display = 'flex';
+          foldersView.classList.remove('view-fade-enter');
+          void foldersView.offsetWidth;
+          foldersView.classList.add('view-fade-enter');
+        }
         if (tagRail) tagRail.style.display = 'none';
       });
 

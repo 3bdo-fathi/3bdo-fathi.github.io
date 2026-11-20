@@ -67,20 +67,20 @@ layout: compress
 
         <div class="header-nav-wrap">
           <nav class="desktop-nav" aria-label="Main Navigation">
-            <a href="{{ '/' | relative_url }}" class="nav-link-item">Home</a>
-            <a href="{{ '/roadmaps/' | relative_url }}" class="nav-link-item">
+            <a href="{{ '/' | relative_url }}" class="nav-link-item {% if page.url == '/' or page.url == '/index.html' %}active{% endif %}">Home</a>
+            <a href="{{ '/roadmaps/' | relative_url }}" class="nav-link-item {% if page.url contains '/roadmaps' %}active{% endif %}">
               <span>Roadmaps</span>
               <span class="nav-badge">126</span>
             </a>
-            <a href="{{ '/thanks/' | relative_url }}" class="nav-link-item">
+            <a href="{{ '/thanks/' | relative_url }}" class="nav-link-item {% if page.url contains '/thanks' %}active{% endif %}">
               <span>Contributors</span>
               <span class="nav-badge">6</span>
             </a>
-            <a href="{{ '/archives/' | relative_url }}" class="nav-link-item">Archives</a>
-            <a href="{{ '/contact-me/' | relative_url }}" class="nav-link-item">Contact</a>
+            <a href="{{ '/archives/' | relative_url }}" class="nav-link-item {% if page.url contains '/archives' %}active{% endif %}">Archives</a>
+            <a href="{{ '/contact-me/' | relative_url }}" class="nav-link-item {% if page.url contains '/contact' %}active{% endif %}">Contact</a>
           </nav>
 
-          <a href="{{ '/about/' | relative_url }}" class="whoami-btn" aria-label="About the Researcher">
+          <a href="{{ '/about/' | relative_url }}" class="whoami-btn {% if page.url contains '/about' %}active{% endif %}" aria-label="About the Researcher">
             <span>$ whoami_</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
           </a>
@@ -97,7 +97,7 @@ layout: compress
             <i class="fi fi-br-sun" style="font-size: 14px;"></i>
           </button>
 
-          <button type="button" class="mobile-menu-btn" id="btn-mobile-nav" aria-label="Toggle Navigation Menu">
+          <button type="button" class="mobile-menu-btn" id="btn-mobile-nav" aria-label="Toggle Navigation Menu" aria-expanded="false">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
           </button>
         </div>
@@ -105,18 +105,18 @@ layout: compress
 
       <!-- Mobile Navigation Drawer -->
       <div class="mobile-nav-drawer" id="mobile-nav-drawer">
-        <a href="{{ '/' | relative_url }}" class="mobile-nav-link">Home</a>
-        <a href="{{ '/roadmaps/' | relative_url }}" class="mobile-nav-link">
+        <a href="{{ '/' | relative_url }}" class="mobile-nav-link {% if page.url == '/' or page.url == '/index.html' %}active{% endif %}">Home</a>
+        <a href="{{ '/roadmaps/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/roadmaps' %}active{% endif %}">
           <span>Roadmaps &amp; Resources</span>
           <span class="nav-badge">126</span>
         </a>
-        <a href="{{ '/thanks/' | relative_url }}" class="mobile-nav-link">
+        <a href="{{ '/thanks/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/thanks' %}active{% endif %}">
           <span>Contributors</span>
           <span class="nav-badge">6</span>
         </a>
-        <a href="{{ '/archives/' | relative_url }}" class="mobile-nav-link">Archives</a>
-        <a href="{{ '/contact-me/' | relative_url }}" class="mobile-nav-link">Contact</a>
-        <a href="{{ '/about/' | relative_url }}" class="mobile-nav-link" style="color: var(--tac-green); font-weight: 700;">$ whoami_ &#8599;</a>
+        <a href="{{ '/archives/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/archives' %}active{% endif %}">Archives</a>
+        <a href="{{ '/contact-me/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/contact' %}active{% endif %}">Contact</a>
+        <a href="{{ '/about/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/about' %}active{% endif %}" style="color: var(--tac-green); font-weight: 700;">$ whoami_ &#8599;</a>
       </div>
     </header>
 
@@ -174,7 +174,7 @@ layout: compress
 
     <!-- Back to Top Button -->
     <aside aria-label="Scroll to Top">
-      <button id="back-to-top" type="button" aria-label="Back to top" style="position: fixed; bottom: 2rem; right: 2rem; z-index: 999; background: var(--tac-surface); border: 1px solid var(--tac-border); color: var(--tac-text); border-radius: 8px; width: 42px; height: 42px; display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.3);">
+      <button id="back-to-top" type="button" aria-label="Back to top">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
       </button>
     </aside>
@@ -231,20 +231,28 @@ layout: compress
       </div>
     </div>
 
-    <!-- Global Reading Progress, Mobile Drawer & Keyboard Shortcuts Controller -->
+    <!-- Global Reading Progress, Smooth Navigation, Mobile Drawer & Keyboard Shortcuts Controller -->
     <script>
       (function() {
         const progressBar = document.getElementById('global-progress-bar');
         const bttBtn = document.getElementById('back-to-top');
+        const header = document.querySelector('.site-header');
 
+        // Smooth Header Scroll & Reading Progress Tracker
         window.addEventListener('scroll', function() {
+          const scY = window.scrollY;
+          if (header) {
+            if (scY > 20) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+          }
           const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
           if (totalHeight > 0) {
-            const progress = (window.scrollY / totalHeight) * 100;
+            const progress = (scY / totalHeight) * 100;
             if (progressBar) progressBar.style.width = Math.min(100, Math.max(0, progress)) + '%';
           }
           if (bttBtn) {
-            bttBtn.style.display = window.scrollY > 400 ? 'inline-flex' : 'none';
+            if (scY > 350) bttBtn.classList.add('visible');
+            else bttBtn.classList.remove('visible');
           }
         }, { passive: true });
 
@@ -254,13 +262,72 @@ layout: compress
           });
         }
 
+        // Smooth Mobile Drawer Toggle & Outside-Click Close
         const mobileBtn = document.getElementById('btn-mobile-nav');
         const mobileDrawer = document.getElementById('mobile-nav-drawer');
         if (mobileBtn && mobileDrawer) {
-          mobileBtn.addEventListener('click', function() {
-            mobileDrawer.classList.toggle('open');
+          mobileBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const isOpen = mobileDrawer.classList.toggle('open');
+            mobileBtn.classList.toggle('open', isOpen);
+            mobileBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+
+          document.addEventListener('click', function(e) {
+            if (mobileDrawer.classList.contains('open')) {
+              if (!mobileDrawer.contains(e.target) && !mobileBtn.contains(e.target)) {
+                mobileDrawer.classList.remove('open');
+                mobileBtn.classList.remove('open');
+                mobileBtn.setAttribute('aria-expanded', 'false');
+              }
+            }
           });
         }
+
+        // Instant Prefetcher on Hover / Touch (Zero-Latency Navigation)
+        function initInstantPrefetch() {
+          const prefetched = new Set();
+          function prefetch(url) {
+            if (!url || prefetched.has(url)) return;
+            try {
+              const u = new URL(url, window.location.origin);
+              if (u.origin !== window.location.origin) return;
+              if (u.pathname === window.location.pathname) return;
+              if (u.pathname.endsWith('.xml') || u.pathname.endsWith('.pdf')) return;
+              prefetched.add(url);
+              const link = document.createElement('link');
+              link.rel = 'prefetch';
+              link.href = u.href;
+              document.head.appendChild(link);
+            } catch (e) {}
+          }
+
+          document.addEventListener('mouseover', function(e) {
+            const a = e.target.closest('a');
+            if (a && a.href) prefetch(a.href);
+          }, { passive: true });
+
+          document.addEventListener('touchstart', function(e) {
+            const a = e.target.closest('a');
+            if (a && a.href) prefetch(a.href);
+          }, { passive: true });
+
+          // Smooth Progress Bar Feedback on Internal Navigation Clicks
+          document.addEventListener('click', function(e) {
+            const a = e.target.closest('a');
+            if (!a || !a.href || a.target === '_blank' || a.getAttribute('download') || a.getAttribute('href').startsWith('#')) return;
+            try {
+              const u = new URL(a.href, window.location.origin);
+              if (u.origin === window.location.origin && u.pathname !== window.location.pathname) {
+                if (progressBar) {
+                  progressBar.style.transition = 'width 0.4s cubic-bezier(0.1, 0.9, 0.2, 1)';
+                  progressBar.style.width = '70%';
+                }
+              }
+            } catch (err) {}
+          });
+        }
+        initInstantPrefetch();
 
         // Global Tactical Theme Toggle Controller (Dark / Light)
         function initThemeToggle() {
