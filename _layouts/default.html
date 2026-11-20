@@ -14,6 +14,19 @@ layout: compress
   {%- endif -%}
 >
   <head>
+    <script>
+      (function() {
+        var mode = 'dark';
+        try {
+          var saved = localStorage.getItem('theme') || localStorage.getItem('mode');
+          if (saved === 'light' || saved === 'dark') {
+            mode = saved;
+          }
+        } catch (e) {}
+        document.documentElement.setAttribute('data-bs-theme', mode);
+        document.documentElement.setAttribute('data-mode', mode);
+      })();
+    </script>
     {% include head.html lang=lang %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,7 +94,7 @@ layout: compress
           </button>
 
           <button type="button" class="theme-toggle-btn mode-toggle-btn" data-action="toggle-theme" aria-label="Toggle Theme" title="Toggle Theme">
-            <i class="fas fa-sun" style="font-size: 14px;"></i>
+            <i class="fi fi-br-sun" style="font-size: 14px;"></i>
           </button>
 
           <button type="button" class="mobile-menu-btn" id="btn-mobile-nav" aria-label="Toggle Navigation Menu">
@@ -123,7 +136,7 @@ layout: compress
           <div class="footer-brand-box">
             <a href="{{ '/' | relative_url }}" class="footer-logo">&gt; 0x3bdo_</a>
             <p class="footer-mission">
-              Independent Offensive Security &amp; Threat Research Laboratory. Dissecting active directory attack paths, memory forensics, exploit mechanisms, and hands-on laboratory tradecraft.
+              Open-source offensive tradecraft, red teaming playbooks, and hands-on laboratory research documented by Abdulrahman M. Fathi.
             </p>
           </div>
 
@@ -248,6 +261,61 @@ layout: compress
             mobileDrawer.classList.toggle('open');
           });
         }
+
+        // Global Tactical Theme Toggle Controller (Dark / Light)
+        function initThemeToggle() {
+          const toggleBtns = document.querySelectorAll('.theme-toggle-btn, .mode-toggle-btn, [data-action="toggle-theme"]');
+
+          function updateIcons(mode) {
+            const isDark = mode === 'dark';
+            const iconClass = isDark ? 'fi fi-br-sun' : 'fi fi-br-moon';
+            const titleText = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+            toggleBtns.forEach(function(btn) {
+              btn.setAttribute('title', titleText);
+              btn.setAttribute('aria-label', titleText);
+              const icon = btn.querySelector('i');
+              if (icon) {
+                icon.className = iconClass;
+              }
+            });
+          }
+
+          function getTheme() {
+            return document.documentElement.getAttribute('data-bs-theme') ||
+                   document.documentElement.getAttribute('data-mode') ||
+                   'dark';
+          }
+
+          function applyTheme(mode) {
+            document.documentElement.setAttribute('data-bs-theme', mode);
+            document.documentElement.setAttribute('data-mode', mode);
+            try {
+              localStorage.setItem('theme', mode);
+              localStorage.setItem('mode', mode);
+            } catch (e) {}
+            updateIcons(mode);
+            window.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: mode } }));
+          }
+
+          window.ModeManager = {
+            get current() { return getTheme(); },
+            setMode: function(m) { applyTheme(m); },
+            toggle: function() {
+              const next = getTheme() === 'dark' ? 'light' : 'dark';
+              applyTheme(next);
+            }
+          };
+
+          updateIcons(getTheme());
+
+          toggleBtns.forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+              e.preventDefault();
+              window.ModeManager.toggle();
+            });
+          });
+        }
+        initThemeToggle();
 
         // Global Tactical Shortcuts & Modal Logic
         const shortcutsModal = document.getElementById('shortcuts-modal');
