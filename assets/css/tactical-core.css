@@ -1474,34 +1474,6 @@ html[data-bs-theme="light"] .code-window-bar {
   box-shadow: 0 0 10px var(--tac-green-glow);
 }
 
-/* ── 8. Rotating Radar Sweep Beam & Flowing Attack Paths ── */
-.radar-rotating-group {
-  transform-origin: 300px 160px;
-  animation: radarRotation 8s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes radarRotation {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.path-main {
-  stroke: var(--tac-green);
-  stroke-dasharray: 6 8;
-  animation: attackPathFlow 1.6s linear infinite;
-}
-
-.path-branch {
-  stroke: var(--tac-border-strong);
-  stroke-dasharray: 4 6;
-  animation: attackPathFlow 2.8s linear infinite reverse;
-}
-
-@keyframes attackPathFlow {
-  from { stroke-dashoffset: 28; }
-  to { stroke-dashoffset: 0; }
-}
 
 /* ── 9. Lead Mission Spotlight Banner ── */
 .lead-mission-banner {
@@ -1757,55 +1729,6 @@ html[data-bs-theme="light"] .code-window-bar {
   100% { background-position: 100% center; }
 }
 
-/* Radar Sonar Concentric Wave Pulses */
-.radar-sonar-wave {
-  transform-origin: 300px 160px;
-  animation: sonarWavePulse 4.2s cubic-bezier(0.2, 0.8, 0.35, 1) infinite;
-  pointer-events: none;
-}
-
-.radar-sonar-wave-2 {
-  animation-delay: 2.1s;
-}
-
-@keyframes sonarWavePulse {
-  0% {
-    r: 10px;
-    stroke-width: 2.2px;
-    stroke-opacity: 0.8;
-  }
-  65% {
-    stroke-width: 1.2px;
-    stroke-opacity: 0.3;
-  }
-  100% {
-    r: 255px;
-    stroke-width: 0.4px;
-    stroke-opacity: 0;
-  }
-}
-
-/* Telemetry Scene Laser Scanline */
-.investigation::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent 0%, rgba(52, 211, 153, 0.65) 50%, transparent 100%);
-  box-shadow: 0 0 12px rgba(52, 211, 153, 0.75);
-  pointer-events: none;
-  animation: telemetryScanline 6.5s linear infinite;
-  z-index: 2;
-}
-
-@keyframes telemetryScanline {
-  0% { transform: translateY(0); opacity: 0; }
-  8% { opacity: 0.9; }
-  92% { opacity: 0.9; }
-  100% { transform: translateY(380px); opacity: 0; }
-}
 
 /* Interactive Laser Border on Command Search */
 .command-bar {
@@ -1919,16 +1842,9 @@ html[data-bs-theme="light"] .code-window-bar {
   .hero-kicker,
   .hero-statement,
   .hero-subtext,
-  .hero-stats-row,
   .hero-actions,
-  .investigation,
-  .investigation::after,
-  .radar-sonar-wave,
   .command-bar::after,
-  .hero-word-accent,
-  .radar-rotating-group,
-  .path-main,
-  .path-branch {
+  .hero-word-accent {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
