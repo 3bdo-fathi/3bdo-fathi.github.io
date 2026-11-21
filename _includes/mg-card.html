@@ -1,0 +1,40 @@
+{%- comment -%}
+  Magazine post card. Used by the home page and the Writeups page.
+  Params:
+    post    – the post
+    variant – "lead" (big featured), "side" (compact row) or "card" (grid, default)
+    eager   – true for above-the-fold images
+  Styles: assets/css/magazine.css
+{%- endcomment -%}
+{%- assign p = include.post -%}
+{%- assign v = include.variant | default: "card" -%}
+{%- assign img = p.image.dark | default: p.image.path | default: p.image | default: "/assets/images/default-cover.png" -%}
+{%- assign img_light = p.image.light | default: p.image_light -%}
+{%- assign cat = p.categories.last | default: p.categories.first | default: "General" -%}
+{%- if p.series -%}{%- assign s_meta = site.data.series[p.series] -%}{%- assign kicker = s_meta.title | default: p.series -%}{%- else -%}{%- assign kicker = cat -%}{%- endif -%}
+{%- if v == "lead" -%}{%- assign words = 40 -%}{%- else -%}{%- assign words = 24 -%}{%- endif -%}
+{%- assign tags_str = p.tags | join: ' ' -%}
+{%- assign desc = p.description | default: p.excerpt | strip_html | strip_newlines | truncatewords: words -%}
+<div class="mg-card mg-card--{{ v }}"
+  data-categories="{{ p.categories | join: '||' | downcase }}"
+  data-search="{{ p.title | append: ' ' | append: kicker | append: ' ' | append: desc | append: ' ' | append: tags_str | downcase | escape }}">
+  <a class="mg-card-cover" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    {%- if img_light %}
+      <img class="dark img-dark" src="{{ img }}" alt="" {% if include.eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+      <img class="light img-light" src="{{ img_light }}" alt="" loading="lazy" decoding="async">
+    {%- else %}
+      <img src="{{ img }}" alt="" {% if include.eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+    {%- endif %}
+  </a>
+  <div class="mg-card-body">
+    <span class="mg-kicker">{{ kicker }}</span>
+    <h3 class="mg-card-title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+    {%- if v != "side" %}
+      <p class="mg-card-desc">{{ desc }}</p>
+    {%- endif %}
+    <div class="mg-meta">
+      <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %d, %Y" }}</time>
+      <span>{% include calc-read-time.html content=p.content %} min read</span>
+    </div>
+  </div>
+</div>

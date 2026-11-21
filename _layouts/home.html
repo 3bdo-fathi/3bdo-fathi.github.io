@@ -14,8 +14,9 @@ layout: default
 
 {%- comment -%}
   Homepage — editorial layout.
-  Sections: hero (+ featured post) → security news → series → all writeups
-  (filters + pagination) → roadmaps/contributors. Search lives in a command
+  Magazine front page: featured post + latest list → intro strip → series
+  shelf → more writeups (card grid) → security news → roadmaps/contributors.
+  The full browsable list lives on /archives/. Card styles: magazine.css. Search lives in a command
   palette (Ctrl/⌘+K, "/") instead of a block on the page.
   All colours come from the --tac-* tokens, so light/dark mode work as-is.
 {%- endcomment -%}
@@ -36,68 +37,90 @@ layout: default
   </div>
 </div>
 
-<div class="ed-home">
+<div class="ed-home mg-home">
 
-  <!-- ── Hero ───────────────────────────────────────────── -->
-  {% assign lead_post = posts.first %}
-  <section class="ed-hero" aria-labelledby="ed-hero-title">
-    <div>
-      <span class="ed-eyebrow">Offensive security notebook</span>
-      <h1 class="ed-hero-title" id="ed-hero-title">Offensive security, <em>explained in&nbsp;depth.</em></h1>
-      <p class="ed-hero-lede">
-        Book breakdowns, lab walkthroughs and field notes on Active Directory, Android internals,
-        OSINT, reverse engineering and social engineering. Written by Abdulrahman M. Fathi, with sources you can follow.
-      </p>
-
-      <div class="ed-hero-actions">
-        <button type="button" class="ed-btn ed-btn-search" id="btn-focus-cli" aria-haspopup="dialog" data-open-search>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <span>Search writeups</span>
-          <span class="ed-kbd">Ctrl K</span>
-        </button>
-        <a href="#series" class="ed-btn ed-btn-primary">Browse series</a>
-      </div>
-
-      <dl class="ed-stats">
-        <div><dt>Writeups</dt><dd>{{ stat_posts }}</dd></div>
-        <div><dt>Series</dt><dd>{{ series_groups.size }}</dd></div>
-        <div><dt>Resources</dt><dd>{{ stat_hub_total }}</dd></div>
-        <div><dt>Contributors</dt><dd>{{ stat_contributors }}</dd></div>
-      </dl>
+  <!-- ── Front page: featured + latest ─────────────────── -->
+  <section class="mg-lead" aria-label="Latest writeups">
+    {% assign lead_post = posts.first %}
+    {% if lead_post %}{% include mg-card.html post=lead_post variant="lead" eager=true %}{% endif %}
+    <div class="mg-side">
+      <h2 class="mg-side-head">Just published</h2>
+      {% for post in posts offset: 1 limit: 4 %}
+        {% include mg-card.html post=post variant="side" %}
+      {% endfor %}
     </div>
-
-    {% if lead_post %}
-      {% assign lead_img = lead_post.image.dark | default: lead_post.image.path | default: lead_post.image | default: "/assets/images/default-cover.png" %}
-      {% assign lead_img_light = lead_post.image.light | default: lead_post.image_light %}
-      <a class="ed-feature" href="{{ lead_post.url | relative_url }}" aria-label="Latest: {{ lead_post.title | xml_escape }}">
-        <div class="ed-feature-cover">
-          {% if lead_img_light %}
-            <img src="{{ lead_img }}" alt="" class="dark img-dark" fetchpriority="high" />
-            <img src="{{ lead_img_light }}" alt="" class="light img-light" />
-          {% else %}
-            <img src="{{ lead_img }}" alt="" fetchpriority="high" />
-          {% endif %}
-        </div>
-        <div class="ed-feature-body">
-          <span class="ed-feature-label">Latest</span>
-          <h2 class="ed-feature-title">{{ lead_post.title }}</h2>
-          <div class="ed-meta">
-            <time datetime="{{ lead_post.date | date_to_xmlschema }}">{{ lead_post.date | date: "%b %d, %Y" }}</time>
-            <span>{% include read-time.html content=lead_post.content %}</span>
-          </div>
-        </div>
-      </a>
-    {% endif %}
   </section>
 
-  <!-- ── Security news ──────────────────────────────────── -->
-  {% if site.data.security_news and site.data.security_news.news %}
-  <section class="ed-section" aria-labelledby="ed-news-title">
-    <div class="ed-section-head">
-      <div>
-        <span class="ed-eyebrow">From the wire</span>
-        <h2 class="ed-section-title" id="ed-news-title">Security news</h2>
+  <!-- ── Intro strip ───────────────────────────────────── -->
+  <section class="mg-intro" aria-labelledby="ed-hero-title">
+    <div class="mg-intro-text">
+      <h1 class="mg-intro-title" id="ed-hero-title">Offensive security, <em>explained in&nbsp;depth.</em></h1>
+      <p>Book breakdowns, lab walkthroughs and field notes by Abdulrahman M. Fathi, with sources you can follow.</p>
+    </div>
+    <dl class="mg-stats">
+      <div><dd>{{ stat_posts }}</dd><dt>Writeups</dt></div>
+      <div><dd>{{ series_groups.size }}</dd><dt>Series</dt></div>
+      <div><dd>{{ stat_hub_total }}</dd><dt>Resources</dt></div>
+    </dl>
+    <button type="button" class="ed-btn ed-btn-search mg-intro-search" id="btn-focus-cli" aria-haspopup="dialog" data-open-search>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search writeups</span>
+      <span class="ed-kbd">Ctrl K</span>
+    </button>
+  </section>
+
+  <!-- ── Series shelf ──────────────────────────────────── -->
+  <section class="mg-section" id="series" aria-labelledby="mg-series-title">
+    <div class="mg-section-head">
+      <h2 class="mg-section-title" id="mg-series-title">Series</h2>
+      <div class="mg-shelf-nav">
+        <button type="button" class="mg-shelf-btn" data-shelf="prev" aria-label="Scroll series left">&larr;</button>
+        <button type="button" class="mg-shelf-btn" data-shelf="next" aria-label="Scroll series right">&rarr;</button>
       </div>
+    </div>
+    <div class="mg-shelf" id="mg-series-shelf" tabindex="0" aria-label="Series list, scrolls sideways">
+      {% for group in series_groups %}
+        {% assign meta = site.data.series[group.name] %}
+        {% assign ordered = site.posts | where: "series", group.name | reverse %}
+        {% assign first_part = ordered.first %}
+        {% assign newest_part = ordered.last %}
+        {% assign unit = meta.unit | default: "Parts" | downcase %}
+        {% if group.items.size == 1 %}{% assign unit = unit | append: "#" | replace: "s#", "" | remove: "#" %}{% endif %}
+        {% assign s_img = first_part.image.dark | default: first_part.image.path | default: first_part.image | default: "/assets/images/default-cover.png" %}
+        <a class="mg-series" href="{{ first_part.url | relative_url }}">
+          <span class="mg-series-cover"><img src="{{ s_img }}" alt="" loading="lazy" decoding="async"></span>
+          <span class="mg-series-body">
+            <span class="mg-kicker">{{ group.items.size }} {{ unit }}</span>
+            <span class="mg-series-title">{{ meta.title | default: group.name }}</span>
+            <span class="mg-series-desc">{{ meta.desc | default: first_part.description | strip_html | truncatewords: 16 }}</span>
+            <span class="mg-series-go">Start from part 1 &rarr;</span>
+          </span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ── More writeups ─────────────────────────────────── -->
+  <section class="mg-section" id="writeups" aria-labelledby="mg-latest-title">
+    <div class="mg-section-head">
+      <h2 class="mg-section-title" id="mg-latest-title">More writeups</h2>
+      <a class="mg-section-link" href="{{ '/archives/' | relative_url }}">All {{ posts.size }} writeups &rarr;</a>
+    </div>
+    <div class="mg-grid">
+      {% for post in posts offset: 5 limit: 9 %}
+        {% include mg-card.html post=post %}
+      {% endfor %}
+    </div>
+    <div class="mg-more">
+      <a class="ed-btn ed-btn-primary" href="{{ '/archives/' | relative_url }}">Browse all {{ posts.size }} writeups</a>
+    </div>
+  </section>
+
+  <!-- ── Security news ─────────────────────────────────── -->
+  {% if site.data.security_news and site.data.security_news.news %}
+  <section class="mg-section" aria-labelledby="ed-news-title">
+    <div class="mg-section-head">
+      <h2 class="mg-section-title" id="ed-news-title">Security news</h2>
       {% if site.data.security_news.last_updated %}
         <span class="ed-updated">Updated {{ site.data.security_news.last_updated }}</span>
       {% endif %}
@@ -118,110 +141,8 @@ layout: default
   </section>
   {% endif %}
 
-  <!-- ── Series ─────────────────────────────────────────── -->
-  <section class="ed-section" id="series" aria-labelledby="ed-series-title">
-    <div class="ed-section-head">
-      <div>
-        <span class="ed-eyebrow">Read in order</span>
-        <h2 class="ed-section-title" id="ed-series-title">Series</h2>
-      </div>
-      <a class="ed-section-link" href="{{ '/archives/' | relative_url }}">Archive &rarr;</a>
-    </div>
-
-    <div class="ed-series-grid">
-      {% for group in series_groups %}
-        {% assign meta = site.data.series[group.name] %}
-        {% assign ordered = site.posts | where: "series", group.name | reverse %}
-        {% assign first_part = ordered.first %}
-        {% assign newest_part = ordered.last %}
-        {% assign unit = meta.unit | default: "Parts" | downcase %}
-        {% if group.items.size == 1 %}{% assign unit = unit | append: "#" | replace: "s#", "" | remove: "#" %}{% endif %}
-        <a class="ed-series" href="{{ first_part.url | relative_url }}">
-          <span class="ed-series-count">{{ group.items.size }} {{ unit }}</span>
-          <h3 class="ed-series-title">{{ meta.title | default: group.name }}</h3>
-          <p class="ed-series-desc">{{ meta.desc | default: first_part.description | strip_html | truncatewords: 22 }}</p>
-          <span class="ed-series-foot">
-            <span>Updated {{ newest_part.date | date: "%b %Y" }}</span>
-            <span class="ed-series-go">Start reading &rarr;</span>
-          </span>
-        </a>
-      {% endfor %}
-    </div>
-  </section>
-
-  <!-- ── All writeups ───────────────────────────────────── -->
-  <section class="ed-section" id="writeups" aria-labelledby="ed-writeups-title">
-    <div class="ed-section-head">
-      <div>
-        <span class="ed-eyebrow">Everything</span>
-        <h2 class="ed-section-title" id="ed-writeups-title">All writeups</h2>
-      </div>
-      <a class="ed-section-link" href="{{ '/archives/' | relative_url }}">By date &rarr;</a>
-    </div>
-
-    {% assign filter_defs = "Hack The Box|hack the box;Penetration Testing|penetration testing;Android Security|android security;Mobile Security|mobile security;OSINT|osint;Social Engineering|social engineering;Reverse Engineering|reverse engineering;Network Security|network security;Threat Intelligence|threat intelligence;Scripts|scripts" | split: ";" %}
-    <div class="ed-filters" id="tag-rail-container" role="toolbar" aria-label="Filter writeups by topic">
-        <button type="button" class="tag-pill active" data-filter="all" aria-pressed="true">All<small>{{ posts.size }}</small></button>
-        {% for def in filter_defs %}
-          {% assign parts = def | split: "|" %}
-          {% assign f_count = 0 %}
-          {% for p in posts %}
-            {% assign p_cats = p.categories | join: "||" | downcase %}
-            {% if p_cats contains parts[1] %}{% assign f_count = f_count | plus: 1 %}{% endif %}
-          {% endfor %}
-          {% if f_count > 0 %}
-            <button type="button" class="tag-pill" data-filter="{{ parts[1] }}" aria-pressed="false">{{ parts[0] }}<small>{{ f_count }}</small></button>
-          {% endif %}
-        {% endfor %}
-    </div>
-
-    <ol class="ed-list" id="main-post-grid">
-      {% for post in posts %}
-        {% assign post_cat = post.categories.last | default: post.categories.first | default: "General" %}
-        {% assign post_img = post.image.dark | default: post.image.path | default: post.image | default: "/assets/images/default-cover.png" %}
-        {% assign post_img_light = post.image.light | default: post.image_light %}
-        {% assign post_desc = post.description | default: post.excerpt | strip_html | truncatewords: 32 %}
-        <li class="ed-row" data-categories="{% if post.categories %}{{ post.categories | join: '||' | downcase }}{% endif %}">
-          <time class="ed-row-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d" }}<br>{{ post.date | date: "%Y" }}</time>
-          <div>
-            <span class="ed-row-kicker">{% if post.series %}{% assign s_meta = site.data.series[post.series] %}{{ s_meta.title | default: post.series }}{% else %}{{ post_cat }}{% endif %}</span>
-            <h3 class="ed-row-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-            <p class="ed-row-desc">{{ post_desc }}</p>
-            <div class="ed-meta">
-              <time class="ed-row-mobile-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
-              <span>{% include read-time.html content=post.content %}</span>
-              {% for t in post.tags limit: 2 %}<span>#{{ t }}</span>{% endfor %}
-            </div>
-          </div>
-          <a class="ed-row-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
-            {% if post_img_light %}
-              <img class="dark img-dark" src="{{ post_img }}" alt="" loading="lazy" decoding="async" />
-              <img class="light img-light" src="{{ post_img_light }}" alt="" loading="lazy" decoding="async" />
-            {% else %}
-              <img src="{{ post_img }}" alt="" loading="lazy" decoding="async" />
-            {% endif %}
-          </a>
-        </li>
-      {% endfor %}
-    </ol>
-
-    <div class="ed-empty" id="filter-empty-notice" style="display: none;">
-      <p>No writeups match this topic yet.</p>
-      <button type="button" class="ed-btn" id="btn-reset-tags">Show all {{ posts.size }}</button>
-    </div>
-
-    <div class="ed-pager" id="tactical-pagination">
-      <nav class="ed-pager-bar" aria-label="Writeups pages">
-        <button type="button" class="page-nav-action" id="btn-prev-page" aria-label="Previous page">&larr;</button>
-        <div id="page-numbers-slot" class="ed-pager-bar"></div>
-        <button type="button" class="page-nav-action" id="btn-next-page" aria-label="Next page">&rarr;</button>
-      </nav>
-      <div class="pagination-info" id="pagination-info" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <!-- ── Roadmaps & contributors ────────────────────────── -->
-  <section class="ed-section" aria-label="More from the site">
+  <!-- ── Roadmaps & contributors ───────────────────────── -->
+  <section class="mg-section" aria-label="More from the site">
     <div class="ed-cta-grid">
       <a class="ed-cta" href="{{ '/roadmaps/' | relative_url }}">
         <div class="ed-cta-num">{{ stat_hub_total }}</div>
@@ -243,12 +164,6 @@ layout: default
   (function () {
     const POSTS_PER_PAGE = 10;
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let currentFilter = 'all';
-    let currentPage = 1;
-    function scrollToId(id) {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-    }
 
     /* ── 1. Intro splash ── */
     function initIntro() {
@@ -288,92 +203,30 @@ layout: default
       });
     }
 
-    /* ── 2. Topic filters + pagination ── */
-    function initFiltering() {
-      const pills = Array.from(document.querySelectorAll('.tag-pill[data-filter]'));
-      const rows = Array.from(document.querySelectorAll('#main-post-grid .ed-row'));
-      const emptyNotice = document.getElementById('filter-empty-notice');
-      const pager = document.getElementById('tactical-pagination');
-      const slot = document.getElementById('page-numbers-slot');
-      const prevBtn = document.getElementById('btn-prev-page');
-      const nextBtn = document.getElementById('btn-next-page');
-      const info = document.getElementById('pagination-info');
-
-      function matches(row) {
-        if (currentFilter === 'all') return true;
-        return (row.getAttribute('data-categories') || '').indexOf(currentFilter) !== -1;
+    /* ── 2. Series shelf arrows ── */
+    function initShelf() {
+      const shelf = document.getElementById('mg-series-shelf');
+      if (!shelf) return;
+      const prev = document.querySelector('.mg-shelf-btn[data-shelf="prev"]');
+      const next = document.querySelector('.mg-shelf-btn[data-shelf="next"]');
+      function update() {
+        const max = shelf.scrollWidth - shelf.clientWidth - 2;
+        if (prev) prev.disabled = shelf.scrollLeft <= 2;
+        if (next) next.disabled = shelf.scrollLeft >= max;
       }
-
-      function render(scrollToList) {
-        const matching = rows.filter(matches);
-        const total = matching.length;
-        const pages = Math.max(1, Math.ceil(total / POSTS_PER_PAGE));
-        currentPage = Math.min(Math.max(1, currentPage), pages);
-        const start = (currentPage - 1) * POSTS_PER_PAGE;
-        const visible = new Set(matching.slice(start, start + POSTS_PER_PAGE));
-
-        rows.forEach(function (r) {
-          const show = visible.has(r);
-          r.hidden = !show;
-          if (show) r.classList.add('revealed');
-        });
-
-        if (emptyNotice) emptyNotice.style.display = total === 0 ? 'block' : 'none';
-        if (pager) pager.style.display = pages > 1 ? '' : 'none';
-        if (prevBtn) prevBtn.disabled = currentPage <= 1;
-        if (nextBtn) nextBtn.disabled = currentPage >= pages;
-        if (info) info.textContent = 'Page ' + currentPage + ' of ' + pages + ' · ' + total + ' writeups';
-
-        if (slot) {
-          slot.innerHTML = '';
-          let from = Math.max(1, currentPage - 2);
-          const to = Math.min(pages, from + 4);
-          from = Math.max(1, to - 4);
-          for (let i = from; i <= to; i++) {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'page-num-btn' + (i === currentPage ? ' active' : '');
-            b.textContent = i;
-            if (i === currentPage) b.setAttribute('aria-current', 'page');
-            b.addEventListener('click', function () { currentPage = i; render(true); });
-            slot.appendChild(b);
-          }
-        }
-
-        if (scrollToList) {
-          const head = document.getElementById('writeups');
-          if (head && head.getBoundingClientRect().top < 0) scrollToId('writeups');
-        }
+      function go(dir) {
+        shelf.scrollBy({ left: dir * Math.max(260, shelf.clientWidth * 0.8), behavior: reduceMotion ? 'auto' : 'smooth' });
       }
-
-      function setFilter(f) {
-        currentFilter = f || 'all';
-        currentPage = 1;
-        pills.forEach(function (p) {
-          const on = p.getAttribute('data-filter') === currentFilter;
-          p.classList.toggle('active', on);
-          p.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        render(false);
-      }
-
-      pills.forEach(function (p) {
-        p.addEventListener('click', function () {
-          if (window.TacticalSFX) window.TacticalSFX.click();
-          setFilter(p.getAttribute('data-filter'));
-        });
-      });
-      if (prevBtn) prevBtn.addEventListener('click', function () { currentPage--; render(true); });
-      if (nextBtn) nextBtn.addEventListener('click', function () { currentPage++; render(true); });
-      const resetBtn = document.getElementById('btn-reset-tags');
-      if (resetBtn) resetBtn.addEventListener('click', function () { setFilter('all'); });
-
-      render(false);
+      if (prev) prev.addEventListener('click', function () { go(-1); });
+      if (next) next.addEventListener('click', function () { go(1); });
+      shelf.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
     }
 
     /* ── 4. Reveal on scroll (rows below the fold) ── */
     function initReveal() {
-      const targets = document.querySelectorAll('.ed-series, .ed-row, .ed-news li, .ed-cta');
+      const targets = document.querySelectorAll('.mg-grid .mg-card, .ed-news li, .ed-cta');
       if (!targets.length || reduceMotion || !('IntersectionObserver' in window)) return;
 
       const vh = window.innerHeight;
@@ -402,7 +255,7 @@ layout: default
 
     function init() {
       initIntro();
-      initFiltering();
+      initShelf();
       initReveal();
     }
 

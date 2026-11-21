@@ -1,55 +1,137 @@
 ---
 layout: default
-# Every post, grouped by year. Styles: assets/css/editorial.css (.ed-archive)
+# Writeups page: every post as a card, with topic filters, text filter,
+# sort and "Load more". Card markup: _includes/mg-card.html, styles: magazine.css
 ---
 
 {% include lang.html %}
 
-{% assign archive_years = '' | split: '' %}
-{% for post in site.posts %}
-  {% assign y = post.date | date: '%Y' %}
-  {% unless archive_years contains y %}
-    {% assign archive_years = archive_years | push: y %}
-  {% endunless %}
-{% endfor %}
+{% assign all_posts = site.posts | where_exp: 'item', 'item.hidden != true' %}
 
-<div class="ed-page ed-archive">
+<div class="ed-page mg-archive">
   <header class="ed-page-head">
-    <span class="ed-eyebrow">Archive</span>
+    <span class="ed-eyebrow">Writeups</span>
     <h1 class="ed-page-title">All writeups</h1>
     <p class="ed-page-lede">
-      {{ site.posts.size }} posts, newest first. Browse by
-      <a href="{{ '/categories/' | relative_url }}">category</a> or
-      <a href="{{ '/tags/' | relative_url }}">tag</a>, or press <span class="ed-kbd">Ctrl K</span> to search.
+      {{ all_posts.size }} posts. Filter by topic, type to narrow down, or browse by
+      <a href="{{ '/categories/' | relative_url }}">category</a> and
+      <a href="{{ '/tags/' | relative_url }}">tag</a>.
     </p>
-    {% if archive_years.size > 1 %}
-      <nav class="ed-chip-row" aria-label="Jump to year">
-        {% for y in archive_years %}<a class="ed-chip" href="#year-{{ y }}">{{ y }}</a>{% endfor %}
-      </nav>
-    {% endif %}
   </header>
 
-  {% for post in site.posts %}
-    {% assign cur_year = post.date | date: '%Y' %}
-    {% if cur_year != last_year %}
-      {% unless forloop.first %}</ol></section>{% endunless %}
-      <section class="ed-archive-year" aria-labelledby="year-{{ cur_year }}">
-        <h2 class="ed-archive-year-title" id="year-{{ cur_year }}">{{ cur_year }}</h2>
-        {{ '<ol class="ed-archive-list">' }}
-      {% assign last_year = cur_year %}
-    {% endif %}
+  {% assign filter_defs = "Hack The Box|hack the box;Penetration Testing|penetration testing;Android Security|android security;Mobile Security|mobile security;OSINT|osint;Social Engineering|social engineering;Reverse Engineering|reverse engineering;Network Security|network security;Threat Intelligence|threat intelligence;Scripts|scripts" | split: ";" %}
 
-    <li class="ed-archive-item">
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %d' }}</time>
-      <div class="ed-archive-main">
-        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        <span class="ed-archive-sub">
-          {% if post.series %}{% assign s_meta = site.data.series[post.series] %}{{ s_meta.title | default: post.series }}{% else %}{{ post.categories | last }}{% endif %}
-        </span>
-      </div>
-      <span class="ed-archive-read">{% include calc-read-time.html content=post.content %} min</span>
-    </li>
+  <div class="mg-toolbar">
+    <div class="mg-filter-input">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="mg-filter-text" placeholder="Filter by title, series or tag…" aria-label="Filter writeups" autocomplete="off">
+    </div>
+    <label class="mg-sort">
+      <span>Sort</span>
+      <select id="mg-sort" aria-label="Sort writeups">
+        <option value="new">Newest first</option>
+        <option value="old">Oldest first</option>
+      </select>
+    </label>
+  </div>
 
-    {% if forloop.last %}</ol></section>{% endif %}
-  {% endfor %}
+  <div class="ed-filters mg-pills" role="toolbar" aria-label="Filter writeups by topic">
+    <button type="button" class="tag-pill active" data-filter="all" aria-pressed="true">All<small>{{ all_posts.size }}</small></button>
+    {% for def in filter_defs %}
+      {% assign parts = def | split: "|" %}
+      {% assign f_count = 0 %}
+      {% for p in all_posts %}
+        {% assign p_cats = p.categories | join: "||" | downcase %}
+        {% if p_cats contains parts[1] %}{% assign f_count = f_count | plus: 1 %}{% endif %}
+      {% endfor %}
+      {% if f_count > 0 %}
+        <button type="button" class="tag-pill" data-filter="{{ parts[1] }}" aria-pressed="false">{{ parts[0] }}<small>{{ f_count }}</small></button>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <p class="mg-count" id="mg-count" aria-live="polite"></p>
+
+  <div class="mg-grid" id="mg-archive-grid">
+    {% for post in all_posts %}
+      {% include mg-card.html post=post %}
+    {% endfor %}
+  </div>
+
+  <div class="ed-empty" id="mg-empty" hidden>
+    <p>No writeups match that.</p>
+    <button type="button" class="ed-btn" id="mg-reset">Clear filters</button>
+  </div>
+
+  <div class="mg-more">
+    <button type="button" class="ed-btn ed-btn-primary" id="mg-load-more">Load more</button>
+  </div>
 </div>
+
+<script>
+  (function () {
+    const PAGE = 12;
+    const grid = document.getElementById('mg-archive-grid');
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll('.mg-card'));
+    const pills = Array.from(document.querySelectorAll('.mg-pills .tag-pill[data-filter]'));
+    const input = document.getElementById('mg-filter-text');
+    const sort = document.getElementById('mg-sort');
+    const more = document.getElementById('mg-load-more');
+    const count = document.getElementById('mg-count');
+    const empty = document.getElementById('mg-empty');
+    const reset = document.getElementById('mg-reset');
+    let filter = 'all', query = '', shown = PAGE;
+
+    // Deep link: /archives/?topic=osint
+    try {
+      const t = new URLSearchParams(location.search).get('topic');
+      if (t && pills.some(function (p) { return p.dataset.filter === t; })) filter = t;
+    } catch (e) {}
+
+    function render() {
+      const q = query.trim().toLowerCase();
+      const words = q ? q.split(/\s+/) : [];
+      const matching = cards.filter(function (c) {
+        if (filter !== 'all' && (c.dataset.categories || '').indexOf(filter) === -1) return false;
+        const hay = c.dataset.search || '';
+        return words.every(function (w) { return hay.indexOf(w) !== -1; });
+      });
+      const set = new Set(matching.slice(0, shown));
+      cards.forEach(function (c) { c.hidden = !set.has(c); });
+      more.parentElement.hidden = matching.length <= shown;
+      more.textContent = 'Load more (' + (matching.length - shown) + ' left)';
+      empty.hidden = matching.length !== 0;
+      count.textContent = matching.length === cards.length
+        ? 'Showing ' + Math.min(shown, matching.length) + ' of ' + cards.length + ' writeups'
+        : matching.length + ' matching writeup' + (matching.length === 1 ? '' : 's');
+      pills.forEach(function (p) {
+        const on = p.dataset.filter === filter;
+        p.classList.toggle('active', on);
+        p.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    pills.forEach(function (p) {
+      p.addEventListener('click', function () {
+        if (window.TacticalSFX) window.TacticalSFX.click();
+        filter = p.dataset.filter; shown = PAGE; render();
+      });
+    });
+    let t;
+    input.addEventListener('input', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { query = input.value; shown = PAGE; render(); }, 120);
+    });
+    sort.addEventListener('change', function () {
+      cards.reverse().forEach(function (c) { grid.appendChild(c); });
+      cards.length && render();
+    });
+    more.addEventListener('click', function () { shown += PAGE; render(); });
+    reset.addEventListener('click', function () {
+      filter = 'all'; query = ''; input.value = ''; shown = PAGE; render();
+    });
+
+    render();
+  })();
+</script>
