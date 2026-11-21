@@ -74,3 +74,18 @@ html body .clean-card .clean-card-action a { position: relative; z-index: 1; }
   .share-wrapper button,
   #copy-link { min-width: 40px !important; min-height: 40px !important; display: inline-flex !important; align-items: center; justify-content: center; }
 }
+
+/* ── Wide screens: less empty gutter ─────────────────────────────────── */
+/* At 1920px the 1240px frame left ~340px of blank space on each side.
+   Grow the frame on wide screens; the reading column keeps its measure. */
+@media (min-width: 1500px) {
+  :root,
+  html[data-mode="light"],
+  html[data-bs-theme="light"],
+  html[data-mode="dark"],
+  html[data-bs-theme="dark"] { --tac-container: 1440px; }
+}
+
+/* The faint background "orbs" read as a smudge in the empty space */
+body::before,
+body::after { display: none !important; }

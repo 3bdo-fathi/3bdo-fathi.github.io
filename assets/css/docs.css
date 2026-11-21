@@ -131,3 +131,12 @@ html[data-read-focus="1"] .article-editorial-grid.docs-layout {
   grid-template-columns: minmax(0, var(--ed-measure)) !important;
   justify-content: center;
 }
+
+/* Wide screens: the frame grows to 1440px (responsive.css); give the side
+   columns the extra room, keep the text column at its reading width. */
+@media (min-width: 1500px) {
+  .article-editorial-grid.docs-layout {
+    grid-template-columns: 17rem minmax(0, var(--ed-measure)) 17rem !important;
+    gap: 4rem !important;
+  }
+}
