@@ -1,0 +1,76 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Site-wide responsive & touch fixes. Loaded last (after magazine.css).
+   Found by auditing every page type at 320/375/768/1024 px.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Layout ──────────────────────────────────────────────────────────── */
+/* Categories: a 1fr column never shrinks below its content, so one long word
+   pushed the card past a 320px screen. Let columns shrink, words wrap. */
+.categories-modern-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)) !important; }
+.category-hub-card { min-width: 0; overflow-wrap: break-word; }
+/* header = icon + title + count badge: let the badge drop under the title
+   instead of squeezing the title into a letter-by-letter column */
+.category-hub-card .hub-card-header { flex-wrap: wrap; gap: 0.6rem; }
+.category-hub-card .hub-identity { flex: 1 1 12rem; min-width: 0; }
+.category-hub-card .hub-title-link { word-break: normal; overflow-wrap: break-word; }
+
+/* Home stats on very small phones: 2 x 2 instead of 4 cramped columns */
+@media (max-width: 360px) {
+  .lp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; row-gap: 1rem !important; }
+}
+
+/* Media and long tokens never force sideways scrolling */
+#article-prose-content img,
+#article-prose-content video,
+#article-prose-content iframe { max-width: 100%; height: auto; }
+#article-prose-content a,
+#article-prose-content p > code { overflow-wrap: anywhere; }
+
+/* ── Readable small text (nothing under ~11.5px) ─────────────────────── */
+.post-nav-lbl,
+.code-copy-btn span,
+.mobile-nav-link .nav-badge,
+.hud-label,
+.step-phase,
+.step-mitre,
+.card-type-pill,
+.card-cat-pill { font-size: 0.72rem !important; }
+
+/* Tags page: the tag names themselves were 9.6px */
+.taxonomy-tags .tag > span:first-child { font-size: 0.85rem !important; }
+
+/* Writeups filter: the whole 2.7rem field is tappable, not a 29px strip */
+.mg-filter-input input { align-self: stretch; height: auto; }
+
+/* ── Roadmaps: the whole card opens the link, Explore stays clickable ─── */
+html body .clean-card { position: relative; }
+html body .clean-card .clean-card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+html body .clean-card .clean-card-action,
+html body .clean-card .clean-card-action a { position: relative; z-index: 1; }
+
+/* ── Touch screens: comfortable tap targets (desktop unchanged) ───────── */
+@media (pointer: coarse) {
+  .brand-link { display: inline-flex !important; align-items: center; min-height: 44px; }
+  .code-copy-btn { min-height: 34px !important; padding-inline: 0.75rem !important; }
+  .post-tag-badge { display: inline-flex !important; align-items: center; min-height: 36px; }
+  .post-meta a,
+  .ed-post-author a { display: inline-block; padding-block: 0.4rem; }
+  .ed-post-kicker,
+  .mg-section-link,
+  .hub-action-link,
+  .hub-title-link,
+  .cat-back-link,
+  .card-action-url,
+  .fast-solve-top-pill { display: inline-flex !important; align-items: center; min-height: 36px; }
+  .mobile-nav-link { min-height: 44px; }
+  .supporter-name-txt a { display: inline-block; padding-block: 0.4rem; }
+  /* post share row: icon links were ~20px wide */
+  .share-wrapper a,
+  .share-wrapper button,
+  #copy-link { min-width: 40px !important; min-height: 40px !important; display: inline-flex !important; align-items: center; justify-content: center; }
+}
