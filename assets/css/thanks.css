@@ -26,7 +26,7 @@ h1.dynamic-title { display: none !important; }
 .thanks-simple-wrap h3::before,
 .thanks-simple-wrap h4::before { content: none !important; }
 .thanks-simple-wrap [dir="rtl"],
-.thanks-simple-wrap [lang="ar"] { font-family: "Tajawal", var(--tac-font); }
+.thanks-simple-wrap [lang="ar"] { font-family: var(--tac-font-ar); }
 
 .u-ico { width: 16px; height: 16px; fill: currentColor; display: inline-block; vertical-align: middle; flex-shrink: 0; }
 .u-ico-sm { width: 14px; height: 14px; }
@@ -426,7 +426,7 @@ html .supporter-tag-pill {
 html .supporter-role-txt { margin: 0 0 0.5rem !important; font-size: 0.82rem !important; color: var(--tac-faint) !important; }
 html .supporter-dua-txt {
   margin: 0.4rem 0 0 !important;
-  font-family: "Tajawal", var(--tac-font) !important;
+  font-family: var(--tac-font-ar) !important;
   font-size: 1rem !important;
   line-height: 1.85 !important;
   color: var(--tac-muted) !important;
@@ -552,7 +552,7 @@ html .dua-end-block {
 html .dua-end-ar {
   max-width: 44rem;
   margin: 0 auto 0.75rem;
-  font-family: "Tajawal", var(--tac-font);
+  font-family: var(--tac-font-ar);
   font-size: clamp(1.1rem, 2.2vw, 1.3rem);
   font-weight: 700;
   line-height: 1.9;

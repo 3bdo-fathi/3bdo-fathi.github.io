@@ -1562,14 +1562,14 @@ html[data-mode="dark"] .ed-post-head .post-stat {
    Reader: post typography, text settings, focus mode, reading tools
    html[data-read-size|data-read-font|data-read-focus] set by reader.html
    ══════════════════════════════════════════════════════════════════════ */
-html { --read-size: 17.5px; --read-font: Inter, -apple-system, "Segoe UI", Roboto, sans-serif; --read-lh: 1.75; }
+html { --read-size: 17.5px; --read-font: var(--tac-font); --read-lh: 1.75; }
 html[data-read-size="0"] { --read-size: 15px; }
 html[data-read-size="1"] { --read-size: 16.25px; }
 html[data-read-size="2"] { --read-size: 17.5px; }
 html[data-read-size="3"] { --read-size: 19px; }
 html[data-read-size="4"] { --read-size: 20.75px; }
 html[data-read-font="serif"]  { --read-font: "Source Serif 4", Georgia, "Times New Roman", serif; --read-lh: 1.72; }
-html[data-read-font="access"] { --read-font: "Atkinson Hyperlegible", Inter, sans-serif; --read-lh: 1.8; }
+html[data-read-font="access"] { --read-font: "Atkinson Hyperlegible", var(--tac-font); --read-lh: 1.8; }
 
 /* typography.html forces Atkinson with !important on p/li; the id selector wins */
 #article-prose-content { font-size: var(--read-size); }
@@ -1591,7 +1591,7 @@ html[data-read-font="serif"] #article-prose-content strong { font-weight: 600 !i
 
 /* Arabic / RTL blocks inside posts */
 #article-prose-content .is-ar {
-  font-family: "Tajawal", "Noto Naskh Arabic", var(--read-font) !important;
+  font-family: var(--tac-font-ar) !important;
   font-size: 1.08em !important;
   line-height: 1.95 !important;
   text-align: right;
@@ -1599,7 +1599,7 @@ html[data-read-font="serif"] #article-prose-content strong { font-weight: 600 !i
 #article-prose-content ul[dir="rtl"],
 #article-prose-content ol[dir="rtl"] { padding-right: 1.4em; padding-left: 0; }
 #article-prose-content h2.is-ar,
-#article-prose-content h3.is-ar { font-family: "Tajawal", var(--tac-font) !important; }
+#article-prose-content h3.is-ar { font-family: var(--tac-font-ar) !important; }
 
 /* ── Focus mode: only the text ─────────────────────────────────────── */
 html[data-read-focus="1"] .site-header,
