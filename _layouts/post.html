@@ -13,73 +13,10 @@ tail_includes:
 
 {% include reader.html %}
 
+{%- comment -%} Docs-style 3-column layout: assets/css/docs.css {%- endcomment -%}
+<link rel="stylesheet" href="{{ '/assets/css/docs.css' | relative_url }}">
+
 <article class="px-1" data-toc="{{ enable_toc }}">
-  <header class="ed-post-head">
-    {% if page.series %}
-      {% assign _series_meta = site.data.series[page.series] %}
-      <span class="ed-post-kicker">{{ _series_meta.title | default: page.series }}</span>
-    {% elsif page.categories.size > 0 %}
-      {% assign _cat = page.categories | last %}
-      <a class="ed-post-kicker" href="{{ site.baseurl }}/categories/{{ _cat | slugify | url_encode }}/">{{ _cat }}</a>
-    {% endif %}
-    <h1 data-toc-skip>{{ page.title }}</h1>
-    {% if page.description %}
-      <p class="post-desc">{{ page.description }}</p>
-    {% endif %}
-
-    {% if page.author %}
-      {% assign authors = page.author %}
-    {% elsif page.authors %}
-      {% assign authors = page.authors %}
-    {% endif %}
-    <div class="post-meta ed-post-meta">
-      <span class="ed-post-author">
-        {% if authors %}
-          {% for author in authors %}
-            {% if site.data.authors[author].url -%}
-              <a href="{{ site.data.authors[author].url }}">{{ site.data.authors[author].name }}</a>
-            {%- else -%}
-              {{ site.data.authors[author].name }}
-            {%- endif %}{% unless forloop.last %}, {% endunless %}
-          {% endfor %}
-        {% else %}
-          <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>
-        {% endif %}
-      </span>
-      <span>{% include datetime.html date=page.date tooltip=true lang=lang %}</span>
-      {% assign post_day = page.date | date: '%Y%m%d' | plus: 0 %}
-      {% assign update_day = page.last_modified_at | date: '%Y%m%d' | plus: 0 %}
-      {% if page.last_modified_at and update_day > post_day %}
-        <span>Updated {% include datetime.html date=page.last_modified_at tooltip=true lang=lang %}</span>
-      {% endif %}
-    </div>
-
-    <!-- Stats Bar (Reading Time, Views, Visits, Verified Sources) -->
-    {% include post-stats-styles.html %}
-    {% include post-stats-bar.html lang=lang content=content %}
-
-    <!-- Featured Cover Image (Dark & Light Mode Adaptive) -->
-    {% if page.image %}
-      {% assign dark_cover = page.image.dark | default: page.image.path | default: page.image %}
-      {% assign light_cover = page.image.light | default: page.image_light %}
-      {% capture alt %}alt="{{ page.image.alt | xml_escape | default: "Preview Image" }}"{% endcapture %}
-      {% if page.image.lqip %}
-        {%- capture lqip -%}lqip="{{ page.image.lqip }}"{%- endcapture -%}
-      {% endif %}
-
-      <figure class="post-cover-wrapper mt-4 mb-4 text-center">
-        {% if light_cover %}
-          <img src="{{ dark_cover }}" class="preview-img img-dark{% if page.image.no_bg %} no-bg{% endif %}" {{ alt }} w="1200" h="630" {{ lqip }}>
-          <img src="{{ light_cover }}" class="preview-img img-light{% if page.image.no_bg %} no-bg{% endif %}" {{ alt }} w="1200" h="630" {{ lqip }}>
-        {% else %}
-          <img src="{{ dark_cover }}" class="preview-img{% if page.image.no_bg %} no-bg{% endif %}" {{ alt }} w="1200" h="630" {{ lqip }}>
-        {% endif %}
-        {%- if page.image.alt -%}
-          <figcaption class="text-center pt-2 text-muted small">{{ page.image.alt }}</figcaption>
-        {%- endif -%}
-      </figure>
-    {% endif %}
-  </header>
 
   {% if enable_toc %}
     <div id="toc-bar" class="d-flex align-items-center justify-content-between invisible">
@@ -87,8 +24,78 @@ tail_includes:
     </div>
   {% endif %}
 
-  <div class="article-editorial-grid">
+  <div class="article-editorial-grid docs-layout">
+    <aside class="docs-nav" id="docs-nav" aria-label="{% if page.series %}Series parts{% else %}More writeups{% endif %}">
+      {% include docs-sidebar.html %}
+    </aside>
     <div class="article-main-col">
+    <header class="ed-post-head">
+      {% if page.series %}
+        {% assign _series_meta = site.data.series[page.series] %}
+        <span class="ed-post-kicker">{{ _series_meta.title | default: page.series }}</span>
+      {% elsif page.categories.size > 0 %}
+        {% assign _cat = page.categories | last %}
+        <a class="ed-post-kicker" href="{{ site.baseurl }}/categories/{{ _cat | slugify | url_encode }}/">{{ _cat }}</a>
+      {% endif %}
+      <h1 data-toc-skip>{{ page.title }}</h1>
+      {% if page.description %}
+        <p class="post-desc">{{ page.description }}</p>
+      {% endif %}
+
+      {% if page.author %}
+        {% assign authors = page.author %}
+      {% elsif page.authors %}
+        {% assign authors = page.authors %}
+      {% endif %}
+      <div class="post-meta ed-post-meta">
+        <span class="ed-post-author">
+          {% if authors %}
+            {% for author in authors %}
+              {% if site.data.authors[author].url -%}
+                <a href="{{ site.data.authors[author].url }}">{{ site.data.authors[author].name }}</a>
+              {%- else -%}
+                {{ site.data.authors[author].name }}
+              {%- endif %}{% unless forloop.last %}, {% endunless %}
+            {% endfor %}
+          {% else %}
+            <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>
+          {% endif %}
+        </span>
+        <span>{% include datetime.html date=page.date tooltip=true lang=lang %}</span>
+        {% assign post_day = page.date | date: '%Y%m%d' | plus: 0 %}
+        {% assign update_day = page.last_modified_at | date: '%Y%m%d' | plus: 0 %}
+        {% if page.last_modified_at and update_day > post_day %}
+          <span>Updated {% include datetime.html date=page.last_modified_at tooltip=true lang=lang %}</span>
+        {% endif %}
+      </div>
+
+      <!-- Stats Bar (Reading Time, Views, Visits, Verified Sources) -->
+      {% include post-stats-styles.html %}
+      {% include post-stats-bar.html lang=lang content=content %}
+
+      <!-- Featured Cover Image (Dark & Light Mode Adaptive) -->
+      {% if page.image %}
+        {% assign dark_cover = page.image.dark | default: page.image.path | default: page.image %}
+        {% assign light_cover = page.image.light | default: page.image_light %}
+        {% capture alt %}alt="{{ page.image.alt | xml_escape | default: "Preview Image" }}"{% endcapture %}
+        {% if page.image.lqip %}
+          {%- capture lqip -%}lqip="{{ page.image.lqip }}"{%- endcapture -%}
+        {% endif %}
+
+        <figure class="post-cover-wrapper mt-4 mb-4 text-center">
+          {% if light_cover %}
+            <img src="{{ dark_cover }}" class="preview-img img-dark{% if page.image.no_bg %} no-bg{% endif %}" {{ alt }} w="1200" h="630" {{ lqip }}>
+            <img src="{{ light_cover }}" class="preview-img img-light{% if page.image.no_bg %} no-bg{% endif %}" {{ alt }} w="1200" h="630" {{ lqip }}>
+          {% else %}
+            <img src="{{ dark_cover }}" class="preview-img{% if page.image.no_bg %} no-bg{% endif %}" {{ alt }} w="1200" h="630" {{ lqip }}>
+          {% endif %}
+          {%- if page.image.alt -%}
+            <figcaption class="text-center pt-2 text-muted small">{{ page.image.alt }}</figcaption>
+          {%- endif -%}
+        </figure>
+      {% endif %}
+    </header>
+
       <div class="content" id="article-prose-content">
         {% include series-nav.html %}
         {{ content }}
@@ -506,22 +513,26 @@ tail_includes:
             }
           }
 
-          if ('IntersectionObserver' in window) {
-            const above = new Array(headings.length).fill(false);
-            const observer = new IntersectionObserver(function(entries) {
-              entries.forEach(function(entry) {
-                const i = headings.indexOf(entry.target);
-                // Not intersecting + top above the band = already scrolled past.
-                above[i] = entry.isIntersecting || entry.boundingClientRect.top < entry.rootBounds.top;
-              });
-              let idx = 0;
-              for (let i = 0; i < above.length; i++) { if (above[i]) idx = i; }
-              if (performance.now() < lockUntil) { pendingIdx = idx; return; }
-              setActive(idx);
-            }, { rootMargin: '0px 0px -70% 0px' });
-
-            headings.forEach(function(h) { observer.observe(h); });
+          // Active section = the last heading whose top has passed a line 30%
+          // down the viewport. Computed on scroll (rAF-throttled) rather than
+          // with an IntersectionObserver: a fast flick or jump moves headings
+          // past the observer's band without ever intersecting it, which left
+          // the highlight stuck on the first entry.
+          let spyQueued = false;
+          function spy() {
+            spyQueued = false;
+            const line = window.innerHeight * 0.3;
+            let idx = 0;
+            for (let i = 0; i < headings.length; i++) {
+              if (headings[i].getBoundingClientRect().top <= line) idx = i; else break;
+            }
+            if (performance.now() < lockUntil) { pendingIdx = idx; return; }
+            setActive(idx);
           }
+          function queueSpy() { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } }
+          window.addEventListener('scroll', queueSpy, { passive: true });
+          window.addEventListener('resize', queueSpy, { passive: true });
+          spy();
 
           // Highlight immediately on click instead of waiting for the smooth scroll to finish.
           function unlock() {

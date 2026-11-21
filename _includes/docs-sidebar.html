@@ -1,0 +1,62 @@
+{%- comment -%}
+  Left column of the docs-style post layout (styles: assets/css/docs.css).
+  In a series: every part in order, current one highlighted, progress.
+  Otherwise: other posts from the post's main category.
+{%- endcomment -%}
+{%- if page.series -%}
+  {%- assign ds_posts = site.posts | where: "series", page.series | reverse -%}
+  {%- assign ds_meta = site.data.series[page.series] -%}
+  {%- assign ds_total = ds_posts.size -%}
+  {%- assign ds_idx = 0 -%}
+  {%- for p in ds_posts -%}{%- if p.url == page.url -%}{%- assign ds_idx = forloop.index -%}{%- endif -%}{%- endfor -%}
+  {%- assign ds_pct = ds_idx | times: 100 | divided_by: ds_total -%}
+  <div class="docs-nav-head">
+    <span class="docs-nav-kicker">Series</span>
+    <a class="docs-nav-title" href="{{ ds_posts.first.url | relative_url }}">{{ ds_meta.title | default: page.series }}</a>
+    <span class="docs-nav-progress-label">Part {{ ds_idx }} of {{ ds_total }}</span>
+    <span class="docs-nav-progress" aria-hidden="true"><span style="width: {{ ds_pct }}%"></span></span>
+  </div>
+  <ol class="docs-nav-list">
+    {%- for p in ds_posts -%}
+      {%- assign short = p.title -%}
+      {%- assign short = short | remove: " - Full Solutions" -%}
+      {%- if short contains " - " -%}{%- assign short = short | split: " - " | shift | join: " - " -%}
+      {%- elsif short contains ": " -%}{%- assign short = short | split: ": " | shift | join: ": " -%}{%- endif -%}
+      <li>
+        <a href="{{ p.url | relative_url }}" {% if p.url == page.url %}class="is-current" aria-current="page"{% endif %} title="{{ p.title | xml_escape }}">
+          <span class="docs-nav-num">{{ forloop.index }}</span>
+          <span class="docs-nav-text">{{ short }}</span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ol>
+{%- else -%}
+  {%- assign ds_cat = page.categories | last | default: page.categories.first -%}
+  {%- assign ds_same = site.posts | where_exp: "p", "p.categories contains ds_cat" -%}
+  <div class="docs-nav-head">
+    <span class="docs-nav-kicker">More in</span>
+    <a class="docs-nav-title" href="{{ site.baseurl }}/categories/{{ ds_cat | slugify | url_encode }}/">{{ ds_cat | default: "Writeups" }}</a>
+  </div>
+  <ol class="docs-nav-list is-plain">
+    {%- assign ds_shown = 0 -%}
+    {%- for p in ds_same -%}
+      {%- if ds_shown < 12 -%}
+        <li>
+          <a href="{{ p.url | relative_url }}" {% if p.url == page.url %}class="is-current" aria-current="page"{% endif %}>
+            <span class="docs-nav-text">{{ p.title }}</span>
+          </a>
+        </li>
+        {%- assign ds_shown = ds_shown | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </ol>
+  <a class="docs-nav-all" href="{{ '/archives/' | relative_url }}">All writeups &rarr;</a>
+{%- endif -%}
+<script>
+  /* Long series: bring the current part into view inside the sidebar */
+  (function () {
+    var nav = document.getElementById('docs-nav');
+    var cur = nav && nav.querySelector('.is-current');
+    if (cur && nav.scrollHeight > nav.clientHeight) nav.scrollTop = cur.offsetTop - nav.clientHeight / 2;
+  })();
+</script>
