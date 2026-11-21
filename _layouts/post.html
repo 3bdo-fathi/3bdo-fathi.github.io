@@ -587,18 +587,11 @@ tail_includes:
 
             const bar = document.createElement('div');
             bar.className = 'code-window-bar';
-            bar.innerHTML = [
-              '<div class="code-window-dots">',
-              '  <span class="code-dot code-dot-red"></span>',
-              '  <span class="code-dot code-dot-yellow"></span>',
-              '  <span class="code-dot code-dot-green"></span>',
-              '</div>',
-              '<span style="font-weight: 600; letter-spacing: 0.05em; font-size: 11px;">' + lang + '</span>',
-              '<button type="button" class="code-copy-btn">',
-              '  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
-              '  <span>COPY</span>',
-              '</button>'
-            ].join('');
+            const COPY_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+            const DONE_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+            bar.innerHTML =
+              '<span class="code-window-lang">' + lang.toLowerCase() + '</span>' +
+              '<button type="button" class="code-copy-btn" aria-label="Copy code">' + COPY_ICON + '<span>Copy</span></button>';
 
             block.parentNode.insertBefore(frame, block);
             frame.appendChild(bar);
@@ -608,11 +601,14 @@ tail_includes:
             if (copyBtn) {
               copyBtn.addEventListener('click', function() {
                 if (window.TacticalSFX) window.TacticalSFX.copy();
-                const codeSnippet = block.querySelector('code') ? block.querySelector('code').innerText : block.innerText;
-                navigator.clipboard.writeText(codeSnippet.trim()).then(function() {
-                  const prevHtml = copyBtn.innerHTML;
-                  copyBtn.innerHTML = '<span style="color: var(--tac-green); font-weight: 700;">COPIED!</span>';
-                  setTimeout(function() { copyBtn.innerHTML = prevHtml; }, 2000);
+                // Copy only the code column: with line numbers on, Rouge puts the
+                // numbers in a separate gutter cell of the same table.
+                const codeCell = block.querySelector('td.rouge-code pre') || block.querySelector('pre code') || block.querySelector('code') || block;
+                const codeSnippet = codeCell.innerText.replace(/\n$/, '');
+                navigator.clipboard.writeText(codeSnippet).then(function() {
+                  copyBtn.classList.add('is-copied');
+                  copyBtn.innerHTML = DONE_ICON + '<span>Copied</span>';
+                  setTimeout(function() { copyBtn.classList.remove('is-copied'); copyBtn.innerHTML = COPY_ICON + '<span>Copy</span>'; }, 1800);
                 });
               });
             }

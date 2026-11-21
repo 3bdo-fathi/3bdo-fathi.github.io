@@ -192,3 +192,120 @@ html body .ed-table table:not(.rouge-table) td:first-child { color: var(--tac-te
   :root:root body .ed-table table.is-stackable tbody tr td { background: transparent !important; }
   :root:root body .ed-table table.is-stackable tbody tr td:first-child { background: var(--tac-elevated) !important; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   Code blocks v2: soft frame, quiet bar (language + Copy), muted line
+   numbers that can't be selected, responsive. Bar markup: post.html.
+   ══════════════════════════════════════════════════════════════════════ */
+:root:root .code-window-frame {
+  margin: 1.6rem 0;
+  border: 1px solid var(--tac-border);
+  border-radius: 12px;
+  background: #16181c;
+  box-shadow: none;
+  overflow: hidden;
+}
+:root:root .code-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0.5rem 0.35rem 1rem;
+  background: #1d1f23;
+  border-bottom: 1px solid #2f3336;
+  color: #8b98a5;
+}
+.code-window-lang {
+  font-family: var(--tac-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #8b98a5;
+}
+:root:root .code-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 30px;
+  padding: 0 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #a3a8ad;
+  font: 500 0.78rem var(--tac-font);
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+:root:root .code-copy-btn:hover { background: #2a2d31; color: #e7e9ea; }
+:root:root .code-copy-btn.is-copied { color: #1d9bf0; }
+:root:root .code-copy-btn span { font-size: 0.78rem !important; }
+
+/* code area */
+:root:root .code-window-frame pre,
+:root:root .code-window-frame .highlight,
+:root:root .code-window-frame table.rouge-table { background: transparent !important; }
+:root:root .code-window-frame .highlight > pre,
+:root:root .code-window-frame pre.highlight { padding: 0.85rem 0 !important; }
+:root:root .code-window-frame code,
+:root:root .code-window-frame pre {
+  font-family: var(--tac-mono) !important;
+  font-size: 0.86rem !important;
+  line-height: 1.7 !important;
+  color: #e7e9ea;
+}
+:root:root .code-window-frame td.rouge-code pre { padding: 0 1.1rem !important; }
+/* no-line-number blocks */
+:root:root .code-window-frame .highlight > pre > code { padding: 0 1.1rem; display: block; }
+
+/* line numbers: muted, never selected or copied */
+:root:root .code-window-frame td.rouge-gutter,
+:root:root .code-window-frame td.rouge-gutter pre {
+  -webkit-user-select: none;
+          user-select: none;
+  color: #5b6066 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+:root:root .code-window-frame td.rouge-gutter { padding: 0 0 0 0.9rem !important; width: 1%; }
+:root:root .code-window-frame td.rouge-gutter pre { padding: 0 0.6rem 0 0 !important; text-align: right; border-right: 1px solid #2f3336 !important; }
+
+/* scrolling inside the block, never the page */
+:root:root .code-window-frame .highlight {
+  overflow-x: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: #3e4144 transparent;
+}
+
+@media (max-width: 640px) {
+  :root:root .code-window-frame { border-radius: 10px; margin: 1.25rem 0; }
+  :root:root .code-window-frame code,
+  :root:root .code-window-frame pre { font-size: 0.78rem !important; line-height: 1.6 !important; }
+  /* line numbers take too much room on a phone */
+  :root:root .code-window-frame td.rouge-gutter { display: none !important; }
+  :root:root .code-window-frame td.rouge-code pre { padding: 0 0.85rem !important; }
+}
+/* tighter code spacing: older rules padded the code cell and the block */
+:root:root .code-window-frame td.rouge-code { padding: 0 !important; }
+:root:root .code-window-frame td.rouge-code pre { padding: 0 1.1rem 0 0.9rem !important; margin: 0 !important; }
+:root:root .code-window-frame table.rouge-table { margin: 0 !important; border: 0 !important; }
+:root:root .code-window-frame .highlight > pre,
+:root:root .code-window-frame pre.highlight { padding: 0.7rem 0 !important; margin: 0 !important; }
+
+/* Light mode: light code blocks (X style) so the light syntax colours read */
+html[data-mode="light"]:root .code-window-frame,
+html[data-bs-theme="light"]:root .code-window-frame { background: #f7f9f9; border-color: #e1e8ed; }
+html[data-mode="light"]:root .code-window-bar,
+html[data-bs-theme="light"]:root .code-window-bar { background: #eff3f4; border-bottom-color: #e1e8ed; color: #536471; }
+html[data-mode="light"]:root .code-window-lang,
+html[data-bs-theme="light"]:root .code-window-lang { color: #536471; }
+html[data-mode="light"]:root .code-copy-btn,
+html[data-bs-theme="light"]:root .code-copy-btn { color: #536471; }
+html[data-mode="light"]:root .code-copy-btn:hover,
+html[data-bs-theme="light"]:root .code-copy-btn:hover { background: #e1e8ed; color: #0f1419; }
+html[data-mode="light"]:root .code-window-frame code,
+html[data-mode="light"]:root .code-window-frame pre,
+html[data-bs-theme="light"]:root .code-window-frame code,
+html[data-bs-theme="light"]:root .code-window-frame pre { color: #0f1419; }
+html[data-mode="light"]:root .code-window-frame td.rouge-gutter pre,
+html[data-bs-theme="light"]:root .code-window-frame td.rouge-gutter pre { color: #8b98a5 !important; border-right-color: #e1e8ed !important; }

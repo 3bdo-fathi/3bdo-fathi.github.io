@@ -44,6 +44,58 @@
   }
   .mermaid-wrapper.is-wide { text-align: left !important; }
   .mermaid-wrapper.is-wide svg { margin: 0 !important; }
+  /* Enlarge button + full-screen viewer (see openViewer below) */
+  .mermaid-wrapper { position: relative; }
+  .mermaid-wrapper.has-expand { padding-bottom: 3.25rem !important; }
+  .mermaid-expand {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 34px;
+    padding: 0 0.8rem;
+    border: 1px solid var(--tac-border-strong, #3e4144);
+    border-radius: 999px;
+    background: var(--tac-elevated, #202327);
+    color: var(--tac-text, #e7e9ea);
+    font: 600 0.8rem var(--tac-font, sans-serif);
+    cursor: pointer;
+  }
+  .mermaid-expand svg { display: inline-block !important; width: 14px !important; height: 14px !important; margin: 0 !important; }
+  .mermaid-expand:hover { border-color: var(--tac-green, #1d9bf0); color: var(--tac-green, #1d9bf0); }
+  .mermaid-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: none;
+    background: var(--tac-bg, #000);
+  }
+  .mermaid-viewer.is-open { display: block; }
+  .mermaid-viewer-stage {
+    position: absolute;
+    inset: 3.5rem 0 0 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 1rem 1.25rem 2rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mermaid-viewer-stage svg { display: block; margin: 0 auto; height: auto; }
+  .mermaid-viewer-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--tac-border-strong, #3e4144);
+    border-radius: 50%;
+    background: var(--tac-surface, #16181c);
+    color: var(--tac-text, #e7e9ea);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
   .mermaid-scroll-hint {
     position: sticky;
     left: 0;
@@ -184,32 +236,95 @@
                   - parseFloat(cs.borderLeftWidth || 0) - parseFloat(cs.borderRightWidth || 0);
   }
 
-  // Natural size when it fits, shrink a little when that keeps it readable,
-  // otherwise keep it readable and let the box scroll sideways.
+  // Natural size when it fits; shrink while the text stays readable (0.8x on
+  // desktop, 0.7x on phones); otherwise keep that size and scroll sideways.
+  // Anything shown smaller than its natural size gets an "Enlarge" button
+  // that opens it full screen.
+  const PHONE = window.matchMedia('(max-width: 700px)');
+
   function fitDiagram(wrapper) {
-    const svg = wrapper.querySelector('svg');
+    const svg = wrapper.querySelector(':scope > svg');
     if (!svg) return;
     const vb = svg.viewBox && svg.viewBox.baseVal;
     const natural = vb && vb.width ? vb.width : svg.getBoundingClientRect().width;
     const avail = availWidth(wrapper);
     if (!natural || !avail) return;
+    // phones may shrink a bit further (~10px text) before falling back to scrolling
+    const minScale = PHONE.matches ? 0.7 : MIN_SCALE;
     let width = Math.min(natural, avail);
-    const wide = natural * MIN_SCALE > avail;
-    if (wide) width = natural * MIN_SCALE;
+    let wide = false;
+    if (natural * minScale > avail) { width = natural * minScale; wide = true; }
     svg.removeAttribute('height');
     svg.style.setProperty('width', Math.round(width) + 'px', 'important');
     svg.style.setProperty('max-width', 'none', 'important');
     wrapper.classList.toggle('is-wide', wide);
+    // top-to-bottom diagrams start in the middle: open the scroll box centred
+    if (wide) wrapper.scrollLeft = Math.max(0, (wrapper.scrollWidth - wrapper.clientWidth) / 2);
+
     let hint = wrapper.querySelector('.mermaid-scroll-hint');
     if (wide && !hint) {
       hint = document.createElement('span');
       hint.className = 'mermaid-scroll-hint';
-      hint.textContent = 'Scroll sideways to see the whole diagram \u2192';
+      hint.textContent = '\u2190 Scroll to see more \u2192';
       wrapper.insertBefore(hint, svg);
     } else if (!wide && hint) {
       hint.remove();
     }
+
+    // shown smaller than its readable size (wide on desktop, fitted on phones)
+    const small = width < natural * 0.95;
+    let btn = wrapper.querySelector('.mermaid-expand');
+    if (small && !btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mermaid-expand';
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Enlarge</span>';
+      btn.addEventListener('click', function () { openViewer(wrapper); });
+      wrapper.appendChild(btn);
+    } else if (!small && btn) {
+      btn.remove();
+    }
+    wrapper.classList.toggle('has-expand', small);
   }
+
+  // Full-screen viewer: the diagram at its natural (readable) size, pannable.
+  let viewer;
+  function openViewer(wrapper) {
+    const svg = wrapper.querySelector(':scope > svg');
+    if (!svg) return;
+    if (!viewer) {
+      viewer = document.createElement('div');
+      viewer.className = 'mermaid-viewer';
+      viewer.setAttribute('role', 'dialog');
+      viewer.setAttribute('aria-modal', 'true');
+      viewer.setAttribute('aria-label', 'Diagram');
+      viewer.innerHTML = '<button type="button" class="mermaid-viewer-close" aria-label="Close diagram">&times;</button><div class="mermaid-viewer-stage"></div>';
+      document.body.appendChild(viewer);
+      viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target.closest('.mermaid-viewer-close')) closeViewer(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && viewer.classList.contains('is-open')) closeViewer(); });
+    }
+    const stage = viewer.querySelector('.mermaid-viewer-stage');
+    const copy = svg.cloneNode(true);
+    const vb = svg.viewBox && svg.viewBox.baseVal;
+    copy.style.setProperty('width', Math.round(vb && vb.width ? vb.width : svg.getBoundingClientRect().width) + 'px', 'important');
+    copy.style.setProperty('max-width', 'none', 'important');
+    stage.innerHTML = '';
+    stage.appendChild(copy);
+    viewer.classList.add('is-open');
+    document.documentElement.style.overflow = 'hidden';
+    stage.scrollLeft = Math.max(0, (stage.scrollWidth - stage.clientWidth) / 2);
+    stage.scrollTop = 0;
+    viewer.querySelector('.mermaid-viewer-close').focus();
+  }
+  function closeViewer() {
+    viewer.classList.remove('is-open');
+    viewer.querySelector('.mermaid-viewer-stage').innerHTML = '';
+    document.documentElement.style.overflow = '';
+  }
+
+  PHONE.addEventListener && PHONE.addEventListener('change', function () {
+    document.querySelectorAll('.mermaid-wrapper').forEach(fitDiagram);
+  });
 
   let resizeTimer;
   window.addEventListener('resize', function () {
