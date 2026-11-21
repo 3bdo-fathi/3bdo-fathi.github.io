@@ -242,3 +242,27 @@ html[data-read-focus="1"] .article-editorial-grid.docs-layout {
    .toc-link; our rail is the link's own left border */
 :root:root .toc-sticky-sidebar .toc-link::before,
 :root:root .toc-sticky-sidebar .toc-link::after { display: none !important; content: none !important; }
+
+/* ── Post header: smaller cover so the article starts on the first screen ── */
+@media (min-width: 768px) {
+  .docs-layout .ed-post-head .post-cover-wrapper {
+    max-width: 520px !important;
+    margin: 1.75rem 0 0 !important;
+    text-align: left !important;
+  }
+  .docs-layout .ed-post-head .post-cover-wrapper img { width: 100% !important; height: auto !important; }
+}
+
+/* ── "Continue where you left off": bottom of the screen, above the reading
+   bar, instead of covering the top of the page ── */
+:root:root .ed-resume {
+  top: auto;
+  bottom: 78px;
+  transform: translate(-50%, 12px);
+  width: max-content;
+}
+:root:root .ed-resume.is-in { transform: translate(-50%, 0); }
+:root:root .ed-resume #ed-resume-text { flex: 1 1 auto; line-height: 1.35; }
+@media (max-width: 575px) {
+  :root:root .ed-resume { bottom: 74px; font-size: 0.84rem; }
+}
