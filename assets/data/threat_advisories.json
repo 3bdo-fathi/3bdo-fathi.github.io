@@ -1,13 +1,30 @@
 {
   "catalog_version": "2026.11.21",
   "total_catalog_count": 24,
-  "last_updated": "2026-11-21 04:55 UTC",
+  "last_updated": "2026-11-21 13:56 UTC",
   "sources": [
     "CISA KEV (Actively Exploited)",
     "GitHub Advisory Database (GHSA Criticals)",
     "NIST NVD"
   ],
   "advisories": [
+    {
+      "id": "CVE-2026-120539",
+      "source": "GitHub GHSA",
+      "source_code": "GHSA",
+      "vendor": "OpenSource",
+      "product": "Package",
+      "name": "The Restrictions for BuddyPress plugin for WordPress is vulnerable to Remote Code Execution in...",
+      "desc": "The Restrictions for BuddyPress plugin for WordPress is vulnerable to Remote Code Execution in...",
+      "date": "Nov 21, 2026",
+      "raw_date": "2026-11-21",
+      "tag": "Critical RCE",
+      "severity": "HIGH",
+      "score": "CVSS 9.8",
+      "trend": "▲ SURGE",
+      "trend_class": "trend-warning",
+      "link": "https://github.com/advisories/GHSA-j47j-q6m5-x2fg"
+    },
     {
       "id": "CVE-2026-129448",
       "source": "CISA KEV",
@@ -262,23 +279,6 @@
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
       "link": "https://github.com/advisories/GHSA-j42g-7277-7599"
-    },
-    {
-      "id": "CVE-2026-127027",
-      "source": "GitHub GHSA",
-      "source_code": "GHSA",
-      "vendor": "OpenSource",
-      "product": "Package",
-      "name": "Poste.io is vulnerable to remote code execution in DMARC report processing. Email sent to dmarc...",
-      "desc": "Poste.io is vulnerable to remote code execution in DMARC report processing. Email sent to dmarc...",
-      "date": "Nov 20, 2026",
-      "raw_date": "2026-11-20",
-      "tag": "Critical RCE",
-      "severity": "HIGH",
-      "score": "CVSS 9.8",
-      "trend": "▲ SURGE",
-      "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-r4xm-prg5-2jvj"
     },
     {
       "id": "CVE-2024-10441",
