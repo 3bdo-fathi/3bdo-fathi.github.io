@@ -4,6 +4,7 @@ order: 2
 title: Roadmaps & Resources
 permalink: /roadmaps/
 hide_stats: true
+description: "Curated cybersecurity learning roadmaps and hand-picked tools, labs and references, sorted by topic: AD, web, mobile, cloud, DFIR, OSINT and more."
 ---
 {% include site-stats.html %}
 

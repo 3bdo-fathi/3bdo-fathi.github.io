@@ -4,6 +4,7 @@ order: 1
 title: About Me
 permalink: /about/
 hide_stats: true
+description: "About Abdulrahman M. Fathi (0x3bdo): cybersecurity engineer and penetration tester, and why this notebook of offensive security writeups exists."
 ---
 
 <style>

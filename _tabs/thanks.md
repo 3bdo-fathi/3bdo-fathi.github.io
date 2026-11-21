@@ -5,6 +5,7 @@ order: 3
 title: Thanks & Supporters
 permalink: /thanks/
 hide_stats: true
+description: "The researchers, mentors and supporters behind 0x3bdo: knowledge contributors, infrastructure support and the Wall of Honor."
 ---
 
 {%- comment -%} Styles: assets/css/thanks.css {%- endcomment -%}

@@ -6,6 +6,7 @@ title: Contact Me
 permalink: /contact-me/
 image: /assets/images/site/preview.jpg
 hide_stats: true
+description: "Get in touch with Abdulrahman M. Fathi (0x3bdo) about security research, collaboration, corrections or questions on a writeup."
 ---
 
 <style>

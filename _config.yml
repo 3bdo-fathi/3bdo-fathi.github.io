@@ -183,6 +183,9 @@ defaults:
     values:
       layout: page
       permalink: /:title/
+      # Site pages, not articles: structured data says WebPage
+      seo:
+        type: WebPage
 
 sass:
   style: compressed
