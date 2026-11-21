@@ -37,6 +37,17 @@ layout: compress
   </head>
 
   <body>
+    <!-- Chirpy's bundled JS binds to these; keep hidden stubs so its init doesn't throw -->
+    <button id="sidebar-trigger" type="button" hidden aria-hidden="true" tabindex="-1" style="display:none"></button>
+    <div id="mask" hidden style="display:none"></div>
+    <div class="chirpy-js-stubs" hidden aria-hidden="true" style="display:none">
+      <div id="sidebar"></div><div id="topbar-title"></div>
+      <button id="search-trigger" type="button" tabindex="-1"></button>
+      <div id="search"><input id="search-input" type="search" tabindex="-1"><button id="search-cancel" type="button" tabindex="-1"></button></div>
+      <div id="search-result-wrapper"><div id="search-hints"></div><div id="search-results"></div></div>
+      <div id="toc-bar"><button id="toc-solo-trigger" type="button" tabindex="-1"></button></div>
+      <dialog id="toc-popup"><button id="toc-popup-close" type="button" tabindex="-1"></button></dialog>
+    </div>
     {% include site-stats.html %}
     <!-- Pinned Reading Progress Bar -->
     <div class="reading-progress-track" aria-hidden="true">
