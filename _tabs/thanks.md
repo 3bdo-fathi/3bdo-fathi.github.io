@@ -63,95 +63,48 @@ hide_stats: true
       </button>
     </div>
 
-    <!-- Featured contributor -->
-    <div class="spotlight-box">
-      <div class="spotlight-top-line">
-        <span class="card-category-tag">Security Researchers</span>
-      </div>
-
-      <h3 class="spotlight-name-text">
-        <a href="https://www.linkedin.com/in/tarek-mostafa-277b911a4/" target="_blank" rel="noopener noreferrer">
-          Tarek Mostafa (@0x7ORVS)
-        </a>
-      </h3>
-      <p class="spotlight-role-text">Malware Analyst &amp; Security Researcher</p>
-
-      <p class="spotlight-body-p">
-        Authoring deep-dive malware analysis and reverse engineering research papers on advanced threat actors and ransomware families (NightSpire, Akira).
-      </p>
-
-      <p class="spotlight-impact-p">
-        <strong>Why It Matters:</strong> Provides granular decompilation workflows, IoC extraction, and advanced binary triage methodologies.
-      </p>
-
-      <div class="card-footer-row">
-        <div class="card-tag-pills">
-          <span class="tag-micro">Malware Analysis</span>
-          <span class="tag-micro">Ransomware</span>
-          <span class="tag-micro">Reverse Engineering</span>
-        </div>
-        <a href="https://7orvs.github.io/" target="_blank" rel="noopener noreferrer" class="card-action-url">
-          <span>0x70RVS Research Blog</span>
-          <svg class="u-ico u-ico-sm" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <!-- Responsive Grid of Contributors -->
+    <!-- Contributor cards (loop). Data: _data/contributors.yml -->
     <div class="cards-grid-2col" data-loop data-loop-speed="28" tabindex="0" role="region" aria-label="Knowledge contributors, scrolls automatically">
-      {% if site.data.contributors %}
-        {% for c in site.data.contributors %}
-          {% unless c.spotlight %}
-            <article class="person-card">
-              <div>
-                <div class="card-top-header">
-                  <div>
-                    <h3 class="card-person-name">
-                      {% if c.profile_link %}
-                        <a href="{{ c.profile_link }}" target="_blank" rel="noopener noreferrer">
-                          <span>{{ c.name }}</span>
-                          {% if c.handle %}
-                            <span style="font-weight: 500; opacity: 0.7; font-size: 0.78rem;">({{ c.handle }})</span>
-                          {% endif %}
-                          <svg class="u-ico u-ico-sm" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
-                        </a>
-                      {% else %}
-                        <span>{{ c.name }}</span>
-                      {% endif %}
-                    </h3>
-                    <p class="card-person-role">{{ c.title }}</p>
-                  </div>
-
-                  <span class="card-category-tag">{{ c.category | default: "Security Researchers" }}</span>
-                </div>
-
-                <p class="card-body-text">{{ c.contribution }}</p>
-
-                {% if c.why_it_matters %}
-                  <p class="card-impact-text">
-                    <strong>Impact:</strong> {{ c.why_it_matters }}
-                  </p>
+      {% for c in site.data.contributors %}
+        {% assign name_parts = c.name | split: " " %}
+        <div class="contrib-card" style="--pc-hue: {{ forloop.index | times: 67 | plus: 140 | modulo: 360 }};">
+          <div class="pc-head">
+            <span class="pc-avatar" aria-hidden="true">{{ name_parts[0] | slice: 0 }}{% if name_parts.size > 1 %}{{ name_parts[1] | slice: 0 }}{% endif %}</span>
+            <div class="pc-id">
+              <h3 class="card-person-name">
+                {% if c.profile_link %}
+                  <a href="{{ c.profile_link }}" target="_blank" rel="noopener noreferrer">{{ c.name }}</a>
+                {% else %}
+                  {{ c.name }}
                 {% endif %}
-              </div>
+              </h3>
+              <p class="card-person-role">
+                {% if c.handle %}<span class="pc-handle">{{ c.handle }}</span>{% endif %}
+                <span>{{ c.title }}</span>
+              </p>
+            </div>
+            <span class="card-category-tag">{{ c.category | default: "Security Researchers" }}</span>
+          </div>
 
-              <div class="card-footer-row">
-                <div class="card-tag-pills">
-                  {% for t in c.topics %}
-                    <span class="tag-micro">{{ t }}</span>
-                  {% endfor %}
-                </div>
+          <p class="card-body-text">{{ c.contribution }}</p>
 
-                {% if c.resource_url %}
-                  <a href="{{ c.resource_url }}" target="_blank" rel="noopener noreferrer" class="card-action-url">
-                    <span>{{ c.resource_title | default: "Resource" }}</span>
-                    <svg class="u-ico u-ico-sm" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
-                  </a>
-                {% endif %}
-              </div>
-            </article>
-          {% endunless %}
-        {% endfor %}
-      {% endif %}
+          {% if c.why_it_matters %}
+            <p class="card-impact-text"><strong>Why it matters</strong>{{ c.why_it_matters }}</p>
+          {% endif %}
+
+          <div class="card-footer-row">
+            <div class="card-tag-pills">
+              {% for t in c.topics limit: 4 %}<span class="tag-micro">{{ t }}</span>{% endfor %}
+            </div>
+            {% if c.resource_url %}
+              <a href="{{ c.resource_url }}" target="_blank" rel="noopener noreferrer" class="card-action-url">
+                <span>{{ c.resource_title | default: "Resource" }}</span>
+                <svg class="u-ico u-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
     </div>
 
     <!-- Community Resources Callout -->

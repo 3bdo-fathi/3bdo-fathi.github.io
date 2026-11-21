@@ -13,9 +13,6 @@
   profile_link: "https://www.linkedin.com/in/tarek-mostafa-277b911a4/"
   title: "Malware Analyst & Security Researcher"
   category: "Security Researchers"
-  spotlight: true
-  spotlight_badge: "Contributor of the Month"
-  spotlight_month: "November 2026"
   contribution: "Authoring deep-dive malware analysis and reverse engineering research papers on advanced threat actors and ransomware families (NightSpire, Akira)."
   why_it_matters: "Provides the offensive and defensive community with granular decompilation workflows, IoC threat extraction, and advanced binary triage methodologies."
   topics:
@@ -32,7 +29,6 @@
   profile_link: "https://www.linkedin.com/in/mohabnasser/"
   title: "Security Researcher & Penetration Tester"
   category: "Educational Content Creators"
-  spotlight: false
   contribution: "Building the comprehensive Hack The Box CPTS Arabic community walkthrough guide and laboratory playbook."
   why_it_matters: "Translates complex multi-subnet pivoting, Active Directory attack graphs, and penetration testing methodologies into an accessible Arabic curriculum for hundreds of students."
   topics:
@@ -49,7 +45,6 @@
   profile_link: "https://www.linkedin.com/in/hossam-shady-123330193/"
   title: "Founder & Lead Instructor at Red Nexus Academy"
   category: "Technical Mentors"
-  spotlight: false
   contribution: "Architecting and publishing the modular 8-phase interactive Bug Bounty and Web Pentest Methodology."
   why_it_matters: "Establishes a systematic, repeatable framework for web vulnerability research, structured reconnaissance, and professional reporting workflows."
   topics:
@@ -66,7 +61,6 @@
   profile_link: "https://github.com/Matter0x00"
   title: "Security Researcher & Wireless Pentesting Author"
   category: "Security Researchers"
-  spotlight: false
   contribution: "Authoring 'Awesome Wi-Fi Pentest' (Wireless PenTest Notes - The Attacker's Playbook)."
   why_it_matters: "Synthesizes complex 802.11 standards, WPA3 SAE auditing, enterprise 802.1X rogue attacks, and practical red-team wireless tradecraft into an indispensable field reference."
   topics:
@@ -83,7 +77,6 @@
   profile_link: "https://www.linkedin.com/in/3bdo-fathi"
   title: "Senior Penetration Tester & Red Teamer"
   category: "Community Contributors"
-  spotlight: false
   contribution: "Technical review and lab validation for Active Directory Kerberos attack chains and multi-stage pivoting writeups."
   why_it_matters: "Ensures technical depth, validates evasion tactics under realistic enterprise configurations, and strengthens offensive methodologies."
   topics:
