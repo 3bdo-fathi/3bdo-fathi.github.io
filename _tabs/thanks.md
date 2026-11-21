@@ -710,9 +710,26 @@ hide_stats: true
   .supporters-list {
     display: grid;
     grid-template-columns: 1fr;
+    align-content: start;
     gap: 0.85rem;
     margin-bottom: 1.5rem;
+    /* The wall keeps growing: scroll inside the box instead of stretching the page */
+    max-height: min(560px, 70vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 0.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--tac-border-strong, #3a3f45) transparent;
   }
+
+  .supporters-list:focus-visible {
+    outline: 2px solid var(--tac-green, #22c55e);
+    outline-offset: 4px;
+    border-radius: 8px;
+  }
+
+  .supporters-list::-webkit-scrollbar { width: 6px; }
+  .supporters-list::-webkit-scrollbar-thumb { background: var(--tac-border-strong, #3a3f45); border-radius: 3px; }
 
   @media (min-width: 600px) {
     .supporters-list {
@@ -1469,7 +1486,7 @@ hide_stats: true
     </div>
 
     <!-- Responsive Clean Supporters Grid -->
-    <div class="supporters-list">
+    <div class="supporters-list" tabindex="0" role="region" aria-label="Supporters list, scrollable">
       {% if site.data.supporters %}
         {% for s in site.data.supporters %}
           <div class="supporter-box">
