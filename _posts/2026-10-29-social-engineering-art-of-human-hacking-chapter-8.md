@@ -50,9 +50,9 @@ sequenceDiagram
 
     Mitnick->>Operator: Calls posing as Regional Police Investigator
     Mitnick->>Operator: Requests urgent vehicle registration owner lookup for ongoing pursuit
-    Operator->>Mitnick: Cites privacy rules; hesitates to disclose record
+    Operator->>Mitnick: Cites privacy rules and hesitates to disclose the record
     Mitnick->>Operator: Leverages Authority & Urgency: "An officer's safety is on the line right now!"
-    Operator-->>Mitnick: Overwhelmed by panic; reads confidential vehicle record
+    Operator-->>Mitnick: Overwhelmed by panic, reads confidential vehicle record
     Mitnick->>Dispatch: Pivots with new record to obtain driver license photo via fax
 ```
 

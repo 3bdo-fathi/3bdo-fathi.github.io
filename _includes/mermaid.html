@@ -27,28 +27,49 @@
     box-shadow: none !important;
   }
 
+  /* Width is set per diagram by fitDiagram() below: never upscaled past its
+     natural size, never shrunk past a readable size (wide ones scroll). */
   .mermaid-wrapper svg {
-    max-width: 100% !important;
     height: auto !important;
     display: block !important;
     margin: 0 auto !important;
   }
+  .mermaid-wrapper.is-wide { text-align: left !important; }
+  .mermaid-wrapper.is-wide svg { margin: 0 !important; }
+  .mermaid-scroll-hint {
+    position: sticky;
+    left: 0;
+    display: block;
+    margin: -0.5rem 0 0.75rem;
+    font-family: var(--tac-mono, monospace);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--tac-faint, #7f8984);
+    text-align: left;
+  }
 
-  /* Mermaid sizes each label box while measuring off-page; article prose
-     rules (line-height, margins, font) would make the visible text larger
-     than that box and clip it. Keep labels neutral. */
-  /* Labels may be measured a few px narrower than they render; let them spill
-     instead of cutting off the last letters (common on subgraph titles). */
+  /* Mermaid 10 wraps labels in <p> and measures them off-page. The article's
+     reading rules (#article-prose-content p: margin, line-height, font) beat a
+     class selector and made the text bigger than its box, so it spilled out.
+     The id prefix gives these rules enough weight to keep labels neutral. */
   .mermaid-wrapper foreignObject { overflow: visible !important; }
 
-  .mermaid-wrapper foreignObject div,
-  .mermaid-wrapper foreignObject span,
-  .mermaid-wrapper foreignObject p {
+  /* Also match Mermaid's off-page measuring copy (same SVG, outside the
+     wrapper), so labels are measured with exactly the styles they render with. */
+  #article-prose-content .mermaid-wrapper foreignObject div,
+  #article-prose-content .mermaid-wrapper foreignObject span,
+  #article-prose-content .mermaid-wrapper foreignObject p,
+  svg[aria-roledescription] foreignObject div,
+  svg[aria-roledescription] foreignObject span,
+  svg[aria-roledescription] foreignObject p {
     line-height: 1.5 !important;
     margin: 0 !important;
     padding: 0 !important;
     letter-spacing: normal !important;
     font-size: inherit !important;
+    font-family: inherit !important;
+    text-align: inherit !important;
+    max-width: none !important;
   }
 
   /* Smooth loading pulse */
@@ -91,7 +112,8 @@
       theme: 'base',
       securityLevel: 'loose',
       fontFamily: "Inter, -apple-system, 'Segoe UI', sans-serif",
-      flowchart: { curve: 'basis', padding: 14, nodeSpacing: 36, rankSpacing: 48, htmlLabels: true, useMaxWidth: true },
+      htmlLabels: false,
+      flowchart: { curve: 'basis', padding: 14, nodeSpacing: 36, rankSpacing: 48, htmlLabels: false, useMaxWidth: true },
       sequence: { mirrorActors: false, actorMargin: 56, boxMargin: 8, noteMargin: 10, messageMargin: 34, useMaxWidth: true, wrap: true },
       themeVariables: {
         darkMode: dark,
@@ -136,6 +158,54 @@
     };
   }
 
+  // Text is drawn at 14px; never let it go below ~11px (0.8x) — scroll instead.
+  const MIN_SCALE = 0.8;
+
+  function svgWidth(svgText) {
+    const m = /viewBox="[\d.\-]+\s+[\d.\-]+\s+([\d.]+)/.exec(svgText);
+    return m ? parseFloat(m[1]) : 0;
+  }
+
+  function availWidth(wrapper) {
+    const cs = getComputedStyle(wrapper);
+    return wrapper.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+  }
+
+  // Natural size when it fits, shrink a little when that keeps it readable,
+  // otherwise keep it readable and let the box scroll sideways.
+  function fitDiagram(wrapper) {
+    const svg = wrapper.querySelector('svg');
+    if (!svg) return;
+    const vb = svg.viewBox && svg.viewBox.baseVal;
+    const natural = vb && vb.width ? vb.width : svg.getBoundingClientRect().width;
+    const avail = availWidth(wrapper);
+    if (!natural || !avail) return;
+    let width = Math.min(natural, avail);
+    const wide = natural * MIN_SCALE > avail;
+    if (wide) width = natural * MIN_SCALE;
+    svg.removeAttribute('height');
+    svg.style.setProperty('width', Math.round(width) + 'px', 'important');
+    svg.style.setProperty('max-width', 'none', 'important');
+    wrapper.classList.toggle('is-wide', wide);
+    let hint = wrapper.querySelector('.mermaid-scroll-hint');
+    if (wide && !hint) {
+      hint = document.createElement('span');
+      hint.className = 'mermaid-scroll-hint';
+      hint.textContent = 'Scroll sideways to see the whole diagram \u2192';
+      wrapper.insertBefore(hint, svg);
+    } else if (!wide && hint) {
+      hint.remove();
+    }
+  }
+
+  let resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      document.querySelectorAll('.mermaid-wrapper').forEach(fitDiagram);
+    }, 150);
+  });
+
   async function renderAllMermaid() {
     if (typeof mermaid === 'undefined') {
       return;
@@ -177,8 +247,20 @@
       wrapper.classList.add('is-rendering');
       const uniqueId = 'mermaid-svg-' + (renderIdCounter++);
       try {
-        const renderResult = await mermaid.render(uniqueId, rawSource);
-        wrapper.innerHTML = renderResult.svg;
+        let svgText = (await mermaid.render(uniqueId, rawSource)).svg;
+        // Too wide for the column? A left-to-right flowchart usually reads far
+        // better top-to-bottom, so try that layout and keep the narrower one.
+        const avail = availWidth(wrapper);
+        const firstLine = rawSource.split('\n')[0];
+        if (svgWidth(svgText) * MIN_SCALE > avail && /^\s*(flowchart|graph)\s+(LR|RL)\b/i.test(firstLine)) {
+          const tdSource = rawSource.replace(/^(\s*(?:flowchart|graph)\s+)(LR|RL)\b/i, '$1TD');
+          try {
+            const tdSvg = (await mermaid.render(uniqueId + '-td', tdSource)).svg;
+            if (svgWidth(tdSvg) < svgWidth(svgText)) svgText = tdSvg;
+          } catch (e) { /* keep the original layout */ }
+        }
+        wrapper.innerHTML = svgText;
+        fitDiagram(wrapper);
       } catch (err) {
         console.warn('Mermaid rendering failed for block', i, err);
         // Fallback: restore pre visibility if render fails

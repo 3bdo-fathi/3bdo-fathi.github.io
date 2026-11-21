@@ -35,12 +35,12 @@ Before dedicating hours to scanning 65,535 ports per host, an attacker must map 
 
 ```mermaid
 flowchart TD
-    Start["Begin Target Subnet Discovery (e.g. 10.10.10.0/24)"] --> IsLocal{Is Target on the Same Local Subnet (LAN)?}
+    Start["Begin Target Subnet Discovery (e.g. 10.10.10.0/24)"] --> IsLocal{"Is Target on the Same Local Subnet (LAN)?"}
     
-    IsLocal -- Yes: Layer 2 --> ARP["Execute ARP Ping Sweep (-PR)<br/>Sends broadcast ARP requests to every IP in subnet"]
+    IsLocal -->|"Yes: Layer 2"| ARP["Execute ARP Ping Sweep (-PR)<br/>Sends broadcast ARP requests to every IP in subnet"]
     ARP --> ARPOk["Receive ARP Replies directly from NICs<br/>100% accurate, cannot be blocked by host firewalls"]
     
-    IsLocal -- No: Routed Layer 3/4 --> ProbeCombo["Execute Combined Multi-Vector Probes:"]
+    IsLocal -->|"No: Routed Layer 3/4"| ProbeCombo["Execute Combined Multi-Vector Probes:"]
     ProbeCombo --> P1["1. ICMP Echo (-PE), Timestamp (-PP), Subnet Mask (-PM)"]
     ProbeCombo --> P2["2. TCP SYN Ping to high-value ports 80, 443, 445 (-PS80,443,445)"]
     ProbeCombo --> P3["3. TCP ACK Ping to bypass stateless firewalls (-PA80,3389)"]

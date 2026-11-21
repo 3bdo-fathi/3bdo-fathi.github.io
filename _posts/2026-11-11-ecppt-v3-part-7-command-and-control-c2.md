@@ -61,7 +61,7 @@ flowchart TD
     CF --> Redir
     SOC -.->|Unauthorized Scanning Probe| Redir
     Redir -- "Disallow / Redirect 302 to" --> Legitimate["Legitimate Business Domain<br/>(e.g., https://microsoft.com)"]
-    Redir -- "Valid Agent Signature" -->|Encrypted WireGuard VPN| C2Server
+    Redir -->|"Valid agent signature · Encrypted WireGuard VPN"| C2Server
     C2Server <--> Starkiller
 ```
 

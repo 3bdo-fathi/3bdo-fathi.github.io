@@ -148,7 +148,7 @@ CFG flattening destroys the hierarchical control flow (loops, `if-else` blocks, 
 
 ```mermaid
 flowchart TD
-    subgraph Original Structured CFG
+    subgraph orig ["Original Structured CFG"]
         A1[Entry] --> B1{Condition}
         B1 -- True --> C1[True Block]
         B1 -- False --> D1[False Block]
@@ -156,7 +156,7 @@ flowchart TD
         D1 --> E1
     end
 
-    subgraph Flattened CFG (Wang Model)
+    subgraph flat ["Flattened CFG (Wang Model)"]
         A2[Entry: Set State = 1] --> Dispatcher{Central State Dispatcher}
         Dispatcher -- State == 1 --> B2[Block 1: Evaluate Condition<br/>Update State to 2 or 3]
         Dispatcher -- State == 2 --> C2[Block 2: True Body<br/>Update State to 4]
