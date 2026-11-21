@@ -62,7 +62,6 @@ this operation will be referred throughout the writeup as 'RDP login'.
 the default credentials are 'wifi:wifi', unless specified otherwise.
 
 
-
 ### WPS Reconnaissance
 
 > **Lab Question (Page 2)**: How many WIFI networks with WPS are available? (Answer in digit format: e.g., 5)
@@ -89,9 +88,6 @@ sudo airmon-ng start wlan0
 *_Figure 2.2 — Lab execution and output verification (Page 2)_*
 
 
-
-### result BSSID has the mentioned value
-
 > **Lab Question (Page 3)**: What is the name of the WIFI network with the BSSID D8:D7:3D:EB:29:D5?
 >
 > **Flag / Answer**: `CyberNetSecure`
@@ -102,7 +98,6 @@ sudo airmon-ng start wlan0
 ```bash
 sudo airodump-ng --wps --ignore-negative-one wlan0mon
 ```
-
 
 
 Question: What is the name of the WIFI network with the BSSID
@@ -116,7 +111,6 @@ result BSSID has the mentioned value:
 
 ![Figure 3.2 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/attacking-wifi-protected-setup-wps/p003_02.jpg)
 *_Figure 3.2 — Lab execution and output verification (Page 3)_*
-
 
 
 ### Online PIN Brute-Forcing Using Reaver
@@ -135,7 +129,6 @@ sudo airmon-ng stop wlan0mon
 ```
 
 
-
 When the 'wlan0mon' interface is stopped – lets confirm that with
 iwconfig
 
@@ -148,9 +141,6 @@ iwconfig
 ![Figure 4.2 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/attacking-wifi-protected-setup-wps/p004_02.jpg)
 *_Figure 4.2 — Lab execution and output verification (Page 4)_*
 
-
-
-### to set the interface 'mon0' to monitor 'wlan0'
 
 #### Technical Methodology & Exploit Execution:
 
@@ -209,9 +199,6 @@ sudo reaver -i mon0 -b C2:A1:2D:A9:05:92 -c 1
 *_Figure 6.2 — Lab execution and output verification (Page 6)_*
 
 
-
-### Now, we will use 'Reaver' , brute forcing with null pin
-
 > **Lab Question (Page 7)**: What is the WPA PSK for the WIFI Network named Corp-VPN?
 >
 > **Flag / Answer**: `NullPINS`
@@ -267,7 +254,6 @@ And take the remaining of the PIN - 0575
 *_Figure 8.3 — Lab execution and output verification (Page 8)_*
 
 
-
 ### Secured Access Points
 
 > **Lab Question (Page 9)**: Perform a brute-force attack on the WiFi network named HackTheBox_Secure. After how many attempts does the AP get locked? (Answer in digit format: e.g., 5)
@@ -287,7 +273,6 @@ and confirm the interface is active with:
 iwconfig
 
 
-
 When the monitor interface is up and running, lets scan for networks:
 ```bash
 sudo airodump-ng mon0 --wps -c 1
@@ -303,9 +288,6 @@ BSSID '8E:F9:39:65:45:C1'.
 ![Figure 9.2 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/attacking-wifi-protected-setup-wps/p009_02.jpg)
 *_Figure 9.2 — Lab execution and output verification (Page 9)_*
 
-
-
-### the PIN using the command
 
 > **Lab Question (Page 10)**: Perform a brute-force attack on the WiFi network named HackTheBox_Secure. What is the WPS PIN?
 >
@@ -335,7 +317,6 @@ The reaver tool continuing to bruteforce and we get the PIN.
 
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/attacking-wifi-protected-setup-wps/p010_02.jpg)
 *_Figure 10.2 — Lab execution and output verification (Page 10)_*
-
 
 
 ### Using Multiple Pre-defined PINs
@@ -379,9 +360,6 @@ wpspin -A D8:D7:3D:EB:29:D5
 ![Figure 11.3 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/attacking-wifi-protected-setup-wps/p011_03.jpg)
 *_Figure 11.3 — Lab execution and output verification (Page 11)_*
 
-
-
-### Now, we will use the following bash script
 
 There are many many possible PINS.
 We need to isolate the pins, and we will put them in a file 'pins.txt':
@@ -447,9 +425,6 @@ sudo ./pins.sh;
 *_Figure 13.3 — Lab execution and output verification (Page 13)_*
 
 
-
-### Now, we will use the command
-
 > **Lab Question (Page 14)**: Perform a vendor lookup for the BSSID F8:CE:72:3A:D2:A1. What is the vendor's name?
 >
 > **Flag / Answer**: `Wistron Corporation`
@@ -488,7 +463,6 @@ python2 /opt/Default-wps-pin/default-wps-pin.py
 *_Figure 14.3 — Lab execution and output verification (Page 14)_*
 
 
-
 ### The Pixie Dust Attack
 
 > **Lab Question (Page 15)**: Scan for the available WIFI Networks. What is the name of the available WIFI network?
@@ -504,7 +478,6 @@ sudo airmon-ng start wlan0
 ```
 
 
-
 And search for Wi-fi networks with WPS available using the command:
 ```bash
 sudo airodump-ng --wps --ignore-negative-one wlan0mon
@@ -516,9 +489,6 @@ sudo airodump-ng --wps --ignore-negative-one wlan0mon
 ![Figure 15.2 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/attacking-wifi-protected-setup-wps/p015_02.jpg)
 *_Figure 15.2 — Lab execution and output verification (Page 15)_*
 
-
-
-### 'OneShot'
 
 > **Lab Question (Page 16)**: Perform the Pixie Dust attack on the WiFi network. What is the WPS PIN for this network?
 >
@@ -555,7 +525,6 @@ This method will not be shown here.*
 *_Figure 16.2 — Lab execution and output verification (Page 16)_*
 
 
-
 ### Push Button Configuration
 
 > **Lab Question (Page 17)**: Connect to the Wi-Fi network using the PBC method as outlined in the section. Once connected, submit the flag value present at http://192.168.1.1/
@@ -583,9 +552,6 @@ We get the wifi 'HackTheWireless' with the PSK (pre shared key) –
 *_Figure 17.1 — Lab execution and output verification (Page 17)_*
 
 
-
-### Now, we will stop the monitoring using the commands
-
 Now, we will stop the monitoring using the commands:
 ```bash
 sudo iw wlan0mon del;
@@ -610,9 +576,6 @@ And enter the PSK as the password:
 *_Figure 18.3 — Lab execution and output verification (Page 18)_*
 
 
-
-### and read the flag from it
-
 After some moments we get the message 'Connection Established':
 
 
@@ -628,7 +591,6 @@ cat index.html
 
 ![Figure 19.2 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/attacking-wifi-protected-setup-wps/p019_02.jpg)
 *_Figure 19.2 — Lab execution and output verification (Page 19)_*
-
 
 
 ### Capstone: Skills Assessment
@@ -652,7 +614,6 @@ sudo airodump-ng --wps --ignore-negative-one wlan0mon
 ```
 
 
-
 The BSSID is 'FA:20:1A:BF:D6:72'.
 
 ![Figure 20.1 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/attacking-wifi-protected-setup-wps/p020_01.png)
@@ -661,9 +622,6 @@ The BSSID is 'FA:20:1A:BF:D6:72'.
 ![Figure 20.2 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/attacking-wifi-protected-setup-wps/p020_02.jpg)
 *_Figure 20.2 — Lab execution and output verification (Page 20)_*
 
-
-
-### Now, we start the bruteforce with the OneShot
 
 > **Lab Question (Page 21)**: What is the WPS PIN for the WiFi network named HackTheBox-Corp?
 >
@@ -692,9 +650,6 @@ sudo airodump-ng mon0 --wps -c 1
 *_Figure 21.2 — Lab execution and output verification (Page 21)_*
 
 
-
-### section – we generate the pins list pins.txt
-
 The BSSID is '72:40:6E:74:2F:3B'.
 
 Now, we follow the same procedure we did in 'Using Multiple Pre-defined PINs'
@@ -713,9 +668,6 @@ itself, it will not be repeated here. *
 ![Figure 22.2 — Lab execution and output verification (Page 22)](/assets/images/posts/htb-academy/attacking-wifi-protected-setup-wps/p022_02.png)
 *_Figure 22.2 — Lab execution and output verification (Page 22)_*
 
-
-
-### And run
 
 And run:
 ./pins.sh

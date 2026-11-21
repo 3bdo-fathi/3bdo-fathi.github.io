@@ -69,7 +69,6 @@ Lets enter the input
 *_Figure 1.1 — Lab execution and output verification (Page 1)_*
 
 
-
 ### Injecting Commands
 
 > **Lab Question (Page 2)**: Review the HTML source code of the page to find where the front- end input validation is happening. On which line number is it?
@@ -89,7 +88,6 @@ We can see the regex pattern the ip input can take.
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/command-injections/p002_02.jpg)
 *_Figure 2.2 — Lab execution and output verification (Page 2)_*
-
 
 
 ### Other Injection Operators
@@ -125,7 +123,6 @@ output of both the ping and 'whoami', or the output of the ping command only.
 *_Figure 3.3 — Lab execution and output verification (Page 3)_*
 
 
-
 ### Identifying Filters
 
 > **Lab Question (Page 4)**: Try all other injection operators to see if any of them is not blacklisted. Which of (new-line, &, |) is not blacklisted by the web application?
@@ -140,7 +137,6 @@ technique from the previous section:
 For '127.0.0.1%26' or '127.0.0.1%7c' we will get Invalid input:
 
 
-
 But for '127.0.0.1%0a':
 
 We will get valid output.
@@ -153,7 +149,6 @@ We will get valid output.
 
 ![Figure 4.3 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/command-injections/p004_03.jpg)
 *_Figure 4.3 — Lab execution and output verification (Page 4)_*
-
 
 
 ### Bypassing Space Filters
@@ -184,7 +179,6 @@ spaces between arguments wrapped between braces, in the format: '{ls,-la}':
 
 ![Figure 5.3 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/command-injections/p005_03.png)
 *_Figure 5.3 — Lab execution and output verification (Page 5)_*
-
 
 
 ### Bypassing Other Blacklisted Characters
@@ -226,7 +220,6 @@ of '/home' . Lets do that on the burpsuite repeater with the input
 *_Figure 6.3 — Lab execution and output verification (Page 6)_*
 
 
-
 ### Bypassing Blacklisted Commands
 
 > **Lab Question (Page 7)**: Use what you learned in this section find the content of flag.txt in the home folder of the user you previously found.
@@ -243,7 +236,6 @@ Obfuscating the 'cat' with quotation marks in the middle of the word:
 
 ![Figure 7.1 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/command-injections/p007_01.png)
 *_Figure 7.1 — Lab execution and output verification (Page 7)_*
-
 
 
 ### Advanced Command Obfuscation
@@ -270,7 +262,6 @@ To be command injected, using our base64 original command.
 
 ![Figure 8.2 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/command-injections/p008_02.jpg)
 *_Figure 8.2 — Lab execution and output verification (Page 8)_*
-
 
 
 ### Capstone: Skills Assessment
@@ -306,9 +297,6 @@ file in real-time, and an advanced search:
 *_Figure 9.3 — Lab execution and output verification (Page 9)_*
 
 
-
-### The vulnerable operation is the 'move'
-
 The vulnerable operation is the 'move':
 Lest get to move a random file from the main directory to the tmp directory:
 
@@ -328,9 +316,6 @@ Lest get to move a random file from the main directory to the tmp directory:
 ![Figure 10.3 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/command-injections/p010_03.jpg)
 *_Figure 10.3 — Lab execution and output verification (Page 10)_*
 
-
-
-### Lets get to to the repeater
 
 Lets get to to the repeater:
 

@@ -72,9 +72,6 @@ request from that – with burpsuite:
 *_Figure 1.2 — Lab execution and output verification (Page 1)_*
 
 
-
-### with burpsuite repeater
-
 We can observe that there are 2 request parameters – the date, and
 'dateserver' – meaning that the webserver fetched the date availability from
 external source.
@@ -100,9 +97,6 @@ seq 1 10000 > ports.txt
 *_Figure 2.1 — Lab execution and output verification (Page 2)_*
 
 
-
-### and now lets run the fuff bruteforce for the ports
-
 and now lets run the fuff bruteforce for the ports:
 ```bash
 ffuf -w ./ports.txt -u http://<target-IP>/index.php -X POST
@@ -127,7 +121,6 @@ web server – lets use the SSRF to access it:
 
 ![Figure 3.3 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/server-side-attacks/p003_03.jpg)
 *_Figure 3.3 — Lab execution and output verification (Page 3)_*
-
 
 
 ### Exploiting SSRF
@@ -167,7 +160,6 @@ We get the flag on the response HTML page.
 *_Figure 4.2 — Lab execution and output verification (Page 4)_*
 
 
-
 ### Blind SSRF
 
 > **Lab Question (Page 5)**: Exploit the SSRF to identify open ports on the system. Which port is open in addition to port 80?
@@ -193,7 +185,6 @@ And we get the port 5000 is also locally active on the target machine.
 
 ![Figure 5.1 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/server-side-attacks/p005_01.jpg)
 *_Figure 5.1 — Lab execution and output verification (Page 5)_*
-
 
 
 ### Identifying SSTI
@@ -231,9 +222,6 @@ It didn't work, so we follow the chart in the section's guide and try the payloa
 *_Figure 6.2 — Lab execution and output verification (Page 6)_*
 
 
-
-### * the chart for reference
-
 We get 49, so we need to proceed further and we will enter the payload:
 {% raw %}
 ```text
@@ -260,7 +248,6 @@ As the output is 49 – it's Twig.
 
 ![Figure 7.4 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/server-side-attacks/p007_04.png)
 *_Figure 7.4 — Lab execution and output verification (Page 7)_*
-
 
 
 ### Exploiting SSTI - Jinja2
@@ -291,7 +278,6 @@ flag:
 *_Figure 8.2 — Lab execution and output verification (Page 8)_*
 
 
-
 ### Exploiting SSTI - Twig
 
 > **Lab Question (Page 9)**: Exploit the SSTI vulnerability to obtain RCE and read the flag.
@@ -319,7 +305,6 @@ command:
 *_Figure 9.2 — Lab execution and output verification (Page 9)_*
 
 
-
 ### Exploiting SSI Injection
 
 > **Lab Question (Page 10)**: Exploit the SSI Injection vulnerability to obtain RCE and read the flag.
@@ -344,7 +329,6 @@ payload:
 
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/server-side-attacks/p010_02.jpg)
 *_Figure 10.2 — Lab execution and output verification (Page 10)_*
-
 
 
 ### Exploiting XSLT Injection
@@ -383,7 +367,6 @@ We will enter it the payload:
 *_Figure 12.2 — Lab execution and output verification (Page 12)_*
 
 
-
 ### Capstone: Skills Assessment
 
 > **Lab Question (Page 13)**: Obtain the flag.
@@ -409,9 +392,6 @@ a path to some other URL, which has his own parameter 'id' with its own value
 ![Figure 13.2 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/server-side-attacks/p013_02.png)
 *_Figure 13.2 — Lab execution and output verification (Page 13)_*
 
-
-
-### Using burpsuite repeater
 
 We will now proceed with SSTI attack and set the 'id' value to:
 `${7*7}`

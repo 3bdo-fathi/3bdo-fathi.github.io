@@ -85,9 +85,6 @@ using the wordlist 'common.txt' found in the pwnbox uunder the path:
 *_Figure 1.2 — Lab execution and output verification (Page 1)_*
 
 
-
-### There is a page
-
 #### Technical Methodology & Exploit Execution:
 
 ```bash
@@ -111,9 +108,6 @@ We got the result 'flag' . Lets enter the URL:
 *_Figure 2.3 — Lab execution and output verification (Page 2)_*
 
 
-
-### Lets enter it
-
 #### Technical Methodology & Exploit Execution:
 
 ```bash
@@ -133,7 +127,6 @@ Lets enter it:
 
 ![Figure 3.2 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/web-fuzzing/p003_02.jpg)
 *_Figure 3.2 — Lab execution and output verification (Page 3)_*
-
 
 
 ### Recursive Fuzzing
@@ -162,7 +155,6 @@ lets enter it:
 
 ![Figure 4.2 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/web-fuzzing/p004_02.jpg)
 *_Figure 4.2 — Lab execution and output verification (Page 4)_*
-
 
 
 ### Parameter and Value Fuzzing
@@ -196,9 +188,6 @@ Lets enter it:
 *_Figure 5.2 — Lab execution and output verification (Page 5)_*
 
 
-
-### curl tool, using the command
-
 > **Lab Question (Page 6)**: What flag do you find when successfully fuzzing the POST parameter?
 >
 > **Flag / Answer**: `HTB{p0st_fuzz1ng_succ3ss}`
@@ -215,7 +204,6 @@ Content/common.txt -mc 200 -v -s
 ```
 
 
-
 Now lets sent POST request with the parameter and value for that URL using
 ```bash
 curl tool, using the command:
@@ -229,7 +217,6 @@ curl -X POST "http://<target-IP>:<target-port>/post.php" -H
 
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/web-fuzzing/p006_02.jpg)
 *_Figure 6.2 — Lab execution and output verification (Page 6)_*
-
 
 
 ### Virtual Host and Subdomain Fuzzing
@@ -249,7 +236,6 @@ sudo nano /etc/hosts
 
 and we will link the target IP to the vhost 'inlanefreight.htb':
 `<target-IP>` inlanefreight.htb
-
 
 
 Now that's set – we run the gobuster command:
@@ -294,7 +280,6 @@ gobuster dns -d inlanefreight.com -w
 *_Figure 8.3 — Lab execution and output verification (Page 8)_*
 
 
-
 ### Filtering Fuzzing Output
 
 > **Lab Question (Page 9)**: What flag do you find when successfully fuzzing the POST parameter?
@@ -313,7 +298,6 @@ Content/common.txt -v -s
 ```
 
 
-
 Now lets run curl request on the URL with the found parameter's value to get
 the flag:
 ```bash
@@ -327,7 +311,6 @@ curl -X POST "http://<target-IP>:<target-port>/post.php" -H
 
 ![Figure 9.2 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/web-fuzzing/p009_02.jpg)
 *_Figure 9.2 — Lab execution and output verification (Page 9)_*
-
 
 
 ### Validating Findings
@@ -356,7 +339,6 @@ Lets enter it on the browser:
 
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/web-fuzzing/p010_02.jpg)
 *_Figure 10.2 — Lab execution and output verification (Page 10)_*
-
 
 
 ### API Fuzzing
@@ -395,7 +377,6 @@ curl http://<target-IP>:<target-port>/czcmdcvt
 
 ![Figure 11.3 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/web-fuzzing/p011_03.jpg)
 *_Figure 11.3 — Lab execution and output verification (Page 11)_*
-
 
 
 ### Capstone: Skills Assessment
@@ -445,9 +426,6 @@ There is the page of '/admin/panel.php'.
 *_Figure 12.4 — Lab execution and output verification (Page 12)_*
 
 
-
-### Lets enter it
-
 Lets enter it:
 `http://<target-IP>:<target-port>/admin/panel.php`
 
@@ -490,9 +468,6 @@ append-domain | grep 'Status: 200'
 ![Figure 13.4 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/web-fuzzing/p013_04.jpg)
 *_Figure 13.4 — Lab execution and output verification (Page 13)_*
 
-
-
-### target IP in /etc/hosts
 
 We get the sub-domain 'hidden.fuzzing_fun.htb' . first we will link it to the
 target IP in /etc/hosts:
@@ -540,9 +515,6 @@ s
 ![Figure 14.6 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/web-fuzzing/p014_06.jpg)
 *_Figure 14.6 — Lab execution and output verification (Page 14)_*
 
-
-
-### Lets enter it
 
 * *
 

@@ -71,7 +71,6 @@ We got the value 'forum'.
 *_Figure 1.1 — Lab execution and output verification (Page 1)_*
 
 
-
 ### Page Fuzzing
 
 > **Lab Question (Page 2)**: Try to use what you learned in this section to fuzz the '/blog' directory and find all pages. One of them should contain a flag. What is the flag?
@@ -108,12 +107,8 @@ ffuf -w /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-small.txt:F
 *_Figure 2.3 — Lab execution and output verification (Page 2)_*
 
 
-
-### Going for the discovered URL on browser
-
 Going for the discovered URL on browser:
 `http://<target-IP>:<target-port>/blog/home.php`
-
 
 
 Method 2: we can also combine the 2 commands above to a single command,
@@ -139,7 +134,6 @@ port>/blog/FUZZ1FUZZ2 -mc 200 -fs 0
 
 ![Figure 3.3 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p003_03.jpg)
 *_Figure 3.3 — Lab execution and output verification (Page 3)_*
-
 
 
 ### Recursive Fuzzing
@@ -174,7 +168,6 @@ then, we enter the website:
 *_Figure 4.3 — Lab execution and output verification (Page 4)_*
 
 
-
 ### Sub-domain Fuzzing
 
 > **Lab Question (Page 5)**: Try running a sub-domain fuzzing test on 'inlanefreight.com' to find a customer sub-domain portal. What is the full domain of it?
@@ -204,7 +197,6 @@ is 'customer', so that is the subdomain we seek.
 *_Figure 5.2 — Lab execution and output verification (Page 5)_*
 
 
-
 ### Filtering Results
 
 > **Lab Question (Page 6)**: Try running a VHost fuzzing scan on 'academy.htb', and see what other VHosts you get. What other VHosts did you get?
@@ -223,7 +215,6 @@ and in it
 `<target-IP>` academy.htb
 
 
-
 Now, we would like to use the command
 ```bash
 ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt:FUZZ -u http://academy.htb:<target-port>/ -H 'Host: FUZZ.academy.htb'
@@ -234,9 +225,6 @@ wordlist) – however that will result in flooding of 'dummy' results:
 ![Figure 6.1 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p006_01.jpg)
 *_Figure 6.1 — Lab execution and output verification (Page 6)_*
 
-
-
-### So lets filter that size
 
 *
 *
@@ -271,7 +259,6 @@ result.
 
 ![Figure 7.5 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p007_05.jpg)
 *_Figure 7.5 — Lab execution and output verification (Page 7)_*
-
 
 
 ### Parameter Fuzzing - GET
@@ -310,7 +297,6 @@ filter as we shown in the previous section. *
 *_Figure 8.3 — Lab execution and output verification (Page 8)_*
 
 
-
 ### Value Fuzzing
 
 > **Lab Question (Page 9)**: Try to create the 'ids.txt' wordlist, identify the accepted value with a fuzzing scan, and then use it in a 'POST' request with 'curl' to collect the flag. What is the content of the flag?
@@ -323,7 +309,6 @@ filter as we shown in the previous section. *
 we will use the following bash command to create a file 'ids.txt',
 containing all the numbers from 1 to 1000
 for i in $(seq 1 1000); do echo $i >> ids.txt; done
-
 
 
 when the file is ready, we will use it as wordlist for the POST request parameter
@@ -360,7 +345,6 @@ urlencoded'
 
 ![Figure 10.1 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p010_01.jpg)
 *_Figure 10.1 — Lab execution and output verification (Page 10)_*
-
 
 
 ### Capstone: Skills Assessment
@@ -401,9 +385,6 @@ ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt:FUZZ -
 *_Figure 11.3 — Lab execution and output verification (Page 11)_*
 
 
-
-### in '/etc/hosts/ as well
-
 > **Lab Question (Page 12)**: Before you run your page fuzzing scan, you should first run an extension fuzzing scan. What are the different extensions accepted by the domains?
 >
 > **Flag / Answer**: `php,phps,php7`
@@ -422,7 +403,6 @@ sudo nano /etc/hosts
 `<target-IP>` archive.academy.htb
 
 
-
 Now lets put the found subdomain in a file called 'found_subs.txt', along with
 the main 'academy' domain:
 ```bash
@@ -438,9 +418,6 @@ archive' > found_subs.txt
 ![Figure 12.2 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p012_02.jpg)
 *_Figure 12.2 — Lab execution and output verification (Page 12)_*
 
-
-
-### Now we are ready to run the ffuf
 
 Now we are ready to run the ffuf:
 ```bash
@@ -464,9 +441,6 @@ There are 3 extensions overall: php,phps,php7
 ![Figure 13.3 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p013_03.jpg)
 *_Figure 13.3 — Lab execution and output verification (Page 13)_*
 
-
-
-### Depth 2 will suffice
 
 > **Lab Question (Page 14)**: One of the pages you will identify should say 'You don't have access!'. What is the full page URL?
 >
@@ -496,9 +470,6 @@ The scan found the path 'courses', on the subdomains 'archive' and 'faculty'.
 *_Figure 14.2 — Lab execution and output verification (Page 14)_*
 
 
-
-### path
-
 Now we will look for the file, somewhere within the found path.
 We will put that path in a file called 'found_paths.txt', along with the main
 path:
@@ -508,7 +479,6 @@ courses/' > found_paths.txt
 ```
 
 
-
 Similarly, let's put the found extensions from the previous question to a file
 called 'found_exts.txt':
 ```bash
@@ -516,7 +486,6 @@ echo 'php
 phps
 ```
 php7' > found_exts.txt
-
 
 
 Now we are ready to begin the scan for the file-name, throughout the
@@ -537,9 +506,6 @@ fs 0
 *_Figure 15.2 — Lab execution and output verification (Page 15)_*
 
 
-
-### or to fit the answer format
-
 The scan found the filename 'linux-security' , along with the subdomain
 'faculty' , the path '/courses' and the extension 'php7' – lets visit that page:
 `http://faculty.academy.htb:<target-port>/courses/linux-security.php7`
@@ -559,9 +525,6 @@ or to fit the answer format:
 ![Figure 16.4 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p016_04.jpg)
 *_Figure 16.4 — Lab execution and output verification (Page 16)_*
 
-
-
-### names.txt' wordlist
 
 > **Lab Question (Page 17)**: In the page from the previous question, you should be able to find multiple parameters that are accepted by the page. What are they?
 >
@@ -591,9 +554,6 @@ Finding the parameters names 'user' and 'username'.
 *_Figure 17.2 — Lab execution and output verification (Page 17)_*
 
 
-
-### Lets take a look in this 'Names' directory
-
 > **Lab Question (Page 18)**: Try fuzzing the parameters you identified for working values. One of them should return a flag. What is the content of the flag?
 >
 > **Flag / Answer**: `HTB{w3b_fuzz1n6_m4573r}`
@@ -606,7 +566,6 @@ first lets put the 'user' and 'username' in 'found_parameters.txt':
 echo 'user
 username' > found_parameters.txt
 ```
-
 
 
 Now, we need to find proper wordlist for parameter's value bruteforcing. But in
@@ -636,17 +595,12 @@ sizes 780 and 781 (ignore those lines, and the 3 lines below them):
 *_Figure 18.2 — Lab execution and output verification (Page 18)_*
 
 
-
-### security.php7 -X POST -d 'PARA=FUZZ' -H 'Content-Type
-
 ```bash
 ffuf -w found_parameters.txt:PARA -w allnames.txt:FUZZ -u
 http://faculty.academy.htb:<target-port>/courses/linux-security.php7 -X POST -d 'PARA=FUZZ' -H 'Content-Type:
 application/x-www-form-urlencoded' -mc 200 | sed -e '/Size:
 780/,+3d' -e '/Size: 781/,+3d'
 ```
-
-
 
 
 We found the values 'harry' or 'HARRY' fit to the parameter 'username'.
@@ -660,9 +614,6 @@ We found the values 'harry' or 'HARRY' fit to the parameter 'username'.
 ![Figure 19.3 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p019_03.jpg)
 *_Figure 19.3 — Lab execution and output verification (Page 19)_*
 
-
-
-### obtained parameters and values
 
 All we have left to do, is to curl the flag using POST request, and all the
 obtained parameters and values:

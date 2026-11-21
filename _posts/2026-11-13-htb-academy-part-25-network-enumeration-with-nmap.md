@@ -71,7 +71,6 @@ with windows. Also the packet size is 28 bytes.
 *_Figure 1.2 — Lab execution and output verification (Page 1)_*
 
 
-
 ### Host and Port Scanning
 
 > **Lab Question (Page 2)**: Find all TCP ports on your target. Submit the total number of found TCP ports as the answer.
@@ -101,7 +100,6 @@ nmap <target-IP> -sV -sC | grep host -i
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p002_02.png)
 *_Figure 2.2 — Lab execution and output verification (Page 2)_*
-
 
 
 ### Saving the Results
@@ -134,12 +132,8 @@ xsltproc target.xml -o target.html
 *_Figure 3.2 — Lab execution and output verification (Page 3)_*
 
 
-
-### Now lets enter in the browser URL
-
 Now lets open the report on the browser. We will need the file's full path:
 realpath target.html
-
 
 
 Now lets enter in the browser URL:
@@ -153,7 +147,6 @@ Now lets enter in the browser URL:
 
 ![Figure 4.3 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p004_03.jpg)
 *_Figure 4.3 — Lab execution and output verification (Page 4)_*
-
 
 
 ### Service Enumeration
@@ -185,7 +178,6 @@ The flag will appear on port 31337 'elite' service scan.
 *_Figure 5.2 — Lab execution and output verification (Page 5)_*
 
 
-
 ### Nmap Scripting Engine
 
 > **Lab Question (Page 6)**: Use NSE and its scripts to find the flag that one of the services contain and submit it as the answer.
@@ -210,7 +202,6 @@ Lets take a look in it:
 
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p006_02.jpg)
 *_Figure 6.2 — Lab execution and output verification (Page 6)_*
-
 
 
 ### Firewall and IDS/IPS Evasion - Easy Lab
@@ -251,7 +242,6 @@ Basically we employ decoy tactics to make the real scan less suspicious.
 *_Figure 8.2 — Lab execution and output verification (Page 8)_*
 
 
-
 ### Firewall and IDS/IPS Evasion - Medium Lab
 
 > **Lab Question (Page 9)**: After the configurations are transferred to the system, our client wants to know if it is possible to find out our target's DNS server version. Submit the DNS server version of the target as the answer .
@@ -289,7 +279,6 @@ host-timeout 30s <target-IP> -sU;
 
 ![Figure 10.1 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p010_01.jpg)
 *_Figure 10.1 — Lab execution and output verification (Page 10)_*
-
 
 
 ### Firewall and IDS/IPS Evasion - Hard Lab

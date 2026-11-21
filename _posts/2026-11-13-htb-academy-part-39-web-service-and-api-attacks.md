@@ -67,7 +67,6 @@ GPT explanation:
 *_Figure 1.1 — Lab execution and output verification (Page 1)_*
 
 
-
 ### SOAPAction Spoofing
 
 > **Lab Question (Page 2)**: Exploit the SOAPAction spoofing vulnerability and submit the architecture of the web server as your answer . Answer options (without quotation marks): "x86_64", "x86"
@@ -105,7 +104,6 @@ We can see the architecture in the 'result' tag.
 *_Figure 2.2 — Lab execution and output verification (Page 2)_*
 
 
-
 ### Information Disclosure (with a twist of SQLi)
 
 > **Lab Question (Page 3)**: Exploit the command injection vulnerability of the target to execute an "id" command. Submit the privileges under which the server is running as your answer. Answer options (without quotation marks): "user", "www-data", "root"
@@ -119,7 +117,6 @@ we run the command:
 ```bash
 curl http://<target-IP>:3003/ping-server.php/system/ls
 ```
-
 
 
 Question: To execute commands featuring arguments via http://<TARGET
@@ -169,7 +166,6 @@ dump the databases, '-v 0' is to suppress noise in the output)
 *_Figure 4.2 — Lab execution and output verification (Page 4)_*
 
 
-
 ### Arbitrary File Upload
 
 > **Lab Question (Page 5)**: Achieve remote code execution and submit the server's hostname as your answer.
@@ -181,7 +177,6 @@ dump the databases, '-v 0' is to suppress noise in the output)
 
 we now to go port 3001 of the target machine:
 `http://<target-IP>:3001/`
-
 
 
 We will upload the webshell
@@ -199,9 +194,6 @@ Upon upload – we are directed to this page:
 ![Figure 5.2 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/web-service-and-api-attacks/p005_02.jpg)
 *_Figure 5.2 — Lab execution and output verification (Page 5)_*
 
-
-
-### to obtain the server's hostname
 
 > **Lab Question (Page 6)**: Through the LFI vulnerability identify an existing user on the server whose name starts with "ub". Answer format: ub****
 >
@@ -235,9 +227,6 @@ ffuf -w "common-api-endpoints-mazen160.txt" -u
 *_Figure 6.3 — Lab execution and output verification (Page 6)_*
 
 
-
-### Inspecting it with 'curl'
-
 There is the API endpoint /api/download.
 
 Inspecting it with 'curl':
@@ -262,7 +251,6 @@ etc%2fpasswd | grep ub
 
 ![Figure 7.3 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/web-service-and-api-attacks/p007_03.jpg)
 *_Figure 7.3 — Lab execution and output verification (Page 7)_*
-
 
 
 ### Cross-Site Scripting (XSS)
@@ -296,7 +284,6 @@ including a command to check localhost running services in the server .
 *_Figure 8.2 — Lab execution and output verification (Page 8)_*
 
 
-
 ### Capstone: Skills Assessment
 
 > **Lab Question (Page 9)**: There are more than one payload lengths to exploit/trigger the ReDoS vulnerability. Answer format: Yes, No
@@ -325,9 +312,6 @@ Method: we will start by entering:
 `http://<target-IP>:3001`
 
 
-
-### Lets intercept the login request with burpsuite
-
 We get a login form.
 
 Lets intercept the login request with burpsuite:
@@ -346,9 +330,6 @@ we send SOAP (Simple Object Access Protocol) to the server WSDL page:
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/web-service-and-api-attacks/p010_02.png)
 *_Figure 10.2 — Lab execution and output verification (Page 10)_*
 
-
-
-### first – some explanation about the SOAP and WSDL
 
 first – some explanation about the SOAP and WSDL:
 
@@ -373,9 +354,6 @@ marked – the parameters: username and password.
 ![Figure 11.3 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/web-service-and-api-attacks/p011_03.jpg)
 *_Figure 11.3 — Lab execution and output verification (Page 11)_*
 
-
-
-### →  'Subverting Query Logic' section (page 7). *
 
 Now – we will develop the SOAP request to the WSDL page, in the 'user'
 parameter – we will make sure to include SQL injection of the format:
@@ -412,9 +390,6 @@ print(response.content)
 
 *make sure to replace `<target-IP>` in the script to the target IP.*
 
-
-
-### We will save the script as 'SOAP .py'
 
 We will save the script as 'SOAP .py':
 

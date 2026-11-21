@@ -68,9 +68,6 @@ curl http://<target-IP>:<target-port> -I
 *_Figure 1.1 — Lab execution and output verification (Page 1)_*
 
 
-
-### and scroll down to roles
-
 > **Lab Question (Page 2)**: There is only one endpoint belonging to the Roles group. Submit its path.
 >
 > **Flag / Answer**: `/api/v1/roles/current-user`
@@ -89,7 +86,6 @@ Opening it, we can see there is only one role, with one path:
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/api-attacks/p002_02.jpg)
 *_Figure 2.2 — Lab execution and output verification (Page 2)_*
-
 
 
 ### Broken Object Level Authorization
@@ -115,9 +111,6 @@ And execute:
 *_Figure 3.2 — Lab execution and output verification (Page 3)_*
 
 
-
-### Then – we scroll up to authorized
-
 We get an outfput of the format: '"jwt":"`<base64-value>`"' – we copy the
 `<base64-value>`.
 Then – we scroll up to authorized:
@@ -138,9 +131,6 @@ Now that we are authenticated, we can run
 *_Figure 4.3 — Lab execution and output verification (Page 4)_*
 
 
-
-### We will use bash to automate curl from {ID} 1 to 10
-
 We will use bash to automate curl from {ID} 1 to 10:
 for var in {1..10}; do   curl -X 'GET'     "http://`<target-IP>`:`<target-port>`/api/v1/suppliers/quarterly-reports/$var"
 -H 'accept: application/json'     -H 'Authorization: Bearer
@@ -160,7 +150,6 @@ We can see the grep marked the HTB, which makes the flag
 *_Figure 5.2 — Lab execution and output verification (Page 5)_*
 
 
-
 ### Broken Authentication
 
 > **Lab Question (Page 6)**: Exploit another Broken Authentication vulnerability to gain unauthorized access to the customer with the email 'MasonJenkins@ymail.com'. Retrieve their payment options data and submit the flag.
@@ -175,7 +164,6 @@ requesting OTP (one time password),  in
 /api/v1/authentication/customers/passwords/resets/email-otps
 
 
-
 The OTP generated is 4 digits pincode, now we can proceed to bruteforce it.
 
 We will go for
@@ -188,9 +176,6 @@ We will go for
 *_Figure 6.2 — Lab execution and output verification (Page 6)_*
 
 
-
-### We will use it using the ffuf tool and the command
-
 #### Technical Methodology & Exploit Execution:
 
 ```bash
@@ -200,8 +185,6 @@ ffuf -u http://<target-IP:<target-port>/api/v1/authentication/customers/password
 "jonsnow123"}'      -w /usr/share/seclists/Fuzzing/4-digits-
 0000-9999.txt      -fr "false"
 ```
-
-
 
 
 And we got the OTP of 'MasonJenkins@ymail.com' – 8806 (value is changed
@@ -240,7 +223,6 @@ And we get the swagger login string. And go to
 
 ![Figure 8.4 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/api-attacks/p008_04.jpg)
 *_Figure 8.4 — Lab execution and output verification (Page 8)_*
-
 
 
 ### Broken Object Property Level Authorization
@@ -295,9 +277,6 @@ And get the OrderID: '65e0f175-a392-4150-8309-0c0f7cf5e245'
 *_Figure 10.2 — Lab execution and output verification (Page 10)_*
 
 
-
-### And put in the request the obtained OrderID and ProductID
-
 We also need ProductID from
 /api/v1/products
 (GET)
@@ -327,7 +306,6 @@ And modify the Quantity and NetSum to random number (lets say – 4)
 
 ![Figure 12.2 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/api-attacks/p012_02.jpg)
 *_Figure 12.2 — Lab execution and output verification (Page 12)_*
-
 
 
 ### Unrestricted Resource Consumption
@@ -363,7 +341,6 @@ flag.
 *_Figure 13.1 — Lab execution and output verification (Page 13)_*
 
 
-
 ### Broken Function Level Authorization
 
 > **Lab Question (Page 14)**: Exploit another Broken Function Level Authorization vulnerability and submit the flag.
@@ -390,7 +367,6 @@ code>' | grep HTB -i
 
 ![Figure 14.1 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/api-attacks/p014_01.jpg)
 *_Figure 14.1 — Lab execution and output verification (Page 14)_*
-
 
 
 ### Unrestricted Access to Sensitive Business Flows
@@ -422,7 +398,6 @@ code>' | grep daa8c984-ba84-4265-8d88-12d6607e511c -i
 *_Figure 15.2 — Lab execution and output verification (Page 15)_*
 
 
-
 ### Server Side Request Forgery
 
 > **Lab Question (Page 16)**: Exploit another Server Side Request Forgery vulnerability and submit the contents of the file '/etc/flag.conf'.
@@ -449,9 +424,6 @@ And post a new product with the PNGPhotoFileURI value of
 ![Figure 16.2 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/api-attacks/p016_02.png)
 *_Figure 16.2 — Lab execution and output verification (Page 16)_*
 
-
-
-### GET endpoint, and put in it the received productID
 
 We get the productID 'c954234d-7e76-422f-9882-fb4d2c270112' , whose
 picture is the local path to the flag.
@@ -494,7 +466,6 @@ base64 -d  -H 'accept: application
 *_Figure 18.3 — Lab execution and output verification (Page 18)_*
 
 
-
 ### Security Misconfiguration
 
 > **Lab Question (Page 19)**: Exploit another Security Misconfiguration and provide the total count of records within the target table.
@@ -520,7 +491,6 @@ We put in 'Name' input parameter the value: 'laptop' OR 1=1 --':
 
 ![Figure 19.2 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/api-attacks/p019_02.png)
 *_Figure 19.2 — Lab execution and output verification (Page 19)_*
-
 
 
 ### Improper Inventory Management
@@ -555,7 +525,6 @@ Method: we go to
 *_Figure 20.2 — Lab execution and output verification (Page 20)_*
 
 
-
 ### Unsafe Consumption of APIs
 
 > **Lab Question (Page 21)**: If v1 of Inlanefreight's E-Commerce Marketplace accepted data from the '/api/v0/suppliers/deleted' endpoint unsafely, what would the password hash of 'Yara MacDonald' be in v1?
@@ -581,7 +550,6 @@ And search for 'Yara MacDonald'
 
 ![Figure 21.3 — Lab execution and output verification (Page 21)](/assets/images/posts/htb-academy/api-attacks/p021_03.jpg)
 *_Figure 21.3 — Lab execution and output verification (Page 21)_*
-
 
 
 ### Capstone: Skills Assessment
@@ -615,9 +583,6 @@ jq '.suppliers[] | select(.securityQuestion !=
 *_Figure 22.2 — Lab execution and output verification (Page 22)_*
 
 
-
-### ity-question-answers      -X POST      -H "accept
-
 #### Technical Methodology & Exploit Execution:
 
 ```bash
@@ -642,9 +607,6 @@ his favorite color 'rust' , and his password was effectively reset to 'jonsnow12
 *_Figure 23.2 — Lab execution and output verification (Page 23)_*
 
 
-
-### password
-
 We will proceed to authenticate using 'B.Rogers@globalsolutions.com' reset
 password:
 
@@ -668,9 +630,6 @@ That, is so we can use SSRF (server side request forgery to obtain the flag):
 ![Figure 24.3 — Lab execution and output verification (Page 24)](/assets/images/posts/htb-academy/api-attacks/p024_03.jpg)
 *_Figure 24.3 — Lab execution and output verification (Page 24)_*
 
-
-
-### was modified to the local host flag.txt)
 
 *
 

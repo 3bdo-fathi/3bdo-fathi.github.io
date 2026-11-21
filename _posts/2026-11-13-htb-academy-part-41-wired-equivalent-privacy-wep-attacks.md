@@ -77,7 +77,6 @@ Method: execution of the script from the section's guide:
 *_Figure 1.1 — Lab execution and output verification (Page 1)_*
 
 
-
 ### CRC32 Generation (WEP's ICV Algorithm)
 
 > **Lab Question (Page 2)**: Examine the script shown in the section. After changing the plaintext to HackTheBox, what is the outputted value of the CRC32?
@@ -105,7 +104,6 @@ Method: running the script in the section's guide (after setting the
 *_Figure 2.2 — Lab execution and output verification (Page 2)_*
 
 
-
 ### Finding the Initialization Vector with Wireshark
 
 > **Lab Question (Page 3)**: Use Wireshark to open the file /opt/IV-Wireshark.pcap and locate the Initialization Vectors (IVs). What is the IV for packet number 14?
@@ -126,7 +124,6 @@ find the initialization vector:
 *_Figure 3.1 — Lab execution and output verification (Page 3)_*
 
 
-
 ### ARP Request Replay Attack
 
 > **Lab Question (Page 4)**: Perform the ARP Request Replay attack on the WiFi network. What is the WEP KEY for this network? (Format: xx:xx:xx:xx:xx)
@@ -140,7 +137,6 @@ First, lets set the monitoring mode on
 ```bash
 sudo airmon-ng start wlan0;
 ```
-
 
 
 Now, lets scan for available networks on channel 1 (as instructed, we go for
@@ -158,9 +154,6 @@ We got the client's MAC address 'B6:5F:C5:21:CF:85'.
 ![Figure 4.2 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/wired-equivalent-privacy-wep-attacks/p004_02.jpg)
 *_Figure 4.2 — Lab execution and output verification (Page 4)_*
 
-
-
-### the obtained client's mac address
 
 Now, we keep the scan running and open a new terminal.
 In it we run the ARP (address resolution protocol) attack on the network, using
@@ -188,7 +181,6 @@ And obtain the key!
 
 ![Figure 5.2 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/wired-equivalent-privacy-wep-attacks/p005_02.jpg)
 *_Figure 5.2 — Lab execution and output verification (Page 5)_*
-
 
 
 ### Fragmentation Attack
@@ -223,9 +215,6 @@ E2:81:4B:44:26:DE wlan0mon
 *_Figure 6.1 — Lab execution and output verification (Page 6)_*
 
 
-
-### Now let's forge the ARP requests
-
 We enter 'y' for the prompt
 
 Output was saved to a file 'fragment-1228-145324.xor'.
@@ -255,9 +244,6 @@ wlan0mon
 *_Figure 7.3 — Lab execution and output verification (Page 7)_*
 
 
-
-### ARP request replay attack
-
 We will keep this running, and open a new terminal – where we will run the
 ARP request replay attack:
 ```bash
@@ -283,7 +269,6 @@ sudo aircrack-ng -b D8:D6:3D:EB:29:D5 WEP-01.cap
 
 ![Figure 8.3 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/wired-equivalent-privacy-wep-attacks/p008_03.jpg)
 *_Figure 8.3 — Lab execution and output verification (Page 8)_*
-
 
 
 ### Korek Chop Chop Attack
@@ -318,9 +303,6 @@ sudo aireplay-ng -4 -b D8:D6:3D:EB:29:D5 -h
 *_Figure 9.1 — Lab execution and output verification (Page 9)_*
 
 
-
-### Enter y on prompt
-
 Enter y on prompt:
 
 *
@@ -340,9 +322,6 @@ We get 2 files as an output – 'replay_dec-1228-155230.cap' and 'replay_dec-
 ![Figure 10.3 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/wired-equivalent-privacy-wep-attacks/p010_03.jpg)
 *_Figure 10.3 — Lab execution and output verification (Page 10)_*
 
-
-
-### IP addresses
 
 First – lets analyze the .cap file with tcpdump to obtain source and sestination
 IP addresses:
@@ -387,7 +366,6 @@ sudo aireplay-ng -3 -b D8:D6:3D:EB:29:D5 -h
 E2:81:4B:44:26:DE wlan0mon
 
 
-
 And while that runs, on a new terminal – we run the key cracking:
 ```bash
 sudo aircrack-ng -b D8:D6:3D:EB:29:D5 WEP-01.cap
@@ -401,7 +379,6 @@ sudo aircrack-ng -b D8:D6:3D:EB:29:D5 WEP-01.cap
 
 ![Figure 12.3 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/wired-equivalent-privacy-wep-attacks/p012_03.png)
 *_Figure 12.3 — Lab execution and output verification (Page 12)_*
-
 
 
 ### The Cafe Latte Attack
@@ -433,7 +410,6 @@ sudo aireplay-ng -6 -D -b D8:D6:3D:EB:29:D5 -h
 2E:CF:5C:AC:F6:9D wlan0mon
 
 
-
 We keep this running as well and open a new terminal – where we run
 
 ![Figure 13.1 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/wired-equivalent-privacy-wep-attacks/p013_01.jpg)
@@ -442,9 +418,6 @@ We keep this running as well and open a new terminal – where we run
 ![Figure 13.2 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/wired-equivalent-privacy-wep-attacks/p013_02.jpg)
 *_Figure 13.2 — Lab execution and output verification (Page 13)_*
 
-
-
-### to create fake access point to the network
 
 ```bash
 sudo airbase-ng -c 1 -a D8:D6:3D:EB:29:D5 -e "HackTheWifi"
@@ -482,7 +455,6 @@ sudo aircrack-ng -b D8:D6:3D:EB:29:D5 WEP-01.cap
 *_Figure 14.3 — Lab execution and output verification (Page 14)_*
 
 
-
 ### Additional WEP Cracking
 
 > **Lab Question (Page 15)**: Use aircrack-ng to crack the WEP key from the file located at "/opt/WEP .ivs" and submit the found key as answer . (Format: XX:XX)
@@ -508,9 +480,6 @@ aircrack-ng -K /opt/WEP.ivs
 *_Figure 15.2 — Lab execution and output verification (Page 15)_*
 
 
-
-### need to re-give it here). With sudo
-
 > **Lab Question (Page 16)**: Perform the advanced WEP cracking as described in this section to decrypt the file located at "/opt/WEP-01.cap" and submit the 5-character password.
 >
 > **Flag / Answer**: `xampp`
@@ -533,7 +502,6 @@ sudo python3 script.py
 
 ![Figure 16.2 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/wired-equivalent-privacy-wep-attacks/p016_02.jpg)
 *_Figure 16.2 — Lab execution and output verification (Page 16)_*
-
 
 
 ### Capstone: Skills Assessment
@@ -572,9 +540,6 @@ sudo aireplay-ng -4 -b B2:A6:3D:EB:23:A3 -h
 *_Figure 17.1 — Lab execution and output verification (Page 17)_*
 
 
-
-### the broadcast IP
-
 *
 *
 
@@ -601,15 +566,11 @@ replay_dec-1229-113102.xor -w forgedarp.cap
 *_Figure 18.4 — Lab execution and output verification (Page 18)_*
 
 
-
-### Next – we run the interactive packet replay
-
 Next – we run the interactive packet replay:
 ```bash
 sudo aireplay-ng -2 -r forgedarp.cap -h 32:78:B4:75:26:90
 ```
 wlan0mon
-
 
 
 Next – we run the ARP request replay attack, and make sure there is an ARP
@@ -627,9 +588,6 @@ in here the value is 1.
 *_Figure 19.2 — Lab execution and output verification (Page 19)_*
 
 
-
-### obtaining the key
-
 > **Lab Question (Page 20)**: Connect to the WiFi network using the found key and retrieve the flag from 192.168.1.1.
 >
 > **Flag / Answer**: `4c48e724be394b5ab14e776b2af08193`
@@ -643,7 +601,6 @@ sudo airmon-ng stop wlan0mon;
 ```
 
 
-
 Once the monitoring is stopped – we can connect to 'PixelForge':
 
 ![Figure 20.1 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/wired-equivalent-privacy-wep-attacks/p020_01.png)
@@ -655,9 +612,6 @@ Once the monitoring is stopped – we can connect to 'PixelForge':
 ![Figure 20.3 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/wired-equivalent-privacy-wep-attacks/p020_03.jpg)
 *_Figure 20.3 — Lab execution and output verification (Page 20)_*
 
-
-
-### And enter the obtained key (without the colons)
 
 And enter the obtained key (without the colons):
 

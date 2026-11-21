@@ -57,7 +57,6 @@ Before we begin: throughout the module, in our disposal we will have a
 It will be referred as the default wordlist throughout the module.
 
 
-
 ### FTP
 
 > **Lab Question (Page 2)**: Which version of the FTP server is running on the target system? Submit the entire banner as the answer.
@@ -97,9 +96,6 @@ password field we will leave blank:
 *_Figure 2.2 — Lab execution and output verification (Page 2)_*
 
 
-
-### Once entered
-
 Once entered:
 
 We are in. lets run 'ls' on the ftp CLI to see the content of the server:
@@ -128,7 +124,6 @@ cat flag.txt
 
 ![Figure 3.5 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/footprinting/p003_05.jpg)
 *_Figure 3.5 — Lab execution and output verification (Page 3)_*
-
 
 
 ### SMB
@@ -167,9 +162,6 @@ one by one.
 *_Figure 4.2 — Lab execution and output verification (Page 4)_*
 
 
-
-### There are few workarounds
-
 There are few workarounds:
 Method 1: we can use the following script:
 
@@ -203,9 +195,6 @@ not a share), sambashare is accessible.)
 *_Figure 5.1 — Lab execution and output verification (Page 5)_*
 
 
-
-### in anonymous manner ('-N')
-
 > **Lab Question (Page 6)**: Connect to the discovered share and find the flag.txt file. Submit the contents as the answer.
 >
 > **Flag / Answer**: `HTB{o873nz4xdo873n4zo873zn4fksuhldsf}`
@@ -228,9 +217,6 @@ there is a directory called 'contents', lets cd into it and run 'ls' again:
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/footprinting/p006_02.jpg)
 *_Figure 6.2 — Lab execution and output verification (Page 6)_*
 
-
-
-### it
 
 > **Lab Question (Page 7)**: Find out which domain the server belongs to.
 >
@@ -261,9 +247,6 @@ And we are displayed the domain/workgroup name in the first line.
 ![Figure 7.3 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/footprinting/p007_03.jpg)
 *_Figure 7.3 — Lab execution and output verification (Page 7)_*
 
-
-
-### password), and on the rpc client we will enter the command
 
 > **Lab Question (Page 8)**: Find additional information about the specific share we found previously and submit the customized version of that specific share as the answer.
 >
@@ -301,7 +284,6 @@ not windows – we will have to remove the 'C:\', and to change the back-slash
 
 ![Figure 8.2 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/footprinting/p008_02.png)
 *_Figure 8.2 — Lab execution and output verification (Page 8)_*
-
 
 
 ### NFS
@@ -347,9 +329,6 @@ cat /mnt/nfs/var_nfs/flag.txt
 *_Figure 9.3 — Lab execution and output verification (Page 9)_*
 
 
-
-### Lets get the flag
-
 > **Lab Question (Page 10)**: Enumerate the NFS service and submit the contents of the flag.txt in the "nfsshare" share as the answer.
 >
 > **Flag / Answer**: `HTB{8o7435zhtuih7fztdrzuhdhkfjcn7ghi4357ndcthzuc7rtfghu34}`
@@ -372,7 +351,6 @@ ls -la /mnt/nfs/mnt_nfsshare
 ```
 
 
-
 Lets get the flag:
 ```bash
 cat /mnt/nfs/mnt_nfsshare/flag.txt
@@ -383,7 +361,6 @@ cat /mnt/nfs/mnt_nfsshare/flag.txt
 
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/footprinting/p010_02.jpg)
 *_Figure 10.2 — Lab execution and output verification (Page 10)_*
-
 
 
 ### DNS
@@ -414,9 +391,6 @@ and we will have the answer in the answer section:
 *_Figure 11.2 — Lab execution and output verification (Page 11)_*
 
 
-
-### lets zone transfer it in a similar manner
-
 > **Lab Question (Page 12)**: Identify if its possible to perform a zone transfer and submit the TXT record as the answer. (Format: HTB{...))
 >
 > **Flag / Answer**: `HTB{DN5_z0N3_7r4N5F3r_iskdufhcnlu34}`
@@ -428,7 +402,6 @@ first – lets run zone transfer on the target, we will use the command:
 ```bash
 dig axfr inlanefreight.htb @<target-IP>
 ```
-
 
 
 there is no HTB text here, but there are some sub-domains that also has to be
@@ -478,9 +451,6 @@ error).
 *_Figure 13.2 — Lab execution and output verification (Page 13)_*
 
 
-
-### We will use the command
-
 #### Technical Methodology & Exploit Execution:
 
 dnsrecon -d dev.inlanefreight.htb -D
@@ -493,7 +463,6 @@ we can see the FQDN whose IP's last octet is 203 – is
 
 ![Figure 14.1 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/footprinting/p014_01.jpg)
 *_Figure 14.1 — Lab execution and output verification (Page 14)_*
-
 
 
 ### SMTP
@@ -534,9 +503,6 @@ without sudo.
 *_Figure 15.2 — Lab execution and output verification (Page 15)_*
 
 
-
-### with the command
-
 > **Lab Question (Page 16)**: Enumerate the SMTP service even further and find the username that exists on the system. Submit it as the answer.
 >
 > **Flag / Answer**: `robin`
@@ -570,7 +536,6 @@ We will get the result.
 *_Figure 16.1 — Lab execution and output verification (Page 16)_*
 
 
-
 ### IMAP / POP3
 
 > **Lab Question (Page 17)**: Figure out the exact organization name from the IMAP/POP3 service and submit it as the answer.
@@ -601,9 +566,6 @@ Method: in the same nmap scan we look for the 'commonName' property:
 *_Figure 17.2 — Lab execution and output verification (Page 17)_*
 
 
-
-### with the command
-
 > **Lab Question (Page 18)**: Enumerate the IMAP service and submit the flag as the answer. (Format: HTB{...})
 >
 > **Flag / Answer**: `HTB{roncfbw7iszerd7shni7jr2343zhrj}`
@@ -619,8 +581,6 @@ with the command:
 curl -k 'imaps://<target-IP>' --user robin:robin -v
 ```
 and the answer will appear somewhere within the output details:
-
-
 
 
 Question: What is the customized version of the POP3 server?
@@ -676,7 +636,6 @@ Method: see the previous question's solution method.
 *_Figure 19.3 — Lab execution and output verification (Page 19)_*
 
 
-
 ### SNMP
 
 > **Lab Question (Page 20)**: Enumerate the SNMP service and obtain the email address of the admin. Submit it as the answer.
@@ -721,9 +680,6 @@ snmpwalk -v2c -c public <target-IP> | grep @
 *_Figure 20.2 — Lab execution and output verification (Page 20)_*
 
 
-
-### provides a broader set of system information
-
 > **Lab Question (Page 21)**: What is the customized version of the SNMP server?
 >
 > **Flag / Answer**: `InFreight SNMP v0.91`
@@ -753,7 +709,6 @@ snmpwalk -v2c -c public <target-IP> | grep HTB
 
 ![Figure 21.2 — Lab execution and output verification (Page 21)](/assets/images/posts/htb-academy/footprinting/p021_02.jpg)
 *_Figure 21.2 — Lab execution and output verification (Page 21)_*
-
 
 
 ### MySQL
@@ -786,9 +741,6 @@ the provided credential with the command:
 *_Figure 22.1 — Lab execution and output verification (Page 22)_*
 
 
-
-### Database selected. let's see what tables it has
-
 #### Technical Methodology & Exploit Execution:
 
 ```bash
@@ -814,9 +766,6 @@ show tables;
 *_Figure 23.4 — Lab execution and output verification (Page 23)_*
 
 
-
-### Lets see what columns the table has
-
 Lets see what columns the table has:
 describe myTable;
 
@@ -829,7 +778,6 @@ select email from myTable where name = "Otto Lang";
 
 ![Figure 24.2 — Lab execution and output verification (Page 24)](/assets/images/posts/htb-academy/footprinting/p024_02.jpg)
 *_Figure 24.2 — Lab execution and output verification (Page 24)_*
-
 
 
 ### MSSQL
@@ -861,9 +809,6 @@ which its output will not be displayed here. *
 ![Figure 25.1 — Lab execution and output verification (Page 25)](/assets/images/posts/htb-academy/footprinting/p025_01.jpg)
 *_Figure 25.1 — Lab execution and output verification (Page 25)_*
 
-
-
-### connect to the mssql server with the command
 
 > **Lab Question (Page 26)**: Connect to the MSSQL instance running on the target using the account (backdoor:Password1), then list the non-default database present on the server.
 >
@@ -902,7 +847,6 @@ The non-default databases is 'Employees'.
 *_Figure 26.3 — Lab execution and output verification (Page 26)_*
 
 
-
 ### Oracle TNS
 
 > **Lab Question (Page 27)**: Enumerate the target Oracle database and submit the password hash of the user DBSNMP as the answer.
@@ -933,9 +877,6 @@ run
 ![Figure 27.1 — Lab execution and output verification (Page 27)](/assets/images/posts/htb-academy/footprinting/p027_01.jpg)
 *_Figure 27.1 — Lab execution and output verification (Page 27)_*
 
-
-
-### the command
 
 > **Lab Question (Page 28)**: What is the account's cleartext password?
 >
@@ -970,7 +911,6 @@ hashcat -m 7300 hash.txt rockyou.txt
 *_Figure 28.3 — Lab execution and output verification (Page 28)_*
 
 
-
 ### Capstone: Skills Assessment
 
 > **Lab Question (Page 29)**: Enumerate the server carefully and find the flag.txt file. Submit the contents of this file as the answer.
@@ -1001,9 +941,6 @@ requested to use a key:
 *_Figure 29.2 — Lab execution and output verification (Page 29)_*
 
 
-
-### Lets try to login to the ftp server
-
 #### Technical Methodology & Exploit Execution:
 
 `ftp <target-IP> 2121`
@@ -1015,9 +952,6 @@ and enter the credentials:
 ![Figure 30.2 — Lab execution and output verification (Page 30)](/assets/images/posts/htb-academy/footprinting/p030_02.jpg)
 *_Figure 30.2 — Lab execution and output verification (Page 30)_*
 
-
-
-### We are logged through the proxy. Lets run 'ls -a' here
 
 We are logged through the proxy. Lets run 'ls -a' here:
 
@@ -1035,9 +969,6 @@ connect to the machine with 'ceil' user.
 ![Figure 31.3 — Lab execution and output verification (Page 31)](/assets/images/posts/htb-academy/footprinting/p031_03.jpg)
 *_Figure 31.3 — Lab execution and output verification (Page 31)_*
 
-
-
-### Lets download the 'id_rsa' to the pwnbox, running
 
 #### Technical Methodology & Exploit Execution:
 
@@ -1059,7 +990,6 @@ find / -type f -name flag.txt -exec cat {} \; 2>/dev/null
 
 ![Figure 32.5 — Lab execution and output verification (Page 32)](/assets/images/posts/htb-academy/footprinting/p032_05.jpg)
 *_Figure 32.5 — Lab execution and output verification (Page 32)_*
-
 
 
 ### Footprinting Lab - Medium
@@ -1092,9 +1022,6 @@ Access denied.
 *_Figure 33.2 — Lab execution and output verification (Page 33)_*
 
 
-
-### Neither rpc will work
-
 #### Technical Methodology & Exploit Execution:
 
 ```bash
@@ -1110,9 +1037,6 @@ showmount -e <target-IP>
 ![Figure 34.3 — Lab execution and output verification (Page 34)](/assets/images/posts/htb-academy/footprinting/p034_03.png)
 *_Figure 34.3 — Lab execution and output verification (Page 34)_*
 
-
-
-### pwnbox
 
 There is this TechSupport file system we can access, lets mount it in our
 pwnbox:
@@ -1154,9 +1078,6 @@ sudo cat /mnt/TechSupport/ticket4238791283782.txt
 *_Figure 35.4 — Lab execution and output verification (Page 35)_*
 
 
-
-### the relevant part of the file's content is this
-
 the relevant part of the file's content is this:
 
 There are credentials of the user alex -  alex:lol123!mD.
@@ -1181,9 +1102,6 @@ username already set, however we need the password.
 ![Figure 36.3 — Lab execution and output verification (Page 36)](/assets/images/posts/htb-academy/footprinting/p036_03.jpg)
 *_Figure 36.3 — Lab execution and output verification (Page 36)_*
 
-
-
-### Lets use alex's credentials to access to the smb server
 
 Lets use alex's credentials to access to the smb server:
 ```bash
@@ -1219,9 +1137,6 @@ We have 'sa' credentials: 'sa: 87N1ns@slls83'
 *_Figure 37.4 — Lab execution and output verification (Page 37)_*
 
 
-
-### Here we have windows authentication set. Lets connect
-
 Lets try to enter the password on the MSSQL login box and connect….
 
 Login failed… it seems the password doesn't works here.
@@ -1246,9 +1161,6 @@ Here we have windows authentication set. Lets connect:
 ![Figure 38.3 — Lab execution and output verification (Page 38)](/assets/images/posts/htb-academy/footprinting/p038_03.jpg)
 *_Figure 38.3 — Lab execution and output verification (Page 38)_*
 
-
-
-### We are in! lets explore the server
 
 We are in! lets explore the server:
 
@@ -1282,7 +1194,6 @@ And we have 'HTB' user's password.
 
 ![Figure 40.1 — Lab execution and output verification (Page 40)](/assets/images/posts/htb-academy/footprinting/p040_01.jpg)
 *_Figure 40.1 — Lab execution and output verification (Page 40)_*
-
 
 
 ### Footprinting Lab - Hard
@@ -1321,9 +1232,6 @@ here.
 ![Figure 41.1 — Lab execution and output verification (Page 41)](/assets/images/posts/htb-academy/footprinting/p041_01.jpg)
 *_Figure 41.1 — Lab execution and output verification (Page 41)_*
 
-
-
-### Attempting ssh access with the credentials will not work
 
 #### Technical Methodology & Exploit Execution:
 
@@ -1369,9 +1277,6 @@ Lets try to use the credentials on imap/pop3:
 *_Figure 42.4 — Lab execution and output verification (Page 42)_*
 
 
-
-### We will go for his 'INBOX' list
-
 openssl s_client -connect `<target-IP>`:imaps
 
 
@@ -1397,9 +1302,6 @@ We will go for his 'INBOX' list:
 ![Figure 43.3 — Lab execution and output verification (Page 43)](/assets/images/posts/htb-academy/footprinting/p043_03.jpg)
 *_Figure 43.3 — Lab execution and output verification (Page 43)_*
 
-
-
-### One mail exists
 
 #### Technical Methodology & Exploit Execution:
 
@@ -1427,13 +1329,9 @@ file:
 *_Figure 44.4 — Lab execution and output verification (Page 44)_*
 
 
-
-### And ssh login
-
 ```bash
 chmod 600 id_rsa
 ```
-
 
 
 And ssh login:
@@ -1490,7 +1388,6 @@ show tables;
 
 So 'users' database has 'users' table – lets see what columns it has:
 describe users;
-
 
 
 Now lets run the query to obtain the data for 'HTB' username:

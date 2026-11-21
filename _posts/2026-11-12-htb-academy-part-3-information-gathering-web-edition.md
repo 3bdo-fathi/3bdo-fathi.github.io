@@ -73,7 +73,6 @@ focusded. *:
 *_Figure 1.2 — Lab execution and output verification (Page 1)_*
 
 
-
 ### Digging DNS
 
 > **Lab Question (Page 2)**: Which IP address maps to inlanefreight.com?
@@ -119,9 +118,6 @@ nslookup 134.209.24.248
 *_Figure 2.4 — Lab execution and output verification (Page 2)_*
 
 
-
-### where 'mx' is mail exchange
-
 > **Lab Question (Page 3)**: What is the full domain returned when you query the mail records for facebook.com?
 >
 > **Flag / Answer**: `smtpin.vvv.facebook.com.`
@@ -157,7 +153,6 @@ was not listed within the question.
 
 ![Figure 3.2 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/information-gathering-web-edition/p003_02.jpg)
 *_Figure 3.2 — Lab execution and output verification (Page 3)_*
-
 
 
 ### DNS Zone Transfers
@@ -200,9 +195,6 @@ target name's server.
 *_Figure 4.3 — Lab execution and output verification (Page 4)_*
 
 
-
-### targeted search
-
 > **Lab Question (Page 5)**: Within the zone record transferred above, find the ip address for ftp.admin.inlanefreight.htb. Respond only with the IP address, eg 127.0.0.1
 >
 > **Flag / Answer**: `10.10.34.2`
@@ -216,7 +208,6 @@ targeted search:
 dig axfr inlanefreight.htb @inlanefreight.htb | grep
 ```
 ftp.admin.inlanefreight.htb
-
 
 
 Question: Within the same zone record, identify the largest IP address
@@ -236,7 +227,6 @@ dig axfr inlanefreight.htb @inlanefreight.htb | grep
 
 ![Figure 5.2 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/information-gathering-web-edition/p005_02.jpg)
 *_Figure 5.2 — Lab execution and output verification (Page 5)_*
-
 
 
 ### Virtual Hosts
@@ -278,9 +268,6 @@ virtual host and subdomain:
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/information-gathering-web-edition/p006_02.jpg)
 *_Figure 6.2 — Lab execution and output verification (Page 6)_*
 
-
-
-### and here is the output
 
 > **Lab Question (Page 7)**: Brute-force vhosts on the target system. What is the full subdomain that is prefixed with "vm"? Answer using the full domain, e.g. "x.inlanefreight.htb"
 >
@@ -324,7 +311,6 @@ Method: from the same result above, we take the 'support' option which is the
 only answer whose 'su' is prefix of.
 
 
-
 ### Fingerprinting
 
 > **Lab Question (Page 9)**: Determine the Apache version running on app.inlanefreight.local on the target system. (Format: 0.0.0)
@@ -352,9 +338,6 @@ modules:
 *_Figure 9.2 — Lab execution and output verification (Page 9)_*
 
 
-
-### management
-
 > **Lab Question (Page 10)**: Which CMS is used on app.inlanefreight.local on the target system? Respond with the name only, e.g., WordPress.
 >
 > **Flag / Answer**: `Joomla`
@@ -379,7 +362,6 @@ curl -I dev.inlanefreight.local
 ```
 
 
-
 Also,the 'nikto' command from the first question also gives the OS (you can
 refer to the 'nikto' results screenshot).
 
@@ -388,7 +370,6 @@ refer to the 'nikto' results screenshot).
 
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/information-gathering-web-edition/p010_02.png)
 *_Figure 10.2 — Lab execution and output verification (Page 10)_*
-
 
 
 ### Creepy Crawlies
@@ -427,7 +408,6 @@ and we can observe the result:
 *_Figure 11.2 — Lab execution and output verification (Page 11)_*
 
 
-
 ### Web Archives
 
 > **Lab Question (Page 12)**: How many Pen Testing Labs did HackTheBox have on the 8th August 2018? Answer with an integer, eg 1234.
@@ -459,9 +439,6 @@ looking for the keyword 'member' – we will eventually encounter this:
 *_Figure 12.2 — Lab execution and output verification (Page 12)_*
 
 
-
-### will direct us to
-
 > **Lab Question (Page 13)**: Going back to March 2002, what website did the facebook.com domain redirect too? Answer with the full domain, eg http://www.facebook.com/
 >
 > **Flag / Answer**: `http://site.aboutface.com/`
@@ -488,9 +465,6 @@ Method: lets go to:
 ![Figure 13.2 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/information-gathering-web-edition/p013_02.png)
 *_Figure 13.2 — Lab execution and output verification (Page 13)_*
 
-
-
-### Go to the marked link
 
 > **Lab Question (Page 14)**: Going back to November 1998 on google.com, what address hosted the non-alpha "Google Search Engine Prototype" of Google? Answer with the full address, eg http://google.com
 >
@@ -535,7 +509,6 @@ Method:
 *_Figure 15.1 — Lab execution and output verification (Page 15)_*
 
 
-
 ### Capstone: Skills Assessment
 
 > **Lab Question (Page 16)**: What is the IANA ID of the registrar of the inlanefreight.com domain?
@@ -567,9 +540,6 @@ in similar way to what we did in 'Utilising WHOIS' section:
 ![Figure 16.3 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/information-gathering-web-edition/p016_03.jpg)
 *_Figure 16.3 — Lab execution and output verification (Page 16)_*
 
-
-
-### ('top1million')
 
 > **Lab Question (Page 17)**: What http server software is powering the inlanefreight.htb site on the target system? Respond with the name of the software, not the version, e.g., Apache.
 >
@@ -607,9 +577,6 @@ Within the results, we will observe the bruteforce found the subdomain
 *_Figure 17.2 — Lab execution and output verification (Page 17)_*
 
 
-
-### subdomain to '/etc/hosts'
-
 Now, before we proceed – its important to make sure to add the discovered
 subdomain to '/etc/hosts':
 
@@ -632,9 +599,6 @@ curl web1337.inlanefreight.htb:<target-port>/admin_h1dd3n/
 ![Figure 18.3 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/information-gathering-web-edition/p018_03.jpg)
 *_Figure 18.3 — Lab execution and output verification (Page 18)_*
 
-
-
-### Lets add it to '/etc/hosts'
 
 > **Lab Question (Page 19)**: After crawling the inlanefreight.htb domain on the target system, what is the email address you have found? Respond with the full email, e.g., mail@inlanefreight.htb..
 >
@@ -672,9 +636,6 @@ the mail:
 ![Figure 19.3 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/information-gathering-web-edition/p019_03.jpg)
 *_Figure 19.3 — Lab execution and output verification (Page 19)_*
 
-
-
-### scrolling down to the end, we will see this
 
 > **Lab Question (Page 20)**: What is the API key the inlanefreight.htb developers will be changing too?
 >

@@ -71,9 +71,6 @@ message:
 *_Figure 1.1 — Lab execution and output verification (Page 1)_*
 
 
-
-### usernames.txt'
-
 > **Lab Question (Page 2)**: What is one prominent issue with passwords?
 >
 > **Flag / Answer**: `password reuse`
@@ -121,9 +118,6 @@ grep '[[:upper:]]' rockyou.txt | grep '[[:lower:]]' | grep
 *_Figure 3.1 — Lab execution and output verification (Page 3)_*
 
 
-
-### of admin
-
 > **Lab Question (Page 4)**: On what do password recovery functionalities provided by web applications typically rely to allow users to recover their accounts?
 >
 > **Flag / Answer**: `one-time reset token`
@@ -146,9 +140,6 @@ can verify by looking at the first few lines of the output file'
 ![Figure 4.2 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/broken-authentication/p004_02.jpg)
 *_Figure 4.2 — Lab execution and output verification (Page 4)_*
 
-
-
-### 'admin'
 
 > **Lab Question (Page 5)**: How many possible values are there for a 6-digit OTP?
 >
@@ -178,9 +169,6 @@ now that the PIN list 'tokens.txt' is made – lets reset the password to the us
 ![Figure 5.2 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/broken-authentication/p005_02.jpg)
 *_Figure 5.2 — Lab execution and output verification (Page 5)_*
 
-
-
-### using ffuf
 
 Upon submitting – we get that the instructions for resetting the password were
 sent to the email.
@@ -227,7 +215,6 @@ We proceed to login to the admin user with the newly set password:
 *_Figure 7.3 — Lab execution and output verification (Page 7)_*
 
 
-
 ### Brute-Forcing 2FA Codes
 
 > **Lab Question (Page 8)**: Brute-force the admin user's 2FA code on the target system to obtain the flag.
@@ -251,7 +238,6 @@ We are required to enter 4 digit One-Time Password (OTP).
 
 ![Figure 8.2 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/broken-authentication/p008_02.jpg)
 *_Figure 8.2 — Lab execution and output verification (Page 8)_*
-
 
 
 ### Storage
@@ -281,7 +267,6 @@ The first hit was 4719 so that probably was the correct OTP .
 *_Figure 9.3 — Lab execution and output verification (Page 9)_*
 
 
-
 ### Vulnerable Password Reset
 
 > **Lab Question (Page 10)**: Which city is the admin user from?
@@ -302,9 +287,6 @@ Login page.
 *_Figure 10.2 — Lab execution and output verification (Page 10)_*
 
 
-
-### – we get the following security question
-
 > **Lab Question (Page 11)**: We will proceeed to bruteforce the city using the following city list. We will download the csv list (manually, not with 'wget'), and get it as txt file: cat world-cities.csv | cut -d ',' -f1 > city_wordlist.txt we will need here the session cookie as well – we obtain it as last time from the developer tool → Storage: And we will also need the error message for wrong city entry:
 >
 > **Flag / Answer**: `Completed / Verified`
@@ -319,9 +301,6 @@ Login page.
 ![Figure 11.3 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/broken-authentication/p011_03.jpg)
 *_Figure 11.3 — Lab execution and output verification (Page 11)_*
 
-
-
-### that
 
 > **Lab Question (Page 12)**: Reset the admin user's password on the target system to obtain the flag.
 >
@@ -341,9 +320,6 @@ Lets reset the admin's password with the obtained city:
 ![Figure 12.3 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/broken-authentication/p012_03.jpg)
 *_Figure 12.3 — Lab execution and output verification (Page 12)_*
 
-
-
-### Password is reset
 
 →
 
@@ -368,7 +344,6 @@ We will proceed to login with the new password:
 *_Figure 13.4 — Lab execution and output verification (Page 13)_*
 
 
-
 ### Authentication Bypass via Direct Access
 
 > **Lab Question (Page 14)**: Apply what you learned in this section to bypass authentication to obtain the flag.
@@ -383,7 +358,6 @@ Upon entry to the website we get to the usual login page:
 
 Lets open the website in burpsuite proxy, interceptor on. And attempt to go to:
 `http://<target-IP>:<target-port>/admin.php`
-
 
 
 Lets intercept the response for this request:
@@ -413,7 +387,6 @@ Lets modify it to '200 OK', and display the response on browser:
 *_Figure 15.3 — Lab execution and output verification (Page 15)_*
 
 
-
 ### Authentication Bypass via Parameter Modification
 
 > **Lab Question (Page 16)**: Apply what you learned in this section to bypass authentication to obtain the flag.
@@ -438,9 +411,6 @@ capture the authentication request:
 *_Figure 16.2 — Lab execution and output verification (Page 16)_*
 
 
-
-### Lets hit forward
-
 Lets hit forward:
 
 We get user_id 183.
@@ -460,9 +430,6 @@ Will bypass the authentication entirely.
 ![Figure 17.3 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/broken-authentication/p017_03.png)
 *_Figure 17.3 — Lab execution and output verification (Page 17)_*
 
-
-
-### We will use the bash script
 
 We will use the bash script:
 
@@ -492,9 +459,6 @@ echo "Checked all user_id values without finding an issue."
 ![Figure 18.1 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/broken-authentication/p018_01.jpg)
 *_Figure 18.1 — Lab execution and output verification (Page 18)_*
 
-
-
-### means that is the admin ID, lets check it
 
 > **Lab Question (Page 19)**: A session token can be brute-forced if it lacks sufficient what?
 >
@@ -542,9 +506,6 @@ Lets change the 'htb-stdnt' role to admin, and encode it as 'ASCII hex':
 *_Figure 20.3 — Lab execution and output verification (Page 20)_*
 
 
-
-### authentication to index.php)
-
 The value we got – we put it instead the old cookie value in the request to
 admin.php
 
@@ -556,7 +517,6 @@ authentication to index.php):
 
 ![Figure 21.2 — Lab execution and output verification (Page 21)](/assets/images/posts/htb-academy/broken-authentication/p021_02.png)
 *_Figure 21.2 — Lab execution and output verification (Page 21)_*
-
 
 
 ### Capstone: Skills Assessment
@@ -587,9 +547,6 @@ We get 'Unknown username or password.' Error message.
 *_Figure 22.3 — Lab execution and output verification (Page 22)_*
 
 
-
-### Using ffuf
-
 We will proceed to brute force for usename similarly we did in 'Enumerating
 Users' section – using the same 'xato-net-10-million-usernames.txt' wordlist,
 located in the pwnbox in the path '/usr/share/seclists/Usernames/xato-net-10-
@@ -618,9 +575,6 @@ credentials.':
 *_Figure 23.2 — Lab execution and output verification (Page 23)_*
 
 
-
-### the policy, to a output list 'custom_wordlist.txt'
-
 We will now attempt to register a user with arbitrary credentials:
 
 →
@@ -646,9 +600,6 @@ Giving us a list of 17048 values.
 ![Figure 24.3 — Lab execution and output verification (Page 24)](/assets/images/posts/htb-academy/broken-authentication/p024_03.jpg)
 *_Figure 24.3 — Lab execution and output verification (Page 24)_*
 
-
-
-### Attempting to log-in to the user with the password
 
 We will proceed to use ffuf to bruteforce the password of 'gladys':
 ```bash
@@ -680,9 +631,6 @@ Now, we will switch from the regular firefox browser to burpsuite browser.
 ![Figure 25.3 — Lab execution and output verification (Page 25)](/assets/images/posts/htb-academy/broken-authentication/p025_03.jpg)
 *_Figure 25.3 — Lab execution and output verification (Page 25)_*
 
-
-
-### Success! - Lets log in to the newly registered user
 
 We will now proceed to register our own user – due to the password policy –
 we will register our user with the same password - 'jonsnow:dWinaldasD13':

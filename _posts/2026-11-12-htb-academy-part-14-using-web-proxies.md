@@ -71,7 +71,6 @@ otherwise, and it will be referred as the burpsuite browser.
 *_Figure 1.2 — Lab execution and output verification (Page 1)_*
 
 
-
 ### Intercepting Web Requests
 
 > **Lab Question (Page 2)**: Try intercepting the ping request on the server shown above, and change the post data similarly to what we did in this section. Change the command to read 'flag.txt'
@@ -95,9 +94,6 @@ interceptor on:
 *_Figure 2.2 — Lab execution and output verification (Page 2)_*
 
 
-
-### So the ip modified value will be '232;ls;'
-
 This is the intercepted request, we can see the ip last octet value set to 232
 (line 15).
 Here we can do what we could not do in the browser – manipulate the
@@ -117,9 +113,6 @@ Here is the flag's file. Lets get it.
 *_Figure 3.2 — Lab execution and output verification (Page 3)_*
 
 
-
-### Lets use the same technique to obtain it
-
 Lets use the same technique to obtain it:
 '232;cat flag.txt'
 
@@ -130,7 +123,6 @@ And Forward..
 
 ![Figure 4.2 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/using-web-proxies/p004_02.jpg)
 *_Figure 4.2 — Lab execution and output verification (Page 4)_*
-
 
 
 ### Repeating Requests
@@ -154,9 +146,6 @@ With that, lets open the repeater tab:
 ![Figure 5.2 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/using-web-proxies/p005_02.png)
 *_Figure 5.2 — Lab execution and output verification (Page 5)_*
 
-
-
-### efficiently, lets see an example
 
 With that, we can hit 'Send' and manipulate the request faster and more
 efficiently, lets see an example:
@@ -182,15 +171,11 @@ lets attach it to the ip value:
 *_Figure 6.2 — Lab execution and output verification (Page 6)_*
 
 
-
-### '232; cat /flag.txt' – and Send
-
 We can observe the other flag is located in '/flag.txt' . lets get it:
 '232; cat /flag.txt' – and Send:
 
 ![Figure 7.1 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/using-web-proxies/p007_01.png)
 *_Figure 7.1 — Lab execution and output verification (Page 7)_*
-
 
 
 ### Encoding/Decoding
@@ -213,12 +198,10 @@ unzip encoded_flag.zip
 ```
 
 
-
 Now lets read the 'encoded_flag.txt':
 ```bash
 cat encoded_flag.txt
 ```
-
 
 
 Lets take this string to the burpsuite decoder, and decode. We will have to
@@ -230,9 +213,6 @@ base64 decode the string 4 times, and then decode it as URL:
 ![Figure 8.2 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/using-web-proxies/p008_02.jpg)
 *_Figure 8.2 — Lab execution and output verification (Page 8)_*
 
-
-
-### Here is down below the flag
 
 Here is down below the flag:
 
@@ -247,7 +227,6 @@ encode/decode. *
 
 ![Figure 9.3 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/using-web-proxies/p009_03.png)
 *_Figure 9.3 — Lab execution and output verification (Page 9)_*
-
 
 
 ### Proxying Tools
@@ -299,7 +278,6 @@ The line 8 'msf test file' is the answer.
 *_Figure 11.2 — Lab execution and output verification (Page 11)_*
 
 
-
 ### Burp Intruder
 
 > **Lab Question (Page 12)**: Use Burp Intruder to fuzz for '.html' files under the /admin directory, to find a file containing the flag.
@@ -324,9 +302,6 @@ The first thing we do is to change the path '/admin/' to
 *_Figure 12.2 — Lab execution and output verification (Page 12)_*
 
 
-
-### when that sorted, lets go to the payload tab
-
 Now we need to choose a payload. Our payload will be the wordlist:
 '/usr/share/seclists/Discovery/Web-Content/common.txt' . first lets copy that
 file from its original location to the user's main directory:
@@ -344,9 +319,6 @@ Lets load our 'common.txt' to the Payload Simple list:
 *_Figure 13.2 — Lab execution and output verification (Page 13)_*
 
 
-
-### Here it is loaded. Now we can start the attack
-
 →
 
 Here it is loaded. Now we can start the attack:
@@ -360,9 +332,6 @@ Here it is loaded. Now we can start the attack:
 ![Figure 14.3 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/using-web-proxies/p014_03.png)
 *_Figure 14.3 — Lab execution and output verification (Page 14)_*
 
-
-
-### The scan found a page – 2010, which means the URL
 
 And the attack begins, a new window will be opened -  We will select the filter,
 and check in only the 2xx box, then -we enter 'Apply'.
@@ -384,7 +353,6 @@ firefox browser):
 
 ![Figure 15.3 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/using-web-proxies/p015_03.jpg)
 *_Figure 15.3 — Lab execution and output verification (Page 15)_*
-
 
 
 ### ZAP Fuzzer
@@ -411,9 +379,6 @@ Lets accept the response, and refresh the page:
 *_Figure 16.1 — Lab execution and output verification (Page 16)_*
 
 
-
-### Lets copy it to the home directory
-
 Here is the intercepted new request, now we send the given cookie from the
 first session, to the server.
 
@@ -427,7 +392,6 @@ now, we will use the burpsuite intruder. First lets set the buzzed request:
 Cookie: cookie=§FUZZ§
 
 
-
 Now to payload tab:
 
 ![Figure 17.1 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/using-web-proxies/p017_01.png)
@@ -436,9 +400,6 @@ Now to payload tab:
 ![Figure 17.2 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/using-web-proxies/p017_02.jpg)
 *_Figure 17.2 — Lab execution and output verification (Page 17)_*
 
-
-
-### And in processing
 
 We load the list.
 
@@ -452,9 +413,6 @@ We add Hash → MD5 rule
 ![Figure 18.2 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/using-web-proxies/p018_02.jpg)
 *_Figure 18.2 — Lab execution and output verification (Page 18)_*
 
-
-
-### This is how it should look like
 
 This is how it should look like:
 
@@ -470,9 +428,6 @@ the usual – lets:
 ![Figure 19.2 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/using-web-proxies/p019_02.png)
 *_Figure 19.2 — Lab execution and output verification (Page 19)_*
 
-
-
-### We get a link to copy, lets do that
 
 ```bash
 Show the response in the browser.
@@ -496,7 +451,6 @@ And it takes us right to the flag.
 
 ![Figure 20.4 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/using-web-proxies/p020_04.jpg)
 *_Figure 20.4 — Lab execution and output verification (Page 20)_*
-
 
 
 ### ZAP Scanner
@@ -548,9 +502,6 @@ Lets see if we can get anything on it in active scan (tools  →  active scan):
 *_Figure 22.3 — Lab execution and output verification (Page 22)_*
 
 
-
-### We get this alert from the results
-
 We get this alert from the results:
 
 The page is vulnerable to command injection. That's excellent.
@@ -574,7 +525,6 @@ We will add to the url ';cat /flag':
 
 ![Figure 23.4 — Lab execution and output verification (Page 23)](/assets/images/posts/htb-academy/using-web-proxies/p023_04.jpg)
 *_Figure 23.4 — Lab execution and output verification (Page 23)_*
-
 
 
 ### Capstone: Skills Assessment
@@ -607,9 +557,6 @@ Lets send it to a repeater:
 *_Figure 24.3 — Lab execution and output verification (Page 24)_*
 
 
-
-### response) until we get something different
-
 And send  →
 
 We got the same original button. Lets hit couple more times (and check every
@@ -626,9 +573,6 @@ After several attempts, we will get the flag:
 ![Figure 25.3 — Lab execution and output verification (Page 25)](/assets/images/posts/htb-academy/using-web-proxies/p025_03.jpg)
 *_Figure 25.3 — Lab execution and output verification (Page 25)_*
 
-
-
-### →  Do intercept -> Response to this request
 
 > **Lab Question (Page 26)**: The /admin.php page uses a cookie that has been encoded multiple times. Try to decode the cookie until you get a value with 31-characters. Submit the value as the answer.
 >
@@ -658,9 +602,6 @@ Lets decode it as 'ASCII hex', and then decode it again as base64:
 *_Figure 26.3 — Lab execution and output verification (Page 26)_*
 
 
-
-### Lets copy it to the pwnbox user's home directory
-
 > **Lab Question (Page 27)**: Once you decode the cookie, you will notice that it is only 31 characters long, which appears to be an md5 hash missing its last character. So, try to fuzz the last character of the decoded md5 cookie with all alpha-numeric characters, while encoding each request with the encoding methods you identified above. (You may use the "alphanum-case.txt" wordlist from Seclist for the payload)
 >
 > **Flag / Answer**: `HTB{burp_1n7rud3r_n1nj4!}`
@@ -685,9 +626,6 @@ the cookie:
 *_Figure 27.2 — Lab execution and output verification (Page 27)_*
 
 
-
-### previous question
-
 > **Lab Question (Page 28)**: When that's done: we select 'send to intruder': Now we need to replace the string with §FUZZ§: cookie=§FUZZ§
 >
 > **Flag / Answer**: `Completed / Verified`
@@ -702,9 +640,6 @@ the cookie:
 ![Figure 28.3 — Lab execution and output verification (Page 28)](/assets/images/posts/htb-academy/using-web-proxies/p028_03.png)
 *_Figure 28.3 — Lab execution and output verification (Page 28)_*
 
-
-
-### from the previous question)
 
 And now to Payloads tab – we load the 'alphanum-case.txt' in the payload
 settings (simple list), and in the rules we first add the 31 chars string (the result
@@ -723,9 +658,6 @@ Lets commence the attack:
 ![Figure 29.3 — Lab execution and output verification (Page 29)](/assets/images/posts/htb-academy/using-web-proxies/p029_03.jpg)
 *_Figure 29.3 — Lab execution and output verification (Page 29)_*
 
-
-
-### response in the browser')
 
 > **Lab Question (Page 30)**: You are using the 'auxiliary/scanner/http/coldfusion_locale_traversal' tool within Metasploit, but it is not working properly for you. You decide to capture the request sent by Metasploit so you can manually verify it and repeat it. Once you capture the request, what is the 'XXXXX' directory being called in '/XXXXX/administrator/..'?
 >
@@ -752,9 +684,6 @@ msfconsole
 ![Figure 30.3 — Lab execution and output verification (Page 30)](/assets/images/posts/htb-academy/using-web-proxies/p030_03.jpg)
 *_Figure 30.3 — Lab execution and output verification (Page 30)_*
 
-
-
-### And in it we set
 
 And in it we set:
 ```bash

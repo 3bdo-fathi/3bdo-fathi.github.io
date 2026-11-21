@@ -62,7 +62,6 @@ this operation will be referred throughout the writeup as 'RDP login'.
 the default credentials are 'wifi:wifi', unless specified otherwise.
 
 
-
 ### Wi-Fi Interfaces
 
 > **Lab Question (Page 2)**: Check the driver capabilities for the interface. How many software interface modes are available? (Answer in digit format: e.g., 3)
@@ -75,7 +74,6 @@ the default credentials are 'wifi:wifi', unless specified otherwise.
 we run the command:
 iw list
 and look for 'software interface modes'
-
 
 
 Question: Follow the steps shown in the section to scan for available WiFi
@@ -96,7 +94,6 @@ and go for cell 03:
 
 ![Figure 2.3 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p002_03.jpg)
 *_Figure 2.3 — Lab execution and output verification (Page 2)_*
-
 
 
 ### Interface Modes
@@ -140,9 +137,6 @@ And observe that there are 4 protentional problematic processes are detected
 *_Figure 3.2 — Lab execution and output verification (Page 3)_*
 
 
-
-### we look for the wireless driver
-
 > **Lab Question (Page 4)**: Activate monitor mode using airmon-ng. What is the name of the wireless driver being utilized?
 >
 > **Flag / Answer**: `htb80211_chipset`
@@ -158,7 +152,6 @@ we look for the wireless driver:
 
 ![Figure 4.1 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p004_01.jpg)
 *_Figure 4.1 — Lab execution and output verification (Page 4)_*
-
 
 
 ### Airodump-ng
@@ -204,7 +197,6 @@ sudo airodump-ng wlan0mon --band a
 ```
 
 
-
 Question: What is the ESSID of the WiFi network to which all the clients are
 currently connected?
 Answer: CyberNet-Secure
@@ -222,7 +214,6 @@ MAC address ('BSSID' – 'Basic Service Set Identifier') of 'CyberNet-Secure')
 
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p006_02.jpg)
 *_Figure 6.2 — Lab execution and output verification (Page 6)_*
-
 
 
 ### Airgraph-ng
@@ -260,9 +251,6 @@ And count the white boxes, they represent clients.
 *_Figure 7.3 — Lab execution and output verification (Page 7)_*
 
 
-
-### Secure'
-
 > **Lab Question (Page 8)**: Use airgraph-ng on the file /opt/data.csv to create a graph of Clients to AP Relationship (CAPR). How many clients are connected to the AP 'CyberNet-Secure'? (Answer in digit format: e.g., 3)
 >
 > **Flag / Answer**: `6`
@@ -291,7 +279,6 @@ And we can observe that the Number of Clients is 2.
 *_Figure 8.2 — Lab execution and output verification (Page 8)_*
 
 
-
 ### Aireplay-ng
 
 > **Lab Question (Page 9)**: Set the channel to 11 and test for packet injection using aireplay-ng. On how many APs does it perform packet injection? (Answer in digit format: e.g., 3)
@@ -312,7 +299,6 @@ sudo aireplay-ng --test wlan0mon
 ```
 
 
-
 Question: How many clients are connected to 'CyberNet-Secure'? (Answer in
 digit format: e.g., 3)
 Answer: 4
@@ -328,7 +314,6 @@ indicating they connected to that access point.
 
 ![Figure 9.2 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p009_02.jpg)
 *_Figure 9.2 — Lab execution and output verification (Page 9)_*
-
 
 
 ### Airdecap-ng
@@ -364,7 +349,6 @@ We have 1 packet, containing the user and password.
 *_Figure 10.2 — Lab execution and output verification (Page 10)_*
 
 
-
 ### Aircrack-ng
 
 > **Lab Question (Page 11)**: Decrypt the file located at /opt/decrypt.cap using airdecap-ng. Look for sensitive data indicating a user is attempting to log in to a website with a POST request. What is the password entered during this login attempt? (The WPA key for ESSID named CyberNet-Secure is Password123!!!!!!)
@@ -397,9 +381,6 @@ aircrack-ng -K /opt/WEP.ivs
 *_Figure 11.2 — Lab execution and output verification (Page 11)_*
 
 
-
-### using the wordlist in '/opt/wordlist.txt'
-
 > **Lab Question (Page 12)**: Utilize Aircrack-ng to crack the WPA key for the ESSID "Coherer" from the file located at "/opt/WPA_Capture.pcap" and submit the found key as the answer .
 >
 > **Flag / Answer**: `Induction`
@@ -422,7 +403,6 @@ We see 'Coherer' ID is 1, so we enter index 1:
 *_Figure 12.2 — Lab execution and output verification (Page 12)_*
 
 
-
 ### Connecting to Wi-Fi Networks
 
 > **Lab Question (Page 13)**: Connect to the WPA Wi-Fi network named "CyberNet-Secure" with the PSK "Password123!!!!!!". Once connected, locate the flag at the IP address 192.168.1.1.
@@ -442,7 +422,6 @@ curl http://192.168.1.1
 ```
 
 
-
 Question: Connect to the WEP Wi-Fi network named "HackTheBox-WEP" using
 the key "1A2B3C4D5E". Once connected, locate the flag at the IP address
 192.168.2.1.
@@ -458,9 +437,6 @@ Method: same process as the question above:
 ![Figure 13.3 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p013_03.jpg)
 *_Figure 13.3 — Lab execution and output verification (Page 13)_*
 
-
-
-### And poroceed the same
 
 > **Lab Question (Page 14)**: Connect to the WPA-Enterprise Wi-Fi network named "HTB-Corp" with username "HTB\Sentinal" and password "sentinal". Once connected, locate the flag at the IP address 192.168.3.1.
 >
@@ -479,7 +455,6 @@ And poroceed the same:
 
 ![Figure 14.2 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p014_02.jpg)
 *_Figure 14.2 — Lab execution and output verification (Page 14)_*
-
 
 
 ### Finding Hidden SSIDs
@@ -509,9 +484,6 @@ BSSID.
 ![Figure 15.1 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p015_01.jpg)
 *_Figure 15.1 — Lab execution and output verification (Page 15)_*
 
-
-
-### bruteforcing all possible values
 
 > **Lab Question (Page 16)**: Identify the name of the hidden SSID with the BSSID a2:a6:32:1b:29:d5 and submit it as your answer.
 >
@@ -544,7 +516,6 @@ d2:a3:32:1b:29:d5
 *_Figure 16.2 — Lab execution and output verification (Page 16)_*
 
 
-
 ### Bypassing Mac Filtering
 
 > **Lab Question (Page 17)**: What is the ESSID of the WiFi network operating on the 5 GHz band?
@@ -567,9 +538,6 @@ sudo airodump-ng wlan0mon --band a
 ![Figure 17.1 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p017_01.png)
 *_Figure 17.1 — Lab execution and output verification (Page 17)_*
 
-
-
-### For that, at first we stop the monitor mode
 
 > **Lab Question (Page 18)**: Execute the MAC Filtering bypass as demonstrated in the section to establish a connection to the 5 GHz band. Once connected, locate the flag at IP address 192.168.2.1.
 >
@@ -604,9 +572,6 @@ sudo ifconfig wlan0 up;
 *_Figure 18.2 — Lab execution and output verification (Page 18)_*
 
 
-
-### read it
-
 once changed (which can be confirmed with 'ifconfig wlan0' command), we can
 connect to the wifi 'CyberNet-Secure-5G' with the provided  password
 'Password123!!!!!!'.
@@ -623,7 +588,6 @@ cat index.html
 
 ![Figure 19.1 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p019_01.png)
 *_Figure 19.1 — Lab execution and output verification (Page 19)_*
-
 
 
 ### Capstone: Skills Assessment
@@ -654,9 +618,6 @@ on the BSSID:
 ![Figure 20.2 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p020_02.jpg)
 *_Figure 20.2 — Lab execution and output verification (Page 20)_*
 
-
-
-### Then, we run 'airodump-ng' capture on the network
 
 > **Lab Question (Page 21)**: What is the password for the WiFi network with the BSSID D8:D6:3D:EB:29:D5?
 >
@@ -694,9 +655,6 @@ sudo aireplay-ng --deauth 10 -a D8:D6:3D:EB:29:D5 -c
 *_Figure 21.2 — Lab execution and output verification (Page 21)_*
 
 
-
-### And on the initial terminal
-
 And on the initial terminal:
 
 We got a WPA handshake, which captured a 'EAPOlL' - 'Extensible
@@ -715,9 +673,6 @@ capture-04.cap
 ![Figure 22.2 — Lab execution and output verification (Page 22)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p022_02.png)
 *_Figure 22.2 — Lab execution and output verification (Page 22)_*
 
-
-
-### have in 'wlan0' interface the client's MAC address
 
 > **Lab Question (Page 23)**: Connect to the WiFi network and submit the flag found at IP 192.168.1.1 or 192.168.2.1.
 >
@@ -740,7 +695,6 @@ sudo ifconfig wlan0 up;
 ```
 
 
-
 Now we connect to the hidden network with the obtained password, while we
 have in 'wlan0' interface the client's MAC address:
 
@@ -750,9 +704,6 @@ have in 'wlan0' interface the client's MAC address:
 ![Figure 23.2 — Lab execution and output verification (Page 23)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p023_02.png)
 *_Figure 23.2 — Lab execution and output verification (Page 23)_*
 
-
-
-### network
 
 We know the connection was successful if we have an IP address on the
 network:

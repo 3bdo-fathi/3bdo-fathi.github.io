@@ -75,7 +75,6 @@ Command: find / -type f -name 'wp-config.php' -exec grep -E
 'DB_USER|DB_PASSWORD' {} + 2>/dev/null
 
 
-
 ### Environment-based Privilege Escalation
 
 > **Lab Question (Page 2)**: Review the PATH of the htb-student user . What non-default directory is part of the user's PATH?
@@ -98,7 +97,6 @@ Command: echo "$(<flag.txt )"
 ```bash
 cat – echo the output of flag.txt)
 ```
-
 
 
 ### Permissions-based Privilege Escalation
@@ -136,14 +134,12 @@ Command: 1. 'id' to see what groups the user is member of.
 3. run 'find /var/log -type f 2>/dev/null -exec grep "flag" {} \;'
 
 
-
 ### Capabilities
 
 > **Lab Question (Page 4)**: Escalate the privileges using capabilities and read the flag.txt file in the "/root" directory. Submit its contents as the answer.
 >
 > **Flag / Answer**: `HTB{c4paBili7i3s_pR1v35c}`
 {: .prompt-info }
-
 
 
 ### Service-based Privilege Escalation
@@ -178,7 +174,6 @@ That will run reverse shell on localhost, port 4433.
 Step 4: we run nc -lnvp 4433 and wait for shell to appear.
 As the 'backup.sh' runs on root crontab, its permissions are elevated (of root),
 So, the reverse shell granted will have root privileges.
-
 
 
 ### Containers
@@ -217,7 +212,6 @@ Step 3: extract the flag from /root/flag.txt
 access privileged data within the machine via shared volume.
 
 
-
 ### Logrotate
 
 > **Lab Question (Page 7)**: Escalate the privileges and submit the contents of flag.txt as the answer .
@@ -248,9 +242,8 @@ Miscellaneous Techniques:
 Question: Review the NFS server's export list and find a directory holding a
 flag.
 Answer: fc8c065b9384beaa162afe436a694acf
-Command: Step 1: on pwnbox machine run 'showmount -e <target ip>'.
+Command: Step 1: on pwnbox machine run 'showmount -e &lt;target ip>'.
 Step 2: inspect the paths displayed on target machine with 'ls' and 'cat'.
-
 
 
 ### Linux Internals-based Privilege Escalation
@@ -292,7 +285,6 @@ the second path is the path the user has sudo access to from step 1.
 Step 6: now we have root shell and we can extract the flag.
 
 
-
 ### Shared Object Hijacking
 
 > **Lab Question (Page 9)**: Follow the examples in this section to escalate privileges, recreate all examples (don't just run the payroll binary). Practice using ldd and readelf. Submit the version of glibc (i.e. 2.30) in use to move on to the next section.
@@ -331,7 +323,6 @@ then press Enter, then press 'n' to skip forward to next occurrence until we fin
 *_Figure 9.1 — Lab execution and output verification (Page 9)_*
 
 
-
 ### Recent 0-Days
 
 > **Lab Question (Page 10)**: Escalate the privileges and submit the contents of flag.txt as the answer .
@@ -359,7 +350,6 @@ Step 2: compile the c code with 'gcc cve-2021-4034-poc.c -o poc'
 Step 3: run './poc' to gain root shell.
 
 
-
 ### Capstone: Skills Assessment
 
 > **Lab Question (Page 11)**: Escalate the privileges and submit the contents of flag.txt as the answer .
@@ -384,9 +374,6 @@ Question: Submit the contents of flag1.txt
 Answer: LLPE{d0n_ov3rl00k_h1dden_f1les!}
 Command: 'cat .config/.flag1.txt' (hidden file)
 
-
-
-### Step 3: run 'cat /home/barry/.bash_history'
 
 > **Lab Question (Page 12)**: Submit the contents of flag2.txt
 >
@@ -417,9 +404,6 @@ Step 5: cat the flag from '/home/barry/flag2.txt'.
 *_Figure 12.2 — Lab execution and output verification (Page 12)_*
 
 
-
-### what group barry is member of
-
 > **Lab Question (Page 13)**: Submit the contents of flag3.txt
 >
 > **Flag / Answer**: `LLPE{h3y_l00k_a_fl@g!}`
@@ -443,9 +427,6 @@ Step 3: cat the flag with cat /var/log/flag3.txt from barry user.
 ![Figure 13.1 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/linux-privilege-escalation/p013_01.jpg)
 *_Figure 13.1 — Lab execution and output verification (Page 13)_*
 
-
-
-### the port, and see where users cradentials are stored
 
 > **Lab Question (Page 14)**: Submit the contents of flag4.txt
 >
@@ -488,9 +469,6 @@ vulnerability within tomcat9 service.
 ![Figure 14.3 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/linux-privilege-escalation/p014_03.jpg)
 *_Figure 14.3 — Lab execution and output verification (Page 14)_*
 
-
-
-### sudo permissions for '/usr/bin/busctl'
 
 > **Lab Question (Page 15)**: Submit the contents of flag5.txt
 >

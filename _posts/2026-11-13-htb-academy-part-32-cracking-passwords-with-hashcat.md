@@ -64,7 +64,6 @@ This module delivers a comprehensive technical guide to Hashcat operations. We e
 *_Figure 1.1 — Lab execution and output verification (Page 1)_*
 
 
-
 ### Identifying Hashes
 
 > **Lab Question (Page 2)**: Create the XOR ciphertext of the password 'opens3same' using the key 'academy'. (Answer format: \x00\x00\x00\....)
@@ -77,7 +76,6 @@ This module delivers a comprehensive technical guide to Hashcat operations. We e
 we use a simple python script:
 from pwn import xor
 xor("opens3same", "academy")
-
 
 
 Identifying Hashes:
@@ -94,7 +92,6 @@ hashid
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p002_02.jpg)
 *_Figure 2.2 — Lab execution and output verification (Page 2)_*
-
 
 
 ### Hashcat Overview
@@ -115,7 +112,6 @@ which contains that keyword, and the line above it (-B 1):
 
 ![Figure 3.1 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p003_01.jpg)
 *_Figure 3.1 — Lab execution and output verification (Page 3)_*
-
 
 
 ### Dictionary Attack
@@ -157,7 +153,6 @@ hashcat -m 0 hash.txt rockyou.txt
 *_Figure 4.3 — Lab execution and output verification (Page 4)_*
 
 
-
 ### Combination Attack
 
 > **Lab Question (Page 5)**: Using the Hashcat combination attack find the cleartext password of the following md5 hash: 19672a3f042ae1b592289f8333bf76c5. Use the supplementary wordlists shown at the end of this section.
@@ -189,7 +184,6 @@ hashcat -a 1 -m 0 hash.txt wordlist1.txt wordlist2.txt
 *_Figure 5.3 — Lab execution and output verification (Page 5)_*
 
 
-
 ### Mask Attack
 
 > **Lab Question (Page 6)**: Crack the following MD5 hash using a mask attack: 50a742905949102c961929823a2e8ca0. Use the following mask: -1 02 'HASHCAT?l?l?l?l?l20?1?d'
@@ -212,7 +206,6 @@ hashcat -a 3 -m 0 hash.txt HASHCAT?l?l?l?l?l20?1?d -1 02
 
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p006_02.jpg)
 *_Figure 6.2 — Lab execution and output verification (Page 6)_*
-
 
 
 ### Hybrid Mode
@@ -245,7 +238,6 @@ where '-m 100' is for sha1:
 *_Figure 7.3 — Lab execution and output verification (Page 7)_*
 
 
-
 ### Working with Rules
 
 > **Lab Question (Page 8)**: Crack the following SHA1 hash using the techniques taught for generating a custom rule: 46244749d1e8fb99c37ad4f14fccb601ed4ae283. Modify the example rule in the beginning of the section to append 2020 to the end of each password attempt.
@@ -260,7 +252,6 @@ rule:
 ```bash
 echo 'c so0 si1 se3 ss5 sa@ $2 $0 $2 $0' > rule.txt
 ```
-
 
 
 Then – we crack:
@@ -280,7 +271,6 @@ hashcat -a 0 -m 100 hash.txt rockyou.txt -r rule.txt
 
 ![Figure 8.3 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p008_03.jpg)
 *_Figure 8.3 — Lab execution and output verification (Page 8)_*
-
 
 
 ### Cracking Common Hashes
@@ -354,9 +344,6 @@ wget https://raw.githubusercontent.com/philsmd/7z2hashcat/master/7z2hashcat.pl
 *_Figure 10.3 — Lab execution and output verification (Page 10)_*
 
 
-
-### and then give it execution permissioms
-
 #### Technical Methodology & Exploit Execution:
 
 ```bash
@@ -377,9 +364,6 @@ where  -m 11600 is for 7z hashes:
 *_Figure 11.3 — Lab execution and output verification (Page 11)_*
 
 
-
-### We can now extract the hashcat.7z for the flag
-
 The 'hashcat.7z' password is 123456789a.
 We can now extract the hashcat.7z for the flag:
 
@@ -393,7 +377,6 @@ We can now extract the hashcat.7z for the flag:
 
 ![Figure 12.3 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p012_03.jpg)
 *_Figure 12.3 — Lab execution and output verification (Page 12)_*
-
 
 
 ### Cracking Wireless (WPA/WPA2) Handshakes with Hashcat
@@ -415,7 +398,6 @@ unzip Hashcat_wireless1.zip
 ```
 
 
-
 Now we will compile the tool 'hcxpcapngtool' (pre installed in the pwnbox) to
 extract the hash from the 'corp_question-01.cap':
 hcxpcapngtool -o mic_to_crack.22000 corp_question1-01.cap
@@ -433,9 +415,6 @@ hcxpcapngtool -o mic_to_crack.22000 corp_question1-01.cap
 ![Figure 13.3 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p013_03.png)
 *_Figure 13.3 — Lab execution and output verification (Page 13)_*
 
-
-
-### Now we can crack the output hash file 'mic_to_crack.22000'
 
 > **Lab Question (Page 14)**: Extract the PMKID hash from the attached .cap file and crack it.
 >
@@ -462,7 +441,6 @@ to 'mic_to_crack2.22000')
 *_Figure 14.2 — Lab execution and output verification (Page 14)_*
 
 
-
 ### Capstone: Skills Assessment
 
 > **Lab Question (Page 15)**: What type of hash did your colleague obtain from the SQL injection attack?
@@ -475,7 +453,6 @@ to 'mic_to_crack2.22000')
 while we can use the hash identifier website, for exact answer format
 we will use the tool 'hashid':
 hashid 0c67ac18f50c5e6b9398bfe1dc3e156163ba10ef
-
 
 
 Question: What is the cleartext password for the hash obtained from SQL
@@ -499,9 +476,6 @@ where the hash is  put in 'hash.txt':
 ![Figure 15.3 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p015_03.jpg)
 *_Figure 15.3 — Lab execution and output verification (Page 15)_*
 
-
-
-### hashes
 
 > **Lab Question (Page 16)**: What is the cleartext password value for the NetNTLMv2 hash?
 >
@@ -545,9 +519,6 @@ hashcat -m 13100 hash3.txt rockyou.txt
 *_Figure 16.4 — Lab execution and output verification (Page 16)_*
 
 
-
-### '-m 2100'
-
 > **Lab Question (Page 17)**: What is the cleartext password value for the MS Cache 2 hash?
 >
 > **Flag / Answer**: `welcome1`
@@ -584,19 +555,16 @@ In it, are the various hashes of the various domain users:
 *_Figure 17.3 — Lab execution and output verification (Page 17)_*
 
 
-
-### the most
-
 Where the NTLM hash is the right-most hash.
 
 We will use the following python script to determine which NTLM hash appears
 the most:
 from collections import Counter
 
-# File path
+\# File path
 file_path = 'DC01.inlanefreight.local.ntds'
 
-# Read and process the file
+\# Read and process the file
 with open(file_path, 'r') as file:
 ntlm_hashes = []
 for line in file:
@@ -606,10 +574,10 @@ ntlm_hash = parts[3]  # The NTLM hash is the 4th
 field
 ntlm_hashes.append(ntlm_hash)
 
-# Count occurrences of each NTLM hash
+\# Count occurrences of each NTLM hash
 hash_counts = Counter(ntlm_hashes)
 
-# Find the most common NTLM hash
+\# Find the most common NTLM hash
 most_common_hash = hash_counts.most_common(1)
 
 if most_common_hash:
@@ -617,9 +585,6 @@ print("\nMost Common NTLM Hash:")
 print(f"{most_common_hash[0][0]}:
 {most_common_hash[0][1]} occurrences")
 
-
-
-### lets see this in action
 
 lets see this in action:
 
