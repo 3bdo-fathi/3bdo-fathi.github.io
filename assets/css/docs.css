@@ -140,3 +140,105 @@ html[data-read-focus="1"] .article-editorial-grid.docs-layout {
     gap: 4rem !important;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   "On this page" (right column), styled to match the series list on the
+   left: small accent label, progress bar, thin rail per item, wrapping
+   titles, active item = accent rail + soft tint. Markup/JS: post.html
+   ══════════════════════════════════════════════════════════════════════ */
+@media (min-width: 1120px) {
+  :root:root .toc-sticky-sidebar {
+    border-left: 0 !important;
+    padding: 0.25rem 0.25rem 1rem 0 !important;
+    scrollbar-width: none;
+  }
+}
+:root:root .toc-sticky-sidebar::-webkit-scrollbar { width: 0; }
+:root:root .toc-sticky-sidebar:hover { scrollbar-width: thin; scrollbar-color: var(--tac-border-strong) transparent; }
+:root:root .toc-sticky-sidebar:hover::-webkit-scrollbar { width: 6px; }
+:root:root .toc-sticky-sidebar:hover::-webkit-scrollbar-thumb { background: var(--tac-border-strong); border-radius: 3px; }
+
+.toc-head {
+  position: sticky;
+  top: -0.25rem;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding: 0.25rem 0 0.9rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid var(--tac-border);
+  background: var(--tac-bg);
+}
+:root:root .toc-head .toc-title {
+  display: inline;
+  margin: 0;
+  font: 600 0.7rem var(--tac-mono) !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--tac-green) !important;
+}
+.toc-progress-label { font-size: 0.75rem; color: var(--tac-faint); font-variant-numeric: tabular-nums; }
+.toc-progress {
+  flex-basis: 100%;
+  height: 4px;
+  margin-top: 0.4rem;
+  border-radius: 999px;
+  background: var(--tac-elevated);
+  overflow: hidden;
+}
+.toc-progress > span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--tac-green); transition: width 0.15s linear; }
+
+:root:root .toc-nav-list { font: inherit; margin: 0; padding: 0; list-style: none; }
+:root:root .toc-nav-list li { margin: 0 !important; }
+:root:root .toc-sticky-sidebar .toc-link {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+  text-overflow: clip;
+  padding: 0.36rem 0.6rem 0.36rem 0.85rem;
+  border-left: 2px solid var(--tac-border);
+  border-radius: 0 8px 8px 0;
+  font: 400 0.84rem/1.4 var(--tac-font) !important;
+  color: var(--tac-faint) !important;
+  transform: none !important;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+:root:root .toc-nav-list li.toc-sub .toc-link { padding-left: 1.6rem; font-size: 0.8rem !important; }
+:root:root .toc-sticky-sidebar .toc-link:hover {
+  color: var(--tac-text) !important;
+  border-left-color: var(--tac-border-strong);
+  background: color-mix(in srgb, var(--tac-elevated) 60%, transparent);
+}
+:root:root .toc-sticky-sidebar .toc-link.active {
+  color: var(--tac-text) !important;
+  font-weight: 600 !important;
+  border-left-color: var(--tac-green);
+  background: var(--tac-green-glow);
+}
+.toc-top-link {
+  display: inline-block;
+  margin: 0.9rem 0 0 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tac-faint) !important;
+  text-decoration: none !important;
+}
+.toc-top-link:hover { color: var(--tac-green) !important; }
+
+/* Left column: same quiet scrollbar */
+@media (min-width: 1280px) {
+  .docs-nav { scrollbar-width: none; }
+  .docs-nav::-webkit-scrollbar { width: 0; }
+  .docs-nav:hover { scrollbar-width: thin; }
+  .docs-nav:hover::-webkit-scrollbar { width: 6px; }
+  .docs-nav:hover::-webkit-scrollbar-thumb { background: var(--tac-border-strong); border-radius: 3px; }
+}
+/* tocbot.css (loaded by the theme) draws a full-height #eee bar before every
+   .toc-link; our rail is the link's own left border */
+:root:root .toc-sticky-sidebar .toc-link::before,
+:root:root .toc-sticky-sidebar .toc-link::after { display: none !important; content: none !important; }

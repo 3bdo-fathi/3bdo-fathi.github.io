@@ -104,11 +104,13 @@ tail_includes:
       </div>
     </div>
     <aside class="toc-sticky-sidebar" id="toc-sticky-sidebar" aria-label="Table of Contents">
-      <div class="toc-title">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
-        <span>On this page</span>
+      <div class="toc-head">
+        <span class="toc-title">On this page</span>
+        <span class="toc-progress-label" id="toc-progress-label">0% read</span>
+        <span class="toc-progress" aria-hidden="true"><span id="toc-progress-bar"></span></span>
       </div>
       <ul class="toc-nav-list" id="dynamic-toc-list"></ul>
+      <a href="#" class="toc-top-link" id="toc-top-link">Back to top &uarr;</a>
     </aside>
   </div>
 
@@ -474,10 +476,7 @@ tail_includes:
               h.id = 'sec-' + idx + '-' + h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
             }
             const li = document.createElement('li');
-            if (h.tagName.toLowerCase() === 'h3') {
-              li.style.paddingLeft = '0.9rem';
-              li.style.fontSize = '11px';
-            }
+            if (h.tagName.toLowerCase() === 'h3') li.className = 'toc-sub';
             const a = document.createElement('a');
             a.href = '#' + h.id;
             a.className = 'toc-link';
@@ -519,8 +518,16 @@ tail_includes:
           // past the observer's band without ever intersecting it, which left
           // the highlight stuck on the first entry.
           let spyQueued = false;
+          const progBar = document.getElementById('toc-progress-bar');
+          const progLabel = document.getElementById('toc-progress-label');
           function spy() {
             spyQueued = false;
+            // reading progress through the article body
+            const r = content.getBoundingClientRect();
+            const total = Math.max(1, r.height - window.innerHeight * 0.6);
+            const pct = Math.round(Math.min(1, Math.max(0, -r.top / total)) * 100);
+            if (progBar) progBar.style.width = pct + '%';
+            if (progLabel) progLabel.textContent = pct + '% read';
             const line = window.innerHeight * 0.3;
             let idx = 0;
             for (let i = 0; i < headings.length; i++) {
@@ -531,6 +538,8 @@ tail_includes:
           }
           function queueSpy() { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } }
           window.addEventListener('scroll', queueSpy, { passive: true });
+          const topLink = document.getElementById('toc-top-link');
+          if (topLink) topLink.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
           window.addEventListener('resize', queueSpy, { passive: true });
           spy();
 
