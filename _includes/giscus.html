@@ -1,0 +1,56 @@
+{%- comment -%}
+  Post comments via giscus (GitHub Discussions). Config: comments.giscus in
+  _config.yml. Loads only when the section scrolls near (no cost for readers
+  who never reach it) and follows the site's light/dark mode.
+{%- endcomment -%}
+{%- assign g = site.comments.giscus -%}
+{%- if site.comments.provider == 'giscus' and g.repo_id and g.category_id -%}
+<section class="post-comments" id="comments" aria-labelledby="post-comments-title">
+  <h2 class="post-comments-title" id="post-comments-title" data-toc-skip>Comments</h2>
+  <p class="post-comments-note">Questions, corrections or another approach? Comment with your GitHub account.</p>
+  <div class="giscus" id="giscus-mount"></div>
+</section>
+<script>
+  (function () {
+    var mount = document.getElementById('giscus-mount');
+    if (!mount) return;
+    function theme() {
+      var m = document.documentElement.getAttribute('data-mode') || document.documentElement.getAttribute('data-bs-theme');
+      return m === 'light' ? 'light' : 'transparent_dark';
+    }
+    function load() {
+      if (mount.dataset.loaded) return;
+      mount.dataset.loaded = '1';
+      var s = document.createElement('script');
+      s.src = 'https://giscus.app/client.js';
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      var attrs = {
+        'data-repo': {{ g.repo | jsonify }},
+        'data-repo-id': {{ g.repo_id | jsonify }},
+        'data-category': {{ g.category | jsonify }},
+        'data-category-id': {{ g.category_id | jsonify }},
+        'data-mapping': {{ g.mapping | default: 'pathname' | jsonify }},
+        'data-strict': '{{ g.strict | default: 1 }}',
+        'data-reactions-enabled': '{{ g.reactions_enabled | default: 1 }}',
+        'data-emit-metadata': '0',
+        'data-input-position': {{ g.input_position | default: 'top' | jsonify }},
+        'data-theme': theme(),
+        'data-lang': {{ g.lang | default: 'en' | jsonify }},
+        'data-loading': 'lazy'
+      };
+      Object.keys(attrs).forEach(function (k) { s.setAttribute(k, attrs[k]); });
+      mount.appendChild(s);
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '600px 0px' });
+      io.observe(mount);
+    } else { load(); }
+    // keep the embed in step with the site's theme toggle
+    new MutationObserver(function () {
+      var f = document.querySelector('iframe.giscus-frame');
+      if (f) f.contentWindow.postMessage({ giscus: { setConfig: { theme: theme() } } }, 'https://giscus.app');
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode', 'data-bs-theme'] });
+  })();
+</script>
+{%- endif -%}

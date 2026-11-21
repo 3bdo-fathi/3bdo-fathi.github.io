@@ -266,3 +266,19 @@ html[data-read-focus="1"] .article-editorial-grid.docs-layout {
 @media (max-width: 575px) {
   :root:root .ed-resume { bottom: 74px; font-size: 0.84rem; }
 }
+
+/* ── Comments (giscus) ─────────────────────────────────────────────── */
+.post-comments {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--tac-border);
+}
+:root:root .post-comments-title {
+  margin: 0 0 0.35rem !important;
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  color: var(--tac-text) !important;
+}
+:root:root .post-comments-title::before { content: none !important; }
+.post-comments-note { margin: 0 0 1.25rem; font-size: 0.92rem; color: var(--tac-muted); }
+.post-comments .giscus { min-height: 120px; }
