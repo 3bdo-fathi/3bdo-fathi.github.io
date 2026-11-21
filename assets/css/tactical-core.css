@@ -9,12 +9,12 @@
   --tac-elevated: #18201b;
   --tac-border: #202922;
   --tac-border-strong: #2c382f;
-  --tac-border-glow: #34d399;
+  --tac-border-glow: var(--tac-green);
   --tac-text: #f3f4f6;
   --tac-muted: #9ca3af;
   --tac-faint: #6b7280;
-  --tac-green: #34d399;
-  --tac-green-glow: rgba(52, 211, 153, 0.18);
+  --tac-green: var(--tac-green);
+  --tac-green-glow: color-mix(in srgb, var(--tac-green) 18%, transparent);
   --tac-green-dim: #13281c;
   --tac-accent-warn: #fbbf24;
   --tac-danger: #f87171;
@@ -61,12 +61,12 @@ html[data-bs-theme="light"] {
   --tac-elevated: #f1f5f9;
   --tac-border: #e2e8f0;
   --tac-border-strong: #cbd5e1;
-  --tac-border-glow: #059669;
+  --tac-border-glow: var(--tac-green);
   --tac-text: #0f172a;
   --tac-muted: #475569;
   --tac-faint: #64748b;
-  --tac-green: #059669;
-  --tac-green-glow: rgba(5, 150, 105, 0.12);
+  --tac-green: var(--tac-green);
+  --tac-green-glow: color-mix(in srgb, var(--tac-green) 12%, transparent);
   --tac-green-dim: #ecfdf5;
   --tac-accent-warn: #d97706;
   --tac-danger: #dc2626;
@@ -167,7 +167,7 @@ body::before {
   height: 580px;
   top: -160px;
   left: -160px;
-  background: radial-gradient(circle, rgba(52, 211, 153, 0.35) 0%, rgba(52, 211, 153, 0.15) 30%, rgba(52, 211, 153, 0.04) 55%, transparent 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--tac-green) 35%, transparent) 0%, color-mix(in srgb, var(--tac-green) 15%, transparent) 30%, color-mix(in srgb, var(--tac-green) 4%, transparent) 55%, transparent 70%);
   animation: ambientOrbFloat 24s ease-in-out infinite alternate;
 }
 
@@ -176,7 +176,7 @@ body::after {
   height: 680px;
   bottom: -220px;
   right: -220px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, rgba(16, 185, 129, 0.12) 30%, rgba(16, 185, 129, 0.03) 55%, transparent 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--tac-green) 28%, transparent) 0%, color-mix(in srgb, var(--tac-green) 12%, transparent) 30%, color-mix(in srgb, var(--tac-green) 3%, transparent) 55%, transparent 70%);
   animation: ambientOrbFloatAlt 28s ease-in-out infinite alternate;
 }
 
@@ -1120,13 +1120,13 @@ article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table) tr:la
 .content table:not(.rouge-table) tbody tr:nth-child(even),
 .article-prose table:not(.rouge-table) tbody tr:nth-child(even),
 article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table) tbody tr:nth-child(even) {
-  background: rgba(52, 211, 153, 0.02) !important;
+  background: color-mix(in srgb, var(--tac-green) 2%, transparent) !important;
 }
 
 .content table:not(.rouge-table) tbody tr:hover,
 .article-prose table:not(.rouge-table) tbody tr:hover,
 article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table) tbody tr:hover {
-  background: rgba(52, 211, 153, 0.06) !important;
+  background: color-mix(in srgb, var(--tac-green) 6%, transparent) !important;
 }
 
 /* Light mode table adjustments */
@@ -1145,7 +1145,7 @@ article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table) tbody
 
 [data-mode="light"] .content table:not(.rouge-table) th,
 [data-mode="light"] .article-prose table:not(.rouge-table) th {
-  color: #059669 !important;
+  color: var(--tac-green) !important;
   border-bottom-color: #e5e7eb !important;
 }
 
@@ -1174,8 +1174,8 @@ figure img {
 .content img:hover,
 article:not(.post-card, .clean-card, .person-card) img:hover,
 figure img:hover {
-  border-color: rgba(52, 211, 153, 0.45) !important;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(52, 211, 153, 0.12) !important;
+  border-color: color-mix(in srgb, var(--tac-green) 45%, transparent) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px color-mix(in srgb, var(--tac-green) 12%, transparent) !important;
 }
 
 /* ── Light Mode Image Adaptation ── */
@@ -1202,8 +1202,8 @@ figure img:hover {
 [data-bs-theme="light"] .post-cover-wrapper img:hover,
 [data-mode="light"] figure img:hover,
 [data-bs-theme="light"] figure img:hover {
-  border-color: #059669 !important;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1), 0 0 12px rgba(5, 150, 105, 0.12) !important;
+  border-color: var(--tac-green) !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1), 0 0 12px color-mix(in srgb, var(--tac-green) 12%, transparent) !important;
 }
 
 /* ── Comprehensive Dual-Theme Image Support (Dark & Light Mode) ── */
@@ -1360,9 +1360,9 @@ figcaption::before {
 .intel-pulse {
   width: 7px;
   height: 7px;
-  background: #22c55e;
+  background: var(--tac-green);
   border-radius: 50%;
-  box-shadow: 0 0 8px #22c55e;
+  box-shadow: 0 0 8px var(--tac-green);
   animation: beaconPulse 1.6s infinite;
 }
 
@@ -1444,7 +1444,7 @@ figcaption::before {
 .hud-attack-node.active .hud-node-bg {
   stroke: var(--tac-green);
   fill: #13281c;
-  filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.5));
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--tac-green) 50%, transparent));
 }
 
 .hud-attack-node .hud-node-core {
@@ -1717,7 +1717,7 @@ figcaption::before {
 /* ── 6. macOS Terminal Code Window Header ── */
 .code-window-frame {
   margin: 1.8rem 0;
-  background: #0d120d;
+  background: #16181c;
   border: 1px solid var(--tac-border-strong);
   border-radius: 10px;
   overflow: hidden;
@@ -1746,7 +1746,7 @@ figcaption::before {
   align-items: center;
   justify-content: space-between;
   padding: 0.55rem 1rem;
-  background: #141a14;
+  background: #202327;
   border-bottom: 1px solid var(--tac-border);
   font: 11px var(--tac-mono);
   color: var(--tac-faint);
@@ -1790,16 +1790,16 @@ figcaption::before {
 
 html[data-mode="light"] .code-window-frame,
 html[data-bs-theme="light"] .code-window-frame {
-  background: #0d120d;
-  border-color: #cbd5e1;
+  background: #16181c;
+  border-color: #cfd9de;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
 html[data-mode="light"] .code-window-bar,
 html[data-bs-theme="light"] .code-window-bar {
-  background: #1a221a;
-  border-bottom-color: #2b382b;
-  color: #8fa08e;
+  background: #202327;
+  border-bottom-color: #2f3336;
+  color: #8b98a5;
 }
 
 /* ── 7. Tactical SFX Active State ── */
@@ -1884,7 +1884,7 @@ html[data-bs-theme="light"] .code-window-bar {
   background: rgba(9, 12, 10, 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(52, 211, 153, 0.3);
+  border: 1px solid color-mix(in srgb, var(--tac-green) 30%, transparent);
   padding: 0.3rem 0.75rem;
   border-radius: 20px;
   font: 700 10px var(--tac-mono);
@@ -2014,7 +2014,7 @@ html[data-bs-theme="light"] .code-window-bar {
 }
 
 ::selection {
-  background: rgba(52, 211, 153, 0.25);
+  background: color-mix(in srgb, var(--tac-green) 25%, transparent);
   color: #ffffff;
 }
 
@@ -2025,8 +2025,8 @@ html[data-bs-theme="light"] .code-window-bar {
 
 .post-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(52, 211, 153, 0.4) !important;
-  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.6), 0 0 25px rgba(52, 211, 153, 0.1) !important;
+  border-color: color-mix(in srgb, var(--tac-green) 40%, transparent) !important;
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.6), 0 0 25px color-mix(in srgb, var(--tac-green) 10%, transparent) !important;
 }
 
 .post-card:hover .publication-cover {
@@ -2060,7 +2060,7 @@ html[data-bs-theme="light"] .code-window-bar {
 
 /* Holographic Shimmer on Accent Text */
 .hero-word-accent {
-  background: linear-gradient(120deg, #34d399 0%, #a7f3d0 35%, #10b981 70%, #6ee7b7 100%) !important;
+  background: linear-gradient(120deg, var(--tac-green) 0%, #a7f3d0 35%, var(--tac-green) 70%, #6ee7b7 100%) !important;
   background-size: 200% auto !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
@@ -2086,7 +2086,7 @@ html[data-bs-theme="light"] .code-window-bar {
   inset: 0;
   border-radius: inherit;
   padding: 1.5px;
-  background: linear-gradient(90deg, transparent 0%, rgba(52, 211, 153, 0.85) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--tac-green) 85%, transparent) 50%, transparent 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -2226,9 +2226,9 @@ html[data-bs-theme="light"] .code-window-bar {
 }
 
 .attack-chain-step.active {
-  background: rgba(52, 211, 153, 0.08);
+  background: color-mix(in srgb, var(--tac-green) 8%, transparent);
   border-color: var(--tac-green);
-  box-shadow: 0 0 16px rgba(52, 211, 153, 0.12);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--tac-green) 12%, transparent);
 }
 
 .attack-chain-step .step-phase {
@@ -2265,11 +2265,11 @@ html[data-bs-theme="light"] .code-window-bar {
 
 [data-mode="light"] .attack-chain-step.active {
   background: #ecfdf5;
-  border-color: #059669;
+  border-color: var(--tac-green);
 }
 
 [data-mode="light"] .attack-chain-step.active .step-phase {
-  color: #059669;
+  color: var(--tac-green);
 }
 
 /* ── 2. Lab Target & Threat Telemetry HUD ── */
@@ -2289,7 +2289,7 @@ html[data-bs-theme="light"] .code-window-bar {
 [data-bs-theme="light"] .lab-target-hud {
   background: #ffffff;
   border-color: #e2e8f0;
-  border-left-color: #059669;
+  border-left-color: var(--tac-green);
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
@@ -2318,7 +2318,7 @@ html[data-bs-theme="light"] .code-window-bar {
 .hud-value.accent-red { color: #f87171; }
 .hud-value.accent-amber { color: #fbbf24; }
 
-[data-mode="light"] .hud-value.accent-green { color: #059669; }
+[data-mode="light"] .hud-value.accent-green { color: var(--tac-green); }
 [data-mode="light"] .hud-value.accent-red { color: #dc2626; }
 [data-mode="light"] .hud-value.accent-amber { color: #d97706; }
 
@@ -2376,16 +2376,16 @@ html[data-bs-theme="light"] .code-window-bar {
 
 .tac-callout.callout-tactic {
   border-left: 3px solid var(--tac-green);
-  background: rgba(52, 211, 153, 0.06);
+  background: color-mix(in srgb, var(--tac-green) 6%, transparent);
 }
 .tac-callout.callout-tactic .tac-callout-header { color: var(--tac-green); }
 
 [data-mode="light"] .tac-callout.callout-tactic {
   background: #ecfdf5;
   border-color: #a7f3d0;
-  border-left-color: #059669;
+  border-left-color: var(--tac-green);
 }
-[data-mode="light"] .tac-callout.callout-tactic .tac-callout-header { color: #059669; }
+[data-mode="light"] .tac-callout.callout-tactic .tac-callout-header { color: var(--tac-green); }
 
 .tac-callout.callout-ioc {
   border-left: 3px solid #f59e0b;
@@ -2485,7 +2485,7 @@ html[data-bs-theme="light"] .code-window-bar {
 
 [data-mode="light"] .tac-lightbox-title,
 [data-bs-theme="light"] .tac-lightbox-title {
-  color: #059669;
+  color: var(--tac-green);
 }
 
 .tac-lightbox-close {

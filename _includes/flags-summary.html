@@ -131,8 +131,8 @@
   }
 
   .btn-copy-all-flags.is-copied {
-    border-color: #2ea043 !important;
-    color: #3fb950 !important;
+    border-color: var(--tac-green) !important;
+    color: var(--tac-green) !important;
     background: rgba(46, 160, 67, 0.15) !important;
   }
 
@@ -301,9 +301,9 @@
     gap: 0.35rem !important;
     padding: 0.28rem 0.65rem !important;
     border-radius: 6px !important;
-    background: rgba(52, 211, 153, 0.08) !important;
-    border: 1px solid rgba(52, 211, 153, 0.25) !important;
-    color: var(--tac-green, #34d399) !important;
+    background: color-mix(in srgb, var(--tac-green) 8%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--tac-green) 25%, transparent) !important;
+    color: var(--tac-green, var(--tac-green)) !important;
     font-size: 0.76rem !important;
     font-weight: 600 !important;
     text-decoration: none !important;
@@ -312,24 +312,24 @@
   }
 
   .btn-jump-walkthrough:hover {
-    background: var(--tac-green, #34d399) !important;
-    border-color: var(--tac-green, #34d399) !important;
+    background: var(--tac-green, var(--tac-green)) !important;
+    border-color: var(--tac-green, var(--tac-green)) !important;
     color: #090c0a !important;
     transform: translateY(-1px) !important;
-    box-shadow: 0 2px 8px rgba(52, 211, 153, 0.3) !important;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--tac-green) 30%, transparent) !important;
   }
 
   html[data-mode="light"] .btn-jump-walkthrough,
   html[data-bs-theme="light"] .btn-jump-walkthrough {
     background: #ecfdf5 !important;
     border-color: #a7f3d0 !important;
-    color: #059669 !important;
+    color: var(--tac-green) !important;
   }
 
   html[data-mode="light"] .btn-jump-walkthrough:hover,
   html[data-bs-theme="light"] .btn-jump-walkthrough:hover {
-    background: #059669 !important;
-    border-color: #059669 !important;
+    background: var(--tac-green) !important;
+    border-color: var(--tac-green) !important;
     color: #ffffff !important;
   }
     color: #0969da !important;

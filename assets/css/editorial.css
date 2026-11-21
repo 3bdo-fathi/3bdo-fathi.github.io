@@ -1596,12 +1596,12 @@ html[data-mode="dark"] .ed-post-head .post-stat {
    Reader: post typography, text settings, focus mode, reading tools
    html[data-read-size|data-read-font|data-read-focus] set by reader.html
    ══════════════════════════════════════════════════════════════════════ */
-html { --read-size: 17.5px; --read-font: var(--tac-font); --read-lh: 1.75; }
-html[data-read-size="0"] { --read-size: 15px; }
-html[data-read-size="1"] { --read-size: 16.25px; }
-html[data-read-size="2"] { --read-size: 17.5px; }
-html[data-read-size="3"] { --read-size: 19px; }
-html[data-read-size="4"] { --read-size: 20.75px; }
+html { --read-size: 18.5px; --read-font: var(--tac-font); --read-lh: 1.75; }
+html[data-read-size="0"] { --read-size: 16px; }
+html[data-read-size="1"] { --read-size: 17.25px; }
+html[data-read-size="2"] { --read-size: 18.5px; }
+html[data-read-size="3"] { --read-size: 20px; }
+html[data-read-size="4"] { --read-size: 21.75px; }
 html[data-read-font="serif"]  { --read-font: "Source Serif 4", Georgia, "Times New Roman", serif; --read-lh: 1.72; }
 html[data-read-font="access"] { --read-font: "Atkinson Hyperlegible", var(--tac-font); --read-lh: 1.8; }
 
@@ -1978,35 +1978,46 @@ html body .channel-left, html body .channel-meta { min-width: 0 !important; }
 :root,
 html[data-mode="dark"],
 html[data-bs-theme="dark"] {
-  --tac-bg: #101412;
-  --tac-surface: #161b18;
-  --tac-elevated: #1c231f;
-  --tac-border: #252e29;
-  --tac-border-strong: #323d36;
-  --tac-text: #dce2de;
-  --tac-muted: #a2aba6;
-  --tac-faint: #7f8984;
-  --tac-green: #5ec8a0;
-  --tac-border-glow: #5ec8a0;
-  --tac-green-glow: rgba(94, 200, 160, 0.13);
-  --tac-green-dim: #16291f;
-  --tac-accent-warn: #e5b45a;
-  --tac-danger: #ec8a8a;
+  /* X (Twitter) "Lights out". --tac-green is the site accent (now X blue). */
+  --tac-bg: #000000;
+  --tac-surface: #16181c;
+  --tac-elevated: #202327;
+  --tac-border: #2f3336;
+  --tac-border-strong: #3e4144;
+  --tac-text: #e7e9ea;
+  --tac-muted: #a3a8ad;
+  --tac-faint: #71767b;
+  --tac-green: #1d9bf0;
+  --tac-border-glow: #1d9bf0;
+  --tac-green-glow: rgba(29, 155, 240, 0.14);
+  --tac-green-dim: #0b2a40;
+  --tac-accent-warn: #ffd400;
+  --tac-danger: #f4212e;
 }
 html[data-mode="light"],
 html[data-bs-theme="light"] {
-  --tac-bg: #f6f6f2;
-  --tac-surface: #fcfcf9;
-  --tac-elevated: #efefe9;
-  --tac-border: #e2e2da;
-  --tac-border-strong: #cfcfc5;
-  --tac-text: #1f2a2e;
-  --tac-muted: #4b585e;
-  --tac-faint: #66737a;
-  --tac-green: #0f7a5a;
-  --tac-border-glow: #0f7a5a;
-  --tac-green-glow: rgba(15, 122, 90, 0.10);
+  /* X (Twitter) light */
+  --tac-bg: #ffffff;
+  --tac-surface: #f7f9f9;
+  --tac-elevated: #eff3f4;
+  --tac-border: #e1e8ed;
+  --tac-border-strong: #cfd9de;
+  --tac-text: #0f1419;
+  --tac-muted: #536471;
+  --tac-faint: #6b7b86;
+  --tac-green: #1a8cd8;
+  --tac-border-glow: #1a8cd8;
+  --tac-green-glow: rgba(29, 155, 240, 0.10);
+  --tac-green-dim: #e8f5fd;
+  --tac-accent-warn: #b88a00;
+  --tac-danger: #e0245e;
 }
+/* Slightly larger type everywhere (16px -> 17px base) */
+html { font-size: 106.25%; }
+/* Text on accent-coloured buttons is white, like X */
+.ed-btn-primary, .ed-btn.ed-btn-primary,
+html .f-submit-btn, html .nominate-submit-btn,
+.mg-more .ed-btn-primary { color: #ffffff !important; }
 html, body { background-color: var(--tac-bg); }
 
 /* Reading text a notch softer than headings */

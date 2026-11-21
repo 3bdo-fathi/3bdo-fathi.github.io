@@ -428,8 +428,8 @@ hide_stats: true
       var orig = copyText.textContent;
       copyText.textContent = 'Copied!';
       copyBtn.style.background = 'rgba(34, 197, 94, 0.25)';
-      copyBtn.style.borderColor = '#22c55e';
-      copyBtn.style.color = '#22c55e';
+      copyBtn.style.borderColor = 'var(--tac-green)';
+      copyBtn.style.color = 'var(--tac-green)';
 
       setTimeout(function() {
         copyText.textContent = orig;

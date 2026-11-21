@@ -45,9 +45,9 @@ layout: page
     gap: 0.45rem;
     font-size: 0.78rem;
     font-weight: 700;
-    color: var(--tac-green, #34d399);
-    background: rgba(52, 211, 153, 0.12);
-    border: 1px solid rgba(52, 211, 153, 0.25);
+    color: var(--tac-green, var(--tac-green));
+    background: color-mix(in srgb, var(--tac-green) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tac-green) 25%, transparent);
     padding: 0.2rem 0.65rem;
     border-radius: 20px;
     width: fit-content;
@@ -104,8 +104,8 @@ layout: page
 
   .cat-dir-filter-input:focus {
     outline: none;
-    border-color: var(--tac-green, #34d399);
-    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+    border-color: var(--tac-green, var(--tac-green));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tac-green) 18%, transparent);
     background: #090d16;
   }
 
@@ -118,7 +118,7 @@ layout: page
 
   html[data-mode="light"] .cat-dir-filter-input:focus,
   html[data-bs-theme="light"] .cat-dir-filter-input:focus {
-    border-color: #059669;
+    border-color: var(--tac-green);
   }
 
   .cat-dir-filter-icon {
@@ -174,7 +174,7 @@ layout: page
 
   html[data-mode="light"] .category-hub-card:hover,
   html[data-bs-theme="light"] .category-hub-card:hover {
-    border-color: #059669;
+    border-color: var(--tac-green);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
   }
 
@@ -214,7 +214,7 @@ layout: page
   }
 
   .category-hub-card:hover .hub-title-link {
-    color: var(--tac-green, #34d399);
+    color: var(--tac-green, var(--tac-green));
   }
 
   html[data-mode="light"] .hub-title-link,
@@ -257,7 +257,7 @@ layout: page
 
   .hub-subcat-chip:hover {
     background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(52, 211, 153, 0.35);
+    border-color: color-mix(in srgb, var(--tac-green) 35%, transparent);
     color: #ffffff !important;
     transform: translateY(-1px);
   }
@@ -272,7 +272,7 @@ layout: page
   html[data-mode="light"] .hub-subcat-chip:hover,
   html[data-bs-theme="light"] .hub-subcat-chip:hover {
     background: #ffffff;
-    border-color: #059669;
+    border-color: var(--tac-green);
     color: #0f172a !important;
   }
 
@@ -311,7 +311,7 @@ layout: page
     gap: 0.45rem;
     font-size: 0.85rem;
     font-weight: 700;
-    color: var(--tac-green, #34d399);
+    color: var(--tac-green, var(--tac-green));
     text-decoration: none !important;
     transition: all 0.2s ease;
   }
@@ -323,7 +323,7 @@ layout: page
 
   html[data-mode="light"] .hub-action-link,
   html[data-bs-theme="light"] .hub-action-link {
-    color: #059669;
+    color: var(--tac-green);
   }
 
   .cat-dir-empty-msg {
@@ -383,13 +383,13 @@ layout: page
     {% assign top_posts_size = site.categories[category_name] | size %}
 
     {% assign icon_class = "fi fi-br-folder" %}
-    {% assign accent_color = "#34d399" %}
-    {% assign accent_bg = "rgba(52, 211, 153, 0.12)" %}
-    {% assign accent_border = "rgba(52, 211, 153, 0.28)" %}
+    {% assign accent_color = "var(--tac-green)" %}
+    {% assign accent_bg = "color-mix(in srgb, var(--tac-green) 12%, transparent)" %}
+    {% assign accent_border = "color-mix(in srgb, var(--tac-green) 28%, transparent)" %}
 
     {% if category_name == 'Hack The Box' or category_name == 'HTB Academy' %}
       {% assign icon_class = "fi fi-br-box" %}
-      {% assign accent_color = "#22c55e" %}
+      {% assign accent_color = "var(--tac-green)" %}
       {% assign accent_bg = "rgba(34, 197, 94, 0.12)" %}
       {% assign accent_border = "rgba(34, 197, 94, 0.28)" %}
     {% elsif category_name contains 'Android' or category_name contains 'Mobile' %}
@@ -414,9 +414,9 @@ layout: page
       {% assign accent_border = "rgba(244, 63, 94, 0.28)" %}
     {% elsif category_name contains 'Scripts' or category_name contains 'Python' or category_name contains 'Bash' %}
       {% assign icon_class = "fi fi-br-terminal" %}
-      {% assign accent_color = "#10b981" %}
-      {% assign accent_bg = "rgba(16, 185, 129, 0.12)" %}
-      {% assign accent_border = "rgba(16, 185, 129, 0.28)" %}
+      {% assign accent_color = "var(--tac-green)" %}
+      {% assign accent_bg = "color-mix(in srgb, var(--tac-green) 12%, transparent)" %}
+      {% assign accent_border = "color-mix(in srgb, var(--tac-green) 28%, transparent)" %}
     {% endif %}
 
     {% capture _category_url %}/categories/{{ category_name | slugify | url_encode }}/{% endcapture %}

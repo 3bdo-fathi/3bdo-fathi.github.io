@@ -171,29 +171,29 @@ tail_includes:
       font-weight: 500;
       font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
       border-radius: 14px;
-      background: rgba(52, 211, 153, 0.08);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-      color: var(--tac-green, #34d399) !important;
+      background: color-mix(in srgb, var(--tac-green) 8%, transparent);
+      border: 1px solid color-mix(in srgb, var(--tac-green) 25%, transparent);
+      color: var(--tac-green, var(--tac-green)) !important;
       text-decoration: none !important;
       transition: all 0.18s ease;
     }
     .post-tag-badge:hover {
-      background: var(--tac-green, #34d399);
-      border-color: var(--tac-green, #34d399);
+      background: var(--tac-green, var(--tac-green));
+      border-color: var(--tac-green, var(--tac-green));
       color: #090c0a !important;
       transform: translateY(-1px);
-      box-shadow: 0 2px 8px rgba(52, 211, 153, 0.3);
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--tac-green) 30%, transparent);
     }
     html[data-mode="light"] .post-tag-badge,
     html[data-bs-theme="light"] .post-tag-badge {
       background: #ecfdf5 !important;
       border-color: #a7f3d0 !important;
-      color: #059669 !important;
+      color: var(--tac-green) !important;
     }
     html[data-mode="light"] .post-tag-badge:hover,
     html[data-bs-theme="light"] .post-tag-badge:hover {
-      background: #059669 !important;
-      border-color: #059669 !important;
+      background: var(--tac-green) !important;
+      border-color: var(--tac-green) !important;
       color: #ffffff !important;
     }
 
@@ -203,13 +203,13 @@ tail_includes:
       padding: 1.25rem 1.45rem;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(52, 211, 153, 0.2);
+      border: 1px solid color-mix(in srgb, var(--tac-green) 20%, transparent);
       position: relative;
       overflow: hidden;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
     .post-support-card:hover {
-      border-color: rgba(52, 211, 153, 0.4);
+      border-color: color-mix(in srgb, var(--tac-green) 40%, transparent);
       background: rgba(255, 255, 255, 0.035);
     }
     .psc-header {
@@ -228,14 +228,14 @@ tail_includes:
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--tac-green, #34d399);
+      color: var(--tac-green, var(--tac-green));
     }
     .psc-pulse-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 8px #10b981;
+      background: var(--tac-green);
+      box-shadow: 0 0 8px var(--tac-green);
       flex-shrink: 0;
     }
     .psc-sadaqah-pill {
@@ -243,9 +243,9 @@ tail_includes:
       align-items: center;
       font-size: 0.72rem;
       font-weight: 700;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: var(--tac-green);
+      background: color-mix(in srgb, var(--tac-green) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--tac-green) 25%, transparent);
       padding: 0.2rem 0.65rem;
       border-radius: 999px;
     }
@@ -281,20 +281,20 @@ tail_includes:
       border-radius: 8px;
       font-size: 0.83rem;
       font-weight: 700;
-      background: rgba(52, 211, 153, 0.08);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-      color: var(--tac-green, #34d399) !important;
+      background: color-mix(in srgb, var(--tac-green) 8%, transparent);
+      border: 1px solid color-mix(in srgb, var(--tac-green) 25%, transparent);
+      color: var(--tac-green, var(--tac-green)) !important;
       text-decoration: none !important;
       white-space: nowrap;
       transition: all 0.18s ease;
       flex-shrink: 0;
     }
     .psc-btn:hover {
-      background: var(--tac-green, #34d399);
-      border-color: var(--tac-green, #34d399);
+      background: var(--tac-green, var(--tac-green));
+      border-color: var(--tac-green, var(--tac-green));
       color: #090c0a !important;
       transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(52, 211, 153, 0.25);
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--tac-green) 25%, transparent);
     }
     .psc-arrow-icon {
       width: 15px;
@@ -316,7 +316,7 @@ tail_includes:
     html[data-bs-theme="light"] .post-support-card:hover {
       border-color: #cbd5e1;
       background: #ffffff;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.08);
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--tac-green) 8%, transparent);
     }
     html[data-mode="light"] .psc-headline,
     html[data-bs-theme="light"] .psc-headline {
@@ -328,7 +328,7 @@ tail_includes:
     }
     html[data-mode="light"] .psc-badge,
     html[data-bs-theme="light"] .psc-badge {
-      color: #059669;
+      color: var(--tac-green);
     }
     html[data-mode="light"] .psc-sadaqah-pill,
     html[data-bs-theme="light"] .psc-sadaqah-pill {
@@ -340,12 +340,12 @@ tail_includes:
     html[data-bs-theme="light"] .psc-btn {
       background: #ecfdf5;
       border-color: #a7f3d0;
-      color: #059669 !important;
+      color: var(--tac-green) !important;
     }
     html[data-mode="light"] .psc-btn:hover,
     html[data-bs-theme="light"] .psc-btn:hover {
-      background: #059669;
-      border-color: #059669;
+      background: var(--tac-green);
+      border-color: var(--tac-green);
       color: #ffffff !important;
     }
   </style>

@@ -92,9 +92,9 @@ hide_stats: true
   .profile-handle {
     font-size: 0.82rem;
     font-weight: 700;
-    color: var(--tac-green, #34d399);
-    background: rgba(52, 211, 153, 0.12);
-    border: 1px solid rgba(52, 211, 153, 0.25);
+    color: var(--tac-green, var(--tac-green));
+    background: color-mix(in srgb, var(--tac-green) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tac-green) 25%, transparent);
     padding: 0.2rem 0.65rem;
     border-radius: 8px;
     font-family: var(--font-family-monospace, monospace);
@@ -129,7 +129,7 @@ hide_stats: true
   }
 
   .profile-meta i {
-    color: var(--tac-green, #34d399);
+    color: var(--tac-green, var(--tac-green));
     font-size: 0.85rem;
   }
 
@@ -168,24 +168,24 @@ hide_stats: true
   }
 
   .profile-btn-primary {
-    background: var(--tac-green, #34d399);
-    border-color: var(--tac-green, #34d399);
+    background: var(--tac-green, var(--tac-green));
+    border-color: var(--tac-green, var(--tac-green));
     color: #090c0a !important;
     font-weight: 700;
-    box-shadow: 0 4px 14px rgba(52, 211, 153, 0.25);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--tac-green) 25%, transparent);
   }
 
   .profile-btn-primary:hover {
-    background: #10b981;
-    border-color: #10b981;
+    background: var(--tac-green);
+    border-color: var(--tac-green);
     color: #090c0a !important;
-    box-shadow: 0 6px 18px rgba(52, 211, 153, 0.4);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--tac-green) 40%, transparent);
   }
 
   html[data-mode="light"] .profile-btn-primary,
   html[data-bs-theme="light"] .profile-btn-primary {
-    background: #059669;
-    border-color: #059669;
+    background: var(--tac-green);
+    border-color: var(--tac-green);
     color: #ffffff !important;
   }
 
@@ -236,7 +236,7 @@ hide_stats: true
   }
 
   .section-heading i {
-    color: var(--tac-green, #34d399);
+    color: var(--tac-green, var(--tac-green));
     font-size: 1rem;
   }
 
@@ -279,7 +279,7 @@ hide_stats: true
 
   .focus-box:hover {
     transform: translateY(-2px);
-    border-color: rgba(52, 211, 153, 0.35);
+    border-color: color-mix(in srgb, var(--tac-green) 35%, transparent);
     background: rgba(255, 255, 255, 0.035);
   }
 
@@ -292,8 +292,8 @@ hide_stats: true
 
   html[data-mode="light"] .focus-box:hover,
   html[data-bs-theme="light"] .focus-box:hover {
-    border-color: #059669;
-    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.1);
+    border-color: var(--tac-green);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--tac-green) 10%, transparent);
     background: #f8fafc;
   }
 
@@ -307,13 +307,13 @@ hide_stats: true
 
   .focus-box-top i {
     font-size: 1.15rem;
-    color: var(--tac-green, #34d399);
+    color: var(--tac-green, var(--tac-green));
     flex-shrink: 0;
   }
 
   html[data-mode="light"] .focus-box-top i,
   html[data-bs-theme="light"] .focus-box-top i {
-    color: #059669;
+    color: var(--tac-green);
   }
 
   .focus-box-title {
@@ -363,7 +363,7 @@ hide_stats: true
 
   .series-link-card:hover {
     background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(52, 211, 153, 0.35);
+    border-color: color-mix(in srgb, var(--tac-green) 35%, transparent);
     transform: translateX(3px);
   }
 
@@ -375,7 +375,7 @@ hide_stats: true
 
   html[data-mode="light"] .series-link-card:hover,
   html[data-bs-theme="light"] .series-link-card:hover {
-    border-color: #059669;
+    border-color: var(--tac-green);
     background: #f8fafc;
   }
 
@@ -408,15 +408,15 @@ hide_stats: true
   }
 
   .series-link-card:hover i.fi-br-arrow-right {
-    color: var(--tac-green, #34d399);
+    color: var(--tac-green, var(--tac-green));
     transform: translateX(2px);
   }
 
   /* ── Dedication Box ── */
   .dedication-card {
     border-radius: 9px;
-    background: rgba(52, 211, 153, 0.03);
-    border: 1px solid rgba(52, 211, 153, 0.18);
+    background: color-mix(in srgb, var(--tac-green) 3%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tac-green) 18%, transparent);
     padding: 1.35rem 1.5rem;
     text-align: center;
     margin-top: 2rem;

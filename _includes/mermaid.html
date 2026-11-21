@@ -14,16 +14,16 @@
   html:not([data-mode="light"]):not([data-bs-theme="light"]) .mermaid-wrapper,
   html[data-mode="dark"] .mermaid-wrapper,
   html[data-bs-theme="dark"] .mermaid-wrapper {
-    background: #0f1512 !important;
-    border: 1px solid #202922 !important;
+    background: var(--tac-surface) !important;
+    border: 1px solid var(--tac-border) !important;
     box-shadow: none !important;
   }
 
   /* Light mode */
   html[data-mode="light"] .mermaid-wrapper,
   html[data-bs-theme="light"] .mermaid-wrapper {
-    background: #ffffff !important;
-    border: 1px solid #e5e7eb !important;
+    background: var(--tac-surface) !important;
+    border: 1px solid var(--tac-border) !important;
     box-shadow: none !important;
   }
 
@@ -33,6 +33,14 @@
     height: auto !important;
     display: block !important;
     margin: 0 auto !important;
+  }
+  /* The frame hugs the diagram instead of leaving empty bands beside narrow
+     (top-to-bottom) diagrams; wide ones use the full column and scroll. */
+  .mermaid-wrapper:not(.is-wide) {
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
   }
   .mermaid-wrapper.is-wide { text-align: left !important; }
   .mermaid-wrapper.is-wide svg { margin: 0 !important; }
@@ -99,13 +107,13 @@
   // (borders of primary nodes, sequence arrows). Same structure in both modes.
   function getMermaidConfig(dark) {
     const c = dark ? {
-      bg: '#0f1512', node: '#151d18', node2: '#111814', border: '#2f6b51', line: '#7d9186',
-      text: '#e5e7eb', muted: '#9ca3af', cluster: '#0c120f', clusterBorder: '#243029',
-      note: '#1a2219', noteBorder: '#3f5a4a', accent: '#34d399', labelBg: '#0f1512'
+      bg: '#000000', node: '#16181c', node2: '#0f1012', border: '#2f6f9e', line: '#71767b',
+      text: '#e7e9ea', muted: '#8b98a5', cluster: '#0a0b0c', clusterBorder: '#2f3336',
+      note: '#1c1f23', noteBorder: '#3e4144', accent: '#1d9bf0', labelBg: '#000000'
     } : {
-      bg: '#ffffff', node: '#f3faf6', node2: '#ffffff', border: '#7cc4a5', line: '#64748b',
-      text: '#0f172a', muted: '#475569', cluster: '#f8fafc', clusterBorder: '#e2e8f0',
-      note: '#fefce8', noteBorder: '#e5d78a', accent: '#059669', labelBg: '#ffffff'
+      bg: '#ffffff', node: '#f1f8fe', node2: '#ffffff', border: '#8ecdf7', line: '#536471',
+      text: '#0f1419', muted: '#536471', cluster: '#f7f9f9', clusterBorder: '#e1e8ed',
+      note: '#fffbe6', noteBorder: '#e8d78a', accent: '#1a8cd8', labelBg: '#ffffff'
     };
     return {
       startOnLoad: false,
@@ -152,8 +160,8 @@
         noteTextColor: c.text,
         activationBkgColor: c.node2,
         activationBorderColor: c.accent,
-        sequenceNumberColor: dark ? '#0b100d' : '#ffffff',
-        pie1: '#34d399', pie2: '#60a5fa', pie3: '#fbbf24', pie4: '#f472b6', pie5: '#c084fc', pie6: '#2dd4bf'
+        sequenceNumberColor: '#ffffff',
+        pie1: '#1d9bf0', pie2: '#00ba7c', pie3: '#fbbf24', pie4: '#f472b6', pie5: '#c084fc', pie6: '#2dd4bf'
       }
     };
   }
@@ -166,9 +174,14 @@
     return m ? parseFloat(m[1]) : 0;
   }
 
+  // Room the diagram may use: the article column minus the frame's padding and
+  // border. Measured on the parent because the frame itself shrinks to fit.
   function availWidth(wrapper) {
-    const cs = getComputedStyle(wrapper);
-    return wrapper.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+    const parent = wrapper.parentElement;
+    const ps = getComputedStyle(parent), cs = getComputedStyle(wrapper);
+    const column = parent.clientWidth - parseFloat(ps.paddingLeft || 0) - parseFloat(ps.paddingRight || 0);
+    return column - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0)
+                  - parseFloat(cs.borderLeftWidth || 0) - parseFloat(cs.borderRightWidth || 0);
   }
 
   // Natural size when it fits, shrink a little when that keeps it readable,

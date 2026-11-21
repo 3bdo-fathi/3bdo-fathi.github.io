@@ -49,7 +49,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #22c55e;
+    background: var(--tac-green);
     box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
     display: inline-block;
     animation: newsRadarPulse 1.8s infinite ease-in-out;
@@ -87,22 +87,22 @@
   }
 
   .prompt-symbol {
-    color: #22c55e;
+    color: var(--tac-green);
     font-weight: 800;
   }
 
   .prompt-text {
-    color: var(--tac-green, #34d399);
+    color: var(--tac-green, var(--tac-green));
     font-weight: 600;
   }
 
   html[data-mode="light"] .prompt-text,
   html[data-bs-theme="light"] .prompt-text {
-    color: #059669;
+    color: var(--tac-green);
   }
 
   .prompt-cursor {
-    color: #22c55e;
+    color: var(--tac-green);
     font-weight: 900;
     animation: newsCursorBlink 1s infinite steps(2, start);
   }
@@ -209,9 +209,9 @@
   }
 
   .src-darkreading {
-    background: rgba(5, 150, 105, 0.18);
-    color: #34d399;
-    border: 1px solid rgba(5, 150, 105, 0.35);
+    background: color-mix(in srgb, var(--tac-green) 18%, transparent);
+    color: var(--tac-green);
+    border: 1px solid color-mix(in srgb, var(--tac-green) 35%, transparent);
   }
 
   .src-record {
@@ -285,14 +285,14 @@
   }
 
   .news-action-link {
-    color: var(--tac-green, #34d399);
+    color: var(--tac-green, var(--tac-green));
     font-weight: 700;
     transition: transform 0.15s ease;
   }
 
   html[data-mode="light"] .news-action-link,
   html[data-bs-theme="light"] .news-action-link {
-    color: #059669;
+    color: var(--tac-green);
   }
 
   .news-log-row:hover .news-action-link {

@@ -155,7 +155,7 @@
   }
 
   .popular-post-card:hover .pop-title {
-    color: var(--tac-green, #34d399);
+    color: var(--tac-green, var(--tac-green));
   }
 
   html[data-mode="light"] .pop-title,
@@ -165,7 +165,7 @@
 
   html[data-mode="light"] .popular-post-card:hover .pop-title,
   html[data-bs-theme="light"] .popular-post-card:hover .pop-title {
-    color: #059669;
+    color: var(--tac-green);
   }
 
   .pop-meta {
@@ -198,7 +198,7 @@
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    color: var(--tac-green, #34d399);
+    color: var(--tac-green, var(--tac-green));
     font-weight: 600;
     font-size: 0.6rem;
     white-space: nowrap;
@@ -206,7 +206,7 @@
 
   html[data-mode="light"] .pop-views-pill,
   html[data-bs-theme="light"] .pop-views-pill {
-    color: #059669;
+    color: var(--tac-green);
   }
 
   .pop-views-pill i {

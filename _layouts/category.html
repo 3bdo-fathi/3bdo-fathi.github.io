@@ -9,13 +9,13 @@ layout: page
 {% assign cat_slug = page.title | slugify %}
 
 {% assign icon_class = "fi fi-br-folder-open" %}
-{% assign accent_color = "#34d399" %}
-{% assign accent_bg = "rgba(52, 211, 153, 0.12)" %}
-{% assign accent_border = "rgba(52, 211, 153, 0.28)" %}
+{% assign accent_color = "var(--tac-green)" %}
+{% assign accent_bg = "color-mix(in srgb, var(--tac-green) 12%, transparent)" %}
+{% assign accent_border = "color-mix(in srgb, var(--tac-green) 28%, transparent)" %}
 
 {% if cat_name == 'Hack The Box' or cat_name == 'HTB Academy' %}
   {% assign icon_class = "fi fi-br-box" %}
-  {% assign accent_color = "#22c55e" %}
+  {% assign accent_color = "var(--tac-green)" %}
   {% assign accent_bg = "rgba(34, 197, 94, 0.12)" %}
   {% assign accent_border = "rgba(34, 197, 94, 0.28)" %}
 {% elsif cat_name contains 'Android' or cat_name contains 'Mobile' %}
@@ -40,9 +40,9 @@ layout: page
   {% assign accent_border = "rgba(244, 63, 94, 0.28)" %}
 {% elsif cat_name contains 'Scripts' or cat_name contains 'Python' or cat_name contains 'Bash' %}
   {% assign icon_class = "fi fi-br-terminal" %}
-  {% assign accent_color = "#10b981" %}
-  {% assign accent_bg = "rgba(16, 185, 129, 0.12)" %}
-  {% assign accent_border = "rgba(16, 185, 129, 0.28)" %}
+  {% assign accent_color = "var(--tac-green)" %}
+  {% assign accent_bg = "color-mix(in srgb, var(--tac-green) 12%, transparent)" %}
+  {% assign accent_border = "color-mix(in srgb, var(--tac-green) 28%, transparent)" %}
 {% endif %}
 
 <style>
@@ -76,7 +76,7 @@ layout: page
   }
 
   .cat-back-link:hover {
-    color: var(--accent, #34d399);
+    color: var(--accent, var(--tac-green));
     transform: translateX(-3px);
   }
 
@@ -230,7 +230,7 @@ layout: page
 
   html[data-mode="light"] .cat-post-card:hover,
   html[data-bs-theme="light"] .cat-post-card:hover {
-    border-color: #059669;
+    border-color: var(--tac-green);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
   }
 

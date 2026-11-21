@@ -100,9 +100,9 @@ hide_stats: true
   }
 
   html[data-mode="light"] .channel-pill:hover {
-    border-color: #059669;
+    border-color: var(--tac-green);
     background: #f8fafc;
-    box-shadow: 0 3px 10px rgba(5, 150, 105, 0.1);
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--tac-green) 10%, transparent);
   }
 
   .channel-left {
@@ -165,7 +165,7 @@ hide_stats: true
   }
 
   .channel-pill:hover .channel-arrow {
-    color: var(--tac-green, #34d399);
+    color: var(--tac-green, var(--tac-green));
     transform: translateX(2px);
   }
 
@@ -205,7 +205,7 @@ hide_stats: true
   }
 
   .form-title i {
-    color: var(--tac-green, #34d399);
+    color: var(--tac-green, var(--tac-green));
     font-size: 1rem;
   }
 
@@ -273,16 +273,16 @@ hide_stats: true
   .form-input:focus,
   .form-textarea:focus {
     outline: none;
-    border-color: var(--tac-green, #34d399);
+    border-color: var(--tac-green, var(--tac-green));
     background: rgba(255, 255, 255, 0.06);
-    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tac-green) 20%, transparent);
   }
 
   html[data-mode="light"] .form-input:focus,
   html[data-mode="light"] .form-textarea:focus {
-    border-color: #059669;
+    border-color: var(--tac-green);
     background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tac-green) 15%, transparent);
   }
 
   .form-textarea {
@@ -308,24 +308,24 @@ hide_stats: true
     border-radius: 8px;
     font-size: 0.88rem;
     font-weight: 700;
-    background: var(--tac-green, #34d399);
-    border: 1px solid var(--tac-green, #34d399);
+    background: var(--tac-green, var(--tac-green));
+    border: 1px solid var(--tac-green, var(--tac-green));
     color: #090c0a;
     cursor: pointer;
     transition: all 0.18s ease;
   }
 
   .submit-btn:hover {
-    background: #10b981;
-    border-color: #10b981;
-    box-shadow: 0 4px 12px rgba(52, 211, 153, 0.3);
+    background: var(--tac-green);
+    border-color: var(--tac-green);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--tac-green) 30%, transparent);
     transform: translateY(-1px);
   }
 
   html[data-mode="light"] .submit-btn,
   html[data-bs-theme="light"] .submit-btn {
-    background: #059669;
-    border-color: #059669;
+    background: var(--tac-green);
+    border-color: var(--tac-green);
     color: #ffffff;
   }
 
@@ -358,19 +358,19 @@ hide_stats: true
     border-radius: 8px;
     font-size: 0.82rem;
     font-weight: 600;
-    color: var(--tac-green, #34d399);
-    background: rgba(52, 211, 153, 0.08);
-    border: 1px solid rgba(52, 211, 153, 0.22);
+    color: var(--tac-green, var(--tac-green));
+    background: color-mix(in srgb, var(--tac-green) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tac-green) 22%, transparent);
     text-decoration: none !important;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .direct-email-link-pill:hover {
-    background: rgba(52, 211, 153, 0.16);
-    border-color: rgba(52, 211, 153, 0.45);
+    background: color-mix(in srgb, var(--tac-green) 16%, transparent);
+    border-color: color-mix(in srgb, var(--tac-green) 45%, transparent);
     color: #ffffff;
     transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(52, 211, 153, 0.2);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--tac-green) 20%, transparent);
   }
 
   .direct-email-link-pill i {
@@ -382,15 +382,15 @@ hide_stats: true
   }
 
   html[data-mode="light"] .direct-email-link-pill {
-    background: rgba(5, 150, 105, 0.08);
-    border-color: rgba(5, 150, 105, 0.25);
-    color: #059669;
+    background: color-mix(in srgb, var(--tac-green) 8%, transparent);
+    border-color: color-mix(in srgb, var(--tac-green) 25%, transparent);
+    color: var(--tac-green);
   }
 
   html[data-mode="light"] .direct-email-link-pill:hover {
-    background: #059669;
+    background: var(--tac-green);
     color: #ffffff;
-    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--tac-green) 25%, transparent);
   }
 
   /* Status Alert */
@@ -433,7 +433,7 @@ hide_stats: true
     <!-- Direct Email -->
     <a href="mailto:abdulrahmanmohamedfathi@gmail.com" class="channel-pill">
       <div class="channel-left">
-        <span class="channel-icon" style="color: var(--tac-green, #34d399);"><i class="fi fi-br-envelope"></i></span>
+        <span class="channel-icon" style="color: var(--tac-green, var(--tac-green));"><i class="fi fi-br-envelope"></i></span>
         <div class="channel-meta">
           <span class="channel-label">Email</span>
           <span class="channel-value">abdulrahmanmohamedfathi@gmail.com</span>
