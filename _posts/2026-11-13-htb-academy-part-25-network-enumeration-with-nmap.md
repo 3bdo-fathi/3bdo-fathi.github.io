@@ -58,17 +58,17 @@ This module provides an exhaustive deep-dive into Nmap. We analyze packet captur
 
 #### Technical Methodology & Exploit Execution:
 
-lets take a look at the nmap scan:
+let's take a look at the nmap scan:
 
 The TTL (time to live) value of the response packet is 128, mostly associated
 with windows. Also the packet size is 28 bytes.
 *Source: ChatGPT:
 
 ![Figure 1.1 — Lab execution and output verification (Page 1)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p001_01.png)
-*_Figure 1.1 — Lab execution and output verification (Page 1)_*
+*Figure 1.1 — Lab execution and output verification (Page 1)*
 
 ![Figure 1.2 — Lab execution and output verification (Page 1)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p001_02.png)
-*_Figure 1.2 — Lab execution and output verification (Page 1)_*
+*Figure 1.2 — Lab execution and output verification (Page 1)*
 
 
 ### Host and Port Scanning
@@ -87,19 +87,23 @@ nmap <target-IP> -p- | grep "open" | wc -l
 
 
 (we count the amount of lines where the word 'open' is mentioned)
-Question: Enumerate the hostname of your target and submit it as the answer .
-(case-sensitive)
-Answer: NIX-NMAP-DEFAULT
-Method: we will run the command:
+> **Lab Question**: Enumerate the hostname of your target and submit it as the answer . (case-sensitive)
+>
+> **Flag / Answer**: `NIX-NMAP-DEFAULT`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We will run the command:
 ```bash
 nmap <target-IP> -sV -sC | grep host -i
 ```
 
 ![Figure 2.1 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p002_01.jpg)
-*_Figure 2.1 — Lab execution and output verification (Page 2)_*
+*Figure 2.1 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p002_02.png)
-*_Figure 2.2 — Lab execution and output verification (Page 2)_*
+*Figure 2.2 — Lab execution and output verification (Page 2)*
 
 
 ### Saving the Results
@@ -111,42 +115,42 @@ nmap <target-IP> -sV -sC | grep host -i
 
 #### Technical Methodology & Exploit Execution:
 
-lets run the scan:
+let's run the scan:
 ```bash
 sudo nmap <target-IP> -p- -oA target
 ```
 where '-oA' outputs the scan result to a file called 'target':
 
-While we can determine the highest port already, lets get it to HTML report:
+While we can determine the highest port already, let's get it to HTML report:
 
 One of the output files from the scan is 'target.xml':
 
 
-Lets get it to html document with the tool 'xsltproc':
+Let's get it to html document with the tool 'xsltproc':
 xsltproc target.xml -o target.html
 
 ![Figure 3.1 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p003_01.jpg)
-*_Figure 3.1 — Lab execution and output verification (Page 3)_*
+*Figure 3.1 — Lab execution and output verification (Page 3)*
 
 ![Figure 3.2 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p003_02.jpg)
-*_Figure 3.2 — Lab execution and output verification (Page 3)_*
+*Figure 3.2 — Lab execution and output verification (Page 3)*
 
 
-Now lets open the report on the browser. We will need the file's full path:
+Now let's open the report on the browser. We will need the file's full path:
 realpath target.html
 
 
-Now lets enter in the browser URL:
+Now let's enter in the browser URL:
 /home/htb-ac-1099135/target.html
 
 ![Figure 4.1 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p004_01.jpg)
-*_Figure 4.1 — Lab execution and output verification (Page 4)_*
+*Figure 4.1 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.2 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p004_02.jpg)
-*_Figure 4.2 — Lab execution and output verification (Page 4)_*
+*Figure 4.2 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.3 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p004_03.jpg)
-*_Figure 4.3 — Lab execution and output verification (Page 4)_*
+*Figure 4.3 — Lab execution and output verification (Page 4)*
 
 
 ### Service Enumeration
@@ -172,10 +176,10 @@ among others: version detection, information obtaining and banner grabbing.
 The flag will appear on port 31337 'elite' service scan.
 
 ![Figure 5.1 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p005_01.jpg)
-*_Figure 5.1 — Lab execution and output verification (Page 5)_*
+*Figure 5.1 — Lab execution and output verification (Page 5)*
 
 ![Figure 5.2 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p005_02.jpg)
-*_Figure 5.2 — Lab execution and output verification (Page 5)_*
+*Figure 5.2 — Lab execution and output verification (Page 5)*
 
 
 ### Nmap Scripting Engine
@@ -187,21 +191,21 @@ The flag will appear on port 31337 'elite' service scan.
 
 #### Technical Methodology & Exploit Execution:
 
-Lets run nmap vulnerability scan on the target machine port 80 (http):
+Let's run nmap vulnerability scan on the target machine port 80 (http):
 ```bash
 sudo nmap <target-IP> -p 80 -sV --script vuln
 ```
 
 
 We see the existence of 'robots.txt' file (instructions page for web-crawlers).
-Lets take a look in it:
+Let's take a look in it:
 `http://<target-IP>/robots.txt`
 
 ![Figure 6.1 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p006_01.jpg)
-*_Figure 6.1 — Lab execution and output verification (Page 6)_*
+*Figure 6.1 — Lab execution and output verification (Page 6)*
 
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p006_02.jpg)
-*_Figure 6.2 — Lab execution and output verification (Page 6)_*
+*Figure 6.2 — Lab execution and output verification (Page 6)*
 
 
 ### Firewall and IDS/IPS Evasion - Easy Lab
@@ -228,18 +232,18 @@ sudo nmap <target-IP> -p 22 -sV -D RND:5 --disable-arp-ping
 ```
 
 ![Figure 7.1 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p007_01.png)
-*_Figure 7.1 — Lab execution and output verification (Page 7)_*
+*Figure 7.1 — Lab execution and output verification (Page 7)*
 
 
-Where we run stealth scan againt ssh port 22, with the following features:
+Where we run stealth scan against ssh port 22, with the following features:
 
 Basically we employ decoy tactics to make the real scan less suspicious.
 
 ![Figure 8.1 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p008_01.jpg)
-*_Figure 8.1 — Lab execution and output verification (Page 8)_*
+*Figure 8.1 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.2 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p008_02.png)
-*_Figure 8.2 — Lab execution and output verification (Page 8)_*
+*Figure 8.2 — Lab execution and output verification (Page 8)*
 
 
 ### Firewall and IDS/IPS Evasion - Medium Lab
@@ -271,14 +275,14 @@ host-timeout 30s <target-IP> -sU;
 *update the nmap script database*
 
 ![Figure 9.1 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p009_01.jpg)
-*_Figure 9.1 — Lab execution and output verification (Page 9)_*
+*Figure 9.1 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.2 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p009_02.jpg)
-*_Figure 9.2 — Lab execution and output verification (Page 9)_*
+*Figure 9.2 — Lab execution and output verification (Page 9)*
 
 
 ![Figure 10.1 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p010_01.jpg)
-*_Figure 10.1 — Lab execution and output verification (Page 10)_*
+*Figure 10.1 — Lab execution and output verification (Page 10)*
 
 
 ### Firewall and IDS/IPS Evasion - Hard Lab
@@ -306,20 +310,20 @@ For forther reading from the 'Firewall and IDS/IPS Evasion' section:
 *
 
 ![Figure 11.1 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p011_01.jpg)
-*_Figure 11.1 — Lab execution and output verification (Page 11)_*
+*Figure 11.1 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.2 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p011_02.png)
-*_Figure 11.2 — Lab execution and output verification (Page 11)_*
+*Figure 11.2 — Lab execution and output verification (Page 11)*
 
 
-Anyway as we established port 50000 is open – lets perform banner grabbing:
+Anyway as we established port 50000 is open – let's perform banner grabbing:
 ```bash
 sudo ncat -nv --source-port 53 10.129.235.210 50000
 ```
 *dont forget sudo as the source port is privileged one. *
 
 ![Figure 12.1 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/network-enumeration-with-nmap/p012_01.jpg)
-*_Figure 12.1 — Lab execution and output verification (Page 12)_*
+*Figure 12.1 — Lab execution and output verification (Page 12)*
 
 
 ---

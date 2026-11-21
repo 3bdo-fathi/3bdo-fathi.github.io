@@ -59,8 +59,7 @@ ssh <username>@<target-IP>
 and then we will be requested to enter the password.
 For windows – we will use xfreerdp with the command:
 ```bash
-xfreerdp /v:<Target IP> /u:<username> /p:<password>
-/dynamic-resolution
+xfreerdp /v:<Target IP> /u:<username> /p:<password> /dynamic-resolution
 ```
 
 Throughout the module, those steps will be referred as 'login to the
@@ -88,13 +87,13 @@ wget http://<target-IP>/flag.txt
 All we have to do is to cat the flag:
 
 ![Figure 2.1 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/file-transfers/p002_01.jpg)
-*_Figure 2.1 — Lab execution and output verification (Page 2)_*
+*Figure 2.1 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/file-transfers/p002_02.jpg)
-*_Figure 2.2 — Lab execution and output verification (Page 2)_*
+*Figure 2.2 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.3 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/file-transfers/p002_03.jpg)
-*_Figure 2.3 — Lab execution and output verification (Page 2)_*
+*Figure 2.3 — Lab execution and output verification (Page 2)*
 
 
 > **Lab Question (Page 3)**: Upload the attached file named upload_win.zip to the target using the method of your choice. Once uploaded, unzip the archive, and run "hasher upload_win.txt" from the command line. Submit the generated hash as your answer .
@@ -106,21 +105,21 @@ All we have to do is to cat the flag:
 
 for this question we are provided with 'upload_win.zip' download
 link.
-Lets download it to the pwnbox (by pasting the download link in the URL:
+Let's download it to the pwnbox (by pasting the download link in the URL:
 
 →
 
 
-Now that the file is in the pwnbox, lets upload it to the target machine for
+Now that the file is in the pwnbox, let's upload it to the target machine for
 analysis.
-Now, Lets RDP login to the target machine with the provided credentials from
+Now, Let's RDP login to the target machine with the provided credentials from
 the section: 'htb-student:HTB_@cademy_stdnt!'
 
 ![Figure 3.1 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/file-transfers/p003_01.jpg)
-*_Figure 3.1 — Lab execution and output verification (Page 3)_*
+*Figure 3.1 — Lab execution and output verification (Page 3)*
 
 ![Figure 3.2 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/file-transfers/p003_02.png)
-*_Figure 3.2 — Lab execution and output verification (Page 3)_*
+*Figure 3.2 — Lab execution and output verification (Page 3)*
 
 
 #### Technical Methodology & Exploit Execution:
@@ -128,10 +127,10 @@ the section: 'htb-student:HTB_@cademy_stdnt!'
 ```bash
 python -m http.server 8080
 ```
-to initate http server in port 8080
+to initiate http server in port 8080
 
-While the server is listening, lets download the file to the target machine.
-Lets open powershell on 'htb-student\Documents' , and download the file using
+While the server is listening, let's download the file to the target machine.
+Let's open powershell on 'htb-student\Documents' , and download the file using
 the command:
 ```bash
 iwr -uri http://<attakcer-IP>:8080/upload_win.zip -outfile
@@ -142,16 +141,16 @@ upload_win.zip
 Here is the file!
 
 ![Figure 4.1 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/file-transfers/p004_01.jpg)
-*_Figure 4.1 — Lab execution and output verification (Page 4)_*
+*Figure 4.1 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.2 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/file-transfers/p004_02.jpg)
-*_Figure 4.2 — Lab execution and output verification (Page 4)_*
+*Figure 4.2 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.3 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/file-transfers/p004_03.png)
-*_Figure 4.3 — Lab execution and output verification (Page 4)_*
+*Figure 4.3 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.4 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/file-transfers/p004_04.png)
-*_Figure 4.4 — Lab execution and output verification (Page 4)_*
+*Figure 4.4 — Lab execution and output verification (Page 4)*
 
 
 > **Lab Question (Page 5)**: Connect to the target machine via RDP and practice various file transfer operations (upload and download) with your attack host. Type "DONE" when finished.
@@ -168,25 +167,28 @@ hasher upload_win.txt
 
 We get the hash value.
 
-Question - Optional: Connect to the target machine via RDP and practice
-various file transfer operations (upload and download) with your attack host.
-Type "DONE" when finished.
-Answer: DONE
-Method: lets transfer the file to the target machine using ftp server we will set
-on our pwnbox. First, lets download the python module that allows us to do so:
+> **Lab Question**: Connect to the target machine via RDP and practice various file transfer operations (upload and download) with your attack host. Type "DONE" when finished.
+>
+> **Flag / Answer**: `DONE`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+Let's transfer the file to the target machine using ftp server we will set
+on our pwnbox. First, let's download the python module that allows us to do so:
 'pyftpdlib' – we will install it with pip, using the command:
 ```bash
 sudo pip3 install pyftpdlib
 ```
 
 ![Figure 5.1 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/file-transfers/p005_01.png)
-*_Figure 5.1 — Lab execution and output verification (Page 5)_*
+*Figure 5.1 — Lab execution and output verification (Page 5)*
 
 ![Figure 5.2 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/file-transfers/p005_02.jpg)
-*_Figure 5.2 — Lab execution and output verification (Page 5)_*
+*Figure 5.2 — Lab execution and output verification (Page 5)*
 
 ![Figure 5.3 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/file-transfers/p005_03.png)
-*_Figure 5.3 — Lab execution and output verification (Page 5)_*
+*Figure 5.3 — Lab execution and output verification (Page 5)*
 
 
 #### Technical Methodology & Exploit Execution:
@@ -197,27 +199,26 @@ sudo python3 -m pyftpdlib --port 21
 
 
 On the target machine, we will download the file to C:\Users\Public, using the
-```bash
+```powershell
 powershell command:
-(New-Object
-```
-Net.WebClient).DownloadFile('ftp://10.10.14.116/upload_win.z
+(New-Object Net.WebClient).DownloadFile('ftp://10.10.14.116/upload_win.z
 ip', 'C:\Users\Public\upload_win.zip')
+```
 
 
 And here is the downloaded file.
 
 ![Figure 6.1 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/file-transfers/p006_01.jpg)
-*_Figure 6.1 — Lab execution and output verification (Page 6)_*
+*Figure 6.1 — Lab execution and output verification (Page 6)*
 
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/file-transfers/p006_02.jpg)
-*_Figure 6.2 — Lab execution and output verification (Page 6)_*
+*Figure 6.2 — Lab execution and output verification (Page 6)*
 
 ![Figure 6.3 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/file-transfers/p006_03.png)
-*_Figure 6.3 — Lab execution and output verification (Page 6)_*
+*Figure 6.3 — Lab execution and output verification (Page 6)*
 
 ![Figure 6.4 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/file-transfers/p006_04.jpg)
-*_Figure 6.4 — Lab execution and output verification (Page 6)_*
+*Figure 6.4 — Lab execution and output verification (Page 6)*
 
 
 ### Linux File Transfer Methods
@@ -237,29 +238,29 @@ urllib.request;urllib.request.urlretrieve("http://`<target-IP>`/flag.txt", "flag
 when downloaded, we can cat the flag:
 
 
-Question: Upload the attached file named upload_nix.zip to the target using
-the method of your choice. Once uploaded, SSH to the box, extract the file, and
-```bash
-run "hasher <extracted file>" from the command line. Submit the generated
-```
-hash as your answer .
-Answer: 159cfe5c65054bbadb2761cfa359c8b0
-Method: First, lets download 'upload_nix.zip' to the pwnbox, just like we got
+> **Lab Question**: Upload the attached file named upload_nix.zip to the target using the method of your choice. Once uploaded, SSH to the box, extract the file, and ```bash run "hasher <extracted file>" from the command line. Submit the generated ``` hash as your answer .
+>
+> **Flag / Answer**: `159cfe5c65054bbadb2761cfa359c8b0`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+First, let's download 'upload_nix.zip' to the pwnbox, just like we got
 'upload_win.zip' in the windows equivalent question.
 
 This time we will unzip the zip in the  pwnbox, and transfer the file in it to the
 target machine.
 
-Lets unzip the 'upload_nix.zip' using the command:
+Let's unzip the 'upload_nix.zip' using the command:
 ```bash
 unzip upload_nix.zip
 ```
 
 ![Figure 7.1 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/file-transfers/p007_01.jpg)
-*_Figure 7.1 — Lab execution and output verification (Page 7)_*
+*Figure 7.1 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.2 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/file-transfers/p007_02.jpg)
-*_Figure 7.2 — Lab execution and output verification (Page 7)_*
+*Figure 7.2 — Lab execution and output verification (Page 7)*
 
 
 We have the output file 'upload_nix.txt'
@@ -271,7 +272,7 @@ python -m http.server 8080
 ```
 
 
-While the server is running, lets ssh login to the target machine with the
+While the server is running, let's ssh login to the target machine with the
 provided credentials 'htb-student:HTB_@cademy_stdnt!'.
 When inside, we will download the the file with 'wget':
 ```bash
@@ -279,19 +280,19 @@ wget http://<attacker-IP>:8080/upload_nix.txt
 ```
 
 
-Lets run the hasher on the txt file:
+Let's run the hasher on the txt file:
 ```bash
 hasher upload_nix.txt
 ```
 
 ![Figure 8.1 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/file-transfers/p008_01.jpg)
-*_Figure 8.1 — Lab execution and output verification (Page 8)_*
+*Figure 8.1 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.2 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/file-transfers/p008_02.jpg)
-*_Figure 8.2 — Lab execution and output verification (Page 8)_*
+*Figure 8.2 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.3 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/file-transfers/p008_03.jpg)
-*_Figure 8.3 — Lab execution and output verification (Page 8)_*
+*Figure 8.3 — Lab execution and output verification (Page 8)*
 
 
 > **Lab Question (Page 9)**: Connect to the target machine via SSH and practice various file transfer operations (upload and download) with your attack host (workstation). Type "DONE" when finished.
@@ -315,10 +316,10 @@ scp upload_nix.txt htb-student@<target-IP>:/home/htb-student
 to upload 'upload_nix' to the target machine, to path '/home/htb-student'
 
 ![Figure 9.1 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/file-transfers/p009_01.jpg)
-*_Figure 9.1 — Lab execution and output verification (Page 9)_*
+*Figure 9.1 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.2 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/file-transfers/p009_02.jpg)
-*_Figure 9.2 — Lab execution and output verification (Page 9)_*
+*Figure 9.2 — Lab execution and output verification (Page 9)*
 
 
 ### Transferring Files with Code
@@ -330,9 +331,9 @@ to upload 'upload_nix' to the target machine, to path '/home/htb-student'
 
 #### Technical Methodology & Exploit Execution:
 
-lets create on the pwnbox file called flag.txt, upload it to the target
+let's create on the pwnbox file called flag.txt, upload it to the target
 machine and download it back.
-Then lets set on the pwnbox:
+Then let's set on the pwnbox:
 ```bash
 python -m http.server 8080
 ```
@@ -345,7 +346,7 @@ urllib.request;urllib.request.urlretrieve("http://`<attacker-IP>`:8080/flag.txt"
 and confirm download on the target machine:
 
 
-Now lets set the server on the target machine, and download the file to the
+Now let's set the server on the target machine, and download the file to the
 pwnbox. And on the pwnbox – we will use ruby to download the file (not
 before we remove the original flag on the pwnbox):
 ```bash
@@ -354,10 +355,10 @@ Net::HTTP.get(URI.parse("http://`<target-IP>`:8080/flag.txt")))'
 ```
 
 ![Figure 10.1 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/file-transfers/p010_01.jpg)
-*_Figure 10.1 — Lab execution and output verification (Page 10)_*
+*Figure 10.1 — Lab execution and output verification (Page 10)*
 
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/file-transfers/p010_02.jpg)
-*_Figure 10.2 — Lab execution and output verification (Page 10)_*
+*Figure 10.2 — Lab execution and output verification (Page 10)*
 
 
 ### Miscellaneous File Transfer Methods
@@ -369,28 +370,27 @@ Net::HTTP.get(URI.parse("http://`<target-IP>`:8080/flag.txt")))'
 
 #### Technical Methodology & Exploit Execution:
 
-lets RDP connect to the target machine using the provided credentials
+let's RDP connect to the target machine using the provided credentials
 'htb-student:HTB_@cademy_stdnt!'.
-Now, on the pwnbox lets create a directory called 'flag' , and in it 'flag.txt' in it
-we write 'myflag' .  Lets get it on the target machine.
+Now, on the pwnbox let's create a directory called 'flag' , and in it 'flag.txt' in it
+we write 'myflag' .  Let's get it on the target machine.
 
-Lets mount it on the windows machine using 'xfreerdp' using the command:
+Let's mount it on the windows machine using 'xfreerdp' using the command:
 ```bash
-xfreerdp /v:<target-IP> /d:HTB /u:htb-student
-/p:HTB_@cademy_stdnt! /drive:linux,/home/htb-ac-1099135/flag
+xfreerdp /v:<target-IP> /d:HTB /u:htb-student /p:HTB_@cademy_stdnt! /drive:linux,/home/htb-ac-1099135/flag
 ```
 where 'htb-ac-1099135' is the pwnbox user.
-when done, RDP window will be opened, lets open 'This PC':
+when done, RDP window will be opened, let's open 'This PC':
 
-We have this linux drive – lets enter it:
+We have this linux drive – let's enter it:
 
-The flag is sucsessfully mounted on the windows machine.
+The flag is successfully mounted on the windows machine.
 
 ![Figure 11.1 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/file-transfers/p011_01.png)
-*_Figure 11.1 — Lab execution and output verification (Page 11)_*
+*Figure 11.1 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.2 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/file-transfers/p011_02.png)
-*_Figure 11.2 — Lab execution and output verification (Page 11)_*
+*Figure 11.2 — Lab execution and output verification (Page 11)*
 
 
 ### Living off The Land
@@ -402,9 +402,9 @@ The flag is sucsessfully mounted on the windows machine.
 
 #### Technical Methodology & Exploit Execution:
 
-First, lets RDP login to the target machine using the provided
+First, let's RDP login to the target machine using the provided
 credentials - 'htb-student:HTB_@cademy_stdnt!':
-Now, lets create on the pwnbox file 'flag.txt' – in it the content 'myflag'.
+Now, let's create on the pwnbox file 'flag.txt' – in it the content 'myflag'.
 Now, on the pwnbox – we will start the usual python server:
 ```bash
 python -m http.server 8080
@@ -412,7 +412,7 @@ python -m http.server 8080
 
 and on the windows target machine, we open powershell on 'htb-
 student\Documents', and run the command:
-```bash
+```powershell
 Import-Module bitstransfer; Start-BitsTransfer -Source
 "http://`<attacker-IP>`/flag.txt" -Destination ".\flag.txt"
 ```
@@ -421,10 +421,10 @@ Import-Module bitstransfer; Start-BitsTransfer -Source
 And we have the flag transferred.
 
 ![Figure 12.1 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/file-transfers/p012_01.jpg)
-*_Figure 12.1 — Lab execution and output verification (Page 12)_*
+*Figure 12.1 — Lab execution and output verification (Page 12)*
 
 ![Figure 12.2 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/file-transfers/p012_02.png)
-*_Figure 12.2 — Lab execution and output verification (Page 12)_*
+*Figure 12.2 — Lab execution and output verification (Page 12)*
 
 
 ---

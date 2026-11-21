@@ -61,7 +61,7 @@ This module delivers a comprehensive technical guide to Hashcat operations. We e
 `https://www.md5hashgenerator .com/`
 
 ![Figure 1.1 — Lab execution and output verification (Page 1)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p001_01.png)
-*_Figure 1.1 — Lab execution and output verification (Page 1)_*
+*Figure 1.1 — Lab execution and output verification (Page 1)*
 
 
 ### Identifying Hashes
@@ -79,19 +79,23 @@ xor("opens3same", "academy")
 
 
 Identifying Hashes:
-Question: Identify the following hash:
-$S$D34783772bRXEx1aCsvY .bqgaaSu75XmVlKrW9Du8IQlvxHlmzLc
-Answer: Drupal > v7.x
-Method: we use the tool 'hashid':
+> **Lab Question**: Identify the following hash: $S$D34783772bRXEx1aCsvY .bqgaaSu75XmVlKrW9Du8IQlvxHlmzLc
+>
+> **Flag / Answer**: `Drupal > v7.x`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We use the tool 'hashid':
 *note – if needed we install it with pip ('pip install hashid')
 hashid
 '$S$D34783772bRXEx1aCsvY.bqgaaSu75XmVlKrW9Du8IQlvxHlmzLc'
 
 ![Figure 2.1 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p002_01.jpg)
-*_Figure 2.1 — Lab execution and output verification (Page 2)_*
+*Figure 2.1 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p002_02.jpg)
-*_Figure 2.2 — Lab execution and output verification (Page 2)_*
+*Figure 2.2 — Lab execution and output verification (Page 2)*
 
 
 ### Hashcat Overview
@@ -111,7 +115,7 @@ to look for examples hashes, but filter for 'Cisco-ASA MD5' , and present the li
 which contains that keyword, and the line above it (-B 1):
 
 ![Figure 3.1 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p003_01.jpg)
-*_Figure 3.1 — Lab execution and output verification (Page 3)_*
+*Figure 3.1 — Lab execution and output verification (Page 3)*
 
 
 ### Dictionary Attack
@@ -123,7 +127,7 @@ which contains that keyword, and the line above it (-B 1):
 
 #### Technical Methodology & Exploit Execution:
 
-First, lets start with downloading the rockyou.txt wordlist to the
+First, let's start with downloading the rockyou.txt wordlist to the
 pwnbox:
 ```bash
 wget https://github.com/brannondorsey/naive-hashcat/releases/download/data/rockyou.txt -q
@@ -131,7 +135,7 @@ wget https://github.com/brannondorsey/naive-hashcat/releases/download/data/rocky
 
 now, according to this hash analyzer, the hash we need to crack is MD5:
 
-Lets put the hash in a 'hash.txt' file
+Let's put the hash in a 'hash.txt' file
 ```bash
 echo 0c352d5b2f45217c57bef9f8452ce376 > hash.txt
 ```
@@ -144,13 +148,13 @@ hashcat -m 0 hash.txt rockyou.txt
 * *
 
 ![Figure 4.1 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p004_01.png)
-*_Figure 4.1 — Lab execution and output verification (Page 4)_*
+*Figure 4.1 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.2 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p004_02.jpg)
-*_Figure 4.2 — Lab execution and output verification (Page 4)_*
+*Figure 4.2 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.3 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p004_03.jpg)
-*_Figure 4.3 — Lab execution and output verification (Page 4)_*
+*Figure 4.3 — Lab execution and output verification (Page 4)*
 
 
 ### Combination Attack
@@ -175,13 +179,13 @@ hashcat -a 1 -m 0 hash.txt wordlist1.txt wordlist2.txt
 * *
 
 ![Figure 5.1 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p005_01.png)
-*_Figure 5.1 — Lab execution and output verification (Page 5)_*
+*Figure 5.1 — Lab execution and output verification (Page 5)*
 
 ![Figure 5.2 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p005_02.jpg)
-*_Figure 5.2 — Lab execution and output verification (Page 5)_*
+*Figure 5.2 — Lab execution and output verification (Page 5)*
 
 ![Figure 5.3 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p005_03.jpg)
-*_Figure 5.3 — Lab execution and output verification (Page 5)_*
+*Figure 5.3 — Lab execution and output verification (Page 5)*
 
 
 ### Mask Attack
@@ -202,10 +206,10 @@ hashcat -a 3 -m 0 hash.txt HASHCAT?l?l?l?l?l20?1?d -1 02
 * *
 
 ![Figure 6.1 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p006_01.jpg)
-*_Figure 6.1 — Lab execution and output verification (Page 6)_*
+*Figure 6.1 — Lab execution and output verification (Page 6)*
 
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p006_02.jpg)
-*_Figure 6.2 — Lab execution and output verification (Page 6)_*
+*Figure 6.2 — Lab execution and output verification (Page 6)*
 
 
 ### Hybrid Mode
@@ -229,13 +233,13 @@ where '-m 100' is for sha1:
 *
 
 ![Figure 7.1 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p007_01.png)
-*_Figure 7.1 — Lab execution and output verification (Page 7)_*
+*Figure 7.1 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.2 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p007_02.jpg)
-*_Figure 7.2 — Lab execution and output verification (Page 7)_*
+*Figure 7.2 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.3 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p007_03.jpg)
-*_Figure 7.3 — Lab execution and output verification (Page 7)_*
+*Figure 7.3 — Lab execution and output verification (Page 7)*
 
 
 ### Working with Rules
@@ -264,13 +268,13 @@ hashcat -a 0 -m 100 hash.txt rockyou.txt -r rule.txt
 *
 
 ![Figure 8.1 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p008_01.jpg)
-*_Figure 8.1 — Lab execution and output verification (Page 8)_*
+*Figure 8.1 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.2 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p008_02.jpg)
-*_Figure 8.2 — Lab execution and output verification (Page 8)_*
+*Figure 8.2 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.3 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p008_03.jpg)
-*_Figure 8.3 — Lab execution and output verification (Page 8)_*
+*Figure 8.3 — Lab execution and output verification (Page 8)*
 
 
 ### Cracking Common Hashes
@@ -296,13 +300,13 @@ using '-m 1000' for NTLM cracking:
 *
 
 ![Figure 9.1 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p009_01.png)
-*_Figure 9.1 — Lab execution and output verification (Page 9)_*
+*Figure 9.1 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.2 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p009_02.jpg)
-*_Figure 9.2 — Lab execution and output verification (Page 9)_*
+*Figure 9.2 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.3 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p009_03.jpg)
-*_Figure 9.3 — Lab execution and output verification (Page 9)_*
+*Figure 9.3 — Lab execution and output verification (Page 9)*
 
 
 > **Lab Question (Page 10)**: Extract the hash from the attached 7-Zip file, crack the hash, and submit the value of the flag.txt file contained inside the archive.
@@ -313,7 +317,11 @@ using '-m 1000' for NTLM cracking:
 #### Technical Methodology & Exploit Execution:
 
 first, we will download the attached file and unzip it:
+
+```bash
 wget
+```
+
 `https://academy.hackthebox.com/storage/modules/20/Misc_hashe`
 s.zip -q
 
@@ -335,13 +343,13 @@ wget https://raw.githubusercontent.com/philsmd/7z2hashcat/master/7z2hashcat.pl
 ```
 
 ![Figure 10.1 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p010_01.jpg)
-*_Figure 10.1 — Lab execution and output verification (Page 10)_*
+*Figure 10.1 — Lab execution and output verification (Page 10)*
 
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p010_02.jpg)
-*_Figure 10.2 — Lab execution and output verification (Page 10)_*
+*Figure 10.2 — Lab execution and output verification (Page 10)*
 
 ![Figure 10.3 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p010_03.jpg)
-*_Figure 10.3 — Lab execution and output verification (Page 10)_*
+*Figure 10.3 — Lab execution and output verification (Page 10)*
 
 
 #### Technical Methodology & Exploit Execution:
@@ -355,13 +363,13 @@ where  -m 11600 is for 7z hashes:
 *
 
 ![Figure 11.1 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p011_01.jpg)
-*_Figure 11.1 — Lab execution and output verification (Page 11)_*
+*Figure 11.1 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.2 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p011_02.jpg)
-*_Figure 11.2 — Lab execution and output verification (Page 11)_*
+*Figure 11.2 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.3 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p011_03.jpg)
-*_Figure 11.3 — Lab execution and output verification (Page 11)_*
+*Figure 11.3 — Lab execution and output verification (Page 11)*
 
 
 The 'hashcat.7z' password is 123456789a.
@@ -370,13 +378,13 @@ We can now extract the hashcat.7z for the flag:
 →
 
 ![Figure 12.1 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p012_01.jpg)
-*_Figure 12.1 — Lab execution and output verification (Page 12)_*
+*Figure 12.1 — Lab execution and output verification (Page 12)*
 
 ![Figure 12.2 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p012_02.jpg)
-*_Figure 12.2 — Lab execution and output verification (Page 12)_*
+*Figure 12.2 — Lab execution and output verification (Page 12)*
 
 ![Figure 12.3 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p012_03.jpg)
-*_Figure 12.3 — Lab execution and output verification (Page 12)_*
+*Figure 12.3 — Lab execution and output verification (Page 12)*
 
 
 ### Cracking Wireless (WPA/WPA2) Handshakes with Hashcat
@@ -389,7 +397,11 @@ We can now extract the hashcat.7z for the flag:
 #### Technical Methodology & Exploit Execution:
 
 First, we will download and extract the 'corp_question1-01.cap' file:
+
+```bash
 wget
+```
+
 `https://academy.hackthebox.com/storage/modules/20/Hashcat_wi`
 reless1.zip -q
 
@@ -407,13 +419,13 @@ hcxpcapngtool -o mic_to_crack.22000 corp_question1-01.cap
 *
 
 ![Figure 13.1 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p013_01.jpg)
-*_Figure 13.1 — Lab execution and output verification (Page 13)_*
+*Figure 13.1 — Lab execution and output verification (Page 13)*
 
 ![Figure 13.2 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p013_02.jpg)
-*_Figure 13.2 — Lab execution and output verification (Page 13)_*
+*Figure 13.2 — Lab execution and output verification (Page 13)*
 
 ![Figure 13.3 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p013_03.png)
-*_Figure 13.3 — Lab execution and output verification (Page 13)_*
+*Figure 13.3 — Lab execution and output verification (Page 13)*
 
 
 > **Lab Question (Page 14)**: Extract the PMKID hash from the attached .cap file and crack it.
@@ -435,10 +447,10 @@ hashcat -m 22000 mic_to_crack2.22000 rockyou.txt
 to 'mic_to_crack2.22000')
 
 ![Figure 14.1 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p014_01.jpg)
-*_Figure 14.1 — Lab execution and output verification (Page 14)_*
+*Figure 14.1 — Lab execution and output verification (Page 14)*
 
 ![Figure 14.2 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p014_02.jpg)
-*_Figure 14.2 — Lab execution and output verification (Page 14)_*
+*Figure 14.2 — Lab execution and output verification (Page 14)*
 
 
 ### Capstone: Skills Assessment
@@ -455,10 +467,14 @@ we will use the tool 'hashid':
 hashid 0c67ac18f50c5e6b9398bfe1dc3e156163ba10ef
 
 
-Question: What is the cleartext password for the hash obtained from SQL
-injection in example 1?
-Answer: flower1
-Method: we crack the hash with rockyou wordlist with '-m 100' hsahcat code
+> **Lab Question**: What is the cleartext password for the hash obtained from SQL injection in example 1?
+>
+> **Flag / Answer**: `flower1`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We crack the hash with rockyou wordlist with '-m 100' hsahcat code
 for sha1 hashes:
 ```bash
 hashcat -m 100 hash.txt rockyou.txt
@@ -468,13 +484,13 @@ where the hash is  put in 'hash.txt':
 * *
 
 ![Figure 15.1 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p015_01.jpg)
-*_Figure 15.1 — Lab execution and output verification (Page 15)_*
+*Figure 15.1 — Lab execution and output verification (Page 15)*
 
 ![Figure 15.2 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p015_02.jpg)
-*_Figure 15.2 — Lab execution and output verification (Page 15)_*
+*Figure 15.2 — Lab execution and output verification (Page 15)*
 
 ![Figure 15.3 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p015_03.jpg)
-*_Figure 15.3 — Lab execution and output verification (Page 15)_*
+*Figure 15.3 — Lab execution and output verification (Page 15)*
 
 
 > **Lab Question (Page 16)**: What is the cleartext password value for the NetNTLMv2 hash?
@@ -495,9 +511,14 @@ hashcat -m 1000 hash2.txt rockyou.txt
 * *
 
 
-Question: Crack the TGS ticket obtained from the Kerberoasting attack.
-Answer: p@ssw0rdadmin
-Method: we put the hash in 'hash3.txt' file, and run the hashcat for Kerberos
+> **Lab Question**: Crack the TGS ticket obtained from the Kerberoasting attack.
+>
+> **Flag / Answer**: `p@ssw0rdadmin`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We put the hash in 'hash3.txt' file, and run the hashcat for Kerberos
 hash – '-m 13100':
 ```bash
 hashcat -m 13100 hash3.txt rockyou.txt
@@ -507,16 +528,16 @@ hashcat -m 13100 hash3.txt rockyou.txt
 * *
 
 ![Figure 16.1 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p016_01.jpg)
-*_Figure 16.1 — Lab execution and output verification (Page 16)_*
+*Figure 16.1 — Lab execution and output verification (Page 16)*
 
 ![Figure 16.2 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p016_02.jpg)
-*_Figure 16.2 — Lab execution and output verification (Page 16)_*
+*Figure 16.2 — Lab execution and output verification (Page 16)*
 
 ![Figure 16.3 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p016_03.jpg)
-*_Figure 16.3 — Lab execution and output verification (Page 16)_*
+*Figure 16.3 — Lab execution and output verification (Page 16)*
 
 ![Figure 16.4 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p016_04.jpg)
-*_Figure 16.4 — Lab execution and output verification (Page 16)_*
+*Figure 16.4 — Lab execution and output verification (Page 16)*
 
 
 > **Lab Question (Page 17)**: What is the cleartext password value for the MS Cache 2 hash?
@@ -536,23 +557,26 @@ hashcat -m 2100 hash4.txt rockyou.txt
 * *
 
 
-Question: After cracking the NTLM password hashes contained in the NTDS.dit
-file, perform an analysis of the results and find out the MOST common
-password in the INLANEFREIGHT .LOCAL domain.
-Answer: freight1
-Method: First, we will extract the 'DC01.inlanefreight.local.ntds' file from the
+> **Lab Question**: After cracking the NTLM password hashes contained in the NTDS.dit file, perform an analysis of the results and find out the MOST common password in the INLANEFREIGHT .LOCAL domain.
+>
+> **Flag / Answer**: `freight1`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+First, we will extract the 'DC01.inlanefreight.local.ntds' file from the
 provided zip file they give.
 
 In it, are the various hashes of the various domain users:
 
 ![Figure 17.1 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p017_01.jpg)
-*_Figure 17.1 — Lab execution and output verification (Page 17)_*
+*Figure 17.1 — Lab execution and output verification (Page 17)*
 
 ![Figure 17.2 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p017_02.jpg)
-*_Figure 17.2 — Lab execution and output verification (Page 17)_*
+*Figure 17.2 — Lab execution and output verification (Page 17)*
 
 ![Figure 17.3 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p017_03.jpg)
-*_Figure 17.3 — Lab execution and output verification (Page 17)_*
+*Figure 17.3 — Lab execution and output verification (Page 17)*
 
 
 Where the NTLM hash is the right-most hash.
@@ -586,7 +610,7 @@ print(f"{most_common_hash[0][0]}:
 {most_common_hash[0][1]} occurrences")
 
 
-lets see this in action:
+let's see this in action:
 
 The hash 'db3a9af5e74be03220d213b47ef25b53' appears the most – 43 times.
 
@@ -596,13 +620,13 @@ hashcat -m 1000 hash.txt rockyou.txt
 ```
 
 ![Figure 19.1 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p019_01.jpg)
-*_Figure 19.1 — Lab execution and output verification (Page 19)_*
+*Figure 19.1 — Lab execution and output verification (Page 19)*
 
 ![Figure 19.2 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p019_02.jpg)
-*_Figure 19.2 — Lab execution and output verification (Page 19)_*
+*Figure 19.2 — Lab execution and output verification (Page 19)*
 
 ![Figure 19.3 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/cracking-passwords-with-hashcat/p019_03.jpg)
-*_Figure 19.3 — Lab execution and output verification (Page 19)_*
+*Figure 19.3 — Lab execution and output verification (Page 19)*
 
 
 ---

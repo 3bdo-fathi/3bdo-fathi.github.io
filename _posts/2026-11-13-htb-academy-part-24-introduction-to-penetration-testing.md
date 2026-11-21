@@ -62,16 +62,25 @@ This module establishes the foundational principles of professional penetration 
 prior knowledge of the bank's systems.'
 
 Areas and Domains of Testing:
-Question: Which domain of testing is the most fundamental for every
-penetration tester? (Format: three words)
-Answer: Network Infrastructure Testing
-Method: 'Network infrastructure testing is one of the most fundamental areas of
+> **Lab Question**: Which domain of testing is the most fundamental for every penetration tester? (Format: three words)
+>
+> **Flag / Answer**: `Network Infrastructure Testing`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+'Network infrastructure testing is one of the most fundamental areas of
 penetration testing.'
 
 Ethics of a Penetration Test:
-Question: What is the first ethic principle? (Format: three words)
-Answer: Do No Harm
-Method: '1. "Do No Harm" - testers must not damage systems, corrupt data, or disrupt
+> **Lab Question**: What is the first ethic principle? (Format: three words)
+>
+> **Flag / Answer**: `Do No Harm`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+'1. "Do No Harm" - testers must not damage systems, corrupt data, or disrupt
 business operations. Every action needs careful evaluation to avoid negative impacts on the
 target systems, both short-term and long-term.'
 
@@ -90,19 +99,26 @@ target systems, both short-term and long-term.'
 of Identity and Access Management (IAM) policies.'
 
 Physical Security Testing:
-Question: What technique is used for the initial phase of information
-gathering? (Format: one word)
-Answer: OSINT
-Method: 'The initial phase involves gathering information about the target facility
+> **Lab Question**: What technique is used for the initial phase of information gathering? (Format: one word)
+>
+> **Flag / Answer**: `OSINT`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+'The initial phase involves gathering information about the target facility
 through open-source intelligence (OSINT). This includes studying publicly available information,
 satellite imagery, social media, and any other relevant sources.'
 
 Social Engineering:
-Question: What is the name of the technique that is used in social engineering
-where you are following authorized personnel through secure doors? (Format:
-one word)
-Answer: tailgating
-Method: 'While many social engineering attacks occur digitally, physical social engineering
+> **Lab Question**: What is the name of the technique that is used in social engineering where you are following authorized personnel through secure doors? (Format: one word)
+>
+> **Flag / Answer**: `tailgating`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+'While many social engineering attacks occur digitally, physical social engineering
 is equally important in penetration testing. This involves gaining unauthorized physical
 access to facilities through various techniques such as tailgating (following authorized
 personnel through secure doors), impersonating delivery personnel, or claiming to be a new

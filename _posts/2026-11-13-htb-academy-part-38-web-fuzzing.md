@@ -69,20 +69,20 @@ pwnbox under the path '/usr/share/seclists/Discovery/Web-Content/directory-list-
 We have found the path
 `http://<target-IP>:<target-port>/w2ksvrus`
 
-now lets fuzz for pages in it:
+now let's fuzz for pages in it:
 ```bash
 ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt
 -u http://<target-IP>:<target-port>/w2ksvrus/FUZZ.html -e
 .php,.html,.txt,.bak,.js -v -s
 ```
-using the wordlist 'common.txt' found in the pwnbox uunder the path:
+using the wordlist 'common.txt' found in the pwnbox under the path:
 '/usr/share/seclists/Discovery/Web-Content/common.txt':
 
 ![Figure 1.1 — Lab execution and output verification (Page 1)](/assets/images/posts/htb-academy/web-fuzzing/p001_01.jpg)
-*_Figure 1.1 — Lab execution and output verification (Page 1)_*
+*Figure 1.1 — Lab execution and output verification (Page 1)*
 
 ![Figure 1.2 — Lab execution and output verification (Page 1)](/assets/images/posts/htb-academy/web-fuzzing/p001_02.jpg)
-*_Figure 1.2 — Lab execution and output verification (Page 1)_*
+*Figure 1.2 — Lab execution and output verification (Page 1)*
 
 
 #### Technical Methodology & Exploit Execution:
@@ -95,17 +95,17 @@ ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt
 this time we will not look for .html only:
 
 
-We got the result 'flag' . Lets enter the URL:
+We got the result 'flag' . Let's enter the URL:
 `http://<target-IP>:<target-port>/webfuzzing_hidden_path/flag`
 
 ![Figure 2.1 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/web-fuzzing/p002_01.jpg)
-*_Figure 2.1 — Lab execution and output verification (Page 2)_*
+*Figure 2.1 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/web-fuzzing/p002_02.jpg)
-*_Figure 2.2 — Lab execution and output verification (Page 2)_*
+*Figure 2.2 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.3 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/web-fuzzing/p002_03.jpg)
-*_Figure 2.3 — Lab execution and output verification (Page 2)_*
+*Figure 2.3 — Lab execution and output verification (Page 2)*
 
 
 #### Technical Methodology & Exploit Execution:
@@ -119,14 +119,14 @@ ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt
 
 We got the page flag.html
 
-Lets enter it:
+Let's enter it:
 `http://<target-IP>:<target-port>/webfuzzing_hidden_path/flag/flag.html`
 
 ![Figure 3.1 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/web-fuzzing/p003_01.jpg)
-*_Figure 3.1 — Lab execution and output verification (Page 3)_*
+*Figure 3.1 — Lab execution and output verification (Page 3)*
 
 ![Figure 3.2 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/web-fuzzing/p003_02.jpg)
-*_Figure 3.2 — Lab execution and output verification (Page 3)_*
+*Figure 3.2 — Lab execution and output verification (Page 3)*
 
 
 ### Recursive Fuzzing
@@ -148,13 +148,13 @@ using the same wordlist from the previous question
 There is the path of:
 `http://<target-IP>:<target-port>/recursive_fuzz/level1/level2/level3/threatcon_level2/`
 
-lets enter it:
+let's enter it:
 
 ![Figure 4.1 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/web-fuzzing/p004_01.jpg)
-*_Figure 4.1 — Lab execution and output verification (Page 4)_*
+*Figure 4.1 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.2 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/web-fuzzing/p004_02.jpg)
-*_Figure 4.2 — Lab execution and output verification (Page 4)_*
+*Figure 4.2 — Lab execution and output verification (Page 4)*
 
 
 ### Parameter and Value Fuzzing
@@ -178,14 +178,14 @@ previous questions.
 
 We get the value 'OA_HTML'.
 
-Lets enter it:
+Let's enter it:
 `http://94.237.56.165:36394/get.php?x=OA_HTML`
 
 ![Figure 5.1 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/web-fuzzing/p005_01.jpg)
-*_Figure 5.1 — Lab execution and output verification (Page 5)_*
+*Figure 5.1 — Lab execution and output verification (Page 5)*
 
 ![Figure 5.2 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/web-fuzzing/p005_02.jpg)
-*_Figure 5.2 — Lab execution and output verification (Page 5)_*
+*Figure 5.2 — Lab execution and output verification (Page 5)*
 
 
 > **Lab Question (Page 6)**: What flag do you find when successfully fuzzing the POST parameter?
@@ -204,19 +204,18 @@ Content/common.txt -mc 200 -v -s
 ```
 
 
-Now lets sent POST request with the parameter and value for that URL using
+Now let's sent POST request with the parameter and value for that URL using curl tool, using the command:
 ```bash
-curl tool, using the command:
 curl -X POST "http://<target-IP>:<target-port>/post.php" -H
 "Content-Type: application/x-www-form-urlencoded" -d
 "y=SUNWmc"
 ```
 
 ![Figure 6.1 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/web-fuzzing/p006_01.jpg)
-*_Figure 6.1 — Lab execution and output verification (Page 6)_*
+*Figure 6.1 — Lab execution and output verification (Page 6)*
 
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/web-fuzzing/p006_02.jpg)
-*_Figure 6.2 — Lab execution and output verification (Page 6)_*
+*Figure 6.2 — Lab execution and output verification (Page 6)*
 
 
 ### Virtual Host and Subdomain Fuzzing
@@ -240,16 +239,15 @@ and we will link the target IP to the vhost 'inlanefreight.htb':
 
 Now that's set – we run the gobuster command:
 ```bash
-gobuster vhost -u http://inlanefreight.htb:<target-port> -w
-/usr/share/seclists/Discovery/Web-Content/common.txt --
+gobuster vhost -u http://inlanefreight.htb:<target-port> -w /usr/share/seclists/Discovery/Web-Content/common.txt --
 append-domain
 ```
 
 ![Figure 7.1 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/web-fuzzing/p007_01.jpg)
-*_Figure 7.1 — Lab execution and output verification (Page 7)_*
+*Figure 7.1 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.2 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/web-fuzzing/p007_02.jpg)
-*_Figure 7.2 — Lab execution and output verification (Page 7)_*
+*Figure 7.2 — Lab execution and output verification (Page 7)*
 
 
 > **Lab Question (Page 8)**: Using GoBuster against inlanefreight.com to fuzz for subdomains using the subdomains-top1million-5000.txt wordlist, which subdomain starts with the prefix "su"? Respond with the full vhost, eg web.inlanefreight.com.
@@ -261,8 +259,7 @@ append-domain
 
 we run the following gobuster command:
 ```bash
-gobuster dns -d inlanefreight.com -w
-/usr/share/seclists/Discovery/DNS/subdomains-top1million-
+gobuster dns -d inlanefreight.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-
 5000.txt
 ```
 
@@ -271,13 +268,13 @@ gobuster dns -d inlanefreight.com -w
 *
 
 ![Figure 8.1 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/web-fuzzing/p008_01.jpg)
-*_Figure 8.1 — Lab execution and output verification (Page 8)_*
+*Figure 8.1 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.2 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/web-fuzzing/p008_02.png)
-*_Figure 8.2 — Lab execution and output verification (Page 8)_*
+*Figure 8.2 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.3 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/web-fuzzing/p008_03.jpg)
-*_Figure 8.3 — Lab execution and output verification (Page 8)_*
+*Figure 8.3 — Lab execution and output verification (Page 8)*
 
 
 ### Filtering Fuzzing Output
@@ -298,7 +295,7 @@ Content/common.txt -v -s
 ```
 
 
-Now lets run curl request on the URL with the found parameter's value to get
+Now let's run curl request on the URL with the found parameter's value to get
 the flag:
 ```bash
 curl -X POST "http://<target-IP>:<target-port>/post.php" -H
@@ -307,10 +304,10 @@ curl -X POST "http://<target-IP>:<target-port>/post.php" -H
 ```
 
 ![Figure 9.1 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/web-fuzzing/p009_01.jpg)
-*_Figure 9.1 — Lab execution and output verification (Page 9)_*
+*Figure 9.1 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.2 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/web-fuzzing/p009_02.jpg)
-*_Figure 9.2 — Lab execution and output verification (Page 9)_*
+*Figure 9.2 — Lab execution and output verification (Page 9)*
 
 
 ### Validating Findings
@@ -332,13 +329,13 @@ ffuf -w /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-medium.txt 
 
 There is the directory – 'ur-hiddenmember'.
 
-Lets enter it on the browser:
+Let's enter it on the browser:
 
 ![Figure 10.1 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/web-fuzzing/p010_01.jpg)
-*_Figure 10.1 — Lab execution and output verification (Page 10)_*
+*Figure 10.1 — Lab execution and output verification (Page 10)*
 
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/web-fuzzing/p010_02.jpg)
-*_Figure 10.2 — Lab execution and output verification (Page 10)_*
+*Figure 10.2 — Lab execution and output verification (Page 10)*
 
 
 ### API Fuzzing
@@ -350,8 +347,12 @@ Lets enter it on the browser:
 
 #### Technical Methodology & Exploit Execution:
 
-first lets intstall the tool 'webfuzz_api' and its dependencies:
+first let's install the tool 'webfuzz_api' and its dependencies:
+
+```bash
 git clone https://github.com/PandaSt0rm/webfuzz_api.git;
+```
+
 ```bash
 cd webfuzz_api;
 pip3 install -r requirements.txt;
@@ -364,19 +365,19 @@ python3 api_fuzzer.py http://<target-IP>:<target-port> |
 ```
 
 
-There are 2 valid endpoints – lets curl the 'czcmdcvt':
+There are 2 valid endpoints – let's curl the 'czcmdcvt':
 ```bash
 curl http://<target-IP>:<target-port>/czcmdcvt
 ```
 
 ![Figure 11.1 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/web-fuzzing/p011_01.jpg)
-*_Figure 11.1 — Lab execution and output verification (Page 11)_*
+*Figure 11.1 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.2 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/web-fuzzing/p011_02.jpg)
-*_Figure 11.2 — Lab execution and output verification (Page 11)_*
+*Figure 11.2 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.3 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/web-fuzzing/p011_03.jpg)
-*_Figure 11.3 — Lab execution and output verification (Page 11)_*
+*Figure 11.3 — Lab execution and output verification (Page 11)*
 
 
 ### Capstone: Skills Assessment
@@ -388,7 +389,7 @@ curl http://<target-IP>:<target-port>/czcmdcvt
 
 #### Technical Methodology & Exploit Execution:
 
-First, lets fuzz for pages/directories:
+First, let's fuzz for pages/directories:
 ```bash
 ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt
 -u http://<target-IP>:<target-port>/FUZZ -e
@@ -400,7 +401,7 @@ ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt
 *
 
 There is the result 'admin', which is a directory.
-Lets fuzz it as well:
+Let's fuzz it as well:
 ```bash
 ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt
 -u http://<target-IP>:<target-port>/admin/FUZZ -e
@@ -414,19 +415,19 @@ ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt
 There is the page of '/admin/panel.php'.
 
 ![Figure 12.1 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/web-fuzzing/p012_01.jpg)
-*_Figure 12.1 — Lab execution and output verification (Page 12)_*
+*Figure 12.1 — Lab execution and output verification (Page 12)*
 
 ![Figure 12.2 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/web-fuzzing/p012_02.png)
-*_Figure 12.2 — Lab execution and output verification (Page 12)_*
+*Figure 12.2 — Lab execution and output verification (Page 12)*
 
 ![Figure 12.3 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/web-fuzzing/p012_03.jpg)
-*_Figure 12.3 — Lab execution and output verification (Page 12)_*
+*Figure 12.3 — Lab execution and output verification (Page 12)*
 
 ![Figure 12.4 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/web-fuzzing/p012_04.png)
-*_Figure 12.4 — Lab execution and output verification (Page 12)_*
+*Figure 12.4 — Lab execution and output verification (Page 12)*
 
 
-Lets enter it:
+Let's enter it:
 `http://<target-IP>:<target-port>/admin/panel.php`
 
 
@@ -439,34 +440,33 @@ ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt
 
 
 We get the value 'getaccess'.
-So lets enter the URL:
+So let's enter the URL:
 `http://<target-IP>:<target-port>/admin/panel.php?accessID=getaccess`
 
 
 We are instructed to keep looking in the vhost 'fuzzing_fun.htb'.
 
-Lets link the vhost to the target IP in /etc/hosts:
+Let's link the vhost to the target IP in /etc/hosts:
 
 
 And run subdomain fuzzing on it – make sure to filter for results of status code
 200:
 ```bash
-gobuster vhost -u http://fuzzing_fun.htb:<target-port> -w
-/usr/share/seclists/Discovery/Web-Content/common.txt --
+gobuster vhost -u http://fuzzing_fun.htb:<target-port> -w /usr/share/seclists/Discovery/Web-Content/common.txt --
 append-domain | grep 'Status: 200'
 ```
 
 ![Figure 13.1 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/web-fuzzing/p013_01.jpg)
-*_Figure 13.1 — Lab execution and output verification (Page 13)_*
+*Figure 13.1 — Lab execution and output verification (Page 13)*
 
 ![Figure 13.2 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/web-fuzzing/p013_02.jpg)
-*_Figure 13.2 — Lab execution and output verification (Page 13)_*
+*Figure 13.2 — Lab execution and output verification (Page 13)*
 
 ![Figure 13.3 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/web-fuzzing/p013_03.jpg)
-*_Figure 13.3 — Lab execution and output verification (Page 13)_*
+*Figure 13.3 — Lab execution and output verification (Page 13)*
 
 ![Figure 13.4 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/web-fuzzing/p013_04.jpg)
-*_Figure 13.4 — Lab execution and output verification (Page 13)_*
+*Figure 13.4 — Lab execution and output verification (Page 13)*
 
 
 We get the sub-domain 'hidden.fuzzing_fun.htb' . first we will link it to the
@@ -479,41 +479,39 @@ And enter it in the browser:
 We are instructed to look in '/godeep':
 ```bash
 ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt
--u http://hidden.fuzzing_fun.htb:<target-port>/godeep/FUZZ -
-e .php,.html,.txt,.bak,.js -v -s
+-u http://hidden.fuzzing_fun.htb:<target-port>/godeep/FUZZ -e .php,.html,.txt,.bak,.js -v -s
 ```
 
 
 * *
 
-Lets enter it:
+Let's enter it:
 `http://hidden.fuzzing_fun.htb:<target-port>/godeep/stoneedge`
 
 
 ->
 ```bash
 ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt
--u http://hidden.fuzzing_fun.htb:<target-port>/godeep/stoneedge/FUZZ -e .php,.html,.txt,.bak,.js -v -
-s
+-u http://hidden.fuzzing_fun.htb:<target-port>/godeep/stoneedge/FUZZ -e .php,.html,.txt,.bak,.js -v -s
 ```
 
 ![Figure 14.1 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/web-fuzzing/p014_01.jpg)
-*_Figure 14.1 — Lab execution and output verification (Page 14)_*
+*Figure 14.1 — Lab execution and output verification (Page 14)*
 
 ![Figure 14.2 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/web-fuzzing/p014_02.jpg)
-*_Figure 14.2 — Lab execution and output verification (Page 14)_*
+*Figure 14.2 — Lab execution and output verification (Page 14)*
 
 ![Figure 14.3 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/web-fuzzing/p014_03.jpg)
-*_Figure 14.3 — Lab execution and output verification (Page 14)_*
+*Figure 14.3 — Lab execution and output verification (Page 14)*
 
 ![Figure 14.4 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/web-fuzzing/p014_04.jpg)
-*_Figure 14.4 — Lab execution and output verification (Page 14)_*
+*Figure 14.4 — Lab execution and output verification (Page 14)*
 
 ![Figure 14.5 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/web-fuzzing/p014_05.png)
-*_Figure 14.5 — Lab execution and output verification (Page 14)_*
+*Figure 14.5 — Lab execution and output verification (Page 14)*
 
 ![Figure 14.6 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/web-fuzzing/p014_06.jpg)
-*_Figure 14.6 — Lab execution and output verification (Page 14)_*
+*Figure 14.6 — Lab execution and output verification (Page 14)*
 
 
 * *
@@ -532,26 +530,26 @@ ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt
 
 * *
 
-Lets enter it:
+Let's enter it:
 `http://hidden.fuzzing_fun.htb:<target-port>/godeep/stoneedge/bbclone/type3`
 
 ![Figure 15.1 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/web-fuzzing/p015_01.jpg)
-*_Figure 15.1 — Lab execution and output verification (Page 15)_*
+*Figure 15.1 — Lab execution and output verification (Page 15)*
 
 ![Figure 15.2 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/web-fuzzing/p015_02.png)
-*_Figure 15.2 — Lab execution and output verification (Page 15)_*
+*Figure 15.2 — Lab execution and output verification (Page 15)*
 
 ![Figure 15.3 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/web-fuzzing/p015_03.jpg)
-*_Figure 15.3 — Lab execution and output verification (Page 15)_*
+*Figure 15.3 — Lab execution and output verification (Page 15)*
 
 ![Figure 15.4 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/web-fuzzing/p015_04.jpg)
-*_Figure 15.4 — Lab execution and output verification (Page 15)_*
+*Figure 15.4 — Lab execution and output verification (Page 15)*
 
 ![Figure 15.5 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/web-fuzzing/p015_05.jpg)
-*_Figure 15.5 — Lab execution and output verification (Page 15)_*
+*Figure 15.5 — Lab execution and output verification (Page 15)*
 
 ![Figure 15.6 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/web-fuzzing/p015_06.png)
-*_Figure 15.6 — Lab execution and output verification (Page 15)_*
+*Figure 15.6 — Lab execution and output verification (Page 15)*
 
 
 ---

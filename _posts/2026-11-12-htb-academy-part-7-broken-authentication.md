@@ -58,7 +58,7 @@ This module explores web application authentication vulnerabilities in detail. W
 
 #### Technical Methodology & Exploit Execution:
 
-First, lets enter to the target website in the browser:
+First, let's enter to the target website in the browser:
 `http://<target-IP>:<target-port>`
 
 
@@ -68,7 +68,7 @@ When attempting to enter a random user – we get 'Unknown User' error
 message:
 
 ![Figure 1.1 — Lab execution and output verification (Page 1)](/assets/images/posts/htb-academy/broken-authentication/p001_01.jpg)
-*_Figure 1.1 — Lab execution and output verification (Page 1)_*
+*Figure 1.1 — Lab execution and output verification (Page 1)*
 
 
 > **Lab Question (Page 2)**: What is one prominent issue with passwords?
@@ -82,10 +82,10 @@ message:
 password across multiple accounts.'
 
 ![Figure 2.1 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/broken-authentication/p002_01.jpg)
-*_Figure 2.1 — Lab execution and output verification (Page 2)_*
+*Figure 2.1 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/broken-authentication/p002_02.jpg)
-*_Figure 2.2 — Lab execution and output verification (Page 2)_*
+*Figure 2.2 — Lab execution and output verification (Page 2)*
 
 
 > **Lab Question (Page 3)**: What is the password of the user 'admin'?
@@ -115,7 +115,7 @@ grep '[[:upper:]]' rockyou.txt | grep '[[:lower:]]' | grep
 ```
 
 ![Figure 3.1 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/broken-authentication/p003_01.jpg)
-*_Figure 3.1 — Lab execution and output verification (Page 3)_*
+*Figure 3.1 — Lab execution and output verification (Page 3)*
 
 
 > **Lab Question (Page 4)**: On what do password recovery functionalities provided by web applications typically rely to allow users to recover their accounts?
@@ -128,17 +128,21 @@ grep '[[:upper:]]' rockyou.txt | grep '[[:lower:]]' | grep
 'This password-recovery functionality typically relies on a one-time reset token,
 which is transmitted to the user, for instance, via SMS or E-Mail.'
 
-Question: Which flag of seq pads numbers by prepending zeros to make them
-the same length?
-Answer: -w
-Method: 'The -w flag pads all numbers to the same length by prepending zeroes, which we
+> **Lab Question**: Which flag of seq pads numbers by prepending zeros to make them the same length?
+>
+> **Flag / Answer**: `-w`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+'The -w flag pads all numbers to the same length by prepending zeroes, which we
 can verify by looking at the first few lines of the output file'
 
 ![Figure 4.1 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/broken-authentication/p004_01.jpg)
-*_Figure 4.1 — Lab execution and output verification (Page 4)_*
+*Figure 4.1 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.2 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/broken-authentication/p004_02.jpg)
-*_Figure 4.2 — Lab execution and output verification (Page 4)_*
+*Figure 4.2 — Lab execution and output verification (Page 4)*
 
 
 > **Lab Question (Page 5)**: How many possible values are there for a 6-digit OTP?
@@ -150,24 +154,28 @@ can verify by looking at the first few lines of the output file'
 
 000000-999999
 
-Question: Takeover another user's account on the target system to obtain the
-flag.
-Answer: HTB{36da098385e641d54e1b2750721d816e}
-Method: lets enter the website in the target system:
+> **Lab Question**: Takeover another user's account on the target system to obtain the flag.
+>
+> **Flag / Answer**: `HTB{36da098385e641d54e1b2750721d816e}`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+Let's enter the website in the target system:
 
 A login page, with the ability to reset the password.
 
 Before we enter it – we will proceed to create all 4 digits pins with 'seq -q':
 seq -w 0 9999 > tokens.txt
 
-now that the PIN list 'tokens.txt' is made – lets reset the password to the user
+now that the PIN list 'tokens.txt' is made – let's reset the password to the user
 'admin':
 
 ![Figure 5.1 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/broken-authentication/p005_01.png)
-*_Figure 5.1 — Lab execution and output verification (Page 5)_*
+*Figure 5.1 — Lab execution and output verification (Page 5)*
 
 ![Figure 5.2 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/broken-authentication/p005_02.jpg)
-*_Figure 5.2 — Lab execution and output verification (Page 5)_*
+*Figure 5.2 — Lab execution and output verification (Page 5)*
 
 
 Upon submitting – we get that the instructions for resetting the password were
@@ -182,20 +190,20 @@ is invalid" -s
 ```
 
 
-The reset PIN is 1711. Lets reset 'admin's password:
+The reset PIN is 1711. Let's reset 'admin's password:
 `http://<target-IP>:<target-port>/reset_password.php?token=1711`
 
 
 And we can reset the admin's password to a password of our choosing.
 
 ![Figure 6.1 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/broken-authentication/p006_01.png)
-*_Figure 6.1 — Lab execution and output verification (Page 6)_*
+*Figure 6.1 — Lab execution and output verification (Page 6)*
 
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/broken-authentication/p006_02.jpg)
-*_Figure 6.2 — Lab execution and output verification (Page 6)_*
+*Figure 6.2 — Lab execution and output verification (Page 6)*
 
 ![Figure 6.3 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/broken-authentication/p006_03.jpg)
-*_Figure 6.3 — Lab execution and output verification (Page 6)_*
+*Figure 6.3 — Lab execution and output verification (Page 6)*
 
 
 →
@@ -206,13 +214,13 @@ We proceed to login to the admin user with the newly set password:
 →
 
 ![Figure 7.1 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/broken-authentication/p007_01.png)
-*_Figure 7.1 — Lab execution and output verification (Page 7)_*
+*Figure 7.1 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.2 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/broken-authentication/p007_02.png)
-*_Figure 7.2 — Lab execution and output verification (Page 7)_*
+*Figure 7.2 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.3 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/broken-authentication/p007_03.png)
-*_Figure 7.3 — Lab execution and output verification (Page 7)_*
+*Figure 7.3 — Lab execution and output verification (Page 7)*
 
 
 ### Brute-Forcing 2FA Codes
@@ -224,7 +232,7 @@ We proceed to login to the admin user with the newly set password:
 
 #### Technical Methodology & Exploit Execution:
 
-First – on the login page lets authenticate with the provided
+First – on the login page let's authenticate with the provided
 credentials 'admin:admin':
 
 *note – password field censor was removed for visual purposes. *
@@ -234,10 +242,10 @@ And we get to this additional authentication page:
 We are required to enter 4 digit One-Time Password (OTP).
 
 ![Figure 8.1 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/broken-authentication/p008_01.png)
-*_Figure 8.1 — Lab execution and output verification (Page 8)_*
+*Figure 8.1 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.2 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/broken-authentication/p008_02.jpg)
-*_Figure 8.2 — Lab execution and output verification (Page 8)_*
+*Figure 8.2 — Lab execution and output verification (Page 8)*
 
 
 ### Storage
@@ -246,8 +254,7 @@ We are required to enter 4 digit One-Time Password (OTP).
 
 ```bash
 ffuf -w ./tokens.txt -u http://<target-IP>:<target-port>/2fa.php -X POST -H "Content-Type: application/x-www-
-form-urlencoded" -b "PHPSESSID=e7gc7pktvnohpu0asrv8slvn70" -
-d "otp=FUZZ" -fr "Invalid 2FA Code" -s
+form-urlencoded" -b "PHPSESSID=e7gc7pktvnohpu0asrv8slvn70" -d "otp=FUZZ" -fr "Invalid 2FA Code" -s
 ```
 
 
@@ -258,13 +265,13 @@ From some point – we get many hits.
 The first hit was 4719 so that probably was the correct OTP .
 
 ![Figure 9.1 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/broken-authentication/p009_01.jpg)
-*_Figure 9.1 — Lab execution and output verification (Page 9)_*
+*Figure 9.1 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.2 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/broken-authentication/p009_02.jpg)
-*_Figure 9.2 — Lab execution and output verification (Page 9)_*
+*Figure 9.2 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.3 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/broken-authentication/p009_03.png)
-*_Figure 9.3 — Lab execution and output verification (Page 9)_*
+*Figure 9.3 — Lab execution and output verification (Page 9)*
 
 
 ### Vulnerable Password Reset
@@ -276,30 +283,30 @@ The first hit was 4719 so that probably was the correct OTP .
 
 #### Technical Methodology & Exploit Execution:
 
-Lets enter to the target website:
+Let's enter to the target website:
 
 Login page.
 
 ![Figure 10.1 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/broken-authentication/p010_01.png)
-*_Figure 10.1 — Lab execution and output verification (Page 10)_*
+*Figure 10.1 — Lab execution and output verification (Page 10)*
 
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/broken-authentication/p010_02.png)
-*_Figure 10.2 — Lab execution and output verification (Page 10)_*
+*Figure 10.2 — Lab execution and output verification (Page 10)*
 
 
-> **Lab Question (Page 11)**: We will proceeed to bruteforce the city using the following city list. We will download the csv list (manually, not with 'wget'), and get it as txt file: cat world-cities.csv | cut -d ',' -f1 > city_wordlist.txt we will need here the session cookie as well – we obtain it as last time from the developer tool → Storage: And we will also need the error message for wrong city entry:
+> **Lab Question (Page 11)**: We will proceed to bruteforce the city using the following city list. We will download the csv list (manually, not with 'wget'), and get it as txt file: cat world-cities.csv | cut -d ',' -f1 > city_wordlist.txt we will need here the session cookie as well – we obtain it as last time from the developer tool → Storage: And we will also need the error message for wrong city entry:
 >
 > **Flag / Answer**: `Completed / Verified`
 {: .prompt-info }
 
 ![Figure 11.1 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/broken-authentication/p011_01.jpg)
-*_Figure 11.1 — Lab execution and output verification (Page 11)_*
+*Figure 11.1 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.2 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/broken-authentication/p011_02.png)
-*_Figure 11.2 — Lab execution and output verification (Page 11)_*
+*Figure 11.2 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.3 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/broken-authentication/p011_03.jpg)
-*_Figure 11.3 — Lab execution and output verification (Page 11)_*
+*Figure 11.3 — Lab execution and output verification (Page 11)*
 
 
 > **Lab Question (Page 12)**: Reset the admin user's password on the target system to obtain the flag.
@@ -309,16 +316,16 @@ Login page.
 
 #### Technical Methodology & Exploit Execution:
 
-Lets reset the admin's password with the obtained city:
+Let's reset the admin's password with the obtained city:
 
 ![Figure 12.1 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/broken-authentication/p012_01.jpg)
-*_Figure 12.1 — Lab execution and output verification (Page 12)_*
+*Figure 12.1 — Lab execution and output verification (Page 12)*
 
 ![Figure 12.2 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/broken-authentication/p012_02.jpg)
-*_Figure 12.2 — Lab execution and output verification (Page 12)_*
+*Figure 12.2 — Lab execution and output verification (Page 12)*
 
 ![Figure 12.3 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/broken-authentication/p012_03.jpg)
-*_Figure 12.3 — Lab execution and output verification (Page 12)_*
+*Figure 12.3 — Lab execution and output verification (Page 12)*
 
 
 →
@@ -332,16 +339,16 @@ We will proceed to login with the new password:
 →
 
 ![Figure 13.1 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/broken-authentication/p013_01.jpg)
-*_Figure 13.1 — Lab execution and output verification (Page 13)_*
+*Figure 13.1 — Lab execution and output verification (Page 13)*
 
 ![Figure 13.2 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/broken-authentication/p013_02.png)
-*_Figure 13.2 — Lab execution and output verification (Page 13)_*
+*Figure 13.2 — Lab execution and output verification (Page 13)*
 
 ![Figure 13.3 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/broken-authentication/p013_03.png)
-*_Figure 13.3 — Lab execution and output verification (Page 13)_*
+*Figure 13.3 — Lab execution and output verification (Page 13)*
 
 ![Figure 13.4 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/broken-authentication/p013_04.jpg)
-*_Figure 13.4 — Lab execution and output verification (Page 13)_*
+*Figure 13.4 — Lab execution and output verification (Page 13)*
 
 
 ### Authentication Bypass via Direct Access
@@ -356,35 +363,35 @@ We will proceed to login with the new password:
 Upon entry to the website we get to the usual login page:
 
 
-Lets open the website in burpsuite proxy, interceptor on. And attempt to go to:
+Let's open the website in burpsuite proxy, interceptor on. And attempt to go to:
 `http://<target-IP>:<target-port>/admin.php`
 
 
-Lets intercept the response for this request:
+Let's intercept the response for this request:
 
 ![Figure 14.1 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/broken-authentication/p014_01.png)
-*_Figure 14.1 — Lab execution and output verification (Page 14)_*
+*Figure 14.1 — Lab execution and output verification (Page 14)*
 
 ![Figure 14.2 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/broken-authentication/p014_02.png)
-*_Figure 14.2 — Lab execution and output verification (Page 14)_*
+*Figure 14.2 — Lab execution and output verification (Page 14)*
 
 
 →
 
 And we see the response is HTTP redirected code – 302.
 
-Lets modify it to '200 OK', and display the response on browser:
+Let's modify it to '200 OK', and display the response on browser:
 
 →
 
 ![Figure 15.1 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/broken-authentication/p015_01.jpg)
-*_Figure 15.1 — Lab execution and output verification (Page 15)_*
+*Figure 15.1 — Lab execution and output verification (Page 15)*
 
 ![Figure 15.2 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/broken-authentication/p015_02.png)
-*_Figure 15.2 — Lab execution and output verification (Page 15)_*
+*Figure 15.2 — Lab execution and output verification (Page 15)*
 
 ![Figure 15.3 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/broken-authentication/p015_03.jpg)
-*_Figure 15.3 — Lab execution and output verification (Page 15)_*
+*Figure 15.3 — Lab execution and output verification (Page 15)*
 
 
 ### Authentication Bypass via Parameter Modification
@@ -401,17 +408,17 @@ credentials 'htb-stdnt:AcademyStudent!':
 
 Cant load data.
 
-Lets try to re-log in, but this time with burpsuite interceptor enabled, and
+Let's try to re-log in, but this time with burpsuite interceptor enabled, and
 capture the authentication request:
 
 ![Figure 16.1 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/broken-authentication/p016_01.png)
-*_Figure 16.1 — Lab execution and output verification (Page 16)_*
+*Figure 16.1 — Lab execution and output verification (Page 16)*
 
 ![Figure 16.2 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/broken-authentication/p016_02.png)
-*_Figure 16.2 — Lab execution and output verification (Page 16)_*
+*Figure 16.2 — Lab execution and output verification (Page 16)*
 
 
-Lets hit forward:
+Let's hit forward:
 
 We get user_id 183.
 
@@ -422,13 +429,13 @@ Attempting to go to the URL:
 Will bypass the authentication entirely.
 
 ![Figure 17.1 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/broken-authentication/p017_01.jpg)
-*_Figure 17.1 — Lab execution and output verification (Page 17)_*
+*Figure 17.1 — Lab execution and output verification (Page 17)*
 
 ![Figure 17.2 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/broken-authentication/p017_02.jpg)
-*_Figure 17.2 — Lab execution and output verification (Page 17)_*
+*Figure 17.2 — Lab execution and output verification (Page 17)*
 
 ![Figure 17.3 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/broken-authentication/p017_03.png)
-*_Figure 17.3 — Lab execution and output verification (Page 17)_*
+*Figure 17.3 — Lab execution and output verification (Page 17)*
 
 
 We will use the bash script:
@@ -457,7 +464,7 @@ echo "Checked all user_id values without finding an issue."
 ```
 
 ![Figure 18.1 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/broken-authentication/p018_01.jpg)
-*_Figure 18.1 — Lab execution and output verification (Page 18)_*
+*Figure 18.1 — Lab execution and output verification (Page 18)*
 
 
 > **Lab Question (Page 19)**: A session token can be brute-forced if it lacks sufficient what?
@@ -471,10 +478,10 @@ echo "Checked all user_id values without finding an issue."
 not provide randomness to the token, i.e., the token provides insufficient entropy'
 
 ![Figure 19.1 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/broken-authentication/p019_01.jpg)
-*_Figure 19.1 — Lab execution and output verification (Page 19)_*
+*Figure 19.1 — Lab execution and output verification (Page 19)*
 
 ![Figure 19.2 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/broken-authentication/p019_02.png)
-*_Figure 19.2 — Lab execution and output verification (Page 19)_*
+*Figure 19.2 — Lab execution and output verification (Page 19)*
 
 
 > **Lab Question (Page 20)**: Obtain administrative access on the target to obtain the flag.
@@ -490,20 +497,20 @@ interceptor on – to capture the request and response (on burpsuite repeater):
 
 We get the user's cookie.
 
-Lets take the cookie to the decoder, and decode it as 'ASCII hex':
+Let's take the cookie to the decoder, and decode it as 'ASCII hex':
 
 We get the user's data from the cookie value.
 
-Lets change the 'htb-stdnt' role to admin, and encode it as 'ASCII hex':
+Let's change the 'htb-stdnt' role to admin, and encode it as 'ASCII hex':
 
 ![Figure 20.1 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/broken-authentication/p020_01.jpg)
-*_Figure 20.1 — Lab execution and output verification (Page 20)_*
+*Figure 20.1 — Lab execution and output verification (Page 20)*
 
 ![Figure 20.2 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/broken-authentication/p020_02.png)
-*_Figure 20.2 — Lab execution and output verification (Page 20)_*
+*Figure 20.2 — Lab execution and output verification (Page 20)*
 
 ![Figure 20.3 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/broken-authentication/p020_03.jpg)
-*_Figure 20.3 — Lab execution and output verification (Page 20)_*
+*Figure 20.3 — Lab execution and output verification (Page 20)*
 
 
 The value we got – we put it instead the old cookie value in the request to
@@ -513,10 +520,10 @@ admin.php
 authentication to index.php):
 
 ![Figure 21.1 — Lab execution and output verification (Page 21)](/assets/images/posts/htb-academy/broken-authentication/p021_01.png)
-*_Figure 21.1 — Lab execution and output verification (Page 21)_*
+*Figure 21.1 — Lab execution and output verification (Page 21)*
 
 ![Figure 21.2 — Lab execution and output verification (Page 21)](/assets/images/posts/htb-academy/broken-authentication/p021_02.png)
-*_Figure 21.2 — Lab execution and output verification (Page 21)_*
+*Figure 21.2 — Lab execution and output verification (Page 21)*
 
 
 ### Capstone: Skills Assessment
@@ -538,16 +545,16 @@ Attempting to login with arbitrary credentials:
 We get 'Unknown username or password.' Error message.
 
 ![Figure 22.1 — Lab execution and output verification (Page 22)](/assets/images/posts/htb-academy/broken-authentication/p022_01.png)
-*_Figure 22.1 — Lab execution and output verification (Page 22)_*
+*Figure 22.1 — Lab execution and output verification (Page 22)*
 
 ![Figure 22.2 — Lab execution and output verification (Page 22)](/assets/images/posts/htb-academy/broken-authentication/p022_02.png)
-*_Figure 22.2 — Lab execution and output verification (Page 22)_*
+*Figure 22.2 — Lab execution and output verification (Page 22)*
 
 ![Figure 22.3 — Lab execution and output verification (Page 22)](/assets/images/posts/htb-academy/broken-authentication/p022_03.png)
-*_Figure 22.3 — Lab execution and output verification (Page 22)_*
+*Figure 22.3 — Lab execution and output verification (Page 22)*
 
 
-We will proceed to brute force for usename similarly we did in 'Enumerating
+We will proceed to brute force for username similarly we did in 'Enumerating
 Users' section – using the same 'xato-net-10-million-usernames.txt' wordlist,
 located in the pwnbox in the path '/usr/share/seclists/Usernames/xato-net-10-
 million-usernames.txt'.
@@ -569,10 +576,10 @@ Login in to the user with arbitrary password gives us the error message 'Invalid
 credentials.':
 
 ![Figure 23.1 — Lab execution and output verification (Page 23)](/assets/images/posts/htb-academy/broken-authentication/p023_01.jpg)
-*_Figure 23.1 — Lab execution and output verification (Page 23)_*
+*Figure 23.1 — Lab execution and output verification (Page 23)*
 
 ![Figure 23.2 — Lab execution and output verification (Page 23)](/assets/images/posts/htb-academy/broken-authentication/p023_02.jpg)
-*_Figure 23.2 — Lab execution and output verification (Page 23)_*
+*Figure 23.2 — Lab execution and output verification (Page 23)*
 
 
 We will now attempt to register a user with arbitrary credentials:
@@ -592,13 +599,13 @@ grep -E '[a-z]' | grep -E '[A-Z]' > custom_wordlist.txt
 Giving us a list of 17048 values.
 
 ![Figure 24.1 — Lab execution and output verification (Page 24)](/assets/images/posts/htb-academy/broken-authentication/p024_01.png)
-*_Figure 24.1 — Lab execution and output verification (Page 24)_*
+*Figure 24.1 — Lab execution and output verification (Page 24)*
 
 ![Figure 24.2 — Lab execution and output verification (Page 24)](/assets/images/posts/htb-academy/broken-authentication/p024_02.png)
-*_Figure 24.2 — Lab execution and output verification (Page 24)_*
+*Figure 24.2 — Lab execution and output verification (Page 24)*
 
 ![Figure 24.3 — Lab execution and output verification (Page 24)](/assets/images/posts/htb-academy/broken-authentication/p024_03.jpg)
-*_Figure 24.3 — Lab execution and output verification (Page 24)_*
+*Figure 24.3 — Lab execution and output verification (Page 24)*
 
 
 We will proceed to use ffuf to bruteforce the password of 'gladys':
@@ -623,38 +630,38 @@ The cookie value is '1tip5v1tcb0fvmhbon9ufu03m7'
 Now, we will switch from the regular firefox browser to burpsuite browser.
 
 ![Figure 25.1 — Lab execution and output verification (Page 25)](/assets/images/posts/htb-academy/broken-authentication/p025_01.jpg)
-*_Figure 25.1 — Lab execution and output verification (Page 25)_*
+*Figure 25.1 — Lab execution and output verification (Page 25)*
 
 ![Figure 25.2 — Lab execution and output verification (Page 25)](/assets/images/posts/htb-academy/broken-authentication/p025_02.jpg)
-*_Figure 25.2 — Lab execution and output verification (Page 25)_*
+*Figure 25.2 — Lab execution and output verification (Page 25)*
 
 ![Figure 25.3 — Lab execution and output verification (Page 25)](/assets/images/posts/htb-academy/broken-authentication/p025_03.jpg)
-*_Figure 25.3 — Lab execution and output verification (Page 25)_*
+*Figure 25.3 — Lab execution and output verification (Page 25)*
 
 
 We will now proceed to register our own user – due to the password policy –
 we will register our user with the same password - 'jonsnow:dWinaldasD13':
 
-Success! - Lets log in to the newly registered user:
+Success! - Let's log in to the newly registered user:
 
-We get no admin privileges, lets refresh the page, but having the burpsuite
+We get no admin privileges, let's refresh the page, but having the burpsuite
 interceptor on. We will send the intercepted request to a repeater, and place
 'gladys' cookie instead our own created user cookie:
 
-We get to a re-direct, but the html page is still present. Lets scroll down in it:
+We get to a re-direct, but the html page is still present. Let's scroll down in it:
 
 ![Figure 26.1 — Lab execution and output verification (Page 26)](/assets/images/posts/htb-academy/broken-authentication/p026_01.png)
-*_Figure 26.1 — Lab execution and output verification (Page 26)_*
+*Figure 26.1 — Lab execution and output verification (Page 26)*
 
 ![Figure 26.2 — Lab execution and output verification (Page 26)](/assets/images/posts/htb-academy/broken-authentication/p026_02.png)
-*_Figure 26.2 — Lab execution and output verification (Page 26)_*
+*Figure 26.2 — Lab execution and output verification (Page 26)*
 
 ![Figure 26.3 — Lab execution and output verification (Page 26)](/assets/images/posts/htb-academy/broken-authentication/p026_03.jpg)
-*_Figure 26.3 — Lab execution and output verification (Page 26)_*
+*Figure 26.3 — Lab execution and output verification (Page 26)*
 
 
 ![Figure 27.1 — Lab execution and output verification (Page 27)](/assets/images/posts/htb-academy/broken-authentication/p027_01.png)
-*_Figure 27.1 — Lab execution and output verification (Page 27)_*
+*Figure 27.1 — Lab execution and output verification (Page 27)*
 
 
 ---

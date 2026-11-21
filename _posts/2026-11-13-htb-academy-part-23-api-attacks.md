@@ -65,7 +65,7 @@ curl http://<target-IP>:<target-port> -I
 ```
 
 ![Figure 1.1 — Lab execution and output verification (Page 1)](/assets/images/posts/htb-academy/api-attacks/p001_01.jpg)
-*_Figure 1.1 — Lab execution and output verification (Page 1)_*
+*Figure 1.1 — Lab execution and output verification (Page 1)*
 
 
 > **Lab Question (Page 2)**: There is only one endpoint belonging to the Roles group. Submit its path.
@@ -82,10 +82,10 @@ and scroll down to roles:
 Opening it, we can see there is only one role, with one path:
 
 ![Figure 2.1 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/api-attacks/p002_01.jpg)
-*_Figure 2.1 — Lab execution and output verification (Page 2)_*
+*Figure 2.1 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/api-attacks/p002_02.jpg)
-*_Figure 2.2 — Lab execution and output verification (Page 2)_*
+*Figure 2.2 — Lab execution and output verification (Page 2)*
 
 
 ### Broken Object Level Authorization
@@ -105,13 +105,13 @@ And then we authenticate to suppliers with the provided credentials:
 And execute:
 
 ![Figure 3.1 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/api-attacks/p003_01.png)
-*_Figure 3.1 — Lab execution and output verification (Page 3)_*
+*Figure 3.1 — Lab execution and output verification (Page 3)*
 
 ![Figure 3.2 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/api-attacks/p003_02.png)
-*_Figure 3.2 — Lab execution and output verification (Page 3)_*
+*Figure 3.2 — Lab execution and output verification (Page 3)*
 
 
-We get an outfput of the format: '"jwt":"`<base64-value>`"' – we copy the
+We get an output of the format: '"jwt":"`<base64-value>`"' – we copy the
 `<base64-value>`.
 Then – we scroll up to authorized:
 
@@ -122,13 +122,13 @@ Now that we are authenticated, we can run
 /api/v1/suppliers/quarterly-reports/{ID}
 
 ![Figure 4.1 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/api-attacks/p004_01.jpg)
-*_Figure 4.1 — Lab execution and output verification (Page 4)_*
+*Figure 4.1 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.2 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/api-attacks/p004_02.jpg)
-*_Figure 4.2 — Lab execution and output verification (Page 4)_*
+*Figure 4.2 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.3 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/api-attacks/p004_03.png)
-*_Figure 4.3 — Lab execution and output verification (Page 4)_*
+*Figure 4.3 — Lab execution and output verification (Page 4)*
 
 
 We will use bash to automate curl from {ID} 1 to 10:
@@ -144,10 +144,10 @@ We can see the grep marked the HTB, which makes the flag
 'HTB{e76651e1f516eb5d7260621c26754776}'
 
 ![Figure 5.1 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/api-attacks/p005_01.jpg)
-*_Figure 5.1 — Lab execution and output verification (Page 5)_*
+*Figure 5.1 — Lab execution and output verification (Page 5)*
 
 ![Figure 5.2 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/api-attacks/p005_02.jpg)
-*_Figure 5.2 — Lab execution and output verification (Page 5)_*
+*Figure 5.2 — Lab execution and output verification (Page 5)*
 
 
 ### Broken Authentication
@@ -170,10 +170,10 @@ We will go for
 /api/v1/authentication/customers/passwords/resets
 
 ![Figure 6.1 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/api-attacks/p006_01.png)
-*_Figure 6.1 — Lab execution and output verification (Page 6)_*
+*Figure 6.1 — Lab execution and output verification (Page 6)*
 
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/api-attacks/p006_02.jpg)
-*_Figure 6.2 — Lab execution and output verification (Page 6)_*
+*Figure 6.2 — Lab execution and output verification (Page 6)*
 
 
 #### Technical Methodology & Exploit Execution:
@@ -195,16 +195,16 @@ We proceed to authenticate with the credentials
 MasonJenkins@ymail.com:jonsnow123
 
 ![Figure 7.1 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/api-attacks/p007_01.jpg)
-*_Figure 7.1 — Lab execution and output verification (Page 7)_*
+*Figure 7.1 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.2 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/api-attacks/p007_02.jpg)
-*_Figure 7.2 — Lab execution and output verification (Page 7)_*
+*Figure 7.2 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.3 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/api-attacks/p007_03.jpg)
-*_Figure 7.3 — Lab execution and output verification (Page 7)_*
+*Figure 7.3 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.4 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/api-attacks/p007_04.png)
-*_Figure 7.4 — Lab execution and output verification (Page 7)_*
+*Figure 7.4 — Lab execution and output verification (Page 7)*
 
 
 →
@@ -213,16 +213,16 @@ And we get the swagger login string. And go to
 /api/v1/customers/payment-options/current-user
 
 ![Figure 8.1 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/api-attacks/p008_01.jpg)
-*_Figure 8.1 — Lab execution and output verification (Page 8)_*
+*Figure 8.1 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.2 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/api-attacks/p008_02.png)
-*_Figure 8.2 — Lab execution and output verification (Page 8)_*
+*Figure 8.2 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.3 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/api-attacks/p008_03.jpg)
-*_Figure 8.3 — Lab execution and output verification (Page 8)_*
+*Figure 8.3 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.4 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/api-attacks/p008_04.jpg)
-*_Figure 8.4 — Lab execution and output verification (Page 8)_*
+*Figure 8.4 — Lab execution and output verification (Page 8)*
 
 
 ### Broken Object Property Level Authorization
@@ -245,10 +245,10 @@ Then, we go to:
 The requests gets us all suppliers-companies, including the supplier of the flag.
 
 ![Figure 9.1 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/api-attacks/p009_01.jpg)
-*_Figure 9.1 — Lab execution and output verification (Page 9)_*
+*Figure 9.1 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.2 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/api-attacks/p009_02.png)
-*_Figure 9.2 — Lab execution and output verification (Page 9)_*
+*Figure 9.2 — Lab execution and output verification (Page 9)*
 
 
 > **Lab Question (Page 10)**: Exploit another Mass Assignment vulnerability and submit the flag.
@@ -271,10 +271,10 @@ We select today's date (December 3rd 2024)
 And get the OrderID: '65e0f175-a392-4150-8309-0c0f7cf5e245'
 
 ![Figure 10.1 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/api-attacks/p010_01.png)
-*_Figure 10.1 — Lab execution and output verification (Page 10)_*
+*Figure 10.1 — Lab execution and output verification (Page 10)*
 
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/api-attacks/p010_02.jpg)
-*_Figure 10.2 — Lab execution and output verification (Page 10)_*
+*Figure 10.2 — Lab execution and output verification (Page 10)*
 
 
 We also need ProductID from
@@ -292,20 +292,20 @@ Now that we have Both OrderID and a ProdictID, we go to
 And put in the request the obtained OrderID and ProductID:
 
 ![Figure 11.1 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/api-attacks/p011_01.png)
-*_Figure 11.1 — Lab execution and output verification (Page 11)_*
+*Figure 11.1 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.2 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/api-attacks/p011_02.jpg)
-*_Figure 11.2 — Lab execution and output verification (Page 11)_*
+*Figure 11.2 — Lab execution and output verification (Page 11)*
 
 
-And modify the Quantity and NetSum to random number (lets say – 4)
+And modify the Quantity and NetSum to random number (let's say – 4)
 →
 
 ![Figure 12.1 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/api-attacks/p012_01.png)
-*_Figure 12.1 — Lab execution and output verification (Page 12)_*
+*Figure 12.1 — Lab execution and output verification (Page 12)*
 
 ![Figure 12.2 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/api-attacks/p012_02.jpg)
-*_Figure 12.2 — Lab execution and output verification (Page 12)_*
+*Figure 12.2 — Lab execution and output verification (Page 12)*
 
 
 ### Unrestricted Resource Consumption
@@ -338,7 +338,7 @@ On the 11th request – the system will recognize the overflow and give us the
 flag.
 
 ![Figure 13.1 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/api-attacks/p013_01.jpg)
-*_Figure 13.1 — Lab execution and output verification (Page 13)_*
+*Figure 13.1 — Lab execution and output verification (Page 13)*
 
 
 ### Broken Function Level Authorization
@@ -366,7 +366,7 @@ code>' | grep HTB -i
 ```
 
 ![Figure 14.1 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/api-attacks/p014_01.jpg)
-*_Figure 14.1 — Lab execution and output verification (Page 14)_*
+*Figure 14.1 — Lab execution and output verification (Page 14)*
 
 
 ### Unrestricted Access to Sensitive Business Flows
@@ -392,10 +392,10 @@ code>' | grep daa8c984-ba84-4265-8d88-12d6607e511c -i
 *
 
 ![Figure 15.1 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/api-attacks/p015_01.jpg)
-*_Figure 15.1 — Lab execution and output verification (Page 15)_*
+*Figure 15.1 — Lab execution and output verification (Page 15)*
 
 ![Figure 15.2 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/api-attacks/p015_02.jpg)
-*_Figure 15.2 — Lab execution and output verification (Page 15)_*
+*Figure 15.2 — Lab execution and output verification (Page 15)*
 
 
 ### Server Side Request Forgery
@@ -419,10 +419,10 @@ And post a new product with the PNGPhotoFileURI value of
 →
 
 ![Figure 16.1 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/api-attacks/p016_01.png)
-*_Figure 16.1 — Lab execution and output verification (Page 16)_*
+*Figure 16.1 — Lab execution and output verification (Page 16)*
 
 ![Figure 16.2 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/api-attacks/p016_02.png)
-*_Figure 16.2 — Lab execution and output verification (Page 16)_*
+*Figure 16.2 — Lab execution and output verification (Page 16)*
 
 
 We get the productID 'c954234d-7e76-422f-9882-fb4d2c270112' , whose
@@ -444,10 +444,10 @@ Now we proceed to
 GET endpoint, and put in it the received productID:
 
 ![Figure 17.1 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/api-attacks/p017_01.png)
-*_Figure 17.1 — Lab execution and output verification (Page 17)_*
+*Figure 17.1 — Lab execution and output verification (Page 17)*
 
 ![Figure 17.2 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/api-attacks/p017_02.png)
-*_Figure 17.2 — Lab execution and output verification (Page 17)_*
+*Figure 17.2 — Lab execution and output verification (Page 17)*
 
 
 And we get the base64 encoded flag. We proceed to decode it:
@@ -457,13 +457,13 @@ base64 -d  -H 'accept: application
 ```
 
 ![Figure 18.1 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/api-attacks/p018_01.png)
-*_Figure 18.1 — Lab execution and output verification (Page 18)_*
+*Figure 18.1 — Lab execution and output verification (Page 18)*
 
 ![Figure 18.2 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/api-attacks/p018_02.jpg)
-*_Figure 18.2 — Lab execution and output verification (Page 18)_*
+*Figure 18.2 — Lab execution and output verification (Page 18)*
 
 ![Figure 18.3 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/api-attacks/p018_03.jpg)
-*_Figure 18.3 — Lab execution and output verification (Page 18)_*
+*Figure 18.3 — Lab execution and output verification (Page 18)*
 
 
 ### Security Misconfiguration
@@ -487,10 +487,10 @@ We put in 'Name' input parameter the value: 'laptop' OR 1=1 --':
 *
 
 ![Figure 19.1 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/api-attacks/p019_01.png)
-*_Figure 19.1 — Lab execution and output verification (Page 19)_*
+*Figure 19.1 — Lab execution and output verification (Page 19)*
 
 ![Figure 19.2 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/api-attacks/p019_02.png)
-*_Figure 19.2 — Lab execution and output verification (Page 19)_*
+*Figure 19.2 — Lab execution and output verification (Page 19)*
 
 
 ### Improper Inventory Management
@@ -507,11 +507,14 @@ Origin: *' means that the API accepts requests from everyone, which can cause
 troubles.
 
 Improper Inventory Management:
-Question: Exploit the Improper Inventory Management vulnerability and
-submit the value of the 'Email' field from the deleted Supplier Company with
-the ID 'c250cb38-96e3-4ccf-9df2-0a03146a2d0b'.
-Answer: HTB{43c2754afea99eba70fb2c8dc443c660}
-Method: we go to
+> **Lab Question**: Exploit the Improper Inventory Management vulnerability and submit the value of the 'Email' field from the deleted Supplier Company with the ID 'c250cb38-96e3-4ccf-9df2-0a03146a2d0b'.
+>
+> **Flag / Answer**: `HTB{43c2754afea99eba70fb2c8dc443c660}`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We go to
 /api/v0/supplier-companies/deleted
 
 
@@ -519,10 +522,10 @@ Method: we go to
 *
 
 ![Figure 20.1 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/api-attacks/p020_01.png)
-*_Figure 20.1 — Lab execution and output verification (Page 20)_*
+*Figure 20.1 — Lab execution and output verification (Page 20)*
 
 ![Figure 20.2 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/api-attacks/p020_02.png)
-*_Figure 20.2 — Lab execution and output verification (Page 20)_*
+*Figure 20.2 — Lab execution and output verification (Page 20)*
 
 
 ### Unsafe Consumption of APIs
@@ -543,13 +546,13 @@ GET endpoint:
 And search for 'Yara MacDonald'
 
 ![Figure 21.1 — Lab execution and output verification (Page 21)](/assets/images/posts/htb-academy/api-attacks/p021_01.jpg)
-*_Figure 21.1 — Lab execution and output verification (Page 21)_*
+*Figure 21.1 — Lab execution and output verification (Page 21)*
 
 ![Figure 21.2 — Lab execution and output verification (Page 21)](/assets/images/posts/htb-academy/api-attacks/p021_02.jpg)
-*_Figure 21.2 — Lab execution and output verification (Page 21)_*
+*Figure 21.2 — Lab execution and output verification (Page 21)*
 
 ![Figure 21.3 — Lab execution and output verification (Page 21)](/assets/images/posts/htb-academy/api-attacks/p021_03.jpg)
-*_Figure 21.3 — Lab execution and output verification (Page 21)_*
+*Figure 21.3 — Lab execution and output verification (Page 21)*
 
 
 ### Capstone: Skills Assessment
@@ -577,22 +580,17 @@ jq '.suppliers[] | select(.securityQuestion !=
 ```
 
 ![Figure 22.1 — Lab execution and output verification (Page 22)](/assets/images/posts/htb-academy/api-attacks/p022_01.jpg)
-*_Figure 22.1 — Lab execution and output verification (Page 22)_*
+*Figure 22.1 — Lab execution and output verification (Page 22)*
 
 ![Figure 22.2 — Lab execution and output verification (Page 22)](/assets/images/posts/htb-academy/api-attacks/p022_02.jpg)
-*_Figure 22.2 — Lab execution and output verification (Page 22)_*
+*Figure 22.2 — Lab execution and output verification (Page 22)*
 
 
 #### Technical Methodology & Exploit Execution:
 
 ```bash
-ffuf -u http://<target-IP>:<target-port>/api/v2/authentication/suppliers/passwords/resets/secur
+ffuf -u http://<target-IP>:<target-port>/api/v2/authentication/suppliers/passwords/resets/secur ity-question-answers      -X POST      -H "accept: application/json"      -H "Content-Type: application/json" -d '{"SupplierEmail": "FUZZ", "SecurityQuestionAnswer": "FUZ2", "NewPassword": "jonsnow123"}'      -w emails.txt:FUZZ      -w colors.txt:FUZ2      -fr "false" -s
 ```
-ity-question-answers      -X POST      -H "accept:
-application/json"      -H "Content-Type: application/json"
--d '{"SupplierEmail": "FUZZ", "SecurityQuestionAnswer":
-"FUZ2", "NewPassword": "jonsnow123"}'      -w
-emails.txt:FUZZ      -w colors.txt:FUZ2      -fr "false" -s
 to bruteforce all the emails in emails.txt, using answers in color .txt (which
 contains common and less common colors) for their security question.
 If we get an hit – the supplier's password will be reset to 'jonsnow123':
@@ -601,10 +599,10 @@ The bruteforce script found the supplier 'B.Rogers@globalsolutions.com' has
 his favorite color 'rust' , and his password was effectively reset to 'jonsnow123'.
 
 ![Figure 23.1 — Lab execution and output verification (Page 23)](/assets/images/posts/htb-academy/api-attacks/p023_01.jpg)
-*_Figure 23.1 — Lab execution and output verification (Page 23)_*
+*Figure 23.1 — Lab execution and output verification (Page 23)*
 
 ![Figure 23.2 — Lab execution and output verification (Page 23)](/assets/images/posts/htb-academy/api-attacks/p023_02.jpg)
-*_Figure 23.2 — Lab execution and output verification (Page 23)_*
+*Figure 23.2 — Lab execution and output verification (Page 23)*
 
 
 We will proceed to authenticate using 'B.Rogers@globalsolutions.com' reset
@@ -622,22 +620,21 @@ That, is so we can use SSRF (server side request forgery to obtain the flag):
 *
 
 ![Figure 24.1 — Lab execution and output verification (Page 24)](/assets/images/posts/htb-academy/api-attacks/p024_01.png)
-*_Figure 24.1 — Lab execution and output verification (Page 24)_*
+*Figure 24.1 — Lab execution and output verification (Page 24)*
 
 ![Figure 24.2 — Lab execution and output verification (Page 24)](/assets/images/posts/htb-academy/api-attacks/p024_02.jpg)
-*_Figure 24.2 — Lab execution and output verification (Page 24)_*
+*Figure 24.2 — Lab execution and output verification (Page 24)*
 
 ![Figure 24.3 — Lab execution and output verification (Page 24)](/assets/images/posts/htb-academy/api-attacks/p024_03.jpg)
-*_Figure 24.3 — Lab execution and output verification (Page 24)_*
+*Figure 24.3 — Lab execution and output verification (Page 24)*
 
 
 *
 
 And we can observe the modification was successful.
 
-Once the 'ProfessionalCVPDFFileURI' of 'B.Rogers@globalsolutions.com' was
+Once the 'ProfessionalCVPDFFileURI' of 'B.Rogers@globalsolutions.com' was set to the 'file:///flag.txt' – we will proceed to the GET endpoint
 ```bash
-set to the 'file:///flag.txt' – we will proceed to the GET endpoint
 /api/v2/suppliers/current-user/cv
 ```
 To obtain the base64 encoded flag, in the form of the supplier's 'CV' (which
@@ -654,16 +651,16 @@ base64 -d
 ```
 
 ![Figure 25.1 — Lab execution and output verification (Page 25)](/assets/images/posts/htb-academy/api-attacks/p025_01.png)
-*_Figure 25.1 — Lab execution and output verification (Page 25)_*
+*Figure 25.1 — Lab execution and output verification (Page 25)*
 
 ![Figure 25.2 — Lab execution and output verification (Page 25)](/assets/images/posts/htb-academy/api-attacks/p025_02.jpg)
-*_Figure 25.2 — Lab execution and output verification (Page 25)_*
+*Figure 25.2 — Lab execution and output verification (Page 25)*
 
 ![Figure 25.3 — Lab execution and output verification (Page 25)](/assets/images/posts/htb-academy/api-attacks/p025_03.png)
-*_Figure 25.3 — Lab execution and output verification (Page 25)_*
+*Figure 25.3 — Lab execution and output verification (Page 25)*
 
 ![Figure 25.4 — Lab execution and output verification (Page 25)](/assets/images/posts/htb-academy/api-attacks/p025_04.jpg)
-*_Figure 25.4 — Lab execution and output verification (Page 25)_*
+*Figure 25.4 — Lab execution and output verification (Page 25)*
 
 
 ---

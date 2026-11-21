@@ -65,10 +65,10 @@ Throughout the module – it will be the default used browser, unless specified
 otherwise, and it will be referred as the burpsuite browser.
 
 ![Figure 1.1 — Lab execution and output verification (Page 1)](/assets/images/posts/htb-academy/using-web-proxies/p001_01.jpg)
-*_Figure 1.1 — Lab execution and output verification (Page 1)_*
+*Figure 1.1 — Lab execution and output verification (Page 1)*
 
 ![Figure 1.2 — Lab execution and output verification (Page 1)](/assets/images/posts/htb-academy/using-web-proxies/p001_02.png)
-*_Figure 1.2 — Lab execution and output verification (Page 1)_*
+*Figure 1.2 — Lab execution and output verification (Page 1)*
 
 
 ### Intercepting Web Requests
@@ -80,18 +80,18 @@ otherwise, and it will be referred as the burpsuite browser.
 
 #### Technical Methodology & Exploit Execution:
 
-lets open the target website from the burpsuite browser:
+let's open the target website from the burpsuite browser:
 
 We have this ping IP service to '127.0.0.xxx':
-The input field can accept only numbers, as expeted.
-So lets enter a random number, enter 'Ping' while setting the burpsuite proxy
+The input field can accept only numbers, as expected.
+So let's enter a random number, enter 'Ping' while setting the burpsuite proxy
 interceptor on:
 
 ![Figure 2.1 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/using-web-proxies/p002_01.jpg)
-*_Figure 2.1 — Lab execution and output verification (Page 2)_*
+*Figure 2.1 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/using-web-proxies/p002_02.jpg)
-*_Figure 2.2 — Lab execution and output verification (Page 2)_*
+*Figure 2.2 — Lab execution and output verification (Page 2)*
 
 
 This is the intercepted request, we can see the ip last octet value set to 232
@@ -102,27 +102,27 @@ For that we will add ';' to the value, and then add the command 'ls;':
 So the ip modified value will be '232;ls;':
 
 When done  - we enter 'Forward' to pass the intercepted, modified request.
-Lets see the result on the browser:
+Let's see the result on the browser:
 
-Here is the flag's file. Lets get it.
+Here is the flag's file. Let's get it.
 
 ![Figure 3.1 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/using-web-proxies/p003_01.jpg)
-*_Figure 3.1 — Lab execution and output verification (Page 3)_*
+*Figure 3.1 — Lab execution and output verification (Page 3)*
 
 ![Figure 3.2 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/using-web-proxies/p003_02.jpg)
-*_Figure 3.2 — Lab execution and output verification (Page 3)_*
+*Figure 3.2 — Lab execution and output verification (Page 3)*
 
 
-Lets use the same technique to obtain it:
+Let's use the same technique to obtain it:
 '232;cat flag.txt'
 
 And Forward..
 
 ![Figure 4.1 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/using-web-proxies/p004_01.png)
-*_Figure 4.1 — Lab execution and output verification (Page 4)_*
+*Figure 4.1 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.2 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/using-web-proxies/p004_02.jpg)
-*_Figure 4.2 — Lab execution and output verification (Page 4)_*
+*Figure 4.2 — Lab execution and output verification (Page 4)*
 
 
 ### Repeating Requests
@@ -135,47 +135,47 @@ And Forward..
 #### Technical Methodology & Exploit Execution:
 
 continuing from the previous section - getting a IP request to the
-proxy. Lets right click the request and select 'Send to Repeater':
+proxy. Let's right click the request and select 'Send to Repeater':
 
 
-With that, lets open the repeater tab:
+With that, let's open the repeater tab:
 
 ![Figure 5.1 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/using-web-proxies/p005_01.jpg)
-*_Figure 5.1 — Lab execution and output verification (Page 5)_*
+*Figure 5.1 — Lab execution and output verification (Page 5)*
 
 ![Figure 5.2 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/using-web-proxies/p005_02.png)
-*_Figure 5.2 — Lab execution and output verification (Page 5)_*
+*Figure 5.2 — Lab execution and output verification (Page 5)*
 
 
 With that, we can hit 'Send' and manipulate the request faster and more
-efficiently, lets see an example:
+efficiently, let's see an example:
 
 That's the same '232;ls' from the previous section, and we can see the flag's
 name in the response in the right window.
 
-Lets look for another flag. For that we will run linux 'find' command to locate
+Let's look for another flag. For that we will run linux 'find' command to locate
 the flag within the system.
-*there are various mathods to confirm that the server is linux, but that's
+*there are various methods to confirm that the server is linux, but that's
 outside the scope of this module' . *
 Anyway this this the command itself:
 ```bash
 find / -type f -name flag.txt 2>/dev/null
 ```
-lets attach it to the ip value:
+let's attach it to the ip value:
 '232; find / -type f -name flag.txt 2>/dev/null' - And send:
 
 ![Figure 6.1 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/using-web-proxies/p006_01.png)
-*_Figure 6.1 — Lab execution and output verification (Page 6)_*
+*Figure 6.1 — Lab execution and output verification (Page 6)*
 
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/using-web-proxies/p006_02.png)
-*_Figure 6.2 — Lab execution and output verification (Page 6)_*
+*Figure 6.2 — Lab execution and output verification (Page 6)*
 
 
-We can observe the other flag is located in '/flag.txt' . lets get it:
+We can observe the other flag is located in '/flag.txt' . let's get it:
 '232; cat /flag.txt' – and Send:
 
 ![Figure 7.1 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/using-web-proxies/p007_01.png)
-*_Figure 7.1 — Lab execution and output verification (Page 7)_*
+*Figure 7.1 — Lab execution and output verification (Page 7)*
 
 
 ### Encoding/Decoding
@@ -187,7 +187,7 @@ We can observe the other flag is located in '/flag.txt' . lets get it:
 
 #### Technical Methodology & Exploit Execution:
 
-for this question we are provided with this encoded flag. Lets
+for this question we are provided with this encoded flag. Let's
 download it to the pwnbox:
 ```bash
 wget https://academy.hackthebox.com/storage/modules/110/encoded_flag.zip
@@ -198,20 +198,20 @@ unzip encoded_flag.zip
 ```
 
 
-Now lets read the 'encoded_flag.txt':
+Now let's read the 'encoded_flag.txt':
 ```bash
 cat encoded_flag.txt
 ```
 
 
-Lets take this string to the burpsuite decoder, and decode. We will have to
+Let's take this string to the burpsuite decoder, and decode. We will have to
 base64 decode the string 4 times, and then decode it as URL:
 
 ![Figure 8.1 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/using-web-proxies/p008_01.jpg)
-*_Figure 8.1 — Lab execution and output verification (Page 8)_*
+*Figure 8.1 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.2 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/using-web-proxies/p008_02.jpg)
-*_Figure 8.2 — Lab execution and output verification (Page 8)_*
+*Figure 8.2 — Lab execution and output verification (Page 8)*
 
 
 Here is down below the flag:
@@ -220,13 +220,13 @@ Here is down below the flag:
 encode/decode. *
 
 ![Figure 9.1 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/using-web-proxies/p009_01.jpg)
-*_Figure 9.1 — Lab execution and output verification (Page 9)_*
+*Figure 9.1 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.2 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/using-web-proxies/p009_02.png)
-*_Figure 9.2 — Lab execution and output verification (Page 9)_*
+*Figure 9.2 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.3 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/using-web-proxies/p009_03.png)
-*_Figure 9.3 — Lab execution and output verification (Page 9)_*
+*Figure 9.3 — Lab execution and output verification (Page 9)*
 
 
 ### Proxying Tools
@@ -238,12 +238,12 @@ encode/decode. *
 
 #### Technical Methodology & Exploit Execution:
 
-first lets open the burpsuite proxy settings:
+first let's open the burpsuite proxy settings:
 
 And there we confirm we have a listener on '127.0.0.1:8080':
 
 
-Now to Metasploit, lets start Metasploit:
+Now to Metasploit, let's start Metasploit:
 ```bash
 msfconsole
 ```
@@ -261,10 +261,10 @@ sections, and tested on those as well. But works on any functioning website
 target machine. *:
 
 ![Figure 10.1 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/using-web-proxies/p010_01.jpg)
-*_Figure 10.1 — Lab execution and output verification (Page 10)_*
+*Figure 10.1 — Lab execution and output verification (Page 10)*
 
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/using-web-proxies/p010_02.jpg)
-*_Figure 10.2 — Lab execution and output verification (Page 10)_*
+*Figure 10.2 — Lab execution and output verification (Page 10)*
 
 
 And when it start running, the burpsuite will intercept the request:
@@ -272,10 +272,10 @@ And when it start running, the burpsuite will intercept the request:
 The line 8 'msf test file' is the answer.
 
 ![Figure 11.1 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/using-web-proxies/p011_01.jpg)
-*_Figure 11.1 — Lab execution and output verification (Page 11)_*
+*Figure 11.1 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.2 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/using-web-proxies/p011_02.png)
-*_Figure 11.2 — Lab execution and output verification (Page 11)_*
+*Figure 11.2 — Lab execution and output verification (Page 11)*
 
 
 ### Burp Intruder
@@ -287,36 +287,40 @@ The line 8 'msf test file' is the answer.
 
 #### Technical Methodology & Exploit Execution:
 
-First lets go to the target website from the burpsuite browser,
+First let's go to the target website from the burpsuite browser,
 intercept the request on proxy, then right click it  →  select 'Send to Intruder':
 
-Now lets open the request in the intruder:
+Now let's open the request in the intruder:
 
 The first thing we do is to change the path '/admin/' to
 /admin/§FUZZ§.html
 
 ![Figure 12.1 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/using-web-proxies/p012_01.jpg)
-*_Figure 12.1 — Lab execution and output verification (Page 12)_*
+*Figure 12.1 — Lab execution and output verification (Page 12)*
 
 ![Figure 12.2 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/using-web-proxies/p012_02.png)
-*_Figure 12.2 — Lab execution and output verification (Page 12)_*
+*Figure 12.2 — Lab execution and output verification (Page 12)*
 
 
 Now we need to choose a payload. Our payload will be the wordlist:
-'/usr/share/seclists/Discovery/Web-Content/common.txt' . first lets copy that
+'/usr/share/seclists/Discovery/Web-Content/common.txt' . first let's copy that
 file from its original location to the user's main directory:
+
+```bash
 cp /usr/share/seclists/Discovery/Web-Content/common.txt
+```
+
 common.txt
 
-when that sorted, lets go to the payload tab:
+when that sorted, let's go to the payload tab:
 
-Lets load our 'common.txt' to the Payload Simple list:
+Let's load our 'common.txt' to the Payload Simple list:
 
 ![Figure 13.1 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/using-web-proxies/p013_01.png)
-*_Figure 13.1 — Lab execution and output verification (Page 13)_*
+*Figure 13.1 — Lab execution and output verification (Page 13)*
 
 ![Figure 13.2 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/using-web-proxies/p013_02.png)
-*_Figure 13.2 — Lab execution and output verification (Page 13)_*
+*Figure 13.2 — Lab execution and output verification (Page 13)*
 
 
 →
@@ -324,13 +328,13 @@ Lets load our 'common.txt' to the Payload Simple list:
 Here it is loaded. Now we can start the attack:
 
 ![Figure 14.1 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/using-web-proxies/p014_01.jpg)
-*_Figure 14.1 — Lab execution and output verification (Page 14)_*
+*Figure 14.1 — Lab execution and output verification (Page 14)*
 
 ![Figure 14.2 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/using-web-proxies/p014_02.png)
-*_Figure 14.2 — Lab execution and output verification (Page 14)_*
+*Figure 14.2 — Lab execution and output verification (Page 14)*
 
 ![Figure 14.3 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/using-web-proxies/p014_03.png)
-*_Figure 14.3 — Lab execution and output verification (Page 14)_*
+*Figure 14.3 — Lab execution and output verification (Page 14)*
 
 
 And the attack begins, a new window will be opened -  We will select the filter,
@@ -342,17 +346,17 @@ After several minute – a path that is returning 200 will be displayed:
 
 The scan found a page – 2010, which means the URL:
 `http://<target-IP>:<target-port>/admin/2010.html`
-should be accessible, lets test it from the browser (here we will use the normal
+should be accessible, let's test it from the browser (here we will use the normal
 firefox browser):
 
 ![Figure 15.1 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/using-web-proxies/p015_01.jpg)
-*_Figure 15.1 — Lab execution and output verification (Page 15)_*
+*Figure 15.1 — Lab execution and output verification (Page 15)*
 
 ![Figure 15.2 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/using-web-proxies/p015_02.jpg)
-*_Figure 15.2 — Lab execution and output verification (Page 15)_*
+*Figure 15.2 — Lab execution and output verification (Page 15)*
 
 ![Figure 15.3 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/using-web-proxies/p015_03.jpg)
-*_Figure 15.3 — Lab execution and output verification (Page 15)_*
+*Figure 15.3 — Lab execution and output verification (Page 15)*
 
 
 ### ZAP Fuzzer
@@ -373,10 +377,10 @@ for the first time, we receive a cookie from the server
 the screenshot is the intercepted response. It contains the property 'Set-
 Cookie', and in it the cookie parameter 'cookie' , and the value is the md5
 hashed 'guest'.
-Lets accept the response, and refresh the page:
+Let's accept the response, and refresh the page:
 
 ![Figure 16.1 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/using-web-proxies/p016_01.png)
-*_Figure 16.1 — Lab execution and output verification (Page 16)_*
+*Figure 16.1 — Lab execution and output verification (Page 16)*
 
 
 Here is the intercepted new request, now we send the given cookie from the
@@ -384,21 +388,25 @@ first session, to the server.
 
 Now what we have to do, is to fuzz that cookie value, on the wordlist
 '/usr/share/seclists/Usernames/top-usernames-shortlist.txt'.
-Lets copy it to the home directory:
+Let's copy it to the home directory:
+
+```bash
 cp /usr/share/seclists/Usernames/top-usernames-shortlist.txt
+```
+
 top-usernames-shortlist.txt
 
-now, we will use the burpsuite intruder. First lets set the buzzed request:
+now, we will use the burpsuite intruder. First let's set the buzzed request:
 Cookie: cookie=§FUZZ§
 
 
 Now to payload tab:
 
 ![Figure 17.1 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/using-web-proxies/p017_01.png)
-*_Figure 17.1 — Lab execution and output verification (Page 17)_*
+*Figure 17.1 — Lab execution and output verification (Page 17)*
 
 ![Figure 17.2 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/using-web-proxies/p017_02.jpg)
-*_Figure 17.2 — Lab execution and output verification (Page 17)_*
+*Figure 17.2 — Lab execution and output verification (Page 17)*
 
 
 We load the list.
@@ -408,10 +416,10 @@ And in processing:
 We add Hash → MD5 rule
 
 ![Figure 18.1 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/using-web-proxies/p018_01.jpg)
-*_Figure 18.1 — Lab execution and output verification (Page 18)_*
+*Figure 18.1 — Lab execution and output verification (Page 18)*
 
 ![Figure 18.2 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/using-web-proxies/p018_02.jpg)
-*_Figure 18.2 — Lab execution and output verification (Page 18)_*
+*Figure 18.2 — Lab execution and output verification (Page 18)*
 
 
 This is how it should look like:
@@ -420,19 +428,19 @@ This is how it should look like:
 And we can begin the attack:
 
 We can quickly notice a payload which resulted with larger payload size than
-the usual – lets:
+the usual – let's:
 
 ![Figure 19.1 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/using-web-proxies/p019_01.png)
-*_Figure 19.1 — Lab execution and output verification (Page 19)_*
+*Figure 19.1 — Lab execution and output verification (Page 19)*
 
 ![Figure 19.2 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/using-web-proxies/p019_02.png)
-*_Figure 19.2 — Lab execution and output verification (Page 19)_*
+*Figure 19.2 — Lab execution and output verification (Page 19)*
 
 
 ```bash
 Show the response in the browser.
 ```
-We get a link to copy, lets do that:
+We get a link to copy, let's do that:
 
 →
 
@@ -441,16 +449,16 @@ We get a link to copy, lets do that:
 And it takes us right to the flag.
 
 ![Figure 20.1 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/using-web-proxies/p020_01.jpg)
-*_Figure 20.1 — Lab execution and output verification (Page 20)_*
+*Figure 20.1 — Lab execution and output verification (Page 20)*
 
 ![Figure 20.2 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/using-web-proxies/p020_02.jpg)
-*_Figure 20.2 — Lab execution and output verification (Page 20)_*
+*Figure 20.2 — Lab execution and output verification (Page 20)*
 
 ![Figure 20.3 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/using-web-proxies/p020_03.jpg)
-*_Figure 20.3 — Lab execution and output verification (Page 20)_*
+*Figure 20.3 — Lab execution and output verification (Page 20)*
 
 ![Figure 20.4 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/using-web-proxies/p020_04.jpg)
-*_Figure 20.4 — Lab execution and output verification (Page 20)_*
+*Figure 20.4 — Lab execution and output verification (Page 20)*
 
 
 ### ZAP Scanner
@@ -462,7 +470,7 @@ And it takes us right to the flag.
 
 #### Technical Methodology & Exploit Execution:
 
-ok lets install ZAP (yea in the previous section I didn't sucssed and
+ok let's install ZAP (yea in the previous section I didn't sucssed and
 went for burpsuite, but in here I has no choice and make another attempt:
 ```bash
 sudo apt install snapd
@@ -476,10 +484,10 @@ then, when installed – start zap:
 We go for 'Tools'  →  'Ajax spider':
 
 ![Figure 21.1 — Lab execution and output verification (Page 21)](/assets/images/posts/htb-academy/using-web-proxies/p021_01.png)
-*_Figure 21.1 — Lab execution and output verification (Page 21)_*
+*Figure 21.1 — Lab execution and output verification (Page 21)*
 
 ![Figure 21.2 — Lab execution and output verification (Page 21)](/assets/images/posts/htb-academy/using-web-proxies/p021_02.jpg)
-*_Figure 21.2 — Lab execution and output verification (Page 21)_*
+*Figure 21.2 — Lab execution and output verification (Page 21)*
 
 
 We enter the target server IP and port in starting point, and start scan:
@@ -490,23 +498,23 @@ The result appears either in the terminal in the bottom of the screenshot, or
 the left side.
 Here on the left side we can see 'ping.php'.
 
-Lets see if we can get anything on it in active scan (tools  →  active scan):
+Let's see if we can get anything on it in active scan (tools  →  active scan):
 
 ![Figure 22.1 — Lab execution and output verification (Page 22)](/assets/images/posts/htb-academy/using-web-proxies/p022_01.png)
-*_Figure 22.1 — Lab execution and output verification (Page 22)_*
+*Figure 22.1 — Lab execution and output verification (Page 22)*
 
 ![Figure 22.2 — Lab execution and output verification (Page 22)](/assets/images/posts/htb-academy/using-web-proxies/p022_02.png)
-*_Figure 22.2 — Lab execution and output verification (Page 22)_*
+*Figure 22.2 — Lab execution and output verification (Page 22)*
 
 ![Figure 22.3 — Lab execution and output verification (Page 22)](/assets/images/posts/htb-academy/using-web-proxies/p022_03.jpg)
-*_Figure 22.3 — Lab execution and output verification (Page 22)_*
+*Figure 22.3 — Lab execution and output verification (Page 22)*
 
 
 We get this alert from the results:
 
 The page is vulnerable to command injection. That's excellent.
 
-Lets enter the URL on browser:
+Let's enter the URL on browser:
 
 →
 
@@ -515,16 +523,16 @@ We will add to the url ';cat /flag':
 `http://<target-IP>:<target-port>/devtools/ping.php?ip=127.0.0.1;cat%20/flag.txt`
 
 ![Figure 23.1 — Lab execution and output verification (Page 23)](/assets/images/posts/htb-academy/using-web-proxies/p023_01.jpg)
-*_Figure 23.1 — Lab execution and output verification (Page 23)_*
+*Figure 23.1 — Lab execution and output verification (Page 23)*
 
 ![Figure 23.2 — Lab execution and output verification (Page 23)](/assets/images/posts/htb-academy/using-web-proxies/p023_02.jpg)
-*_Figure 23.2 — Lab execution and output verification (Page 23)_*
+*Figure 23.2 — Lab execution and output verification (Page 23)*
 
 ![Figure 23.3 — Lab execution and output verification (Page 23)](/assets/images/posts/htb-academy/using-web-proxies/p023_03.jpg)
-*_Figure 23.3 — Lab execution and output verification (Page 23)_*
+*Figure 23.3 — Lab execution and output verification (Page 23)*
 
 ![Figure 23.4 — Lab execution and output verification (Page 23)](/assets/images/posts/htb-academy/using-web-proxies/p023_04.jpg)
-*_Figure 23.4 — Lab execution and output verification (Page 23)_*
+*Figure 23.4 — Lab execution and output verification (Page 23)*
 
 
 ### Capstone: Skills Assessment
@@ -536,7 +544,7 @@ We will add to the url ';cat /flag':
 
 #### Technical Methodology & Exploit Execution:
 
-lets enter in the burpsuite browser:
+let's enter in the burpsuite browser:
 `http://<target-IP>:<target-port>/lucky.php`
 
 
@@ -545,33 +553,33 @@ And there open web developer tools  →  Inspector:
 We remove the 'disabled' , turn interceptor on and click the button. The
 burpsuite will intercept the request:
 
-Lets send it to a repeater:
+Let's send it to a repeater:
 
 ![Figure 24.1 — Lab execution and output verification (Page 24)](/assets/images/posts/htb-academy/using-web-proxies/p024_01.png)
-*_Figure 24.1 — Lab execution and output verification (Page 24)_*
+*Figure 24.1 — Lab execution and output verification (Page 24)*
 
 ![Figure 24.2 — Lab execution and output verification (Page 24)](/assets/images/posts/htb-academy/using-web-proxies/p024_02.png)
-*_Figure 24.2 — Lab execution and output verification (Page 24)_*
+*Figure 24.2 — Lab execution and output verification (Page 24)*
 
 ![Figure 24.3 — Lab execution and output verification (Page 24)](/assets/images/posts/htb-academy/using-web-proxies/p024_03.jpg)
-*_Figure 24.3 — Lab execution and output verification (Page 24)_*
+*Figure 24.3 — Lab execution and output verification (Page 24)*
 
 
 And send  →
 
-We got the same original button. Lets hit couple more times (and check every
+We got the same original button. Let's hit couple more times (and check every
 response) until we get something different:
 
 After several attempts, we will get the flag:
 
 ![Figure 25.1 — Lab execution and output verification (Page 25)](/assets/images/posts/htb-academy/using-web-proxies/p025_01.jpg)
-*_Figure 25.1 — Lab execution and output verification (Page 25)_*
+*Figure 25.1 — Lab execution and output verification (Page 25)*
 
 ![Figure 25.2 — Lab execution and output verification (Page 25)](/assets/images/posts/htb-academy/using-web-proxies/p025_02.jpg)
-*_Figure 25.2 — Lab execution and output verification (Page 25)_*
+*Figure 25.2 — Lab execution and output verification (Page 25)*
 
 ![Figure 25.3 — Lab execution and output verification (Page 25)](/assets/images/posts/htb-academy/using-web-proxies/p025_03.jpg)
-*_Figure 25.3 — Lab execution and output verification (Page 25)_*
+*Figure 25.3 — Lab execution and output verification (Page 25)*
 
 
 > **Lab Question (Page 26)**: The /admin.php page uses a cookie that has been encoded multiple times. Try to decode the cookie until you get a value with 31-characters. Submit the value as the answer.
@@ -581,25 +589,25 @@ After several attempts, we will get the flag:
 
 #### Technical Methodology & Exploit Execution:
 
-lets move to the next page
+let's move to the next page
 `http://<target-IP>:<target-port>/admin.php`
 
 
-Here is the intercepted request. Lets intercept the response as well (right click
+Here is the intercepted request. Let's intercept the response as well (right click
 →  Do intercept -> Response to this request:
 
-Here is the response, and in line 8 the cookie value. Lets take it to a decoder:
+Here is the response, and in line 8 the cookie value. Let's take it to a decoder:
 
-Lets decode it as 'ASCII hex', and then decode it again as base64:
+Let's decode it as 'ASCII hex', and then decode it again as base64:
 
 ![Figure 26.1 — Lab execution and output verification (Page 26)](/assets/images/posts/htb-academy/using-web-proxies/p026_01.jpg)
-*_Figure 26.1 — Lab execution and output verification (Page 26)_*
+*Figure 26.1 — Lab execution and output verification (Page 26)*
 
 ![Figure 26.2 — Lab execution and output verification (Page 26)](/assets/images/posts/htb-academy/using-web-proxies/p026_02.jpg)
-*_Figure 26.2 — Lab execution and output verification (Page 26)_*
+*Figure 26.2 — Lab execution and output verification (Page 26)*
 
 ![Figure 26.3 — Lab execution and output verification (Page 26)](/assets/images/posts/htb-academy/using-web-proxies/p026_03.png)
-*_Figure 26.3 — Lab execution and output verification (Page 26)_*
+*Figure 26.3 — Lab execution and output verification (Page 26)*
 
 
 > **Lab Question (Page 27)**: Once you decode the cookie, you will notice that it is only 31 characters long, which appears to be an md5 hash missing its last character. So, try to fuzz the last character of the decoded md5 cookie with all alpha-numeric characters, while encoding each request with the encoding methods you identified above. (You may use the "alphanum-case.txt" wordlist from Seclist for the payload)
@@ -611,19 +619,22 @@ Lets decode it as 'ASCII hex', and then decode it again as base64:
 
 as instructed – we will use the wordlist
 '/usr/share/seclists/Fuzzing/alphanum-case.txt'.
-Lets copy it to the pwnbox user's home directory:
+Let's copy it to the pwnbox user's home directory:
 
+```bash
 cp /usr/share/seclists/Fuzzing/alphanum-case.txt alphanum-
+```
+
 case.txt
 
-and in burpsuite proxy, lets refresh the browser to intercept a new request with
+and in burpsuite proxy, let's refresh the browser to intercept a new request with
 the cookie:
 
 ![Figure 27.1 — Lab execution and output verification (Page 27)](/assets/images/posts/htb-academy/using-web-proxies/p027_01.png)
-*_Figure 27.1 — Lab execution and output verification (Page 27)_*
+*Figure 27.1 — Lab execution and output verification (Page 27)*
 
 ![Figure 27.2 — Lab execution and output verification (Page 27)](/assets/images/posts/htb-academy/using-web-proxies/p027_02.jpg)
-*_Figure 27.2 — Lab execution and output verification (Page 27)_*
+*Figure 27.2 — Lab execution and output verification (Page 27)*
 
 
 > **Lab Question (Page 28)**: When that's done: we select 'send to intruder': Now we need to replace the string with §FUZZ§: cookie=§FUZZ§
@@ -632,13 +643,13 @@ the cookie:
 {: .prompt-info }
 
 ![Figure 28.1 — Lab execution and output verification (Page 28)](/assets/images/posts/htb-academy/using-web-proxies/p028_01.jpg)
-*_Figure 28.1 — Lab execution and output verification (Page 28)_*
+*Figure 28.1 — Lab execution and output verification (Page 28)*
 
 ![Figure 28.2 — Lab execution and output verification (Page 28)](/assets/images/posts/htb-academy/using-web-proxies/p028_02.png)
-*_Figure 28.2 — Lab execution and output verification (Page 28)_*
+*Figure 28.2 — Lab execution and output verification (Page 28)*
 
 ![Figure 28.3 — Lab execution and output verification (Page 28)](/assets/images/posts/htb-academy/using-web-proxies/p028_03.png)
-*_Figure 28.3 — Lab execution and output verification (Page 28)_*
+*Figure 28.3 — Lab execution and output verification (Page 28)*
 
 
 And now to Payloads tab – we load the 'alphanum-case.txt' in the payload
@@ -647,16 +658,16 @@ from the previous question):
 '3dac93b8cd250aa8c1a36fffc79a17a'
 as prefix, encode it as base64, and then ASCII hex (reverse order):
 
-Lets commence the attack:
+Let's commence the attack:
 
 ![Figure 29.1 — Lab execution and output verification (Page 29)](/assets/images/posts/htb-academy/using-web-proxies/p029_01.jpg)
-*_Figure 29.1 — Lab execution and output verification (Page 29)_*
+*Figure 29.1 — Lab execution and output verification (Page 29)*
 
 ![Figure 29.2 — Lab execution and output verification (Page 29)](/assets/images/posts/htb-academy/using-web-proxies/p029_02.png)
-*_Figure 29.2 — Lab execution and output verification (Page 29)_*
+*Figure 29.2 — Lab execution and output verification (Page 29)*
 
 ![Figure 29.3 — Lab execution and output verification (Page 29)](/assets/images/posts/htb-academy/using-web-proxies/p029_03.jpg)
-*_Figure 29.3 — Lab execution and output verification (Page 29)_*
+*Figure 29.3 — Lab execution and output verification (Page 29)*
 
 
 > **Lab Question (Page 30)**: You are using the 'auxiliary/scanner/http/coldfusion_locale_traversal' tool within Metasploit, but it is not working properly for you. You decide to capture the request sent by Metasploit so you can manually verify it and repeat it. Once you capture the request, what is the 'XXXXX' directory being called in '/XXXXX/administrator/..'?
@@ -666,7 +677,7 @@ Lets commence the attack:
 
 #### Technical Methodology & Exploit Execution:
 
-lets start Metasploit:
+let's start Metasploit:
 ```bash
 msfconsole
 ```
@@ -676,13 +687,13 @@ msfconsole
 *
 
 ![Figure 30.1 — Lab execution and output verification (Page 30)](/assets/images/posts/htb-academy/using-web-proxies/p030_01.png)
-*_Figure 30.1 — Lab execution and output verification (Page 30)_*
+*Figure 30.1 — Lab execution and output verification (Page 30)*
 
 ![Figure 30.2 — Lab execution and output verification (Page 30)](/assets/images/posts/htb-academy/using-web-proxies/p030_02.jpg)
-*_Figure 30.2 — Lab execution and output verification (Page 30)_*
+*Figure 30.2 — Lab execution and output verification (Page 30)*
 
 ![Figure 30.3 — Lab execution and output verification (Page 30)](/assets/images/posts/htb-academy/using-web-proxies/p030_03.jpg)
-*_Figure 30.3 — Lab execution and output verification (Page 30)_*
+*Figure 30.3 — Lab execution and output verification (Page 30)*
 
 
 And in it we set:
@@ -699,8 +710,11 @@ well:
 
 →
 
-It does. Lets run the Metasploit:
+It does. Let's run the Metasploit:
+
+```bash
 run
+```
 
 once the Metasploit started running, the burpsuite proxy intercepts the
 following request:
@@ -708,16 +722,16 @@ following request:
 With the path in it.
 
 ![Figure 31.1 — Lab execution and output verification (Page 31)](/assets/images/posts/htb-academy/using-web-proxies/p031_01.jpg)
-*_Figure 31.1 — Lab execution and output verification (Page 31)_*
+*Figure 31.1 — Lab execution and output verification (Page 31)*
 
 ![Figure 31.2 — Lab execution and output verification (Page 31)](/assets/images/posts/htb-academy/using-web-proxies/p031_02.jpg)
-*_Figure 31.2 — Lab execution and output verification (Page 31)_*
+*Figure 31.2 — Lab execution and output verification (Page 31)*
 
 ![Figure 31.3 — Lab execution and output verification (Page 31)](/assets/images/posts/htb-academy/using-web-proxies/p031_03.jpg)
-*_Figure 31.3 — Lab execution and output verification (Page 31)_*
+*Figure 31.3 — Lab execution and output verification (Page 31)*
 
 ![Figure 31.4 — Lab execution and output verification (Page 31)](/assets/images/posts/htb-academy/using-web-proxies/p031_04.jpg)
-*_Figure 31.4 — Lab execution and output verification (Page 31)_*
+*Figure 31.4 — Lab execution and output verification (Page 31)*
 
 
 ---

@@ -58,19 +58,27 @@ In this module, we conduct comprehensive external reconnaissance against target 
 
 #### Technical Methodology & Exploit Execution:
 
-Question: What is the admin email contact for the tesla.com domain (also in-
-scope for the Tesla bug bounty program)?
-Answer: admin@dnstinations.com
-Method: we run the command:
+> **Lab Question**: What is the admin email contact for the tesla.com domain (also inscope for the Tesla bug bounty program)?
+>
+> **Flag / Answer**: `admin@dnstinations.com`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We run the command:
+
+```bash
 whois tesla.com | grep admin
+```
+
 *I've added filtering for the keyword addmin to make the output more
-focusded. *:
+focused. *:
 
 ![Figure 1.1 — Lab execution and output verification (Page 1)](/assets/images/posts/htb-academy/information-gathering-web-edition/p001_01.jpg)
-*_Figure 1.1 — Lab execution and output verification (Page 1)_*
+*Figure 1.1 — Lab execution and output verification (Page 1)*
 
 ![Figure 1.2 — Lab execution and output verification (Page 1)](/assets/images/posts/htb-academy/information-gathering-web-edition/p001_02.jpg)
-*_Figure 1.2 — Lab execution and output verification (Page 1)_*
+*Figure 1.2 — Lab execution and output verification (Page 1)*
 
 
 ### Digging DNS
@@ -89,10 +97,14 @@ nslookup inlanefreight.com
 and take the IPv4:
 
 
-Question: Which domain is returned when querying the PTR record for
-134.209.24.248?
-Answer: inlanefreight.com
-Method: we run
+> **Lab Question**: Which domain is returned when querying the PTR record for 134.209.24.248?
+>
+> **Flag / Answer**: `inlanefreight.com`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We run
 ```bash
 dig -x 134.209.24.248
 ```
@@ -106,16 +118,16 @@ nslookup 134.209.24.248
 ```
 
 ![Figure 2.1 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/information-gathering-web-edition/p002_01.jpg)
-*_Figure 2.1 — Lab execution and output verification (Page 2)_*
+*Figure 2.1 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/information-gathering-web-edition/p002_02.jpg)
-*_Figure 2.2 — Lab execution and output verification (Page 2)_*
+*Figure 2.2 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.3 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/information-gathering-web-edition/p002_03.jpg)
-*_Figure 2.3 — Lab execution and output verification (Page 2)_*
+*Figure 2.3 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.4 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/information-gathering-web-edition/p002_04.jpg)
-*_Figure 2.4 — Lab execution and output verification (Page 2)_*
+*Figure 2.4 — Lab execution and output verification (Page 2)*
 
 
 > **Lab Question (Page 3)**: What is the full domain returned when you query the mail records for facebook.com?
@@ -133,12 +145,14 @@ where 'mx' is mail exchange:
 
 
 Subdomain Bruteforcing:
-Question: Using the known subdomains for inlanefreight.com (www, ns1, ns2,
-ns3, blog, support, customer), find any missing subdomains by brute-forcing
-possible domain names. Provide your answer with the complete subdomain,
-e.g., www.inlanefreight.com.
-Answer: my.inlanefreight.com
-Method: we run the command:
+> **Lab Question**: Using the known subdomains for inlanefreight.com (www, ns1, ns2, ns3, blog, support, customer), find any missing subdomains by brute-forcing possible domain names. Provide your answer with the complete subdomain, e.g., www.inlanefreight.com.
+>
+> **Flag / Answer**: `my.inlanefreight.com`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We run the command:
 dnsenum --enum inlanefreight.com -f
 /usr/share/seclists/Discovery/DNS/subdomains-top1million-
 20000.txt
@@ -149,10 +163,10 @@ At the end we get to this list of subdomain, and we take the option ('my') that
 was not listed within the question.
 
 ![Figure 3.1 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/information-gathering-web-edition/p003_01.jpg)
-*_Figure 3.1 — Lab execution and output verification (Page 3)_*
+*Figure 3.1 — Lab execution and output verification (Page 3)*
 
 ![Figure 3.2 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/information-gathering-web-edition/p003_02.jpg)
-*_Figure 3.2 — Lab execution and output verification (Page 3)_*
+*Figure 3.2 — Lab execution and output verification (Page 3)*
 
 
 ### DNS Zone Transfers
@@ -164,7 +178,7 @@ was not listed within the question.
 
 #### Technical Methodology & Exploit Execution:
 
-First, lets link our domain 'inlanefreight.htb' to the target machine's
+First, let's link our domain 'inlanefreight.htb' to the target machine's
 IP On the pwnbox 'etc/hosts' – we will use the command:
 ```bash
 sudo nano /etc/hosts
@@ -186,13 +200,13 @@ At the end of the output we see the amount of DNS records retrieved from the
 target name's server.
 
 ![Figure 4.1 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/information-gathering-web-edition/p004_01.jpg)
-*_Figure 4.1 — Lab execution and output verification (Page 4)_*
+*Figure 4.1 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.2 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/information-gathering-web-edition/p004_02.jpg)
-*_Figure 4.2 — Lab execution and output verification (Page 4)_*
+*Figure 4.2 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.3 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/information-gathering-web-edition/p004_03.jpg)
-*_Figure 4.3 — Lab execution and output verification (Page 4)_*
+*Figure 4.3 — Lab execution and output verification (Page 4)*
 
 
 > **Lab Question (Page 5)**: Within the zone record transferred above, find the ip address for ftp.admin.inlanefreight.htb. Respond only with the IP address, eg 127.0.0.1
@@ -202,7 +216,7 @@ target name's server.
 
 #### Technical Methodology & Exploit Execution:
 
-lets add to the command in the question above a 'grep' filter for more
+let's add to the command in the question above a 'grep' filter for more
 targeted search:
 ```bash
 dig axfr inlanefreight.htb @inlanefreight.htb | grep
@@ -210,23 +224,25 @@ dig axfr inlanefreight.htb @inlanefreight.htb | grep
 ftp.admin.inlanefreight.htb
 
 
-Question: Within the same zone record, identify the largest IP address
-allocated within the 10.10.200 IP range. Respond with the full IP address, eg
-10.10.200.1
-Answer: 10.10.200.14
-Method: here we will add another 'grep' filter, sorting the list from highest to
+> **Lab Question**: Within the same zone record, identify the largest IP address allocated within the 10.10.200 IP range. Respond with the full IP address, eg 10.10.200.1
+>
+> **Flag / Answer**: `10.10.200.14`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+Here we will add another 'grep' filter, sorting the list from highest to
 lowest with the command, and finishing it up with 'head -1' to display only the
 first line, which will include the highest IP within the specified range:
 ```bash
-dig axfr inlanefreight.htb @inlanefreight.htb | grep
+dig axfr inlanefreight.htb @inlanefreight.htb | grep 10.10.200 | sort | head -1
 ```
-10.10.200 | sort | head -1
 
 ![Figure 5.1 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/information-gathering-web-edition/p005_01.jpg)
-*_Figure 5.1 — Lab execution and output verification (Page 5)_*
+*Figure 5.1 — Lab execution and output verification (Page 5)*
 
 ![Figure 5.2 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/information-gathering-web-edition/p005_02.jpg)
-*_Figure 5.2 — Lab execution and output verification (Page 5)_*
+*Figure 5.2 — Lab execution and output verification (Page 5)*
 
 
 ### Virtual Hosts
@@ -249,11 +265,10 @@ sudo nano /etc/hosts
 ```
 
 
-When the configuration is complete – lets start with the virtual hosts
+When the configuration is complete – let's start with the virtual hosts
 bruteforce with the command:
 ```bash
-gobuster vhost -u http://inlanefreight.htb:58460 -w
-/usr/share/seclists/Discovery/DNS/subdomains-top1million-
+gobuster vhost -u http://inlanefreight.htb:58460 -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-
 110000.txt --append-domain
 ```
 the command will brute force for Vhosts within the target of
@@ -263,10 +278,10 @@ Before I will present the output results – its important to differentiate betw
 virtual host and subdomain:
 
 ![Figure 6.1 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/information-gathering-web-edition/p006_01.png)
-*_Figure 6.1 — Lab execution and output verification (Page 6)_*
+*Figure 6.1 — Lab execution and output verification (Page 6)*
 
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/information-gathering-web-edition/p006_02.jpg)
-*_Figure 6.2 — Lab execution and output verification (Page 6)_*
+*Figure 6.2 — Lab execution and output verification (Page 6)*
 
 
 > **Lab Question (Page 7)**: Brute-force vhosts on the target system. What is the full subdomain that is prefixed with "vm"? Answer using the full domain, e.g. "x.inlanefreight.htb"
@@ -280,10 +295,10 @@ from the same result above, we take the 'vm5' option which is the
 only answer whose 'vm' is prefix of.
 
 ![Figure 7.1 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/information-gathering-web-edition/p007_01.png)
-*_Figure 7.1 — Lab execution and output verification (Page 7)_*
+*Figure 7.1 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.2 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/information-gathering-web-edition/p007_02.jpg)
-*_Figure 7.2 — Lab execution and output verification (Page 7)_*
+*Figure 7.2 — Lab execution and output verification (Page 7)*
 
 
 > **Lab Question (Page 8)**: Brute-force vhosts on the target system. What is the full subdomain that is prefixed with "br"? Answer using the full domain, e.g. "x.inlanefreight.htb"
@@ -296,18 +311,24 @@ only answer whose 'vm' is prefix of.
 from the same result above, we take the 'browse' option which is the
 only answer whose 'br' is prefix of.
 
-Question: Brute-force vhosts on the target system. What is the full subdomain
-that is prefixed with "a"? Answer using the full domain, e.g.
-"x.inlanefreight.htb"
-Answer: admin.inlanefreight.htb
-Method: from the same result above, we take the 'admin' option which is the
+> **Lab Question**: Brute-force vhosts on the target system. What is the full subdomain that is prefixed with "a"? Answer using the full domain, e.g. "x.inlanefreight.htb"
+>
+> **Flag / Answer**: `admin.inlanefreight.htb`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+From the same result above, we take the 'admin' option which is the
 only answer whose 'a' is prefix of.
 
-Question: Brute-force vhosts on the target system. What is the full subdomain
-that is prefixed with "su"? Answer using the full domain, e.g.
-"x.inlanefreight.htb"
-Answer: support.inlanefreight.htb
-Method: from the same result above, we take the 'support' option which is the
+> **Lab Question**: Brute-force vhosts on the target system. What is the full subdomain that is prefixed with "su"? Answer using the full domain, e.g. "x.inlanefreight.htb"
+>
+> **Flag / Answer**: `support.inlanefreight.htb`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+From the same result above, we take the 'support' option which is the
 only answer whose 'su' is prefix of.
 
 
@@ -320,7 +341,7 @@ only answer whose 'su' is prefix of.
 
 #### Technical Methodology & Exploit Execution:
 
-First, lets link the target IP with the requested hosts in 'etc/hosts' as
+First, let's link the target IP with the requested hosts in 'etc/hosts' as
 in previous times (line 11 in the screenshot below):
 
 When done, we will run the command:
@@ -332,10 +353,10 @@ target host. The -Tuning b flag tells Nikto to only run the Software Identificat
 modules:
 
 ![Figure 9.1 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/information-gathering-web-edition/p009_01.jpg)
-*_Figure 9.1 — Lab execution and output verification (Page 9)_*
+*Figure 9.1 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.2 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/information-gathering-web-edition/p009_02.jpg)
-*_Figure 9.2 — Lab execution and output verification (Page 9)_*
+*Figure 9.2 — Lab execution and output verification (Page 9)*
 
 
 > **Lab Question (Page 10)**: Which CMS is used on app.inlanefreight.local on the target system? Respond with the name only, e.g., WordPress.
@@ -353,10 +374,14 @@ and within the deader we will find 'Joomla' as the open-source content
 management:
 
 
-Question: On which operating system is the dev.inlanefreight.local webserver
-running in the target system? Respond with the name only, e.g., Debian.
-Answer: Ubuntu
-Method: lets run curl -I on the target:
+> **Lab Question**: On which operating system is the dev.inlanefreight.local webserver running in the target system? Respond with the name only, e.g., Debian.
+>
+> **Flag / Answer**: `Ubuntu`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+Let's run curl -I on the target:
 ```bash
 curl -I dev.inlanefreight.local
 ```
@@ -366,10 +391,10 @@ Also,the 'nikto' command from the first question also gives the OS (you can
 refer to the 'nikto' results screenshot).
 
 ![Figure 10.1 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/information-gathering-web-edition/p010_01.jpg)
-*_Figure 10.1 — Lab execution and output verification (Page 10)_*
+*Figure 10.1 — Lab execution and output verification (Page 10)*
 
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/information-gathering-web-edition/p010_02.png)
-*_Figure 10.2 — Lab execution and output verification (Page 10)_*
+*Figure 10.2 — Lab execution and output verification (Page 10)*
 
 
 ### Creepy Crawlies
@@ -381,7 +406,7 @@ refer to the 'nikto' results screenshot).
 
 #### Technical Methodology & Exploit Execution:
 
-Important note – the script downloaded within the section turtorial
+Important note – the script downloaded within the section tutorial
 from
 
 *from module tutorial* is malfunctioning.
@@ -402,10 +427,10 @@ cat results.json | grep report
 and we can observe the result:
 
 ![Figure 11.1 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/information-gathering-web-edition/p011_01.png)
-*_Figure 11.1 — Lab execution and output verification (Page 11)_*
+*Figure 11.1 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.2 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/information-gathering-web-edition/p011_02.jpg)
-*_Figure 11.2 — Lab execution and output verification (Page 11)_*
+*Figure 11.2 — Lab execution and output verification (Page 11)*
 
 
 ### Web Archives
@@ -418,25 +443,29 @@ and we can observe the result:
 #### Technical Methodology & Exploit Execution:
 
 back in 8th August 2018 the hackthebox domain was 'eu'.
-Lets go to
+Let's go to
 `https://web.archive.org/web/20180808080705/https://www.hackthebox.eu/`
 (pay attention that the url contains the string '20180808' which means
 2018.08.08 in format YYYY-MM-DD), and search for the word 'labs':
 Somewhere in the page we will encounter this:
 
 
-Question: How many members did HackTheBox have on the 10th June 2017?
-Answer with an integer, eg 1234.
-Answer: 3054
-Method: lets set the date to 10th June 2017:
+> **Lab Question**: How many members did HackTheBox have on the 10th June 2017? Answer with an integer, eg 1234.
+>
+> **Flag / Answer**: `3054`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+Let's set the date to 10th June 2017:
 `https://web.archive.org/web/20170610042300/https://www.hackthebox.eu/en`
 looking for the keyword 'member' – we will eventually encounter this:
 
 ![Figure 12.1 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/information-gathering-web-edition/p012_01.png)
-*_Figure 12.1 — Lab execution and output verification (Page 12)_*
+*Figure 12.1 — Lab execution and output verification (Page 12)*
 
 ![Figure 12.2 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/information-gathering-web-edition/p012_02.png)
-*_Figure 12.2 — Lab execution and output verification (Page 12)_*
+*Figure 12.2 — Lab execution and output verification (Page 12)*
 
 
 > **Lab Question (Page 13)**: Going back to March 2002, what website did the facebook.com domain redirect too? Answer with the full domain, eg http://www.facebook.com/
@@ -452,18 +481,21 @@ entering in the URL the address:
 will direct us to:
 
 
-Question: According to the paypal.com website in October 1999, what could
-you use to "beam money to anyone"? Answer with the product name, eg My
-Device, remove the ™ from your answer.
-Answer: Palm 0rganizer
-Method: lets go to:
+> **Lab Question**: According to the paypal.com website in October 1999, what could you use to "beam money to anyone"? Answer with the product name, eg My Device, remove the ™ from your answer.
+>
+> **Flag / Answer**: `Palm 0rganizer`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+Let's go to:
 `https://web.archive.org/web/19991013140707/http://paypal.com/`
 
 ![Figure 13.1 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/information-gathering-web-edition/p013_01.jpg)
-*_Figure 13.1 — Lab execution and output verification (Page 13)_*
+*Figure 13.1 — Lab execution and output verification (Page 13)*
 
 ![Figure 13.2 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/information-gathering-web-edition/p013_02.png)
-*_Figure 13.2 — Lab execution and output verification (Page 13)_*
+*Figure 13.2 — Lab execution and output verification (Page 13)*
 
 
 > **Lab Question (Page 14)**: Going back to November 1998 on google.com, what address hosted the non-alpha "Google Search Engine Prototype" of Google? Answer with the full address, eg http://google.com
@@ -480,20 +512,23 @@ Go to the marked link:
 And we have the answer here:
 
 
-Question: Going back to March 2000 on www.iana.org, when exacty was the
-site last updated? Answer with the date in the footer, eg 11-March-99
-Answer: 17-December-99
-Method:
+> **Lab Question**: Going back to March 2000 on www.iana.org, when exactly was the site last updated? Answer with the date in the footer, eg 11-March-99
+>
+> **Flag / Answer**: `17-December-99`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
 `https://web.archive.org/web/20000303211237/http://www.iana.org/`
 
 ![Figure 14.1 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/information-gathering-web-edition/p014_01.png)
-*_Figure 14.1 — Lab execution and output verification (Page 14)_*
+*Figure 14.1 — Lab execution and output verification (Page 14)*
 
 ![Figure 14.2 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/information-gathering-web-edition/p014_02.png)
-*_Figure 14.2 — Lab execution and output verification (Page 14)_*
+*Figure 14.2 — Lab execution and output verification (Page 14)*
 
 ![Figure 14.3 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/information-gathering-web-edition/p014_03.png)
-*_Figure 14.3 — Lab execution and output verification (Page 14)_*
+*Figure 14.3 — Lab execution and output verification (Page 14)*
 
 
 > **Lab Question (Page 15)**: According to the wikipedia.com snapshot taken in March 2001, how many pages did they have over? Answer with the number they state without any commas, eg 2000 not 2,000
@@ -506,7 +541,7 @@ Method:
 `https://web.archive.org/web/20010331173908/http://www.wikipedia.com/`
 
 ![Figure 15.1 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/information-gathering-web-edition/p015_01.jpg)
-*_Figure 15.1 — Lab execution and output verification (Page 15)_*
+*Figure 15.1 — Lab execution and output verification (Page 15)*
 
 
 ### Capstone: Skills Assessment
@@ -527,18 +562,22 @@ sudo nano /etc/hosts
 ```
 
 
-Now when the vHost and IP are linked, lets run:
+Now when the vHost and IP are linked, let's run:
+
+```bash
 whois inlanefreight.com | grep -i iana
+```
+
 in similar way to what we did in 'Utilising WHOIS' section:
 
 ![Figure 16.1 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/information-gathering-web-edition/p016_01.png)
-*_Figure 16.1 — Lab execution and output verification (Page 16)_*
+*Figure 16.1 — Lab execution and output verification (Page 16)*
 
 ![Figure 16.2 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/information-gathering-web-edition/p016_02.jpg)
-*_Figure 16.2 — Lab execution and output verification (Page 16)_*
+*Figure 16.2 — Lab execution and output verification (Page 16)*
 
 ![Figure 16.3 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/information-gathering-web-edition/p016_03.jpg)
-*_Figure 16.3 — Lab execution and output verification (Page 16)_*
+*Figure 16.3 — Lab execution and output verification (Page 16)*
 
 
 > **Lab Question (Page 17)**: What http server software is powering the inlanefreight.htb site on the target system? Respond with the name of the software, not the version, e.g., Apache.
@@ -555,13 +594,16 @@ curl -I inlanefreight.htb:33712
 for the page metadata (-I flag is for 'Show document info only'):
 
 
-Question: What is the API key in the hidden admin directory that you have
-discovered on the target system?
-Answer: e963d863ee0e82ba7080fbf558ca0d3f
-Method: we will start by looking for subdomains, we will use the command:
+> **Lab Question**: What is the API key in the hidden admin directory that you have discovered on the target system?
+>
+> **Flag / Answer**: `e963d863ee0e82ba7080fbf558ca0d3f`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We will start by looking for subdomains, we will use the command:
 ```bash
-gobuster vhost -u http://inlanefreight.htb:<target-port> -w
-/usr/share/seclists/Discovery/DNS/subdomains-top1million-
+gobuster vhost -u http://inlanefreight.htb:<target-port> -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-
 110000.txt --append-domain
 ```
 to bruteforce for subdomains within 'inlanefreight.htb' using provided wordlist
@@ -571,16 +613,16 @@ Within the results, we will observe the bruteforce found the subdomain
 'web1337'.
 
 ![Figure 17.1 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/information-gathering-web-edition/p017_01.jpg)
-*_Figure 17.1 — Lab execution and output verification (Page 17)_*
+*Figure 17.1 — Lab execution and output verification (Page 17)*
 
 ![Figure 17.2 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/information-gathering-web-edition/p017_02.jpg)
-*_Figure 17.2 — Lab execution and output verification (Page 17)_*
+*Figure 17.2 — Lab execution and output verification (Page 17)*
 
 
 Now, before we proceed – its important to make sure to add the discovered
 subdomain to '/etc/hosts':
 
-Once we have that, we can inspect that subdomain – lets see if it has robots.txt
+Once we have that, we can inspect that subdomain – let's see if it has robots.txt
 configuration file:
 
 And there is – '/admin_h1dd3n' . crawlers are not permitted to inspects.
@@ -591,13 +633,13 @@ curl web1337.inlanefreight.htb:<target-port>/admin_h1dd3n/
 ```
 
 ![Figure 18.1 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/information-gathering-web-edition/p018_01.jpg)
-*_Figure 18.1 — Lab execution and output verification (Page 18)_*
+*Figure 18.1 — Lab execution and output verification (Page 18)*
 
 ![Figure 18.2 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/information-gathering-web-edition/p018_02.jpg)
-*_Figure 18.2 — Lab execution and output verification (Page 18)_*
+*Figure 18.2 — Lab execution and output verification (Page 18)*
 
 ![Figure 18.3 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/information-gathering-web-edition/p018_03.jpg)
-*_Figure 18.3 — Lab execution and output verification (Page 18)_*
+*Figure 18.3 — Lab execution and output verification (Page 18)*
 
 
 > **Lab Question (Page 19)**: After crawling the inlanefreight.htb domain on the target system, what is the email address you have found? Respond with the full email, e.g., mail@inlanefreight.htb..
@@ -615,9 +657,9 @@ top1million-110000.txt --append-domain
 
 
 We found a subdomain 'dev.web1337.inlanefreight.htb'
-Lets add it to '/etc/hosts':
+Let's add it to '/etc/hosts':
 
-When that is complete – lets run a crawler:
+When that is complete – let's run a crawler:
 ```bash
 python3 ReconSpider3.py
 http://dev.web1337.inlanefreight.htb:51972
@@ -628,13 +670,13 @@ when done, an output file 'results.json' will be created, inspecting it will rev
 the mail:
 
 ![Figure 19.1 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/information-gathering-web-edition/p019_01.png)
-*_Figure 19.1 — Lab execution and output verification (Page 19)_*
+*Figure 19.1 — Lab execution and output verification (Page 19)*
 
 ![Figure 19.2 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/information-gathering-web-edition/p019_02.jpg)
-*_Figure 19.2 — Lab execution and output verification (Page 19)_*
+*Figure 19.2 — Lab execution and output verification (Page 19)*
 
 ![Figure 19.3 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/information-gathering-web-edition/p019_03.jpg)
-*_Figure 19.3 — Lab execution and output verification (Page 19)_*
+*Figure 19.3 — Lab execution and output verification (Page 19)*
 
 
 > **Lab Question (Page 20)**: What is the API key the inlanefreight.htb developers will be changing too?
@@ -648,7 +690,7 @@ looking at the same 'results.json' from the previous question,
 scrolling down to the end, we will see this:
 
 ![Figure 20.1 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/information-gathering-web-edition/p020_01.png)
-*_Figure 20.1 — Lab execution and output verification (Page 20)_*
+*Figure 20.1 — Lab execution and output verification (Page 20)*
 
 
 ---

@@ -58,15 +58,15 @@ In this module, we conduct an exhaustive technical study of command injection ve
 
 #### Technical Methodology & Exploit Execution:
 
-lets open the target server website:
+let's open the target server website:
 `http://<target-IP>:<target-port>`
 
 
-Lets enter the input
+Let's enter the input
 127.0.0.1;
 
 ![Figure 1.1 — Lab execution and output verification (Page 1)](/assets/images/posts/htb-academy/command-injections/p001_01.jpg)
-*_Figure 1.1 — Lab execution and output verification (Page 1)_*
+*Figure 1.1 — Lab execution and output verification (Page 1)*
 
 
 ### Injecting Commands
@@ -78,16 +78,16 @@ Lets enter the input
 
 #### Technical Methodology & Exploit Execution:
 
-lets open the page source code (right click the page  →  View Page
+let's open the page source code (right click the page  →  View Page
 Source):
 
 We can see the regex pattern the ip input can take.
 
 ![Figure 2.1 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/command-injections/p002_01.jpg)
-*_Figure 2.1 — Lab execution and output verification (Page 2)_*
+*Figure 2.1 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/command-injections/p002_02.jpg)
-*_Figure 2.2 — Lab execution and output verification (Page 2)_*
+*Figure 2.2 — Lab execution and output verification (Page 2)*
 
 
 ### Other Injection Operators
@@ -101,26 +101,26 @@ We can see the regex pattern the ip input can take.
 
 '|' is a pipe, and unlike new-line and ('\n') '&' does not adds any
 additional output but works with the current input we get.
-Lets open the ping request in burpsuite repeater (all about burpsuite repeater
+Let's open the ping request in burpsuite repeater (all about burpsuite repeater
 can be found in 'Using Web Proxies' writeup – 'Repeating Requests' section
 (page 5).
 we will run each of the URL-encoded characters '\n' , '&' , '|' in additional to the
 IP , in the request body, followed with the command 'whoami':
 ('\n' = %0a, '&' = %26, '|' = %7c)
-Fow '127.0.0.1%7cwhoami' we will get only the 'whoami' ouput:
+Fow '127.0.0.1%7cwhoami' we will get only the 'whoami' output:
 
 
 For either '127.0.0.1%26whoami' or '127.0.0.1%0awhoami' we will get the
 output of both the ping and 'whoami', or the output of the ping command only.
 
 ![Figure 3.1 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/command-injections/p003_01.jpg)
-*_Figure 3.1 — Lab execution and output verification (Page 3)_*
+*Figure 3.1 — Lab execution and output verification (Page 3)*
 
 ![Figure 3.2 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/command-injections/p003_02.png)
-*_Figure 3.2 — Lab execution and output verification (Page 3)_*
+*Figure 3.2 — Lab execution and output verification (Page 3)*
 
 ![Figure 3.3 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/command-injections/p003_03.png)
-*_Figure 3.3 — Lab execution and output verification (Page 3)_*
+*Figure 3.3 — Lab execution and output verification (Page 3)*
 
 
 ### Identifying Filters
@@ -142,13 +142,13 @@ But for '127.0.0.1%0a':
 We will get valid output.
 
 ![Figure 4.1 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/command-injections/p004_01.jpg)
-*_Figure 4.1 — Lab execution and output verification (Page 4)_*
+*Figure 4.1 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.2 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/command-injections/p004_02.jpg)
-*_Figure 4.2 — Lab execution and output verification (Page 4)_*
+*Figure 4.2 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.3 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/command-injections/p004_03.jpg)
-*_Figure 4.3 — Lab execution and output verification (Page 4)_*
+*Figure 4.3 — Lab execution and output verification (Page 4)*
 
 
 ### Bypassing Space Filters
@@ -161,24 +161,24 @@ We will get valid output.
 #### Technical Methodology & Exploit Execution:
 
 continuing from last previous, we established we can execute
-commands after the '%0a' new line, lets check that for '127.0.0.1%0als' on the
+commands after the '%0a' new line, let's check that for '127.0.0.1%0als' on the
 burpsuite repeater:
 
 That's a nice start, but we need 'ls -la'.
 Attempting to use outright space, or url-encoded space '%20':
 
 'Invalid input'.
-We will use insead the 'Using Brace Expansion' - which automatically adds
+We will use instead the 'Using Brace Expansion' - which automatically adds
 spaces between arguments wrapped between braces, in the format: '{ls,-la}':
 
 ![Figure 5.1 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/command-injections/p005_01.jpg)
-*_Figure 5.1 — Lab execution and output verification (Page 5)_*
+*Figure 5.1 — Lab execution and output verification (Page 5)*
 
 ![Figure 5.2 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/command-injections/p005_02.jpg)
-*_Figure 5.2 — Lab execution and output verification (Page 5)_*
+*Figure 5.2 — Lab execution and output verification (Page 5)*
 
 ![Figure 5.3 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/command-injections/p005_03.png)
-*_Figure 5.3 — Lab execution and output verification (Page 5)_*
+*Figure 5.3 — Lab execution and output verification (Page 5)*
 
 
 ### Bypassing Other Blacklisted Characters
@@ -204,20 +204,20 @@ echo ${PATH:0:1}
 ```
 
 
-Prints only the first charcter of the value, which is '/' . Which we will use to
+Prints only the first character of the value, which is '/' . Which we will use to
 bypass the restrictions that are in place to prevent the entry of '/' – the pure or
 the encoded form of which. We will of course will need the '/' to get ls output
-of '/home' . Lets do that on the burpsuite repeater with the input
+of '/home' . Let's do that on the burpsuite repeater with the input
 '127.0.0.1%0a{ls,${PATH:0:1}home}':
 
 ![Figure 6.1 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/command-injections/p006_01.jpg)
-*_Figure 6.1 — Lab execution and output verification (Page 6)_*
+*Figure 6.1 — Lab execution and output verification (Page 6)*
 
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/command-injections/p006_02.jpg)
-*_Figure 6.2 — Lab execution and output verification (Page 6)_*
+*Figure 6.2 — Lab execution and output verification (Page 6)*
 
 ![Figure 6.3 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/command-injections/p006_03.jpg)
-*_Figure 6.3 — Lab execution and output verification (Page 6)_*
+*Figure 6.3 — Lab execution and output verification (Page 6)*
 
 
 ### Bypassing Blacklisted Commands
@@ -235,7 +235,7 @@ continuing from where we left off – we will use the payload:
 Obfuscating the 'cat' with quotation marks in the middle of the word:
 
 ![Figure 7.1 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/command-injections/p007_01.png)
-*_Figure 7.1 — Lab execution and output verification (Page 7)_*
+*Figure 7.1 — Lab execution and output verification (Page 7)*
 
 
 ### Advanced Command Obfuscation
@@ -258,10 +258,10 @@ fCB0YWlsIC1uIDE=)
 To be command injected, using our base64 original command.
 
 ![Figure 8.1 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/command-injections/p008_01.jpg)
-*_Figure 8.1 — Lab execution and output verification (Page 8)_*
+*Figure 8.1 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.2 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/command-injections/p008_02.jpg)
-*_Figure 8.2 — Lab execution and output verification (Page 8)_*
+*Figure 8.2 — Lab execution and output verification (Page 8)*
 
 
 ### Capstone: Skills Assessment
@@ -275,12 +275,12 @@ To be command injected, using our base64 original command.
 
 *note – the challenge took me several sessions to solve, so the target
 IP and port will change throughout the screenshots. *
-lets start via entering the target server website with burpsuite browser
+let's start via entering the target server website with burpsuite browser
 (interceptor off):
 `http://<target-IP>:<target-port>`
 
 
-Lets login with the provided credentials 'guest:guest':
+Let's login with the provided credentials 'guest:guest':
 
 We get to a list of files in some directory, in a structure resembling 'ls -l' output
 format. In addition is 'tmp' directory (which is empty), and some operations on
@@ -288,13 +288,13 @@ the file – such as content view, copy, move and download. We can also search a
 file in real-time, and an advanced search:
 
 ![Figure 9.1 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/command-injections/p009_01.jpg)
-*_Figure 9.1 — Lab execution and output verification (Page 9)_*
+*Figure 9.1 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.2 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/command-injections/p009_02.jpg)
-*_Figure 9.2 — Lab execution and output verification (Page 9)_*
+*Figure 9.2 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.3 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/command-injections/p009_03.png)
-*_Figure 9.3 — Lab execution and output verification (Page 9)_*
+*Figure 9.3 — Lab execution and output verification (Page 9)*
 
 
 The vulnerable operation is the 'move':
@@ -308,16 +308,16 @@ Lest get to move a random file from the main directory to the tmp directory:
 →
 
 ![Figure 10.1 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/command-injections/p010_01.png)
-*_Figure 10.1 — Lab execution and output verification (Page 10)_*
+*Figure 10.1 — Lab execution and output verification (Page 10)*
 
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/command-injections/p010_02.png)
-*_Figure 10.2 — Lab execution and output verification (Page 10)_*
+*Figure 10.2 — Lab execution and output verification (Page 10)*
 
 ![Figure 10.3 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/command-injections/p010_03.jpg)
-*_Figure 10.3 — Lab execution and output verification (Page 10)_*
+*Figure 10.3 — Lab execution and output verification (Page 10)*
 
 
-Lets get to to the repeater:
+Let's get to to the repeater:
 
 Now, we will place the command injection in the 'from' parameter . The payload
 will be the following:
@@ -331,13 +331,13 @@ The interpretation of the payload is ';cat /../../../flag.txt;'.
 the use of '${LS_COLORS:10:1}' as ';' . HOWEVER I DID NOT TEST IT . *
 
 ![Figure 11.1 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/command-injections/p011_01.jpg)
-*_Figure 11.1 — Lab execution and output verification (Page 11)_*
+*Figure 11.1 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.2 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/command-injections/p011_02.jpg)
-*_Figure 11.2 — Lab execution and output verification (Page 11)_*
+*Figure 11.2 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.3 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/command-injections/p011_03.png)
-*_Figure 11.3 — Lab execution and output verification (Page 11)_*
+*Figure 11.3 — Lab execution and output verification (Page 11)*
 
 
 ---

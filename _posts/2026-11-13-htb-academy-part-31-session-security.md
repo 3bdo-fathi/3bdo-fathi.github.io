@@ -63,7 +63,7 @@ Then – we access the website:
 `http://xss.htb.net`
 
 ![Figure 1.1 — Lab execution and output verification (Page 1)](/assets/images/posts/htb-academy/session-security/p001_01.jpg)
-*_Figure 1.1 — Lab execution and output verification (Page 1)_*
+*Figure 1.1 — Lab execution and output verification (Page 1)*
 
 
 We log in with the provided credentials: 'heavycat106:rocknrol':
@@ -72,16 +72,16 @@ And we are logged in.
 
 Opening the Devleoper tools  →  storage (in firefox) (Ctrl+Shirt+C):
 
-We can see our cookir value, under the parameter 'auth-session'.
+We can see our cookie value, under the parameter 'auth-session'.
 
 ![Figure 2.1 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/session-security/p002_01.jpg)
-*_Figure 2.1 — Lab execution and output verification (Page 2)_*
+*Figure 2.1 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/session-security/p002_02.jpg)
-*_Figure 2.2 — Lab execution and output verification (Page 2)_*
+*Figure 2.2 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.3 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/session-security/p002_03.jpg)
-*_Figure 2.3 — Lab execution and output verification (Page 2)_*
+*Figure 2.3 — Lab execution and output verification (Page 2)*
 
 
 > **Lab Question (Page 3)**: If the HttpOnly flag was set, would the application still be vulnerable to session fixation? Answer Format: Yes or No
@@ -95,17 +95,19 @@ HttpOnly flag is designed to prevent client side scripts access to the
 cookie. It will not affect session Fixation attack.
 
 Obtaining Session Identifiers without User Interaction:
-Question: If xss.htb.net was an intranet application, would an attacker still be
-able to capture cookies via sniffing traffic if he/she got access to the company's
-VPN? Suppose that any user connected to the VPN can interact with
-xss.htb.net. Answer format: Yes or No
-Answer: Yes
-Method: assuming an internal attacker can sniff traffic from 'xss.htb.net' , and
+> **Lab Question**: If xss.htb.net was an intranet application, would an attacker still be able to capture cookies via sniffing traffic if he/she got access to the company's VPN? Suppose that any user connected to the VPN can interact with xss.htb.net. Answer format: Yes or No
+>
+> **Flag / Answer**: `Yes`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+Assuming an internal attacker can sniff traffic from 'xss.htb.net' , and
 the traffic is un-encrypted, then the attacker would be able to capture cookies
 from the application.
 
 ![Figure 3.1 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/session-security/p003_01.jpg)
-*_Figure 3.1 — Lab execution and output verification (Page 3)_*
+*Figure 3.1 — Lab execution and output verification (Page 3)*
 
 
 ### Cross-Site Scripting (XSS)
@@ -120,23 +122,31 @@ from the application.
 SSL encryption prevents sniffing from the network, not from XSS
 
 Cross-Site Request Forgery (CSRF or XSRF):
-Question: If the update-profile request was GET-based and no anti-CSRF
-protections existed, would you still be able to update Ela Stienen's profile
-through CSRF? Answer format: Yes or No
-Answer: Yes
-Method:
+> **Lab Question**: If the update-profile request was GET-based and no anti-CSRF protections existed, would you still be able to update Ela Stienen's profile through CSRF? Answer format: Yes or No
+>
+> **Flag / Answer**: `Yes`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
 
 Cross-Site Request Forgery (GET-based):
-Question: If csrf.htb.net was utilizing SSL encryption, would an attacker still be
-able to alter Julie Rogers' profile through CSRF? Answer format: Yes or No
-Answer: Yes
-Method:
+> **Lab Question**: If csrf.htb.net was utilizing SSL encryption, would an attacker still be able to alter Julie Rogers' profile through CSRF? Answer format: Yes or No
+>
+> **Flag / Answer**: `Yes`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
 
 Cross-Site Request Forgery (POST-based):
-Question: If csrf.htb.net was utilizing secure cookies, would an attacker still be
-able to leak Julie Roger's CSRF token? Answer format: Yes or No
-Answer: Yes
-Method:
+> **Lab Question**: If csrf.htb.net was utilizing secure cookies, would an attacker still be able to leak Julie Roger's CSRF token? Answer format: Yes or No
+>
+> **Flag / Answer**: `Yes`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
 
 
 ### XSS & CSRF Chaining
@@ -151,19 +161,22 @@ Method:
 ```bash
 Exploiting Weak CSRF Tokens:
 ```
-Question: Our malicious page included a user-triggered event handler (onclick).
-To evade what kind of security measure did we do that? Answer options
-(without quotation marks): "Same-Origin Policy", "Popup Blockers", "XSS
-Filters"
-Answer: Popup Blockers
-Method:
+> **Lab Question**: Our malicious page included a user-triggered event handler (onclick). To evade what kind of security measure did we do that? Answer options (without quotation marks): "Same-Origin Policy", "Popup Blockers", "XSS Filters"
+>
+> **Flag / Answer**: `Popup Blockers`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
 
 Open Redirect:
-Question: If the request to complete.html was GET-based, would you still be
-able to obtain the token via exploiting the open redirect vulnerability? Answer
-format: Yes or No
-Answer: Yes
-Method:
+> **Lab Question**: If the request to complete.html was GET-based, would you still be able to obtain the token via exploiting the open redirect vulnerability? Answer format: Yes or No
+>
+> **Flag / Answer**: `Yes`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
 
 
 ### Capstone: Skills Assessment
@@ -181,13 +194,13 @@ Then – we access the website:
 
 now, we get to a login page:
 
-We use the provded credentials: 'heavycat106:rocknrol', and login:
+We use the provided credentials: 'heavycat106:rocknrol', and login:
 
 ![Figure 6.1 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/session-security/p006_01.jpg)
-*_Figure 6.1 — Lab execution and output verification (Page 6)_*
+*Figure 6.1 — Lab execution and output verification (Page 6)*
 
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/session-security/p006_02.jpg)
-*_Figure 6.2 — Lab execution and output verification (Page 6)_*
+*Figure 6.2 — Lab execution and output verification (Page 6)*
 
 
 Checking the input fields, the 'Country' input field is susceptible to XSS, for
@@ -203,10 +216,10 @@ Now that the XSS vulnerability on the 'Country' input field is confirmed – we
 can use it to obtain the visitor auth-session.
 
 ![Figure 7.1 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/session-security/p007_01.jpg)
-*_Figure 7.1 — Lab execution and output verification (Page 7)_*
+*Figure 7.1 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.2 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/session-security/p007_02.jpg)
-*_Figure 7.2 — Lab execution and output verification (Page 7)_*
+*Figure 7.2 — Lab execution and output verification (Page 7)*
 
 
 Before we do that – first we initiate netcat listener on the arbitrary port 4444:
@@ -226,16 +239,16 @@ Now, we save – and enter the profile on incognito browser again:
 *reminder – `http://minilab.htb.net/profile?email=julie.rogers@example.com`*
 
 ![Figure 8.1 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/session-security/p008_01.jpg)
-*_Figure 8.1 — Lab execution and output verification (Page 8)_*
+*Figure 8.1 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.2 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/session-security/p008_02.png)
-*_Figure 8.2 — Lab execution and output verification (Page 8)_*
+*Figure 8.2 — Lab execution and output verification (Page 8)*
 
 
 While on the browser we get seemingly empty country:
 
 
-On the netcat listner:
+On the netcat listener:
 
 We get the auth session of the incognito browser, confirming the XSS payload
 works, and can be used to obtain the auth session of anyone visiting.
@@ -244,10 +257,10 @@ But the auth-session of the incognito browser doesn't helps us – we need the
 admin's auth-session.
 
 ![Figure 9.1 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/session-security/p009_01.jpg)
-*_Figure 9.1 — Lab execution and output verification (Page 9)_*
+*Figure 9.1 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.2 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/session-security/p009_02.jpg)
-*_Figure 9.2 — Lab execution and output verification (Page 9)_*
+*Figure 9.2 — Lab execution and output verification (Page 9)*
 
 
 For we have the following endpoint:
@@ -272,32 +285,32 @@ But more importantly – on the netcat listener:
 
 We get the admin's auth-session.
 
-On the incognito browser – lets put it as our auth-session, using developer
+On the incognito browser – let's put it as our auth-session, using developer
 tools  →  Storage:
 
 ![Figure 10.1 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/session-security/p010_01.jpg)
-*_Figure 10.1 — Lab execution and output verification (Page 10)_*
+*Figure 10.1 — Lab execution and output verification (Page 10)*
 
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/session-security/p010_02.jpg)
-*_Figure 10.2 — Lab execution and output verification (Page 10)_*
+*Figure 10.2 — Lab execution and output verification (Page 10)*
 
 ![Figure 10.3 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/session-security/p010_03.jpg)
-*_Figure 10.3 — Lab execution and output verification (Page 10)_*
+*Figure 10.3 — Lab execution and output verification (Page 10)*
 
 
 And refresh:
 
 We are now the admin.
 
-Lets change his visibility to public, then access his profile with his listed email:
+Let's change his visibility to public, then access his profile with his listed email:
 'superadmin@htb.net'
 `http://minilab.htb.net/profile?email=superadmin@htb.net`
 
 ![Figure 11.1 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/session-security/p011_01.jpg)
-*_Figure 11.1 — Lab execution and output verification (Page 11)_*
+*Figure 11.1 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.2 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/session-security/p011_02.jpg)
-*_Figure 11.2 — Lab execution and output verification (Page 11)_*
+*Figure 11.2 — Lab execution and output verification (Page 11)*
 
 
 > **Lab Question (Page 12)**: Go through the PCAP file residing in the admin's public profile and identify the flag. Answer format: FLAG{string}
@@ -313,10 +326,10 @@ the admin user page:
 It will be downloaded as 'download-pcap.pcap'.
 
 ![Figure 12.1 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/session-security/p012_01.jpg)
-*_Figure 12.1 — Lab execution and output verification (Page 12)_*
+*Figure 12.1 — Lab execution and output verification (Page 12)*
 
 ![Figure 12.2 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/session-security/p012_02.jpg)
-*_Figure 12.2 — Lab execution and output verification (Page 12)_*
+*Figure 12.2 — Lab execution and output verification (Page 12)*
 
 
 We will open the file with wireshark, and as we are told the format is
@@ -328,7 +341,7 @@ We can see in that first packet matching the filter – in the HTTP 'token'
 parameter – the flag is being used as the parameter's value.
 
 ![Figure 13.1 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/session-security/p013_01.jpg)
-*_Figure 13.1 — Lab execution and output verification (Page 13)_*
+*Figure 13.1 — Lab execution and output verification (Page 13)*
 
 
 ---

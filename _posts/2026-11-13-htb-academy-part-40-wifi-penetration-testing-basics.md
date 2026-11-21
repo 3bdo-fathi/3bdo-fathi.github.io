@@ -54,8 +54,7 @@ This module covers the core fundamentals of Wi-Fi penetration testing. We config
 #### Technical Methodology & Exploit Execution:
 
 ```bash
-xfreerdp /v:<Target IP> /u:<username> /p:<password>
-/dynamic-resolution
+xfreerdp /v:<Target IP> /u:<username> /p:<password> /dynamic-resolution
 ```
 
 this operation will be referred throughout the writeup as 'RDP login'.
@@ -72,14 +71,22 @@ the default credentials are 'wifi:wifi', unless specified otherwise.
 #### Technical Methodology & Exploit Execution:
 
 we run the command:
+
+```bash
 iw list
+```
+
 and look for 'software interface modes'
 
 
-Question: Follow the steps shown in the section to scan for available WiFi
-networks. What is the ESSID name of the 3rd WiFi Network (Cell 03)?
-Answer: HackTheBox-5G
-Method: we run the wifi scan command:
+> **Lab Question**: Follow the steps shown in the section to scan for available WiFi networks. What is the ESSID name of the 3rd WiFi Network (Cell 03)?
+>
+> **Flag / Answer**: `HackTheBox-5G`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We run the wifi scan command:
 iwlist scan
 and go for cell 03:
 
@@ -87,13 +94,13 @@ and go for cell 03:
 *
 
 ![Figure 2.1 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p002_01.jpg)
-*_Figure 2.1 — Lab execution and output verification (Page 2)_*
+*Figure 2.1 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p002_02.jpg)
-*_Figure 2.2 — Lab execution and output verification (Page 2)_*
+*Figure 2.2 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.3 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p002_03.jpg)
-*_Figure 2.3 — Lab execution and output verification (Page 2)_*
+*Figure 2.3 — Lab execution and output verification (Page 2)*
 
 
 ### Interface Modes
@@ -112,11 +119,14 @@ Mode
 Aircrack-ng Essentials
 Airmon-ng:
 ```
-Question: Activate monitor mode using airmon-ng. How many potentially
-problematic processes are detected? (Please provide your answer in digit
-format, e.g., 3)
-Answer: 4
-Method: first, we run
+> **Lab Question**: Activate monitor mode using airmon-ng. How many potentially problematic processes are detected? (Please provide your answer in digit format, e.g., 3)
+>
+> **Flag / Answer**: `4`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+First, we run
 ```bash
 sudo airmon-ng
 ```
@@ -131,10 +141,10 @@ sudo airmon-ng start wlan0
 And observe that there are 4 protentional problematic processes are detected
 
 ![Figure 3.1 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p003_01.jpg)
-*_Figure 3.1 — Lab execution and output verification (Page 3)_*
+*Figure 3.1 — Lab execution and output verification (Page 3)*
 
 ![Figure 3.2 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p003_02.jpg)
-*_Figure 3.2 — Lab execution and output verification (Page 3)_*
+*Figure 3.2 — Lab execution and output verification (Page 3)*
 
 
 > **Lab Question (Page 4)**: Activate monitor mode using airmon-ng. What is the name of the wireless driver being utilized?
@@ -151,7 +161,7 @@ sudo airmon-ng start wlan0
 we look for the wireless driver:
 
 ![Figure 4.1 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p004_01.jpg)
-*_Figure 4.1 — Lab execution and output verification (Page 4)_*
+*Figure 4.1 — Lab execution and output verification (Page 4)*
 
 
 ### Airodump-ng
@@ -164,7 +174,11 @@ we look for the wireless driver:
 #### Technical Methodology & Exploit Execution:
 
 First, we run
+
+```bash
 iwconfig
+```
+
 to determine the wifi interface name:
 
 It's 'wlan0mon'.
@@ -178,10 +192,10 @@ sudo airodump-ng wlan0mon
 And observe that 'HackTheBox' networks operates on channel 11
 
 ![Figure 5.1 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p005_01.jpg)
-*_Figure 5.1 — Lab execution and output verification (Page 5)_*
+*Figure 5.1 — Lab execution and output verification (Page 5)*
 
 ![Figure 5.2 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p005_02.png)
-*_Figure 5.2 — Lab execution and output verification (Page 5)_*
+*Figure 5.2 — Lab execution and output verification (Page 5)*
 
 
 > **Lab Question (Page 6)**: What is the ESSID of the WiFi network operating on the 5 GHz band?
@@ -197,10 +211,14 @@ sudo airodump-ng wlan0mon --band a
 ```
 
 
-Question: What is the ESSID of the WiFi network to which all the clients are
-currently connected?
-Answer: CyberNet-Secure
-Method: running the command:
+> **Lab Question**: What is the ESSID of the WiFi network to which all the clients are currently connected?
+>
+> **Flag / Answer**: `CyberNet-Secure`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+Running the command:
 ```bash
 sudo airodump-ng wlan0mon
 ```
@@ -210,10 +228,10 @@ We see the all the clients, which are listen in the second station, have the sam
 MAC address ('BSSID' – 'Basic Service Set Identifier') of 'CyberNet-Secure')
 
 ![Figure 6.1 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p006_01.jpg)
-*_Figure 6.1 — Lab execution and output verification (Page 6)_*
+*Figure 6.1 — Lab execution and output verification (Page 6)*
 
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p006_02.jpg)
-*_Figure 6.2 — Lab execution and output verification (Page 6)_*
+*Figure 6.2 — Lab execution and output verification (Page 6)*
 
 
 ### Airgraph-ng
@@ -242,13 +260,13 @@ and selecting google chrome (for convenience)
 And count the white boxes, they represent clients.
 
 ![Figure 7.1 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p007_01.jpg)
-*_Figure 7.1 — Lab execution and output verification (Page 7)_*
+*Figure 7.1 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.2 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p007_02.jpg)
-*_Figure 7.2 — Lab execution and output verification (Page 7)_*
+*Figure 7.2 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.3 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p007_03.jpg)
-*_Figure 7.3 — Lab execution and output verification (Page 7)_*
+*Figure 7.3 — Lab execution and output verification (Page 7)*
 
 
 > **Lab Question (Page 8)**: Use airgraph-ng on the file /opt/data.csv to create a graph of Clients to AP Relationship (CAPR). How many clients are connected to the AP 'CyberNet-Secure'? (Answer in digit format: e.g., 3)
@@ -263,20 +281,23 @@ Secure':
 
 And we can observe that the Number of Clients is 6.
 
-Question: Use airgraph-ng on the file /opt/data.csv to create a Common Probe
-graph (CPG). How many clients are probing for the AP 'HTB-Wireless'? (Answer
-in digit format: e.g., 3)
-Answer: 2
-Method: on the same graph we zoon in on the access point of 'HTB-Wireless':
+> **Lab Question**: Use airgraph-ng on the file /opt/data.csv to create a Common Probe graph (CPG). How many clients are probing for the AP 'HTB-Wireless'? (Answer in digit format: e.g., 3)
+>
+> **Flag / Answer**: `2`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+On the same graph we zoon in on the access point of 'HTB-Wireless':
 
 
 And we can observe that the Number of Clients is 2.
 
 ![Figure 8.1 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p008_01.png)
-*_Figure 8.1 — Lab execution and output verification (Page 8)_*
+*Figure 8.1 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.2 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p008_02.jpg)
-*_Figure 8.2 — Lab execution and output verification (Page 8)_*
+*Figure 8.2 — Lab execution and output verification (Page 8)*
 
 
 ### Aireplay-ng
@@ -299,21 +320,25 @@ sudo aireplay-ng --test wlan0mon
 ```
 
 
-Question: How many clients are connected to 'CyberNet-Secure'? (Answer in
-digit format: e.g., 3)
-Answer: 4
-Method: we run the view wifi access points command:
+> **Lab Question**: How many clients are connected to 'CyberNet-Secure'? (Answer in digit format: e.g., 3)
+>
+> **Flag / Answer**: `4`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We run the view wifi access points command:
 ```bash
 sudo airodump-ng wlan0mon
 ```
-and we observe 4 clients, which all have the MAC adderss of 'CyberNet-Secure',
+and we observe 4 clients, which all have the MAC address of 'CyberNet-Secure',
 indicating they connected to that access point.
 
 ![Figure 9.1 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p009_01.jpg)
-*_Figure 9.1 — Lab execution and output verification (Page 9)_*
+*Figure 9.1 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.2 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p009_02.jpg)
-*_Figure 9.2 — Lab execution and output verification (Page 9)_*
+*Figure 9.2 — Lab execution and output verification (Page 9)*
 
 
 ### Airdecap-ng
@@ -327,8 +352,7 @@ indicating they connected to that access point.
 
 we run the file decrypt using the command:
 ```bash
-sudo airdecap-ng -p 'Password123!!!!!!' -e "CyberNet-Secure"
-/opt/decrypt.cap
+sudo airdecap-ng -p 'Password123!!!!!!' -e "CyberNet-Secure" /opt/decrypt.cap
 ```
 
 
@@ -343,10 +367,10 @@ http.request.method == "POST"
 We have 1 packet, containing the user and password.
 
 ![Figure 10.1 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p010_01.jpg)
-*_Figure 10.1 — Lab execution and output verification (Page 10)_*
+*Figure 10.1 — Lab execution and output verification (Page 10)*
 
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p010_02.png)
-*_Figure 10.2 — Lab execution and output verification (Page 10)_*
+*Figure 10.2 — Lab execution and output verification (Page 10)*
 
 
 ### Aircrack-ng
@@ -362,10 +386,14 @@ same as previous question
 ```bash
 Aircrack-ng:
 ```
-Question: Utilize Aircrack-ng to crack the WEP key from the file located at
-"/opt/WEP .ivs" and submit the found key as the answer.
-Answer: AE:5B:7F:3A:03:D0:AF:9B:F6:8D:A5:E2:C7
-Method: we run the command:
+> **Lab Question**: Utilize Aircrack-ng to crack the WEP key from the file located at "/opt/WEP .ivs" and submit the found key as the answer.
+>
+> **Flag / Answer**: `AE:5B:7F:3A:03:D0:AF:9B:F6:8D:A5:E2:C7`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We run the command:
 ```bash
 aircrack-ng -K /opt/WEP.ivs
 ```
@@ -375,10 +403,10 @@ aircrack-ng -K /opt/WEP.ivs
 *
 
 ![Figure 11.1 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p011_01.jpg)
-*_Figure 11.1 — Lab execution and output verification (Page 11)_*
+*Figure 11.1 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.2 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p011_02.jpg)
-*_Figure 11.2 — Lab execution and output verification (Page 11)_*
+*Figure 11.2 — Lab execution and output verification (Page 11)*
 
 
 > **Lab Question (Page 12)**: Utilize Aircrack-ng to crack the WPA key for the ESSID "Coherer" from the file located at "/opt/WPA_Capture.pcap" and submit the found key as the answer .
@@ -397,10 +425,10 @@ using the wordlist in '/opt/wordlist.txt':
 We see 'Coherer' ID is 1, so we enter index 1:
 
 ![Figure 12.1 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p012_01.jpg)
-*_Figure 12.1 — Lab execution and output verification (Page 12)_*
+*Figure 12.1 — Lab execution and output verification (Page 12)*
 
 ![Figure 12.2 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p012_02.jpg)
-*_Figure 12.2 — Lab execution and output verification (Page 12)_*
+*Figure 12.2 — Lab execution and output verification (Page 12)*
 
 
 ### Connecting to Wi-Fi Networks
@@ -422,20 +450,23 @@ curl http://192.168.1.1
 ```
 
 
-Question: Connect to the WEP Wi-Fi network named "HackTheBox-WEP" using
-the key "1A2B3C4D5E". Once connected, locate the flag at the IP address
-192.168.2.1.
-Answer: HTB{W3p_!s_EasY}
-Method: same process as the question above:
+> **Lab Question**: Connect to the WEP Wi-Fi network named "HackTheBox-WEP" using the key "1A2B3C4D5E". Once connected, locate the flag at the IP address 192.168.2.1.
+>
+> **Flag / Answer**: `HTB{W3p_!s_EasY}`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+Same process as the question above:
 
 ![Figure 13.1 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p013_01.jpg)
-*_Figure 13.1 — Lab execution and output verification (Page 13)_*
+*Figure 13.1 — Lab execution and output verification (Page 13)*
 
 ![Figure 13.2 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p013_02.jpg)
-*_Figure 13.2 — Lab execution and output verification (Page 13)_*
+*Figure 13.2 — Lab execution and output verification (Page 13)*
 
 ![Figure 13.3 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p013_03.jpg)
-*_Figure 13.3 — Lab execution and output verification (Page 13)_*
+*Figure 13.3 — Lab execution and output verification (Page 13)*
 
 
 > **Lab Question (Page 14)**: Connect to the WPA-Enterprise Wi-Fi network named "HTB-Corp" with username "HTB\Sentinal" and password "sentinal". Once connected, locate the flag at the IP address 192.168.3.1.
@@ -448,13 +479,13 @@ Method: same process as the question above:
 we connect to the network using the following parameters:
 
 *we do make sure to tick 'No CA certificate is required' . *
-And poroceed the same:
+And proceed the same:
 
 ![Figure 14.1 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p014_01.jpg)
-*_Figure 14.1 — Lab execution and output verification (Page 14)_*
+*Figure 14.1 — Lab execution and output verification (Page 14)*
 
 ![Figure 14.2 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p014_02.jpg)
-*_Figure 14.2 — Lab execution and output verification (Page 14)_*
+*Figure 14.2 — Lab execution and output verification (Page 14)*
 
 
 ### Finding Hidden SSIDs
@@ -482,7 +513,7 @@ We can observe that 'CyberNet-Secure has the same BSSID of the mentioned
 BSSID.
 
 ![Figure 15.1 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p015_01.jpg)
-*_Figure 15.1 — Lab execution and output verification (Page 15)_*
+*Figure 15.1 — Lab execution and output verification (Page 15)*
 
 
 > **Lab Question (Page 16)**: Identify the name of the hidden SSID with the BSSID a2:a6:32:1b:29:d5 and submit it as your answer.
@@ -499,10 +530,14 @@ sudo mdk3 wlan0mon p -b u -c 1 -t a2:a6:32:1b:29:d5
 bruteforcing all possible values:
 
 
-Question: Identify the name of the hidden SSID with the BSSID
-d2:a3:32:1b:29:d5 and submit it as your answer.
-Answer: FreeWifi
-Method: we run run bruteforce from the wordlist '/opt/wordlist.txt', using the
+> **Lab Question**: Identify the name of the hidden SSID with the BSSID d2:a3:32:1b:29:d5 and submit it as your answer.
+>
+> **Flag / Answer**: `FreeWifi`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We run run bruteforce from the wordlist '/opt/wordlist.txt', using the
 command:
 ```bash
 sudo mdk3 wlan0mon p -f /opt/wordlist.txt -t
@@ -510,10 +545,10 @@ d2:a3:32:1b:29:d5
 ```
 
 ![Figure 16.1 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p016_01.jpg)
-*_Figure 16.1 — Lab execution and output verification (Page 16)_*
+*Figure 16.1 — Lab execution and output verification (Page 16)*
 
 ![Figure 16.2 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p016_02.jpg)
-*_Figure 16.2 — Lab execution and output verification (Page 16)_*
+*Figure 16.2 — Lab execution and output verification (Page 16)*
 
 
 ### Bypassing Mac Filtering
@@ -525,7 +560,7 @@ d2:a3:32:1b:29:d5
 
 #### Technical Methodology & Exploit Execution:
 
-first lets start the monitor mode:
+first let's start the monitor mode:
 ```bash
 sudo airmon-ng start wlan0
 ```
@@ -536,7 +571,7 @@ sudo airodump-ng wlan0mon --band a
 ```
 
 ![Figure 17.1 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p017_01.png)
-*_Figure 17.1 — Lab execution and output verification (Page 17)_*
+*Figure 17.1 — Lab execution and output verification (Page 17)*
 
 
 > **Lab Question (Page 18)**: Execute the MAC Filtering bypass as demonstrated in the section to establish a connection to the 5 GHz band. Once connected, locate the flag at IP address 192.168.2.1.
@@ -566,10 +601,10 @@ sudo ifconfig wlan0 up;
 ```
 
 ![Figure 18.1 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p018_01.jpg)
-*_Figure 18.1 — Lab execution and output verification (Page 18)_*
+*Figure 18.1 — Lab execution and output verification (Page 18)*
 
 ![Figure 18.2 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p018_02.jpg)
-*_Figure 18.2 — Lab execution and output verification (Page 18)_*
+*Figure 18.2 — Lab execution and output verification (Page 18)*
 
 
 once changed (which can be confirmed with 'ifconfig wlan0' command), we can
@@ -587,7 +622,7 @@ cat index.html
 ```
 
 ![Figure 19.1 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p019_01.png)
-*_Figure 19.1 — Lab execution and output verification (Page 19)_*
+*Figure 19.1 — Lab execution and output verification (Page 19)*
 
 
 ### Capstone: Skills Assessment
@@ -613,10 +648,10 @@ sudo mdk3 wlan0mon p -b u -c 1 -t D8:D6:3D:EB:29:D5
 on the BSSID:
 
 ![Figure 20.1 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p020_01.jpg)
-*_Figure 20.1 — Lab execution and output verification (Page 20)_*
+*Figure 20.1 — Lab execution and output verification (Page 20)*
 
 ![Figure 20.2 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p020_02.jpg)
-*_Figure 20.2 — Lab execution and output verification (Page 20)_*
+*Figure 20.2 — Lab execution and output verification (Page 20)*
 
 
 > **Lab Question (Page 21)**: What is the password for the WiFi network with the BSSID D8:D6:3D:EB:29:D5?
@@ -649,10 +684,10 @@ sudo aireplay-ng --deauth 10 -a D8:D6:3D:EB:29:D5 -c
 ```
 
 ![Figure 21.1 — Lab execution and output verification (Page 21)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p021_01.jpg)
-*_Figure 21.1 — Lab execution and output verification (Page 21)_*
+*Figure 21.1 — Lab execution and output verification (Page 21)*
 
 ![Figure 21.2 — Lab execution and output verification (Page 21)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p021_02.jpg)
-*_Figure 21.2 — Lab execution and output verification (Page 21)_*
+*Figure 21.2 — Lab execution and output verification (Page 21)*
 
 
 And on the initial terminal:
@@ -668,10 +703,10 @@ sudo aircrack-ng -w wordlist.txt -b D8:D6:3D:EB:29:D5
 capture-04.cap
 
 ![Figure 22.1 — Lab execution and output verification (Page 22)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p022_01.jpg)
-*_Figure 22.1 — Lab execution and output verification (Page 22)_*
+*Figure 22.1 — Lab execution and output verification (Page 22)*
 
 ![Figure 22.2 — Lab execution and output verification (Page 22)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p022_02.png)
-*_Figure 22.2 — Lab execution and output verification (Page 22)_*
+*Figure 22.2 — Lab execution and output verification (Page 22)*
 
 
 > **Lab Question (Page 23)**: Connect to the WiFi network and submit the flag found at IP 192.168.1.1 or 192.168.2.1.
@@ -699,10 +734,10 @@ Now we connect to the hidden network with the obtained password, while we
 have in 'wlan0' interface the client's MAC address:
 
 ![Figure 23.1 — Lab execution and output verification (Page 23)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p023_01.jpg)
-*_Figure 23.1 — Lab execution and output verification (Page 23)_*
+*Figure 23.1 — Lab execution and output verification (Page 23)*
 
 ![Figure 23.2 — Lab execution and output verification (Page 23)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p023_02.png)
-*_Figure 23.2 — Lab execution and output verification (Page 23)_*
+*Figure 23.2 — Lab execution and output verification (Page 23)*
 
 
 We know the connection was successful if we have an IP address on the
@@ -712,10 +747,10 @@ network:
 Then all we have to do is to wget 'index.html' from 172.168.1.1 and read it:
 
 ![Figure 24.1 — Lab execution and output verification (Page 24)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p024_01.jpg)
-*_Figure 24.1 — Lab execution and output verification (Page 24)_*
+*Figure 24.1 — Lab execution and output verification (Page 24)*
 
 ![Figure 24.2 — Lab execution and output verification (Page 24)](/assets/images/posts/htb-academy/wifi-penetration-testing-basics/p024_02.jpg)
-*_Figure 24.2 — Lab execution and output verification (Page 24)_*
+*Figure 24.2 — Lab execution and output verification (Page 24)*
 
 
 ---

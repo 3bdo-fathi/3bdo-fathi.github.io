@@ -68,7 +68,7 @@ using the '-s' flag to silence unnecessary output:
 We got the value 'forum'.
 
 ![Figure 1.1 — Lab execution and output verification (Page 1)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p001_01.jpg)
-*_Figure 1.1 — Lab execution and output verification (Page 1)_*
+*Figure 1.1 — Lab execution and output verification (Page 1)*
 
 
 ### Page Fuzzing
@@ -91,20 +91,20 @@ ffuf -w /usr/share/seclists/Discovery/Web-Content/web-extensions.txt:FUZZ -u htt
 *
 *
 
-The extension 'php' returned status code 200 (success), lets make another scan
+The extension 'php' returned status code 200 (success), let's make another scan
 for php pages in '/blog':
 ```bash
 ffuf -w /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-small.txt:FUZZ -u http://<target-IP>:<target-port>/blog/FUZZ.php -s
 ```
 
 ![Figure 2.1 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p002_01.jpg)
-*_Figure 2.1 — Lab execution and output verification (Page 2)_*
+*Figure 2.1 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p002_02.jpg)
-*_Figure 2.2 — Lab execution and output verification (Page 2)_*
+*Figure 2.2 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.3 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p002_03.jpg)
-*_Figure 2.3 — Lab execution and output verification (Page 2)_*
+*Figure 2.3 — Lab execution and output verification (Page 2)*
 
 
 Going for the discovered URL on browser:
@@ -117,8 +117,7 @@ the need to assume the path-name '/index' in the original technique. However,
 due to the nature of 2 word-lists, the bruteforcing of this method is a far more
 lengthy process, taking approximately 10 minutes:
 ```bash
-ffuf -w /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-small.txt:FUZZ1 -w
-/usr/share/seclists/Discovery/Web-Content/web-extensions.txt:FUZZ2 -u http://`<target-IP>`:<target-
+ffuf -w /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-small.txt:FUZZ1 -w /usr/share/seclists/Discovery/Web-Content/web-extensions.txt:FUZZ2 -u http://`<target-IP>`:<target-
 port>/blog/FUZZ1FUZZ2 -mc 200 -fs 0
 ```
 
@@ -127,13 +126,13 @@ port>/blog/FUZZ1FUZZ2 -mc 200 -fs 0
 *
 
 ![Figure 3.1 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p003_01.jpg)
-*_Figure 3.1 — Lab execution and output verification (Page 3)_*
+*Figure 3.1 — Lab execution and output verification (Page 3)*
 
 ![Figure 3.2 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p003_02.jpg)
-*_Figure 3.2 — Lab execution and output verification (Page 3)_*
+*Figure 3.2 — Lab execution and output verification (Page 3)*
 
 ![Figure 3.3 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p003_03.jpg)
-*_Figure 3.3 — Lab execution and output verification (Page 3)_*
+*Figure 3.3 — Lab execution and output verification (Page 3)*
 
 
 ### Recursive Fuzzing
@@ -145,7 +144,7 @@ port>/blog/FUZZ1FUZZ2 -mc 200 -fs 0
 
 #### Technical Methodology & Exploit Execution:
 
-lets run recursive search for php files using the command:
+let's run recursive search for php files using the command:
 ```bash
 ffuf -w /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-small.txt:FUZZ -u http://<target-IP>:<target-port>/FUZZ -recursion -recursion-depth 1 -e .php -v -mc 200
 -fs  0
@@ -159,13 +158,13 @@ then, we enter the website:
 `http://<target-IP>:<target-port>/forum/flag.php`
 
 ![Figure 4.1 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p004_01.jpg)
-*_Figure 4.1 — Lab execution and output verification (Page 4)_*
+*Figure 4.1 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.2 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p004_02.jpg)
-*_Figure 4.2 — Lab execution and output verification (Page 4)_*
+*Figure 4.2 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.3 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p004_03.jpg)
-*_Figure 4.3 — Lab execution and output verification (Page 4)_*
+*Figure 4.3 — Lab execution and output verification (Page 4)*
 
 
 ### Sub-domain Fuzzing
@@ -191,10 +190,10 @@ The only result which appears on the scan results and not in the section's guide
 is 'customer', so that is the subdomain we seek.
 
 ![Figure 5.1 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p005_01.jpg)
-*_Figure 5.1 — Lab execution and output verification (Page 5)_*
+*Figure 5.1 — Lab execution and output verification (Page 5)*
 
 ![Figure 5.2 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p005_02.jpg)
-*_Figure 5.2 — Lab execution and output verification (Page 5)_*
+*Figure 5.2 — Lab execution and output verification (Page 5)*
 
 
 ### Filtering Results
@@ -223,7 +222,7 @@ wordlist) – however that will result in flooding of 'dummy' results:
 ```
 
 ![Figure 6.1 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p006_01.jpg)
-*_Figure 6.1 — Lab execution and output verification (Page 6)_*
+*Figure 6.1 — Lab execution and output verification (Page 6)*
 
 
 *
@@ -233,7 +232,7 @@ wordlist) – however that will result in flooding of 'dummy' results:
 *
 
 All of which has the size of 986 bytes.
-So lets filter that size:
+So let's filter that size:
 ```bash
 ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt:FUZZ -u http://academy.htb:<target-port>/ -H 'Host: FUZZ.academy.htb' -fs 986
 ```
@@ -246,19 +245,19 @@ The result which does not appears in the section's guide is 'test' . So that is 
 result.
 
 ![Figure 7.1 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p007_01.png)
-*_Figure 7.1 — Lab execution and output verification (Page 7)_*
+*Figure 7.1 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.2 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p007_02.jpg)
-*_Figure 7.2 — Lab execution and output verification (Page 7)_*
+*Figure 7.2 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.3 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p007_03.jpg)
-*_Figure 7.3 — Lab execution and output verification (Page 7)_*
+*Figure 7.3 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.4 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p007_04.jpg)
-*_Figure 7.4 — Lab execution and output verification (Page 7)_*
+*Figure 7.4 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.5 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p007_05.jpg)
-*_Figure 7.5 — Lab execution and output verification (Page 7)_*
+*Figure 7.5 — Lab execution and output verification (Page 7)*
 
 
 ### Parameter Fuzzing - GET
@@ -288,13 +287,13 @@ filter as we shown in the previous section. *
 *
 
 ![Figure 8.1 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p008_01.jpg)
-*_Figure 8.1 — Lab execution and output verification (Page 8)_*
+*Figure 8.1 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.2 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p008_02.png)
-*_Figure 8.2 — Lab execution and output verification (Page 8)_*
+*Figure 8.2 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.3 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p008_03.jpg)
-*_Figure 8.3 — Lab execution and output verification (Page 8)_*
+*Figure 8.3 — Lab execution and output verification (Page 8)*
 
 
 ### Value Fuzzing
@@ -334,17 +333,17 @@ urlencoded'
 ```
 
 ![Figure 9.1 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p009_01.jpg)
-*_Figure 9.1 — Lab execution and output verification (Page 9)_*
+*Figure 9.1 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.2 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p009_02.jpg)
-*_Figure 9.2 — Lab execution and output verification (Page 9)_*
+*Figure 9.2 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.3 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p009_03.jpg)
-*_Figure 9.3 — Lab execution and output verification (Page 9)_*
+*Figure 9.3 — Lab execution and output verification (Page 9)*
 
 
 ![Figure 10.1 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p010_01.jpg)
-*_Figure 10.1 — Lab execution and output verification (Page 10)_*
+*Figure 10.1 — Lab execution and output verification (Page 10)*
 
 
 ### Capstone: Skills Assessment
@@ -356,7 +355,7 @@ urlencoded'
 
 #### Technical Methodology & Exploit Execution:
 
-first lets link the vhost 'academy.htb' to the target IP in the
+first let's link the vhost 'academy.htb' to the target IP in the
 /etc/hosts':
 ```bash
 sudo nano /etc/hosts
@@ -365,7 +364,7 @@ sudo nano /etc/hosts
 `<target-IP>` academy.htb
 
 
-Now when that's link – lets run vhost subdomain bruteforce, using the usual
+Now when that's link – let's run vhost subdomain bruteforce, using the usual
 'subdomains-top1million-5000.txt' wordlist:
 ```bash
 ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt:FUZZ -u http://academy.htb:<target-port>/ -H 'Host: FUZZ.academy.htb' -fs 985
@@ -376,13 +375,13 @@ ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt:FUZZ -
 *
 
 ![Figure 11.1 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p011_01.jpg)
-*_Figure 11.1 — Lab execution and output verification (Page 11)_*
+*Figure 11.1 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.2 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p011_02.jpg)
-*_Figure 11.2 — Lab execution and output verification (Page 11)_*
+*Figure 11.2 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.3 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p011_03.jpg)
-*_Figure 11.3 — Lab execution and output verification (Page 11)_*
+*Figure 11.3 — Lab execution and output verification (Page 11)*
 
 
 > **Lab Question (Page 12)**: Before you run your page fuzzing scan, you should first run an extension fuzzing scan. What are the different extensions accepted by the domains?
@@ -403,7 +402,7 @@ sudo nano /etc/hosts
 `<target-IP>` archive.academy.htb
 
 
-Now lets put the found subdomain in a file called 'found_subs.txt', along with
+Now let's put the found subdomain in a file called 'found_subs.txt', along with
 the main 'academy' domain:
 ```bash
 echo 'academy
@@ -413,16 +412,15 @@ faculty
 archive' > found_subs.txt
 
 ![Figure 12.1 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p012_01.jpg)
-*_Figure 12.1 — Lab execution and output verification (Page 12)_*
+*Figure 12.1 — Lab execution and output verification (Page 12)*
 
 ![Figure 12.2 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p012_02.jpg)
-*_Figure 12.2 — Lab execution and output verification (Page 12)_*
+*Figure 12.2 — Lab execution and output verification (Page 12)*
 
 
 Now we are ready to run the ffuf:
 ```bash
-ffuf -w found_subs.txt:SUB -w
-/usr/share/seclists/Discovery/Web-Content/web-extensions.txt:EXT -u http://SUB.academy.htb:<target-port>/indexEXT
+ffuf -w found_subs.txt:SUB -w /usr/share/seclists/Discovery/Web-Content/web-extensions.txt:EXT -u http://SUB.academy.htb:<target-port>/indexEXT
 ```
 *yes, we can use variables 'SUB' and 'EXT' instead of 'FUZZ' . *:
 
@@ -433,13 +431,13 @@ ffuf -w found_subs.txt:SUB -w
 There are 3 extensions overall: php,phps,php7
 
 ![Figure 13.1 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p013_01.jpg)
-*_Figure 13.1 — Lab execution and output verification (Page 13)_*
+*Figure 13.1 — Lab execution and output verification (Page 13)*
 
 ![Figure 13.2 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p013_02.jpg)
-*_Figure 13.2 — Lab execution and output verification (Page 13)_*
+*Figure 13.2 — Lab execution and output verification (Page 13)*
 
 ![Figure 13.3 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p013_03.jpg)
-*_Figure 13.3 — Lab execution and output verification (Page 13)_*
+*Figure 13.3 — Lab execution and output verification (Page 13)*
 
 
 > **Lab Question (Page 14)**: One of the pages you will identify should say 'You don't have access!'. What is the full page URL?
@@ -452,8 +450,7 @@ There are 3 extensions overall: php,phps,php7
 first we will use recursive enumeration to find paths and sub-paths.
 Depth 2 will suffice:
 ```bash
-ffuf -w found_subs.txt:SUB -w
-/usr/share/seclists/Discovery/Web-Content/directory-list-
+ffuf -w found_subs.txt:SUB -w /usr/share/seclists/Discovery/Web-Content/directory-list-
 2.3-small.txt:FUZZ -u http://SUB.academy.htb:`<target-port>`/FUZZ -recursion -recursion-depth 2 -fs 0
 ```
 
@@ -464,10 +461,10 @@ ffuf -w found_subs.txt:SUB -w
 The scan found the path 'courses', on the subdomains 'archive' and 'faculty'.
 
 ![Figure 14.1 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p014_01.jpg)
-*_Figure 14.1 — Lab execution and output verification (Page 14)_*
+*Figure 14.1 — Lab execution and output verification (Page 14)*
 
 ![Figure 14.2 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p014_02.jpg)
-*_Figure 14.2 — Lab execution and output verification (Page 14)_*
+*Figure 14.2 — Lab execution and output verification (Page 14)*
 
 
 Now we will look for the file, somewhere within the found path.
@@ -483,47 +480,45 @@ Similarly, let's put the found extensions from the previous question to a file
 called 'found_exts.txt':
 ```bash
 echo 'php
-phps
+phps php7' > found_exts.txt
 ```
-php7' > found_exts.txt
 
 
 Now we are ready to begin the scan for the file-name, throughout the
 subdomains, paths, and extensions – we will scour the 'directory-list-2.3-
 small.txt' wordlist to find the correct file-name:
 ```bash
-ffuf -w found_subs.txt:SUB -w found_paths.txt:PATH -w
-/usr/share/seclists/Discovery/Web-Content/directory-list-
+ffuf -w found_subs.txt:SUB -w found_paths.txt:PATH -w /usr/share/seclists/Discovery/Web-Content/directory-list-
 2.3-small.txt:FUZZ -w found_exts.txt:EXT -u
 `http://SUB.academy.htb:<target-port>/PATHFUZZ.EXT -mc 200 -`
 ```
 fs 0
 
 ![Figure 15.1 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p015_01.jpg)
-*_Figure 15.1 — Lab execution and output verification (Page 15)_*
+*Figure 15.1 — Lab execution and output verification (Page 15)*
 
 ![Figure 15.2 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p015_02.jpg)
-*_Figure 15.2 — Lab execution and output verification (Page 15)_*
+*Figure 15.2 — Lab execution and output verification (Page 15)*
 
 
 The scan found the filename 'linux-security' , along with the subdomain
-'faculty' , the path '/courses' and the extension 'php7' – lets visit that page:
+'faculty' , the path '/courses' and the extension 'php7' – let's visit that page:
 `http://faculty.academy.htb:<target-port>/courses/linux-security.php7`
 
 or to fit the answer format:
 `http://faculty.academy.htb:PORT/courses/linux-security.php7`
 
 ![Figure 16.1 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p016_01.png)
-*_Figure 16.1 — Lab execution and output verification (Page 16)_*
+*Figure 16.1 — Lab execution and output verification (Page 16)*
 
 ![Figure 16.2 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p016_02.jpg)
-*_Figure 16.2 — Lab execution and output verification (Page 16)_*
+*Figure 16.2 — Lab execution and output verification (Page 16)*
 
 ![Figure 16.3 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p016_03.jpg)
-*_Figure 16.3 — Lab execution and output verification (Page 16)_*
+*Figure 16.3 — Lab execution and output verification (Page 16)*
 
 ![Figure 16.4 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p016_04.jpg)
-*_Figure 16.4 — Lab execution and output verification (Page 16)_*
+*Figure 16.4 — Lab execution and output verification (Page 16)*
 
 
 > **Lab Question (Page 17)**: In the page from the previous question, you should be able to find multiple parameters that are accepted by the page. What are they?
@@ -548,10 +543,10 @@ application/x-www-form-urlencoded' -fs 774
 Finding the parameters names 'user' and 'username'.
 
 ![Figure 17.1 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p017_01.jpg)
-*_Figure 17.1 — Lab execution and output verification (Page 17)_*
+*Figure 17.1 — Lab execution and output verification (Page 17)*
 
 ![Figure 17.2 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p017_02.jpg)
-*_Figure 17.2 — Lab execution and output verification (Page 17)_*
+*Figure 17.2 — Lab execution and output verification (Page 17)*
 
 
 > **Lab Question (Page 18)**: Try fuzzing the parameters you identified for working values. One of them should return a flag. What is the content of the flag?
@@ -561,7 +556,7 @@ Finding the parameters names 'user' and 'username'.
 
 #### Technical Methodology & Exploit Execution:
 
-first lets put the 'user' and 'username' in 'found_parameters.txt':
+first let's put the 'user' and 'username' in 'found_parameters.txt':
 ```bash
 echo 'user
 username' > found_parameters.txt
@@ -570,7 +565,7 @@ username' > found_parameters.txt
 
 Now, we need to find proper wordlist for parameter's value bruteforcing. But in
 the built in 'seclists' – there are many possible wordlists.
-Lets take a look in this 'Names' directory:
+Let's take a look in this 'Names' directory:
 ```bash
 ls /usr/share/seclists/Usernames/Names
 ```
@@ -589,10 +584,10 @@ now its time to run out bruteforce script on that 'allnames.txt' and
 sizes 780 and 781 (ignore those lines, and the 3 lines below them):
 
 ![Figure 18.1 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p018_01.jpg)
-*_Figure 18.1 — Lab execution and output verification (Page 18)_*
+*Figure 18.1 — Lab execution and output verification (Page 18)*
 
 ![Figure 18.2 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p018_02.jpg)
-*_Figure 18.2 — Lab execution and output verification (Page 18)_*
+*Figure 18.2 — Lab execution and output verification (Page 18)*
 
 
 ```bash
@@ -606,13 +601,13 @@ application/x-www-form-urlencoded' -mc 200 | sed -e '/Size:
 We found the values 'harry' or 'HARRY' fit to the parameter 'username'.
 
 ![Figure 19.1 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p019_01.png)
-*_Figure 19.1 — Lab execution and output verification (Page 19)_*
+*Figure 19.1 — Lab execution and output verification (Page 19)*
 
 ![Figure 19.2 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p019_02.png)
-*_Figure 19.2 — Lab execution and output verification (Page 19)_*
+*Figure 19.2 — Lab execution and output verification (Page 19)*
 
 ![Figure 19.3 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p019_03.jpg)
-*_Figure 19.3 — Lab execution and output verification (Page 19)_*
+*Figure 19.3 — Lab execution and output verification (Page 19)*
 
 
 All we have left to do, is to curl the flag using POST request, and all the
@@ -623,7 +618,7 @@ application/x-www-form-urlencoded'
 ```
 
 ![Figure 20.1 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/attacking-web-applications-with-ffuf/p020_01.jpg)
-*_Figure 20.1 — Lab execution and output verification (Page 20)_*
+*Figure 20.1 — Lab execution and output verification (Page 20)*
 
 
 ---

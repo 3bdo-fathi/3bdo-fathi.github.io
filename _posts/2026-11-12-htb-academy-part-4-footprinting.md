@@ -74,10 +74,14 @@ to connect to the target machine on port 21 (FTP port), and received detailed
 information ('-v'):
 
 
-Question: Enumerate the FTP server and find the flag.txt file. Submit the
-contents of it as the answer.
-Answer: HTB{b7skjr4c76zhsds7fzhd4k3ujg7nhdjre}
-Method: we will initiate anonymous login to the server, lets start by connection
+> **Lab Question**: Enumerate the FTP server and find the flag.txt file. Submit the contents of it as the answer.
+>
+> **Flag / Answer**: `HTB{b7skjr4c76zhsds7fzhd4k3ujg7nhdjre}`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We will initiate anonymous login to the server, let's start by connection
 to the ftp server using the command:
 `ftp <target-IP>`
 
@@ -90,17 +94,17 @@ To anonymous login, we will enter 'anonymous' to the 'Name' field, and the
 password field we will leave blank:
 
 ![Figure 2.1 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/footprinting/p002_01.jpg)
-*_Figure 2.1 — Lab execution and output verification (Page 2)_*
+*Figure 2.1 — Lab execution and output verification (Page 2)*
 
 ![Figure 2.2 — Lab execution and output verification (Page 2)](/assets/images/posts/htb-academy/footprinting/p002_02.jpg)
-*_Figure 2.2 — Lab execution and output verification (Page 2)_*
+*Figure 2.2 — Lab execution and output verification (Page 2)*
 
 
 Once entered:
 
-We are in. lets run 'ls' on the ftp CLI to see the content of the server:
+We are in. let's run 'ls' on the ftp CLI to see the content of the server:
 
-Here is our flag, lets get it to our pwnbox attacking machine with:
+Here is our flag, let's get it to our pwnbox attacking machine with:
 get flag.txt
 
 
@@ -111,19 +115,19 @@ cat flag.txt
 ```
 
 ![Figure 3.1 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/footprinting/p003_01.jpg)
-*_Figure 3.1 — Lab execution and output verification (Page 3)_*
+*Figure 3.1 — Lab execution and output verification (Page 3)*
 
 ![Figure 3.2 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/footprinting/p003_02.jpg)
-*_Figure 3.2 — Lab execution and output verification (Page 3)_*
+*Figure 3.2 — Lab execution and output verification (Page 3)*
 
 ![Figure 3.3 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/footprinting/p003_03.jpg)
-*_Figure 3.3 — Lab execution and output verification (Page 3)_*
+*Figure 3.3 — Lab execution and output verification (Page 3)*
 
 ![Figure 3.4 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/footprinting/p003_04.jpg)
-*_Figure 3.4 — Lab execution and output verification (Page 3)_*
+*Figure 3.4 — Lab execution and output verification (Page 3)*
 
 ![Figure 3.5 — Lab execution and output verification (Page 3)](/assets/images/posts/htb-academy/footprinting/p003_05.jpg)
-*_Figure 3.5 — Lab execution and output verification (Page 3)_*
+*Figure 3.5 — Lab execution and output verification (Page 3)*
 
 
 ### SMB
@@ -143,9 +147,14 @@ with enhanced inspection capabilities (-sV):
 
 We can observe the result under 'VERSION' column.
 
-Question: What is the name of the accessible share on the target?
-Answer: sambashare
-Method: we can run
+> **Lab Question**: What is the name of the accessible share on the target?
+>
+> **Flag / Answer**: `sambashare`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We can run
 ```bash
 smbclient -N -L //<target-IP>
 ```
@@ -156,10 +165,10 @@ shows which one is out right accessible. We can manually inspect the shares
 one by one.
 
 ![Figure 4.1 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/footprinting/p004_01.jpg)
-*_Figure 4.1 — Lab execution and output verification (Page 4)_*
+*Figure 4.1 — Lab execution and output verification (Page 4)*
 
 ![Figure 4.2 — Lab execution and output verification (Page 4)](/assets/images/posts/htb-academy/footprinting/p004_02.jpg)
-*_Figure 4.2 — Lab execution and output verification (Page 4)_*
+*Figure 4.2 — Lab execution and output verification (Page 4)*
 
 
 There are few workarounds:
@@ -184,7 +193,7 @@ for SHARE in $SHARES; do
     fi
 done
 ```
-lets put it in a file called 'accessible', enable user permissions and run it:
+let's put it in a file called 'accessible', enable user permissions and run it:
 *do notice that the target IP is hard coded, make sure to modify it when
 necessary). *
 
@@ -192,7 +201,7 @@ It tells us out right from the 2 possible shares (print$ and sambashare) (IPC$ i
 not a share), sambashare is accessible.)
 
 ![Figure 5.1 — Lab execution and output verification (Page 5)](/assets/images/posts/htb-academy/footprinting/p005_01.jpg)
-*_Figure 5.1 — Lab execution and output verification (Page 5)_*
+*Figure 5.1 — Lab execution and output verification (Page 5)*
 
 
 > **Lab Question (Page 6)**: Connect to the discovered share and find the flag.txt file. Submit the contents as the answer.
@@ -202,20 +211,24 @@ not a share), sambashare is accessible.)
 
 #### Technical Methodology & Exploit Execution:
 
-lets login to the accessible share with the command:
-smbclient //`<target-IP>`/sambashare -N
+let's login to the accessible share with the command:
+
+```bash
+smbclient //<target-IP>/sambashare -N
+```
+
 ```
 ```bash
 in anonymous manner ('-N'):
 
 When we entered the sambashare, we entered 'ls' to see what  we can find,
-there is a directory called 'contents', lets cd into it and run 'ls' again:
+there is a directory called 'contents', let's cd into it and run 'ls' again:
 
 ![Figure 6.1 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/footprinting/p006_01.jpg)
-*_Figure 6.1 — Lab execution and output verification (Page 6)_*
+*Figure 6.1 — Lab execution and output verification (Page 6)*
 
 ![Figure 6.2 — Lab execution and output verification (Page 6)](/assets/images/posts/htb-academy/footprinting/p006_02.jpg)
-*_Figure 6.2 — Lab execution and output verification (Page 6)_*
+*Figure 6.2 — Lab execution and output verification (Page 6)*
 
 
 > **Lab Question (Page 7)**: Find out which domain the server belongs to.
@@ -226,26 +239,38 @@ there is a directory called 'contents', lets cd into it and run 'ls' again:
 #### Technical Methodology & Exploit Execution:
 
 we will use the tool 'enum4linux-ng'.
-Lets clone it and install required pip-modules:
+Let's clone it and install required pip-modules:
+
+```bash
 git clone https://github.com/cddmp/enum4linux-ng.git
+```
+
 ```bash
 cd enum4linux-ng
 ```
+
+```bash
 pip3 install -r requirements.txt
+```
+
 when everything is on order, we run the tool with the command:
+
+```bash
 ./enum4linux-ng.py 10.129.192.238 -A | grep domain
+```
+
 Where we grep 'domain' in order to display only domain related information:
 
 And we are displayed the domain/workgroup name in the first line.
 
 ![Figure 7.1 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/footprinting/p007_01.jpg)
-*_Figure 7.1 — Lab execution and output verification (Page 7)_*
+*Figure 7.1 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.2 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/footprinting/p007_02.jpg)
-*_Figure 7.2 — Lab execution and output verification (Page 7)_*
+*Figure 7.2 — Lab execution and output verification (Page 7)*
 
 ![Figure 7.3 — Lab execution and output verification (Page 7)](/assets/images/posts/htb-academy/footprinting/p007_03.jpg)
-*_Figure 7.3 — Lab execution and output verification (Page 7)_*
+*Figure 7.3 — Lab execution and output verification (Page 7)*
 
 
 > **Lab Question (Page 8)**: Find additional information about the specific share we found previously and submit the customized version of that specific share as the answer.
@@ -263,10 +288,14 @@ crackmapexec smb <target-IP> --shares -u '' -p ''
 
 We can see the answer in the Remark column.
 
-Question: What is the full system path of that specific share? (format:
-"/directory/names")
-Answer: /home/sambauser
-Method: we will use remote procedure call (RPC):
+> **Lab Question**: What is the full system path of that specific share? (format: "/directory/names")
+>
+> **Flag / Answer**: `/home/sambauser`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We will use remote procedure call (RPC):
 ```bash
 rpcclient -U "" -N <target-IP>
 ```
@@ -280,10 +309,10 @@ not windows – we will have to remove the 'C:\', and to change the back-slash
 ('\') that is used in windows,  to a forward slash ('/') that is used in linux.
 
 ![Figure 8.1 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/footprinting/p008_01.jpg)
-*_Figure 8.1 — Lab execution and output verification (Page 8)_*
+*Figure 8.1 — Lab execution and output verification (Page 8)*
 
 ![Figure 8.2 — Lab execution and output verification (Page 8)](/assets/images/posts/htb-academy/footprinting/p008_02.png)
-*_Figure 8.2 — Lab execution and output verification (Page 8)_*
+*Figure 8.2 — Lab execution and output verification (Page 8)*
 
 
 ### NFS
@@ -295,7 +324,7 @@ not windows – we will have to remove the 'C:\', and to change the back-slash
 
 #### Technical Methodology & Exploit Execution:
 
-first lets run 'showmount' on the target to see what shares the target
+first let's run 'showmount' on the target to see what shares the target
 has:
 ```bash
 showmount -e <target-IP>
@@ -314,19 +343,19 @@ ls -la /mnt/nfs/var_nfs
 ```
 
 
-The share was sucsessfully mounted on our machine. Lets cat the flag:
+The share was successfully mounted on our machine. Let's cat the flag:
 ```bash
 cat /mnt/nfs/var_nfs/flag.txt
 ```
 
 ![Figure 9.1 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/footprinting/p009_01.jpg)
-*_Figure 9.1 — Lab execution and output verification (Page 9)_*
+*Figure 9.1 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.2 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/footprinting/p009_02.jpg)
-*_Figure 9.2 — Lab execution and output verification (Page 9)_*
+*Figure 9.2 — Lab execution and output verification (Page 9)*
 
 ![Figure 9.3 — Lab execution and output verification (Page 9)](/assets/images/posts/htb-academy/footprinting/p009_03.jpg)
-*_Figure 9.3 — Lab execution and output verification (Page 9)_*
+*Figure 9.3 — Lab execution and output verification (Page 9)*
 
 
 > **Lab Question (Page 10)**: Enumerate the NFS service and submit the contents of the flag.txt in the "nfsshare" share as the answer.
@@ -342,8 +371,7 @@ sudo mkdir -p /mnt/nfs/mnt_nfsshare
 ```
 
 ```bash
-sudo mount -t nfs <target-IP>:/mnt/nfsshare
-/mnt/nfs/mnt_nfsshare
+sudo mount -t nfs <target-IP>:/mnt/nfsshare /mnt/nfs/mnt_nfsshare
 ```
 
 ```bash
@@ -351,16 +379,16 @@ ls -la /mnt/nfs/mnt_nfsshare
 ```
 
 
-Lets get the flag:
+Let's get the flag:
 ```bash
 cat /mnt/nfs/mnt_nfsshare/flag.txt
 ```
 
 ![Figure 10.1 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/footprinting/p010_01.jpg)
-*_Figure 10.1 — Lab execution and output verification (Page 10)_*
+*Figure 10.1 — Lab execution and output verification (Page 10)*
 
 ![Figure 10.2 — Lab execution and output verification (Page 10)](/assets/images/posts/htb-academy/footprinting/p010_02.jpg)
-*_Figure 10.2 — Lab execution and output verification (Page 10)_*
+*Figure 10.2 — Lab execution and output verification (Page 10)*
 
 
 ### DNS
@@ -374,9 +402,8 @@ cat /mnt/nfs/mnt_nfsshare/flag.txt
 
 we will run the command:
 ```bash
-dig ns inlanefreight.htb @<target-IP>
+dig ns inlanefreight.htb @<target-IP> to look for name-server (ns)
 ```
-to look for name-server (ns)
 and we will have the answer in the answer section:
 
 
@@ -385,10 +412,10 @@ and we will have the answer in the answer section:
 *
 
 ![Figure 11.1 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/footprinting/p011_01.jpg)
-*_Figure 11.1 — Lab execution and output verification (Page 11)_*
+*Figure 11.1 — Lab execution and output verification (Page 11)*
 
 ![Figure 11.2 — Lab execution and output verification (Page 11)](/assets/images/posts/htb-academy/footprinting/p011_02.png)
-*_Figure 11.2 — Lab execution and output verification (Page 11)_*
+*Figure 11.2 — Lab execution and output verification (Page 11)*
 
 
 > **Lab Question (Page 12)**: Identify if its possible to perform a zone transfer and submit the TXT record as the answer. (Format: HTB{...))
@@ -398,7 +425,7 @@ and we will have the answer in the answer section:
 
 #### Technical Methodology & Exploit Execution:
 
-first – lets run zone transfer on the target, we will use the command:
+first – let's run zone transfer on the target, we will use the command:
 ```bash
 dig axfr inlanefreight.htb @<target-IP>
 ```
@@ -407,16 +434,16 @@ dig axfr inlanefreight.htb @<target-IP>
 there is no HTB text here, but there are some sub-domains that also has to be
 examined. Most of them will return nothing but the 'internal.inlanegreight.htb'
 will bw interesting.
-lets zone transfer it in a similar manner:
+let's zone transfer it in a similar manner:
 ```bash
 dig axfr internal.inlanefreight.htb @<target-IP>
 ```
 
 ![Figure 12.1 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/footprinting/p012_01.jpg)
-*_Figure 12.1 — Lab execution and output verification (Page 12)_*
+*Figure 12.1 — Lab execution and output verification (Page 12)*
 
 ![Figure 12.2 — Lab execution and output verification (Page 12)](/assets/images/posts/htb-academy/footprinting/p012_02.jpg)
-*_Figure 12.2 — Lab execution and output verification (Page 12)_*
+*Figure 12.2 — Lab execution and output verification (Page 12)*
 
 
 > **Lab Question (Page 13)**: What is the IPv4 address of the hostname DC1?
@@ -430,10 +457,14 @@ Looking at the same 'internal' subdomain zone transfer results:
 
 We can see the IPv4 address of dc1.
 
-Question: What is the FQDN of the host where the last octet ends with
-"x.x.x.203"?
-Answer: win2k.dev.inlanefreight.htb
-Method: we will have to use 'dnsrecon' enumeration tool.
+> **Lab Question**: What is the FQDN of the host where the last octet ends with "x.x.x.203"?
+>
+> **Flag / Answer**: `win2k.dev.inlanefreight.htb`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We will have to use 'dnsrecon' enumeration tool.
 Now – in the pwnbox built in DNS wordslists are located in
 '/usr/share/seclists/Discovery/DNS'.
 
@@ -445,10 +476,10 @@ In our zone transfer of the domain itself, there was a sub domain of
 error).
 
 ![Figure 13.1 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/footprinting/p013_01.jpg)
-*_Figure 13.1 — Lab execution and output verification (Page 13)_*
+*Figure 13.1 — Lab execution and output verification (Page 13)*
 
 ![Figure 13.2 — Lab execution and output verification (Page 13)](/assets/images/posts/htb-academy/footprinting/p013_02.jpg)
-*_Figure 13.2 — Lab execution and output verification (Page 13)_*
+*Figure 13.2 — Lab execution and output verification (Page 13)*
 
 
 #### Technical Methodology & Exploit Execution:
@@ -462,7 +493,7 @@ we can see the FQDN whose IP's last octet is 203 – is
 'win2k.dev.inlanefreight.htb'
 
 ![Figure 14.1 — Lab execution and output verification (Page 14)](/assets/images/posts/htb-academy/footprinting/p014_01.jpg)
-*_Figure 14.1 — Lab execution and output verification (Page 14)_*
+*Figure 14.1 — Lab execution and output verification (Page 14)*
 
 
 ### SMTP
@@ -484,7 +515,7 @@ sudo nmap <target-IP> -sC -sV -p25
 and the output is right here.
 
 *command explanation:
-Lets start with the flags:
+Let's start with the flags:
 
 Now – some of the scripts and service inspection might involve the use of raw
 sockets – these are sockets which work in the deeper link and network layer
@@ -497,10 +528,10 @@ That's why sudo is required in this command, and the command will not work
 without sudo.
 
 ![Figure 15.1 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/footprinting/p015_01.png)
-*_Figure 15.1 — Lab execution and output verification (Page 15)_*
+*Figure 15.1 — Lab execution and output verification (Page 15)*
 
 ![Figure 15.2 — Lab execution and output verification (Page 15)](/assets/images/posts/htb-academy/footprinting/p015_02.png)
-*_Figure 15.2 — Lab execution and output verification (Page 15)_*
+*Figure 15.2 — Lab execution and output verification (Page 15)*
 
 
 > **Lab Question (Page 16)**: Enumerate the SMTP service even further and find the username that exists on the system. Submit it as the answer.
@@ -526,14 +557,17 @@ set USER_FILE footprinting-wordlist.txt
 ```
 *footprinting-wordlist.txtis the default wordlist. *
 When everything is set – hit:
-run
 
-after approximently 5 minutes of brute forcing:
+```bash
+run
+```
+
+after approximately 5 minutes of brute forcing:
 
 We will get the result.
 
 ![Figure 16.1 — Lab execution and output verification (Page 16)](/assets/images/posts/htb-academy/footprinting/p016_01.jpg)
-*_Figure 16.1 — Lab execution and output verification (Page 16)_*
+*Figure 16.1 — Lab execution and output verification (Page 16)*
 
 
 ### IMAP / POP3
@@ -555,15 +589,20 @@ communication between the client and server:
 
 We can observe the answer within the 'organizationName' property.
 
-Question: What is the FQDN that the IMAP and POP3 servers are assigned to?
-Answer: dev.inlanefreight.htb
-Method: in the same nmap scan we look for the 'commonName' property:
+> **Lab Question**: What is the FQDN that the IMAP and POP3 servers are assigned to?
+>
+> **Flag / Answer**: `dev.inlanefreight.htb`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+In the same nmap scan we look for the 'commonName' property:
 
 ![Figure 17.1 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/footprinting/p017_01.jpg)
-*_Figure 17.1 — Lab execution and output verification (Page 17)_*
+*Figure 17.1 — Lab execution and output verification (Page 17)*
 
 ![Figure 17.2 — Lab execution and output verification (Page 17)](/assets/images/posts/htb-academy/footprinting/p017_02.jpg)
-*_Figure 17.2 — Lab execution and output verification (Page 17)_*
+*Figure 17.2 — Lab execution and output verification (Page 17)*
 
 
 > **Lab Question (Page 18)**: Enumerate the IMAP service and submit the flag as the answer. (Format: HTB{...})
@@ -583,18 +622,23 @@ curl -k 'imaps://<target-IP>' --user robin:robin -v
 and the answer will appear somewhere within the output details:
 
 
-Question: What is the customized version of the POP3 server?
-Answer: InFreight POP3 v9.188
-Method: we run the previous command but changing 'imaps' to 'pop3':
+> **Lab Question**: What is the customized version of the POP3 server?
+>
+> **Flag / Answer**: `InFreight POP3 v9.188`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We run the previous command but changing 'imaps' to 'pop3':
 ```bash
 curl -k 'pop3://<target-IP>' --user robin:robin -v
 ```
 
 ![Figure 18.1 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/footprinting/p018_01.jpg)
-*_Figure 18.1 — Lab execution and output verification (Page 18)_*
+*Figure 18.1 — Lab execution and output verification (Page 18)*
 
 ![Figure 18.2 — Lab execution and output verification (Page 18)](/assets/images/posts/htb-academy/footprinting/p018_02.jpg)
-*_Figure 18.2 — Lab execution and output verification (Page 18)_*
+*Figure 18.2 — Lab execution and output verification (Page 18)*
 
 
 > **Lab Question (Page 19)**: What is the admin email address?
@@ -604,8 +648,11 @@ curl -k 'pop3://<target-IP>' --user robin:robin -v
 
 #### Technical Methodology & Exploit Execution:
 
-first, lets login to the ssl port (993) of 'imaps':
-openssl s_client -connect `<target-IP>`:993
+first, let's login to the ssl port (993) of 'imaps':
+
+```bash
+openssl s_client -connect <target-IP>:993
+```
 
 
 *
@@ -621,19 +668,23 @@ Then we can use the imaps CLI, we will run the sequence of commands:
 We can see the mail was sent to 'devadmin@inlanefreight.htb' with the flag
 (next question's answer) as the content.
 
-Question: Try to access the emails on the IMAP server and submit the flag as
-the answer. (Format: HTB{...})
-Answer: HTB{983uzn8jmfgpd8jmof8c34n7zio}
-Method: see the previous question's solution method.
+> **Lab Question**: Try to access the emails on the IMAP server and submit the flag as the answer. (Format: HTB{...})
+>
+> **Flag / Answer**: `HTB{983uzn8jmfgpd8jmof8c34n7zio}`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+See the previous question's solution method.
 
 ![Figure 19.1 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/footprinting/p019_01.jpg)
-*_Figure 19.1 — Lab execution and output verification (Page 19)_*
+*Figure 19.1 — Lab execution and output verification (Page 19)*
 
 ![Figure 19.2 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/footprinting/p019_02.jpg)
-*_Figure 19.2 — Lab execution and output verification (Page 19)_*
+*Figure 19.2 — Lab execution and output verification (Page 19)*
 
 ![Figure 19.3 — Lab execution and output verification (Page 19)](/assets/images/posts/htb-academy/footprinting/p019_03.jpg)
-*_Figure 19.3 — Lab execution and output verification (Page 19)_*
+*Figure 19.3 — Lab execution and output verification (Page 19)*
 
 
 ### SNMP
@@ -667,17 +718,21 @@ onesixtyone -c /usr/share/seclists/Discovery/SNMP/snmp.txt
 We can observe that the word 'public' is a valid community string, successfully
 authenticated to the server.
 We can now use the community string to run the tool 'snmpwalk' to run
+
+```bash
 service enumeration:
+```
+
 ```bash
 snmpwalk -v2c -c public <target-IP> | grep @
 ```
 *do grep for '@' otherwise you will be flooded with irrelevant output. *:
 
 ![Figure 20.1 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/footprinting/p020_01.jpg)
-*_Figure 20.1 — Lab execution and output verification (Page 20)_*
+*Figure 20.1 — Lab execution and output verification (Page 20)*
 
 ![Figure 20.2 — Lab execution and output verification (Page 20)](/assets/images/posts/htb-academy/footprinting/p020_02.jpg)
-*_Figure 20.2 — Lab execution and output verification (Page 20)_*
+*Figure 20.2 — Lab execution and output verification (Page 20)*
 
 
 > **Lab Question (Page 21)**: What is the customized version of the SNMP server?
@@ -695,20 +750,24 @@ the command will run with the OID (object identifier) of '1.3.6.1.2.1.1' which
 provides a broader set of system information:
 
 
-Question: Enumerate the custom script that is running on the system and
-submit its output as the answer.
-Answer: HTB{5nMp_fl4g_uidhfljnsldiuhbfsdij44738b2u763g}
-Method: the best method I found is grep for 'HTB' based on the assumption
+> **Lab Question**: Enumerate the custom script that is running on the system and submit its output as the answer.
+>
+> **Flag / Answer**: `HTB{5nMp_fl4g_uidhfljnsldiuhbfsdij44738b2u763g}`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+The best method I found is grep for 'HTB' based on the assumption
 the flag is on that format:
 ```bash
 snmpwalk -v2c -c public <target-IP> | grep HTB
 ```
 
 ![Figure 21.1 — Lab execution and output verification (Page 21)](/assets/images/posts/htb-academy/footprinting/p021_01.jpg)
-*_Figure 21.1 — Lab execution and output verification (Page 21)_*
+*Figure 21.1 — Lab execution and output verification (Page 21)*
 
 ![Figure 21.2 — Lab execution and output verification (Page 21)](/assets/images/posts/htb-academy/footprinting/p021_02.jpg)
-*_Figure 21.2 — Lab execution and output verification (Page 21)_*
+*Figure 21.2 — Lab execution and output verification (Page 21)*
 
 
 ### MySQL
@@ -729,16 +788,19 @@ sudo nmap <target-IP> -sV -sC -p3306 --script mysql*
 We take the version, concatenate it to 'MySQL' to get the desired answer
 format.
 
-Question: During our penetration test, we found weak credentials
-"robin:robin". We should try these against the MySQL server. What is the email
-address of the customer "Otto Lang"?
-Answer: ultrices@google.htb
-Method: first, lets connect to the myself service in the target machine using
+> **Lab Question**: During our penetration test, we found weak credentials "robin:robin". We should try these against the MySQL server. What is the email address of the customer "Otto Lang"?
+>
+> **Flag / Answer**: `ultrices@google.htb`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+First, let's connect to the myself service in the target machine using
 the provided credential with the command:
 `mysql -h <target-IP> -u robin -probin`
 
 ![Figure 22.1 — Lab execution and output verification (Page 22)](/assets/images/posts/htb-academy/footprinting/p022_01.jpg)
-*_Figure 22.1 — Lab execution and output verification (Page 22)_*
+*Figure 22.1 — Lab execution and output verification (Page 22)*
 
 
 #### Technical Methodology & Exploit Execution:
@@ -754,30 +816,30 @@ show tables;
 ```
 
 ![Figure 23.1 — Lab execution and output verification (Page 23)](/assets/images/posts/htb-academy/footprinting/p023_01.jpg)
-*_Figure 23.1 — Lab execution and output verification (Page 23)_*
+*Figure 23.1 — Lab execution and output verification (Page 23)*
 
 ![Figure 23.2 — Lab execution and output verification (Page 23)](/assets/images/posts/htb-academy/footprinting/p023_02.jpg)
-*_Figure 23.2 — Lab execution and output verification (Page 23)_*
+*Figure 23.2 — Lab execution and output verification (Page 23)*
 
 ![Figure 23.3 — Lab execution and output verification (Page 23)](/assets/images/posts/htb-academy/footprinting/p023_03.jpg)
-*_Figure 23.3 — Lab execution and output verification (Page 23)_*
+*Figure 23.3 — Lab execution and output verification (Page 23)*
 
 ![Figure 23.4 — Lab execution and output verification (Page 23)](/assets/images/posts/htb-academy/footprinting/p023_04.jpg)
-*_Figure 23.4 — Lab execution and output verification (Page 23)_*
+*Figure 23.4 — Lab execution and output verification (Page 23)*
 
 
-Lets see what columns the table has:
+Let's see what columns the table has:
 describe myTable;
 
 
-Now that we know the columns, lets get Otto Lang's mail:
+Now that we know the columns, let's get Otto Lang's mail:
 select email from myTable where name = "Otto Lang";
 
 ![Figure 24.1 — Lab execution and output verification (Page 24)](/assets/images/posts/htb-academy/footprinting/p024_01.jpg)
-*_Figure 24.1 — Lab execution and output verification (Page 24)_*
+*Figure 24.1 — Lab execution and output verification (Page 24)*
 
 ![Figure 24.2 — Lab execution and output verification (Page 24)](/assets/images/posts/htb-academy/footprinting/p024_02.jpg)
-*_Figure 24.2 — Lab execution and output verification (Page 24)_*
+*Figure 24.2 — Lab execution and output verification (Page 24)*
 
 
 ### MSSQL
@@ -807,7 +869,7 @@ name=MSSQLSERVER -sV -p 1433 `<target-IP>`
 which its output will not be displayed here. *
 
 ![Figure 25.1 — Lab execution and output verification (Page 25)](/assets/images/posts/htb-academy/footprinting/p025_01.jpg)
-*_Figure 25.1 — Lab execution and output verification (Page 25)_*
+*Figure 25.1 — Lab execution and output verification (Page 25)*
 
 
 > **Lab Question (Page 26)**: Connect to the MSSQL instance running on the target using the account (backdoor:Password1), then list the non-default database present on the server.
@@ -821,13 +883,12 @@ we will use the impacket tool 'mssqlclient.py'  located in
 '/usr/local/bin/' in the pwnbox. We will use the provided credential, and
 connect to the mssql server with the command:
 ```bash
-python3 /usr/local/bin/mssqlclient.py backdoor@<target-IP> -
-windows-auth
+python3 /usr/local/bin/mssqlclient.py backdoor@<target-IP> -windows-auth
 ```
 enter the provided password to the password prompt, and we are in:
 
 
-Now before we run the command, first lets have a look what are the default
+Now before we run the command, first let's have a look what are the default
 databases (source – section's guide):
 
 Now that we know what they are – we will run the command:
@@ -838,13 +899,13 @@ SELECT name FROM sys.databases WHERE name NOT IN ('master',
 The non-default databases is 'Employees'.
 
 ![Figure 26.1 — Lab execution and output verification (Page 26)](/assets/images/posts/htb-academy/footprinting/p026_01.jpg)
-*_Figure 26.1 — Lab execution and output verification (Page 26)_*
+*Figure 26.1 — Lab execution and output verification (Page 26)*
 
 ![Figure 26.2 — Lab execution and output verification (Page 26)](/assets/images/posts/htb-academy/footprinting/p026_02.jpg)
-*_Figure 26.2 — Lab execution and output verification (Page 26)_*
+*Figure 26.2 — Lab execution and output verification (Page 26)*
 
 ![Figure 26.3 — Lab execution and output verification (Page 26)](/assets/images/posts/htb-academy/footprinting/p026_03.jpg)
-*_Figure 26.3 — Lab execution and output verification (Page 26)_*
+*Figure 26.3 — Lab execution and output verification (Page 26)*
 
 
 ### Oracle TNS
@@ -860,9 +921,14 @@ I skipped this question as there were too much installations and effort
 for relatively low value of a question.
 
 IPMI:
-Question: What username is configured for accessing the host via IPMI?
-Answer: admin
-Method: we will run Metasploit dumphash scanner. Lets start Metasploit with
+> **Lab Question**: What username is configured for accessing the host via IPMI?
+>
+> **Flag / Answer**: `admin`
+{: .prompt-info }
+
+#### Technical Methodology & Exploit Execution:
+
+We will run Metasploit dumphash scanner. Let's start Metasploit with
 ```bash
 msfconsole
 ```
@@ -872,10 +938,13 @@ use auxiliary/scanner/ipmi/ipmi_dumphashes
 set RHOSTS <target-IP>
 ```
 When everything is set – hit:
+
+```bash
 run
+```
 
 ![Figure 27.1 — Lab execution and output verification (Page 27)](/assets/images/posts/htb-academy/footprinting/p027_01.jpg)
-*_Figure 27.1 — Lab execution and output verification (Page 27)_*
+*Figure 27.1 — Lab execution and output verification (Page 27)*
 
 
 > **Lab Question (Page 28)**: What is the account's cleartext password?
@@ -897,18 +966,18 @@ hashcat -m 7300 hash.txt rockyou.txt
 *
 
 
-*hashcat -m 7300 explaination:
+*hashcat -m 7300 explanation:
 
 *
 
 ![Figure 28.1 — Lab execution and output verification (Page 28)](/assets/images/posts/htb-academy/footprinting/p028_01.png)
-*_Figure 28.1 — Lab execution and output verification (Page 28)_*
+*Figure 28.1 — Lab execution and output verification (Page 28)*
 
 ![Figure 28.2 — Lab execution and output verification (Page 28)](/assets/images/posts/htb-academy/footprinting/p028_02.jpg)
-*_Figure 28.2 — Lab execution and output verification (Page 28)_*
+*Figure 28.2 — Lab execution and output verification (Page 28)*
 
 ![Figure 28.3 — Lab execution and output verification (Page 28)](/assets/images/posts/htb-academy/footprinting/p028_03.png)
-*_Figure 28.3 — Lab execution and output verification (Page 28)_*
+*Figure 28.3 — Lab execution and output verification (Page 28)*
 
 
 ### Capstone: Skills Assessment
@@ -935,10 +1004,10 @@ Now, running ssh directly with the provided credentials will not work – we are
 requested to use a key:
 
 ![Figure 29.1 — Lab execution and output verification (Page 29)](/assets/images/posts/htb-academy/footprinting/p029_01.jpg)
-*_Figure 29.1 — Lab execution and output verification (Page 29)_*
+*Figure 29.1 — Lab execution and output verification (Page 29)*
 
 ![Figure 29.2 — Lab execution and output verification (Page 29)](/assets/images/posts/htb-academy/footprinting/p029_02.jpg)
-*_Figure 29.2 — Lab execution and output verification (Page 29)_*
+*Figure 29.2 — Lab execution and output verification (Page 29)*
 
 
 #### Technical Methodology & Exploit Execution:
@@ -947,27 +1016,27 @@ requested to use a key:
 and enter the credentials:
 
 ![Figure 30.1 — Lab execution and output verification (Page 30)](/assets/images/posts/htb-academy/footprinting/p030_01.jpg)
-*_Figure 30.1 — Lab execution and output verification (Page 30)_*
+*Figure 30.1 — Lab execution and output verification (Page 30)*
 
 ![Figure 30.2 — Lab execution and output verification (Page 30)](/assets/images/posts/htb-academy/footprinting/p030_02.jpg)
-*_Figure 30.2 — Lab execution and output verification (Page 30)_*
+*Figure 30.2 — Lab execution and output verification (Page 30)*
 
 
-We are logged through the proxy. Lets run 'ls -a' here:
+We are logged through the proxy. Let's run 'ls -a' here:
 
-There is a .ssh folder present, lets look into it:
+There is a .ssh folder present, let's look into it:
 
 There is a 'id_rsa' file, which serves as ssh private key. We can use it to ssh
 connect to the machine with 'ceil' user.
 
 ![Figure 31.1 — Lab execution and output verification (Page 31)](/assets/images/posts/htb-academy/footprinting/p031_01.jpg)
-*_Figure 31.1 — Lab execution and output verification (Page 31)_*
+*Figure 31.1 — Lab execution and output verification (Page 31)*
 
 ![Figure 31.2 — Lab execution and output verification (Page 31)](/assets/images/posts/htb-academy/footprinting/p031_02.jpg)
-*_Figure 31.2 — Lab execution and output verification (Page 31)_*
+*Figure 31.2 — Lab execution and output verification (Page 31)*
 
 ![Figure 31.3 — Lab execution and output verification (Page 31)](/assets/images/posts/htb-academy/footprinting/p031_03.jpg)
-*_Figure 31.3 — Lab execution and output verification (Page 31)_*
+*Figure 31.3 — Lab execution and output verification (Page 31)*
 
 
 #### Technical Methodology & Exploit Execution:
@@ -977,19 +1046,19 @@ find / -type f -name flag.txt -exec cat {} \; 2>/dev/null
 ```
 
 ![Figure 32.1 — Lab execution and output verification (Page 32)](/assets/images/posts/htb-academy/footprinting/p032_01.jpg)
-*_Figure 32.1 — Lab execution and output verification (Page 32)_*
+*Figure 32.1 — Lab execution and output verification (Page 32)*
 
 ![Figure 32.2 — Lab execution and output verification (Page 32)](/assets/images/posts/htb-academy/footprinting/p032_02.jpg)
-*_Figure 32.2 — Lab execution and output verification (Page 32)_*
+*Figure 32.2 — Lab execution and output verification (Page 32)*
 
 ![Figure 32.3 — Lab execution and output verification (Page 32)](/assets/images/posts/htb-academy/footprinting/p032_03.jpg)
-*_Figure 32.3 — Lab execution and output verification (Page 32)_*
+*Figure 32.3 — Lab execution and output verification (Page 32)*
 
 ![Figure 32.4 — Lab execution and output verification (Page 32)](/assets/images/posts/htb-academy/footprinting/p032_04.jpg)
-*_Figure 32.4 — Lab execution and output verification (Page 32)_*
+*Figure 32.4 — Lab execution and output verification (Page 32)*
 
 ![Figure 32.5 — Lab execution and output verification (Page 32)](/assets/images/posts/htb-academy/footprinting/p032_05.jpg)
-*_Figure 32.5 — Lab execution and output verification (Page 32)_*
+*Figure 32.5 — Lab execution and output verification (Page 32)*
 
 
 ### Footprinting Lab - Medium
@@ -1016,10 +1085,10 @@ Now, attempting to anonymously obtain smb shares list will fail:
 Access denied.
 
 ![Figure 33.1 — Lab execution and output verification (Page 33)](/assets/images/posts/htb-academy/footprinting/p033_01.jpg)
-*_Figure 33.1 — Lab execution and output verification (Page 33)_*
+*Figure 33.1 — Lab execution and output verification (Page 33)*
 
 ![Figure 33.2 — Lab execution and output verification (Page 33)](/assets/images/posts/htb-academy/footprinting/p033_02.jpg)
-*_Figure 33.2 — Lab execution and output verification (Page 33)_*
+*Figure 33.2 — Lab execution and output verification (Page 33)*
 
 
 #### Technical Methodology & Exploit Execution:
@@ -1029,16 +1098,16 @@ showmount -e <target-IP>
 ```
 
 ![Figure 34.1 — Lab execution and output verification (Page 34)](/assets/images/posts/htb-academy/footprinting/p034_01.jpg)
-*_Figure 34.1 — Lab execution and output verification (Page 34)_*
+*Figure 34.1 — Lab execution and output verification (Page 34)*
 
 ![Figure 34.2 — Lab execution and output verification (Page 34)](/assets/images/posts/htb-academy/footprinting/p034_02.png)
-*_Figure 34.2 — Lab execution and output verification (Page 34)_*
+*Figure 34.2 — Lab execution and output verification (Page 34)*
 
 ![Figure 34.3 — Lab execution and output verification (Page 34)](/assets/images/posts/htb-academy/footprinting/p034_03.png)
-*_Figure 34.3 — Lab execution and output verification (Page 34)_*
+*Figure 34.3 — Lab execution and output verification (Page 34)*
 
 
-There is this TechSupport file system we can access, lets mount it in our
+There is this TechSupport file system we can access, let's mount it in our
 pwnbox:
 ```bash
 sudo mkdir -p /mnt/TechSupport
@@ -1049,7 +1118,7 @@ sudo mount -t nfs <target-IP>:/TechSupport /mnt/TechSupport
 ```
 
 
-Now the 'TechSupport' is mounted on the pwnbox, lets take a look at its
+Now the 'TechSupport' is mounted on the pwnbox, let's take a look at its
 content:
 ```bash
 sudo ls -la /mnt/TechSupport
@@ -1060,28 +1129,28 @@ there are a lot of empty tickets
 *
 
 All of them are empty (0 bytes)… except one (which size's is 1305 bytes).
-Lets open it:
+Let's open it:
 ```bash
 sudo cat /mnt/TechSupport/ticket4238791283782.txt
 ```
 
 ![Figure 35.1 — Lab execution and output verification (Page 35)](/assets/images/posts/htb-academy/footprinting/p035_01.jpg)
-*_Figure 35.1 — Lab execution and output verification (Page 35)_*
+*Figure 35.1 — Lab execution and output verification (Page 35)*
 
 ![Figure 35.2 — Lab execution and output verification (Page 35)](/assets/images/posts/htb-academy/footprinting/p035_02.jpg)
-*_Figure 35.2 — Lab execution and output verification (Page 35)_*
+*Figure 35.2 — Lab execution and output verification (Page 35)*
 
 ![Figure 35.3 — Lab execution and output verification (Page 35)](/assets/images/posts/htb-academy/footprinting/p035_03.jpg)
-*_Figure 35.3 — Lab execution and output verification (Page 35)_*
+*Figure 35.3 — Lab execution and output verification (Page 35)*
 
 ![Figure 35.4 — Lab execution and output verification (Page 35)](/assets/images/posts/htb-academy/footprinting/p035_04.jpg)
-*_Figure 35.4 — Lab execution and output verification (Page 35)_*
+*Figure 35.4 — Lab execution and output verification (Page 35)*
 
 
 the relevant part of the file's content is this:
 
 There are credentials of the user alex -  alex:lol123!mD.
-Lets attempt to RDP to his user:
+Let's attempt to RDP to his user:
 ```bash
 xfreerdp /v:<target-IP> /u:alex /p:'lol123!mD' /dynamic-resolution
 ```
@@ -1089,28 +1158,28 @@ xfreerdp /v:<target-IP> /u:alex /p:'lol123!mD' /dynamic-resolution
 
 We are in! And we have Microsoft SQL (MSSQL) installed, its open it:
 
-We are promprt with server login window, with the server's name and
+We are prompt with server login window, with the server's name and
 username already set, however we need the password.
 (alex's credentials will not work)
 
 ![Figure 36.1 — Lab execution and output verification (Page 36)](/assets/images/posts/htb-academy/footprinting/p036_01.jpg)
-*_Figure 36.1 — Lab execution and output verification (Page 36)_*
+*Figure 36.1 — Lab execution and output verification (Page 36)*
 
 ![Figure 36.2 — Lab execution and output verification (Page 36)](/assets/images/posts/htb-academy/footprinting/p036_02.jpg)
-*_Figure 36.2 — Lab execution and output verification (Page 36)_*
+*Figure 36.2 — Lab execution and output verification (Page 36)*
 
 ![Figure 36.3 — Lab execution and output verification (Page 36)](/assets/images/posts/htb-academy/footprinting/p036_03.jpg)
-*_Figure 36.3 — Lab execution and output verification (Page 36)_*
+*Figure 36.3 — Lab execution and output verification (Page 36)*
 
 
-Lets use alex's credentials to access to the smb server:
+Let's use alex's credentials to access to the smb server:
 ```bash
 crackmapexec smb <target-IP> --shares -u 'alex' -p
 'lol123!mD'
 ```
 
 
-Ok so there are shares that alex may read, one of them is 'devshare' – lets
+Ok so there are shares that alex may read, one of them is 'devshare' – let's
 access that:
 ```bash
 smbclient -U alex \\\\<target-IP>\\devshare
@@ -1118,56 +1187,55 @@ smbclient -U alex \\\\<target-IP>\\devshare
 we enter the password:
 
 And we are in.
-Lets 'ls' the smb-share:
+Let's 'ls' the smb-share:
 
-'important.txt', lets get that to the pwnbox, and open it:
+'important.txt', let's get that to the pwnbox, and open it:
 
 We have 'sa' credentials: 'sa: 87N1ns@slls83'
 
 ![Figure 37.1 — Lab execution and output verification (Page 37)](/assets/images/posts/htb-academy/footprinting/p037_01.jpg)
-*_Figure 37.1 — Lab execution and output verification (Page 37)_*
+*Figure 37.1 — Lab execution and output verification (Page 37)*
 
 ![Figure 37.2 — Lab execution and output verification (Page 37)](/assets/images/posts/htb-academy/footprinting/p037_02.jpg)
-*_Figure 37.2 — Lab execution and output verification (Page 37)_*
+*Figure 37.2 — Lab execution and output verification (Page 37)*
 
 ![Figure 37.3 — Lab execution and output verification (Page 37)](/assets/images/posts/htb-academy/footprinting/p037_03.png)
-*_Figure 37.3 — Lab execution and output verification (Page 37)_*
+*Figure 37.3 — Lab execution and output verification (Page 37)*
 
 ![Figure 37.4 — Lab execution and output verification (Page 37)](/assets/images/posts/htb-academy/footprinting/p037_04.jpg)
-*_Figure 37.4 — Lab execution and output verification (Page 37)_*
+*Figure 37.4 — Lab execution and output verification (Page 37)*
 
 
-Lets try to enter the password on the MSSQL login box and connect….
+Let's try to enter the password on the MSSQL login box and connect….
 
 Login failed… it seems the password doesn't works here.
 
-Instead – lets try to use the password for the Administrator account:
+Instead – let's try to use the password for the Administrator account:
 ```bash
-xfreerdp /v:<target-IP> /u:Administrator /p:'87N1ns@slls83'
-/dynamic-resolution
+xfreerdp /v:<target-IP> /u:Administrator /p:'87N1ns@slls83' /dynamic-resolution
 ```
 
 
-We are in, and we have here the MSSQL installed as well. Lets open it:
+We are in, and we have here the MSSQL installed as well. Let's open it:
 
-Here we have windows authentication set. Lets connect:
+Here we have windows authentication set. Let's connect:
 
 ![Figure 38.1 — Lab execution and output verification (Page 38)](/assets/images/posts/htb-academy/footprinting/p038_01.jpg)
-*_Figure 38.1 — Lab execution and output verification (Page 38)_*
+*Figure 38.1 — Lab execution and output verification (Page 38)*
 
 ![Figure 38.2 — Lab execution and output verification (Page 38)](/assets/images/posts/htb-academy/footprinting/p038_02.jpg)
-*_Figure 38.2 — Lab execution and output verification (Page 38)_*
+*Figure 38.2 — Lab execution and output verification (Page 38)*
 
 ![Figure 38.3 — Lab execution and output verification (Page 38)](/assets/images/posts/htb-academy/footprinting/p038_03.jpg)
-*_Figure 38.3 — Lab execution and output verification (Page 38)_*
+*Figure 38.3 — Lab execution and output verification (Page 38)*
 
 
-We are in! lets explore the server:
+We are in! let's explore the server:
 
 We open the Databases folder, we can observe that there is a single database –
 'accounts', we open that and open the table subfolder in it – there is a single
 table within 'accounts' database – 'devsacc'.
-Lets query that table (selecting 'New Query'), first lets get the columns names:
+Let's query that table (selecting 'New Query'), first let's get the columns names:
 ```bash
 use accounts;
 ```
@@ -1177,23 +1245,23 @@ TABLE_NAME = 'devsacc';
 and execute (selecting the green triangle icon with the 'Execute' label):
 
 ![Figure 39.1 — Lab execution and output verification (Page 39)](/assets/images/posts/htb-academy/footprinting/p039_01.jpg)
-*_Figure 39.1 — Lab execution and output verification (Page 39)_*
+*Figure 39.1 — Lab execution and output verification (Page 39)*
 
 ![Figure 39.2 — Lab execution and output verification (Page 39)](/assets/images/posts/htb-academy/footprinting/p039_02.jpg)
-*_Figure 39.2 — Lab execution and output verification (Page 39)_*
+*Figure 39.2 — Lab execution and output verification (Page 39)*
 
 ![Figure 39.3 — Lab execution and output verification (Page 39)](/assets/images/posts/htb-academy/footprinting/p039_03.jpg)
-*_Figure 39.3 — Lab execution and output verification (Page 39)_*
+*Figure 39.3 — Lab execution and output verification (Page 39)*
 
 
-We have 3 columns: id, name and password. Very well, lets run the next query:
+We have 3 columns: id, name and password. Very well, let's run the next query:
 select * from devsacc where name = 'HTB'
 
 
 And we have 'HTB' user's password.
 
 ![Figure 40.1 — Lab execution and output verification (Page 40)](/assets/images/posts/htb-academy/footprinting/p040_01.jpg)
-*_Figure 40.1 — Lab execution and output verification (Page 40)_*
+*Figure 40.1 — Lab execution and output verification (Page 40)*
 
 
 ### Footprinting Lab - Hard
@@ -1217,7 +1285,7 @@ conducting udp scan is '-sU', joined with '-sS' for stealth tcp scan as well
 The target machine is Linux OS machine, running tcp services: ssh, and the pair
 protocols of imap and pop3, and udp services: dhcpc (dhcp client) and snmp.
 
-Lets enumerate the snmp service, we will start using the tool 'onesixtyone'. We
+Let's enumerate the snmp service, we will start using the tool 'onesixtyone'. We
 will use the tool to bruteforce the service for valid community strings.
 The tool is pre-installed on the pwnbox, however we can install it using the
 command:
@@ -1230,7 +1298,7 @@ we will also require the wordlist, in the pwnbox its pre-installed in
 here.
 
 ![Figure 41.1 — Lab execution and output verification (Page 41)](/assets/images/posts/htb-academy/footprinting/p041_01.jpg)
-*_Figure 41.1 — Lab execution and output verification (Page 41)_*
+*Figure 41.1 — Lab execution and output verification (Page 41)*
 
 
 #### Technical Methodology & Exploit Execution:
@@ -1243,7 +1311,7 @@ onesixtyone -c /usr/share/seclists/Discovery/SNMP/snmp.txt
 
 The enumeration found the community string 'backup' (along with OS
 information about the target machine).
-The 'backup' means it is a community string that was sucsessfully
+The 'backup' means it is a community string that was successfully
 authenticated to the snmp service.
 We can use it to conduct snmp-walk on the service, we will use the command:
 ```bash
@@ -1262,22 +1330,24 @@ Attempting ssh access with the credentials will not work:
 ```bash
 ssh private key is required.
 ```
-Lets try to use the credentials on imap/pop3:
+Let's try to use the credentials on imap/pop3:
 
 ![Figure 42.1 — Lab execution and output verification (Page 42)](/assets/images/posts/htb-academy/footprinting/p042_01.jpg)
-*_Figure 42.1 — Lab execution and output verification (Page 42)_*
+*Figure 42.1 — Lab execution and output verification (Page 42)*
 
 ![Figure 42.2 — Lab execution and output verification (Page 42)](/assets/images/posts/htb-academy/footprinting/p042_02.jpg)
-*_Figure 42.2 — Lab execution and output verification (Page 42)_*
+*Figure 42.2 — Lab execution and output verification (Page 42)*
 
 ![Figure 42.3 — Lab execution and output verification (Page 42)](/assets/images/posts/htb-academy/footprinting/p042_03.jpg)
-*_Figure 42.3 — Lab execution and output verification (Page 42)_*
+*Figure 42.3 — Lab execution and output verification (Page 42)*
 
 ![Figure 42.4 — Lab execution and output verification (Page 42)](/assets/images/posts/htb-academy/footprinting/p042_04.jpg)
-*_Figure 42.4 — Lab execution and output verification (Page 42)_*
+*Figure 42.4 — Lab execution and output verification (Page 42)*
 
 
-openssl s_client -connect `<target-IP>`:imaps
+```bash
+openssl s_client -connect <target-IP>:imaps
+```
 
 
 *
@@ -1294,13 +1364,13 @@ We will go for his 'INBOX' list:
 1 FETCH 1 BODY[]
 
 ![Figure 43.1 — Lab execution and output verification (Page 43)](/assets/images/posts/htb-academy/footprinting/p043_01.jpg)
-*_Figure 43.1 — Lab execution and output verification (Page 43)_*
+*Figure 43.1 — Lab execution and output verification (Page 43)*
 
 ![Figure 43.2 — Lab execution and output verification (Page 43)](/assets/images/posts/htb-academy/footprinting/p043_02.jpg)
-*_Figure 43.2 — Lab execution and output verification (Page 43)_*
+*Figure 43.2 — Lab execution and output verification (Page 43)*
 
 ![Figure 43.3 — Lab execution and output verification (Page 43)](/assets/images/posts/htb-academy/footprinting/p043_03.jpg)
-*_Figure 43.3 — Lab execution and output verification (Page 43)_*
+*Figure 43.3 — Lab execution and output verification (Page 43)*
 
 
 #### Technical Methodology & Exploit Execution:
@@ -1317,16 +1387,16 @@ We will change permissions of the file to '600' to avoid non-owner read of the
 file:
 
 ![Figure 44.1 — Lab execution and output verification (Page 44)](/assets/images/posts/htb-academy/footprinting/p044_01.jpg)
-*_Figure 44.1 — Lab execution and output verification (Page 44)_*
+*Figure 44.1 — Lab execution and output verification (Page 44)*
 
 ![Figure 44.2 — Lab execution and output verification (Page 44)](/assets/images/posts/htb-academy/footprinting/p044_02.jpg)
-*_Figure 44.2 — Lab execution and output verification (Page 44)_*
+*Figure 44.2 — Lab execution and output verification (Page 44)*
 
 ![Figure 44.3 — Lab execution and output verification (Page 44)](/assets/images/posts/htb-academy/footprinting/p044_03.jpg)
-*_Figure 44.3 — Lab execution and output verification (Page 44)_*
+*Figure 44.3 — Lab execution and output verification (Page 44)*
 
 ![Figure 44.4 — Lab execution and output verification (Page 44)](/assets/images/posts/htb-academy/footprinting/p044_04.jpg)
-*_Figure 44.4 — Lab execution and output verification (Page 44)_*
+*Figure 44.4 — Lab execution and output verification (Page 44)*
 
 
 ```bash
@@ -1348,23 +1418,26 @@ On tom's user on the target machine – we run 'history':
 
 And see the use of mysql service in place.
 
-Lets log into it, using tom's credentials ('tom:NMds732Js2761')
+Let's log into it, using tom's credentials ('tom:NMds732Js2761')
+
+```bash
 mysql -u tom -pNMds732Js2761
+```
 
 ![Figure 45.1 — Lab execution and output verification (Page 45)](/assets/images/posts/htb-academy/footprinting/p045_01.jpg)
-*_Figure 45.1 — Lab execution and output verification (Page 45)_*
+*Figure 45.1 — Lab execution and output verification (Page 45)*
 
 ![Figure 45.2 — Lab execution and output verification (Page 45)](/assets/images/posts/htb-academy/footprinting/p045_02.jpg)
-*_Figure 45.2 — Lab execution and output verification (Page 45)_*
+*Figure 45.2 — Lab execution and output verification (Page 45)*
 
 ![Figure 45.3 — Lab execution and output verification (Page 45)](/assets/images/posts/htb-academy/footprinting/p045_03.jpg)
-*_Figure 45.3 — Lab execution and output verification (Page 45)_*
+*Figure 45.3 — Lab execution and output verification (Page 45)*
 
 ![Figure 45.4 — Lab execution and output verification (Page 45)](/assets/images/posts/htb-academy/footprinting/p045_04.jpg)
-*_Figure 45.4 — Lab execution and output verification (Page 45)_*
+*Figure 45.4 — Lab execution and output verification (Page 45)*
 
 
-We are in the mysql service CLI, lets see what databases it has:
+We are in the mysql service CLI, let's see what databases it has:
 ```bash
 show databases;
 ```
@@ -1377,27 +1450,27 @@ show tables;
 ```
 
 ![Figure 46.1 — Lab execution and output verification (Page 46)](/assets/images/posts/htb-academy/footprinting/p046_01.jpg)
-*_Figure 46.1 — Lab execution and output verification (Page 46)_*
+*Figure 46.1 — Lab execution and output verification (Page 46)*
 
 ![Figure 46.2 — Lab execution and output verification (Page 46)](/assets/images/posts/htb-academy/footprinting/p046_02.jpg)
-*_Figure 46.2 — Lab execution and output verification (Page 46)_*
+*Figure 46.2 — Lab execution and output verification (Page 46)*
 
 ![Figure 46.3 — Lab execution and output verification (Page 46)](/assets/images/posts/htb-academy/footprinting/p046_03.jpg)
-*_Figure 46.3 — Lab execution and output verification (Page 46)_*
+*Figure 46.3 — Lab execution and output verification (Page 46)*
 
 
-So 'users' database has 'users' table – lets see what columns it has:
+So 'users' database has 'users' table – let's see what columns it has:
 describe users;
 
 
-Now lets run the query to obtain the data for 'HTB' username:
+Now let's run the query to obtain the data for 'HTB' username:
 select * from users where username = "HTB";
 
 ![Figure 47.1 — Lab execution and output verification (Page 47)](/assets/images/posts/htb-academy/footprinting/p047_01.jpg)
-*_Figure 47.1 — Lab execution and output verification (Page 47)_*
+*Figure 47.1 — Lab execution and output verification (Page 47)*
 
 ![Figure 47.2 — Lab execution and output verification (Page 47)](/assets/images/posts/htb-academy/footprinting/p047_02.jpg)
-*_Figure 47.2 — Lab execution and output verification (Page 47)_*
+*Figure 47.2 — Lab execution and output verification (Page 47)*
 
 
 ---
