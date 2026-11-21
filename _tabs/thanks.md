@@ -1512,6 +1512,11 @@ hide_stats: true
 
               {% if s.message %}
                 <p class="supporter-dua-txt">"{{ s.message }}"</p>
+              {% elsif site.data.duas.size > 0 %}
+                {%- comment -%} No personal message: pick a dua from _data/duas.yml.
+                  Step 7 is coprime with most list sizes, so neighbouring cards differ. {%- endcomment -%}
+                {% assign dua_i = forloop.index | times: 7 | plus: 3 | modulo: site.data.duas.size %}
+                <p class="supporter-dua-txt">"{{ site.data.duas[dua_i] }}"</p>
               {% endif %}
             </div>
 
