@@ -1911,3 +1911,61 @@ hide_stats: true
     }
   })();
 </script>
+
+<script>
+  /* Wall of Honor auto-scroll: drifts slowly down, rests at the bottom, glides
+     back to the top and repeats. Pauses while the visitor hovers, touches or
+     focuses the list, while it's off-screen or the tab is hidden, and never
+     runs with "reduce motion". Manual scrolling always works. */
+  (function () {
+    const list = document.querySelector('.supporters-list');
+    if (!list) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const SPEED = 22;        // px per second
+    const REST_MS = 2500;    // pause at the top and bottom
+    const RESUME_MS = 2000;  // wait after the visitor stops interacting
+
+    let pos = list.scrollTop, last = 0, restUntil = performance.now() + REST_MS;
+    let hovering = false, touching = false, focused = false, visible = true;
+    let rewinding = false, resumeAt = 0;
+
+    function userBusy() { return hovering || touching || focused; }
+
+    function step(now) {
+      const dt = last ? Math.min(now - last, 100) : 0;
+      last = now;
+      const max = list.scrollHeight - list.clientHeight;
+
+      if (max > 2 && visible && !document.hidden && !userBusy() && now >= resumeAt && now >= restUntil && !rewinding) {
+        if (Math.abs(list.scrollTop - pos) > 2) pos = list.scrollTop; // visitor scrolled by hand
+        pos = Math.min(max, pos + SPEED * dt / 1000);
+        list.scrollTop = pos;
+        if (pos >= max - 0.5) {
+          rewinding = true;
+          setTimeout(function () {
+            list.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(function () {
+              pos = 0; rewinding = false; restUntil = performance.now() + REST_MS;
+            }, 1200);
+          }, REST_MS);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function pauseThenResume() { resumeAt = performance.now() + RESUME_MS; pos = list.scrollTop; }
+    list.addEventListener('mouseenter', function () { hovering = true; });
+    list.addEventListener('mouseleave', function () { hovering = false; pauseThenResume(); });
+    list.addEventListener('touchstart', function () { touching = true; }, { passive: true });
+    list.addEventListener('touchend', function () { touching = false; pauseThenResume(); }, { passive: true });
+    list.addEventListener('focusin', function () { focused = true; });
+    list.addEventListener('focusout', function () { focused = false; pauseThenResume(); });
+    list.addEventListener('wheel', pauseThenResume, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(list);
+    }
+    requestAnimationFrame(step);
+  })();
+</script>
