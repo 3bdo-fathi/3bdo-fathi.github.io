@@ -1887,3 +1887,64 @@ html body .channel-left, html body .channel-meta { min-width: 0 !important; }
 /* Safety net: media never wider than its column */
 #main-content img, #main-content video, #main-content iframe, #main-content svg:not(.mermaid-wrapper svg) { max-width: 100%; }
 #main-content iframe { width: 100%; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   Eye comfort
+   Softer contrast for long reading (no pure-white on near-black), a calmer
+   accent, a warm off-white light mode, and no endlessly looping motion.
+   ══════════════════════════════════════════════════════════════════════ */
+:root,
+html[data-mode="dark"],
+html[data-bs-theme="dark"] {
+  --tac-bg: #101412;
+  --tac-surface: #161b18;
+  --tac-elevated: #1c231f;
+  --tac-border: #252e29;
+  --tac-border-strong: #323d36;
+  --tac-text: #dce2de;
+  --tac-muted: #a2aba6;
+  --tac-faint: #7f8984;
+  --tac-green: #5ec8a0;
+  --tac-border-glow: #5ec8a0;
+  --tac-green-glow: rgba(94, 200, 160, 0.13);
+  --tac-green-dim: #16291f;
+  --tac-accent-warn: #e5b45a;
+  --tac-danger: #ec8a8a;
+}
+html[data-mode="light"],
+html[data-bs-theme="light"] {
+  --tac-bg: #f6f6f2;
+  --tac-surface: #fcfcf9;
+  --tac-elevated: #efefe9;
+  --tac-border: #e2e2da;
+  --tac-border-strong: #cfcfc5;
+  --tac-text: #1f2a2e;
+  --tac-muted: #4b585e;
+  --tac-faint: #66737a;
+  --tac-green: #0f7a5a;
+  --tac-border-glow: #0f7a5a;
+  --tac-green-glow: rgba(15, 122, 90, 0.10);
+}
+html, body { background-color: var(--tac-bg); }
+
+/* Reading text a notch softer than headings */
+#article-prose-content p,
+#article-prose-content li { color: color-mix(in srgb, var(--tac-text) 92%, var(--tac-bg)); }
+
+/* Kill background motion and attention-grabbing loops */
+body::before,
+body::after { animation: none !important; opacity: 0.05 !important; }
+.cursor-blink,
+.intro-cursor,
+.intel-pulse,
+.hero-word-accent { animation: none !important; }
+.hero-word-accent { background-position: 0% center !important; }
+[class*="pulse"]:not(.intel-marquee-inner) { animation-iteration-count: 1 !important; }
+
+/* No neon glows */
+.intel-pulse { box-shadow: none !important; }
+::selection { background: var(--tac-green-glow); color: inherit; }
+
+/* Solid header: text scrolling underneath shouldn't show through */
+.site-header { background: var(--tac-bg) !important; }
+.ed-reader { background: var(--tac-surface) !important; }
