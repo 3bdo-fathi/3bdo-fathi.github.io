@@ -9,6 +9,13 @@ on:
       - README.md
       - LICENSE
 
+  # Redeploy after the news bot commits: pushes made with GITHUB_TOKEN don't
+  # trigger other workflows, so without this new headlines wait for the next push.
+  workflow_run:
+    workflows: ["Auto-Update Cybersecurity News & Threat Intelligence"]
+    types: [completed]
+    branches: [main]
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -24,6 +31,8 @@ concurrency:
 
 jobs:
   build:
+    # Skip when triggered by a news run that failed
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
 
     steps:
@@ -31,6 +40,8 @@ jobs:
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          # On workflow_run, build the latest main (including the bot's commit)
+          ref: main
           # submodules: true
           # If using the 'assets' git submodule from Chirpy Starter, uncomment above
           # (See: https://github.com/cotes2020/chirpy-starter/tree/main/assets)

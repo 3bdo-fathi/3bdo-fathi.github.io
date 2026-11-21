@@ -9,13 +9,18 @@ on:
 permissions:
   contents: write
 
+# Never run two updates at once (they would race on the same files)
+concurrency:
+  group: news-update
+  cancel-in-progress: false
+
 jobs:
   update-news:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -35,6 +40,8 @@ jobs:
           if git diff --staged --quiet; then
             echo "No new security news or advisories. Everything up to date."
           else
-            git commit -m "Auto-update Security News Wire with latest multi-source headlines"
+            git commit -m "chore(news): auto-update security news and threat advisories"
+            # main may have moved while we were fetching; replay on top before pushing
+            git pull --rebase origin main
             git push origin main
           fi
