@@ -89,3 +89,106 @@ html body .clean-card .clean-card-action a { position: relative; z-index: 1; }
 /* The faint background "orbs" read as a smudge in the empty space */
 body::before,
 body::after { display: none !important; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   Tables v2: one soft frame, quiet header, cards on phones.
+   Selectors carry extra weight (:not(.rouge-table)) because an older rule
+   in tactical-core.css (.content table:not(.rouge-table) th) forced a green
+   uppercase mono header and a second border inside the frame.
+   ══════════════════════════════════════════════════════════════════════ */
+html body .ed-table,
+html body .table-wrapper {
+  border: 1px solid var(--tac-border) !important;
+  border-radius: 14px !important;
+  background: var(--tac-surface) !important;
+}
+html body .ed-table table:not(.rouge-table),
+html body .table-wrapper table:not(.rouge-table) {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+html body .ed-table table:not(.rouge-table) th,
+html body .table-wrapper table:not(.rouge-table) th {
+  font-family: var(--tac-font) !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--tac-text) !important;
+  background: var(--tac-elevated) !important;
+  padding: 0.8rem 1.1rem !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--tac-border) !important;
+  white-space: nowrap !important;
+}
+html body .ed-table table:not(.rouge-table) th code,
+html body .table-wrapper table:not(.rouge-table) th code { font-size: 0.95em !important; }
+html body .ed-table table:not(.rouge-table) td,
+html body .table-wrapper table:not(.rouge-table) td {
+  padding: 0.85rem 1.1rem !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--tac-border) !important;
+  font-size: 0.92rem !important;
+  line-height: 1.6 !important;
+  color: var(--tac-text) !important;
+  background: transparent !important;
+}
+html body .ed-table table:not(.rouge-table) tbody tr:last-child td,
+html body .table-wrapper table:not(.rouge-table) tbody tr:last-child td { border-bottom: 0 !important; }
+/* no zebra stripes: a soft hover is enough */
+html body .ed-table table:not(.rouge-table) tbody tr:nth-child(even) td,
+html body .table-wrapper table:not(.rouge-table) tbody tr:nth-child(even) td { background: transparent !important; }
+html body .ed-table table:not(.rouge-table) tbody tr:hover td,
+html body .table-wrapper table:not(.rouge-table) tbody tr:hover td { background: color-mix(in srgb, var(--tac-elevated) 60%, transparent) !important; }
+html body .ed-table table:not(.rouge-table) td:first-child { color: var(--tac-text) !important; }
+
+/* Phones: each row becomes a small card of "Column: value" lines,
+   so nothing is squeezed or needs sideways scrolling. */
+@media (max-width: 640px) {
+  html body .ed-table:has(table.is-stackable) {
+    overflow: visible !important;
+    border: 0 !important;
+    background: none !important;
+    border-radius: 0 !important;
+  }
+  html body .ed-table table.is-stackable,
+  html body .ed-table table.is-stackable tbody,
+  html body .ed-table table.is-stackable tr,
+  html body .ed-table table.is-stackable td { display: block !important; width: 100% !important; min-width: 0 !important; }
+  html body .ed-table table.is-stackable thead { display: none !important; }
+  html body .ed-table table.is-stackable tbody tr {
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--tac-border);
+    border-radius: 12px;
+    background: var(--tac-surface);
+    overflow: hidden;
+  }
+  html body .ed-table table.is-stackable tbody tr:hover td { background: transparent !important; }
+  html body .ed-table table.is-stackable td {
+    padding: 0.55rem 0.95rem !important;
+    border-bottom: 1px solid var(--tac-border) !important;
+    text-align: left !important;
+  }
+  html body .ed-table table.is-stackable td:last-child { border-bottom: 0 !important; }
+  html body .ed-table table.is-stackable td:first-child { background: var(--tac-elevated) !important; }
+  html body .ed-table table.is-stackable td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--tac-faint);
+  }
+}
+/* Light-mode and zebra rules elsewhere are more specific; :root:root outweighs them */
+:root:root body .ed-table table:not(.rouge-table) th,
+:root:root body .table-wrapper table:not(.rouge-table) th { color: var(--tac-text) !important; background: var(--tac-elevated) !important; }
+@media (max-width: 640px) {
+  :root:root body .ed-table table.is-stackable tbody tr td { background: transparent !important; }
+  :root:root body .ed-table table.is-stackable tbody tr td:first-child { background: var(--tac-elevated) !important; }
+}

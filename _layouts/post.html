@@ -551,6 +551,21 @@ tail_includes:
           window.addEventListener('scrollend', unlock, { passive: true });
         }
 
+        // Tables: copy each column header onto its cells (data-label) so small
+        // screens can show every row as a card of "label: value" lines
+        // (styles: responsive.css). Only plain tables with a header row.
+        function labelTables() {
+          document.querySelectorAll('#article-prose-content table:not(.rouge-table)').forEach(function (t) {
+            const heads = Array.from(t.querySelectorAll('thead th')).map(function (th) { return th.textContent.trim(); });
+            if (!heads.length || heads.length > 6) return;
+            t.classList.add('is-stackable');
+            t.querySelectorAll('tbody tr').forEach(function (tr) {
+              Array.from(tr.children).forEach(function (td, i) { if (heads[i]) td.setAttribute('data-label', heads[i]); });
+            });
+          });
+        }
+        labelTables();
+
         // 2. macOS Terminal Code Blocks Enhancement
         function initTerminalWindows() {
           const codeBlocks = document.querySelectorAll('#article-prose-content div.highlighter-rouge, #article-prose-content figure.highlight');
