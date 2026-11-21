@@ -79,15 +79,6 @@ layout: compress
             <span class="ed-kbd">Ctrl K</span>
           </button>
 
-          <button type="button" class="shortcuts-trigger-btn ed-icon-btn" id="btn-trigger-shortcuts" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 15h10"/></svg>
-          </button>
-
-          <button type="button" class="shortcuts-trigger-btn ed-icon-btn" id="btn-toggle-sfx" aria-label="Toggle interface sounds" title="Interface sounds (click to toggle)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="sfx-wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
-            <span id="sfx-lbl" class="visually-hidden">Sounds off</span>
-          </button>
-
           <button type="button" class="theme-toggle-btn mode-toggle-btn ed-icon-btn" data-action="toggle-theme" aria-label="Toggle theme" title="Toggle theme (T)">
             <i class="fi fi-br-sun" style="font-size: 14px;"></i>
           </button>
@@ -507,77 +498,6 @@ layout: compress
             if (e.target === shortcutsModal) {
               shortcutsModal.classList.remove('active');
             }
-          });
-        }
-
-        // Global Tactical Audio SFX Synthesizer
-        window.TacticalSFX = (function() {
-          let ctx = null;
-          let active = localStorage.getItem('tactical_sfx') === 'true';
-
-          function getAudio() {
-            if (!ctx && (window.AudioContext || window.webkitAudioContext)) {
-              ctx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            return ctx;
-          }
-
-          function tone(freq, type, dur, vol) {
-            if (!active) return;
-            try {
-              const a = getAudio();
-              if (!a) return;
-              if (a.state === 'suspended') a.resume();
-              const osc = a.createOscillator();
-              const gain = a.createGain();
-              osc.type = type || 'sine';
-              osc.frequency.setValueAtTime(freq, a.currentTime);
-              gain.gain.setValueAtTime(vol || 0.03, a.currentTime);
-              gain.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + dur);
-              osc.connect(gain);
-              gain.connect(a.destination);
-              osc.start();
-              osc.stop(a.currentTime + dur);
-            } catch (err) {}
-          }
-
-          return {
-            click: function() { tone(1300, 'sine', 0.02, 0.025); },
-            node: function() { tone(880, 'triangle', 0.07, 0.04); },
-            copy: function() { tone(1650, 'sine', 0.08, 0.03); },
-            toggle: function() {
-              active = !active;
-              localStorage.setItem('tactical_sfx', active);
-              if (active) tone(1200, 'sine', 0.05, 0.04);
-              return active;
-            },
-            isActive: function() { return active; }
-          };
-        })();
-
-        const sfxBtn = document.getElementById('btn-toggle-sfx');
-        const sfxLbl = document.getElementById('sfx-lbl');
-        function updateSfxUi() {
-          if (!window.TacticalSFX) return;
-          const isAct = window.TacticalSFX.isActive();
-          if (sfxBtn) {
-            if (isAct) {
-              sfxBtn.classList.add('sfx-active');
-              sfxBtn.setAttribute('aria-pressed', 'true');
-              if (sfxLbl) sfxLbl.textContent = 'Sounds on';
-            } else {
-              sfxBtn.classList.remove('sfx-active');
-              sfxBtn.setAttribute('aria-pressed', 'false');
-              if (sfxLbl) sfxLbl.textContent = 'Sounds off';
-            }
-          }
-        }
-        updateSfxUi();
-
-        if (sfxBtn) {
-          sfxBtn.addEventListener('click', function() {
-            window.TacticalSFX.toggle();
-            updateSfxUi();
           });
         }
 
