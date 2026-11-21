@@ -214,8 +214,25 @@ html .spotlight-body-p { margin: 0 0 0.9rem !important; font-size: 1.02rem !impo
 html .cards-grid-2col {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  align-content: start;
   gap: 1.25rem;
 }
+/* Looping boxes (contributors + Wall of Honor): fixed height, scroll inside,
+   soft fade at the edges. Script: bottom of _tabs/thanks.md */
+html .cards-grid-2col[data-loop] {
+  max-height: min(640px, 78vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 0.5rem 4px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tac-border-strong) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+}
+html .cards-grid-2col[data-loop]:focus-visible { outline: 2px solid var(--tac-green); outline-offset: 4px; border-radius: 8px; }
+html .cards-grid-2col[data-loop]::-webkit-scrollbar { width: 6px; }
+html .cards-grid-2col[data-loop]::-webkit-scrollbar-thumb { background: var(--tac-border-strong); border-radius: 3px; }
+html .cards-grid-2col[data-loop] .person-card:hover { transform: none; }
 html .person-card {
   display: flex;
   flex-direction: column;

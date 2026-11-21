@@ -98,7 +98,7 @@ hide_stats: true
     </div>
 
     <!-- Responsive Grid of Contributors -->
-    <div class="cards-grid-2col">
+    <div class="cards-grid-2col" data-loop data-loop-speed="28" tabindex="0" role="region" aria-label="Knowledge contributors, scrolls automatically">
       {% if site.data.contributors %}
         {% for c in site.data.contributors %}
           {% unless c.spotlight %}
@@ -240,7 +240,7 @@ hide_stats: true
     </div>
 
     <!-- Responsive Clean Supporters Grid -->
-    <div class="supporters-list" tabindex="0" role="region" aria-label="Supporters list, scrollable">
+    <div class="supporters-list" data-loop tabindex="0" role="region" aria-label="Supporters list, scrolls automatically">
       {% if site.data.supporters %}
         {% for s in site.data.supporters %}
           <div class="supporter-box">
@@ -667,22 +667,23 @@ hide_stats: true
 </script>
 
 <script>
-  /* Wall of Honor: endless auto-scroll. The cards are followed by hidden
-     copies, and when the first copy reaches the top the scroll position jumps
-     back by exactly one set, so the loop has no visible seam or pause.
-     Pauses only while the visitor hovers, touches or focuses the list; stays
-     still under "reduce motion". Copies are aria-hidden and inert. */
+  /* Endless auto-scroll for the Knowledge Contributors cards and the Wall of
+     Honor. Each box's cards are followed by hidden copies, and when the first
+     copy reaches the top the scroll position jumps back by exactly one set, so
+     the loop has no visible seam or pause. Pauses only while the visitor
+     hovers, touches or focuses the box; stays still under "reduce motion".
+     Copies are aria-hidden and inert. Add data-loop to any grid to opt in. */
   (function () {
-    const list = document.querySelector('.supporters-list');
-    if (!list) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('[data-loop]').forEach(loopList);
 
-    const SPEED = 24;        // px per second
+  function loopList(list) {
+    const SPEED = Number(list.dataset.loopSpeed) || 24;   // px per second
     const RESUME_MS = 1500;  // wait after the visitor stops interacting
     const originals = Array.from(list.children);
     if (!originals.length) return;
 
-    let period = 0, pos = 0, last = 0, resumeAt = 0, cols = 0;
+    let period = 0, pos = 0, last = 0, resumeAt = 0, cols = 0, target = null;
     let hovering = false, touching = false, focused = false, visible = true;
 
     function gcd(a, b) { return b ? gcd(b, a % b) : a; }
@@ -707,8 +708,8 @@ hide_stats: true
           list.appendChild(cl);
         });
       }
-      const target = list.children[n * perPeriod];    // first card of the next aligned period
-      period = target.offsetTop - originals[0].offsetTop;
+      target = list.children[n * perPeriod];          // first card of the next aligned period
+      period = measure();
       // Not enough content to scroll at all: drop the copies, nothing to loop.
       if (list.scrollHeight - list.clientHeight < 2 || period <= 0) {
         list.querySelectorAll('.is-loop-clone').forEach(function (x) { x.remove(); });
@@ -716,11 +717,16 @@ hide_stats: true
       }
     }
 
+    // Measured live: card heights change after web fonts (Tajawal) load or the
+    // text reflows, so a period taken once at startup would make the loop jump.
+    function measure() { return target ? target.offsetTop - originals[0].offsetTop : 0; }
+
     function busy() { return hovering || touching || focused; }
 
     function step(now) {
       const dt = last ? Math.min(now - last, 100) : 0;
       last = now;
+      if (period) period = measure();
       if (period && visible && !document.hidden && !busy() && now >= resumeAt) {
         if (Math.abs(list.scrollTop - pos) > 2) pos = list.scrollTop;   // visitor scrolled by hand
         pos += SPEED * dt / 1000;
@@ -750,5 +756,6 @@ hide_stats: true
 
     build();
     requestAnimationFrame(step);
+  }
   })();
 </script>
