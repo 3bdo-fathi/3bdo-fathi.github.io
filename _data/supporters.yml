@@ -18,3 +18,34 @@
   date: "Nov 2026"
   recognition: "Anonymous Benefactor"
   message: "صدقة جارية لوجه الله تعالى عن كل من ينتفع بهذا العلم في مجال الأمن السيبراني."
+
+- name: "عمر ياسر"
+  anonymous: false
+  date: "Nov 2026"
+  recognition: "Community Supporter"
+
+- name: "حمزه عادل"
+  anonymous: false
+  date: "Nov 2026"
+  recognition: "Community Supporter"
+
+- name: "فاعل خير"
+  anonymous: true
+  role: "Anonymous Benefactor"
+  date: "Nov 2026"
+  recognition: "Anonymous Benefactor"
+
+- name: "احمد البدري"
+  anonymous: false
+  date: "Nov 2026"
+  recognition: "Community Supporter"
+
+- name: "سيف عنبر"
+  anonymous: false
+  date: "Nov 2026"
+  recognition: "Community Supporter"
+
+- name: "يحيي"
+  anonymous: false
+  date: "Nov 2026"
+  recognition: "Community Supporter"
