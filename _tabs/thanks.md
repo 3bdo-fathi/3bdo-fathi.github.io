@@ -1913,59 +1913,88 @@ hide_stats: true
 </script>
 
 <script>
-  /* Wall of Honor auto-scroll: drifts slowly down, rests at the bottom, glides
-     back to the top and repeats. Pauses while the visitor hovers, touches or
-     focuses the list, while it's off-screen or the tab is hidden, and never
-     runs with "reduce motion". Manual scrolling always works. */
+  /* Wall of Honor: endless auto-scroll. The cards are followed by hidden
+     copies, and when the first copy reaches the top the scroll position jumps
+     back by exactly one set, so the loop has no visible seam or pause.
+     Pauses only while the visitor hovers, touches or focuses the list; stays
+     still under "reduce motion". Copies are aria-hidden and inert. */
   (function () {
     const list = document.querySelector('.supporters-list');
     if (!list) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const SPEED = 22;        // px per second
-    const REST_MS = 2500;    // pause at the top and bottom
-    const RESUME_MS = 2000;  // wait after the visitor stops interacting
+    const SPEED = 24;        // px per second
+    const RESUME_MS = 1500;  // wait after the visitor stops interacting
+    const originals = Array.from(list.children);
+    if (!originals.length) return;
 
-    let pos = list.scrollTop, last = 0, restUntil = performance.now() + REST_MS;
+    let period = 0, pos = 0, last = 0, resumeAt = 0, cols = 0;
     let hovering = false, touching = false, focused = false, visible = true;
-    let rewinding = false, resumeAt = 0;
 
-    function userBusy() { return hovering || touching || focused; }
+    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+
+    // (Re)build the copies. With an odd number of cards in 2 columns one copy
+    // would start mid-row, so repeat until the copy lines up with the grid.
+    function build() {
+      const c = getComputedStyle(list).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+      if (c === cols && period) return;
+      cols = c;
+      list.querySelectorAll('.is-loop-clone').forEach(function (n) { n.remove(); });
+      list.scrollTop = 0; pos = 0;
+      const n = originals.length;
+      const perPeriod = cols / gcd(n, cols);           // copies of the set per loop period
+      let copies = perPeriod * 2;                       // one period to jump to, one to fill the view
+      for (let k = 0; k < copies; k++) {
+        originals.forEach(function (el) {
+          const cl = el.cloneNode(true);
+          cl.classList.add('is-loop-clone');
+          cl.setAttribute('aria-hidden', 'true');
+          cl.setAttribute('inert', '');
+          list.appendChild(cl);
+        });
+      }
+      const target = list.children[n * perPeriod];    // first card of the next aligned period
+      period = target.offsetTop - originals[0].offsetTop;
+      // Not enough content to scroll at all: drop the copies, nothing to loop.
+      if (list.scrollHeight - list.clientHeight < 2 || period <= 0) {
+        list.querySelectorAll('.is-loop-clone').forEach(function (x) { x.remove(); });
+        period = 0;
+      }
+    }
+
+    function busy() { return hovering || touching || focused; }
 
     function step(now) {
       const dt = last ? Math.min(now - last, 100) : 0;
       last = now;
-      const max = list.scrollHeight - list.clientHeight;
-
-      if (max > 2 && visible && !document.hidden && !userBusy() && now >= resumeAt && now >= restUntil && !rewinding) {
-        if (Math.abs(list.scrollTop - pos) > 2) pos = list.scrollTop; // visitor scrolled by hand
-        pos = Math.min(max, pos + SPEED * dt / 1000);
+      if (period && visible && !document.hidden && !busy() && now >= resumeAt) {
+        if (Math.abs(list.scrollTop - pos) > 2) pos = list.scrollTop;   // visitor scrolled by hand
+        pos += SPEED * dt / 1000;
+        if (pos >= period) pos -= period;
         list.scrollTop = pos;
-        if (pos >= max - 0.5) {
-          rewinding = true;
-          setTimeout(function () {
-            list.scrollTo({ top: 0, behavior: 'smooth' });
-            setTimeout(function () {
-              pos = 0; rewinding = false; restUntil = performance.now() + REST_MS;
-            }, 1200);
-          }, REST_MS);
-        }
+      } else if (period && list.scrollTop >= period) {
+        // keep manual scrolling endless too
+        list.scrollTop -= period; pos = list.scrollTop;
       }
       requestAnimationFrame(step);
     }
 
-    function pauseThenResume() { resumeAt = performance.now() + RESUME_MS; pos = list.scrollTop; }
+    function resumeSoon() { resumeAt = performance.now() + RESUME_MS; pos = list.scrollTop; }
     list.addEventListener('mouseenter', function () { hovering = true; });
-    list.addEventListener('mouseleave', function () { hovering = false; pauseThenResume(); });
+    list.addEventListener('mouseleave', function () { hovering = false; resumeSoon(); });
     list.addEventListener('touchstart', function () { touching = true; }, { passive: true });
-    list.addEventListener('touchend', function () { touching = false; pauseThenResume(); }, { passive: true });
+    list.addEventListener('touchend', function () { touching = false; resumeSoon(); }, { passive: true });
     list.addEventListener('focusin', function () { focused = true; });
-    list.addEventListener('focusout', function () { focused = false; pauseThenResume(); });
-    list.addEventListener('wheel', pauseThenResume, { passive: true });
+    list.addEventListener('focusout', function () { focused = false; resumeSoon(); });
+    list.addEventListener('wheel', resumeSoon, { passive: true });
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(list);
     }
+    let rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
+
+    build();
     requestAnimationFrame(step);
   })();
 </script>
