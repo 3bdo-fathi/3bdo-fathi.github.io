@@ -25,7 +25,7 @@ In this deep dive, we trace the evolution from hardware-bound Secure Elements (U
 ## Key Takeaways
 
 * **The Three Operating Modes**: Android's NFC subsystem operates in three distinct modes: Reader/Writer mode, Peer-to-Peer mode (Android Beam), and Card Emulation mode.
-* **The Hardware Secure Element Bottleneck**: Early mobile payment deployments required a dedicated hardware Secure Element (UICC/SIM card or embedded eSE). Telecom carriers controlled cryptographic domain keys on the SIM via Single Wire Protocol (SWP), effectively preventing banks and software developers from issuing payment cards.
+* **The Hardware Secure Element Bottleneck**: Early mobile payment deployments required a dedicated hardware Secure Element (UICC/SIM card or embedded eSE). The NFC controller talks to the SIM over the Single Wire Protocol (SWP), but the *keys that decide who may install a payment applet* (GlobalPlatform card-manager / security-domain keys) belonged to the carrier. Banks and developers therefore needed the carrier's permission to issue a card.
 * **Host-based Card Emulation (HCE)**: Introduced in Android 4.4 (KitKat), HCE allows software applications to emulate contactless smart cards directly inside Android userspace, bypassing carrier-controlled hardware chips entirely.
 * **ISO 7816-4 Smart Card Protocol**: NFC card transactions communicate via Application Protocol Data Units (APDUs). `NfcService` routes incoming command APDUs to registered applications using Application Identifiers (AIDs).
 * **Payment Tokenization Defenses**: Because software-emulated cards running in Android userspace are theoretically vulnerable to memory inspection on rooted devices, the payment industry adopted **Cloud-Based Tokenization (DPANs)** and single-use transaction cryptograms.
@@ -58,7 +58,7 @@ Android's Near Field Communication stack spans from the physical radio controlle
 ### The Three NFC Operating Modes
 
 1. **Reader/Writer Mode**: The device acts as an active NFC reader, powering and reading data from passive RFID/NFC tags, smart posters, and contactless cards (NDEF format).
-2. **Peer-to-Peer (P2P) Mode**: Two Android devices communicate bidirectionally using the Simple NDEF Exchange Protocol (SNEP) to exchange URLs, contacts, or photos (Android Beam).
+2. **Peer-to-Peer (P2P) Mode**: Two Android devices communicate bidirectionally using the Simple NDEF Exchange Protocol (SNEP) to exchange URLs, contacts, or photos (Android Beam). Beam was deprecated in Android 10 and its APIs removed in Android 14, replaced by Nearby Share / Quick Share over Bluetooth and Wi-Fi.
 3. **Card Emulation Mode**: The Android smartphone behaves as a passive contactless smart card, responding to RF queries from point-of-sale (POS) payment terminals and transit gates.
 
 ---
@@ -71,6 +71,17 @@ Before Host-based Card Emulation existed, mobile payment security relied exclusi
 
 1. **UICC (SIM Card)**: The subscriber identity module provided by the mobile operator. It contains a secure microcontroller running Java Card OS. The NFC controller links to the SIM card via a physical wire using the **Single Wire Protocol (SWP)**.
 2. **eSE (Embedded Secure Element)**: A dedicated tamper-resistant silicon chip soldered directly onto the device motherboard by the OEM (e.g., Google Nexus S, modern Apple iPhones).
+
+### Talking to a Secure Element from an App: OMAPI
+
+Apps don't talk to a secure element through raw NFC. They use the **Open Mobile API** (SIMalliance/GlobalPlatform), exposed natively as `android.se.omapi` since Android 9 (the book describes the earlier `seek-for-android` add-on). Access is controlled by **Access Rule Files (ARF/ARA-M)** stored *on the secure element*: the SE lists which app signing-certificate hashes may open a channel to which applet AID. A bank's SIM applet can only be reached by the bank's app, and the OS enforces what the SE says.
+
+```kotlin
+val se = SEService(context, executor) { /* connected */ }
+val reader = se.readers.first { it.name.startsWith("SIM") }   // or "eSE"
+val channel = reader.openSession().openLogicalChannel(appletAid) // ARA-M check happens here
+val response = channel.transmit(commandApdu)
+```
 
 ### Why Hardware SE Failed as a Mass Payment Solution
 
@@ -89,7 +100,7 @@ Contactless POS Terminal
           | 13.56 MHz RF Field (ISO 14443-4)
           v
 NFC Radio Controller
-          |
+          |   (listen-mode routing table: AID → host or SE)
           | Routes APDU packets directly over NCI bus
           v
 libnfc-nci.so (Native HAL)
@@ -169,7 +180,46 @@ In a real-world contactless EMV transaction, the terminal and the phone exchange
 4. `READ RECORDS`: Terminal extracts card metadata.
 5. `GENERATE AC`: Phone generates an Application Cryptogram using a **Limited-Use Key (LUK)** provided by a cloud Token Service Provider (TSP).
 
-Even if a malicious root app dumps memory, it only compromises a single-use token that cannot be used for subsequent unauthorized payments!
+Even if a malicious root app dumps memory, it only compromises a limited-use key bound to a device-specific token (DPAN). It can't be used as the real card number, and it expires after a few transactions or a short time window.
+
+### AID Routing Rules You Should Know
+
+* Each AID group has a **category**. For `payment`, the user picks one default app in *Settings → Contactless payments*, and only that app receives payment AIDs. For `other`, AID conflicts produce a chooser dialog.
+* `android:requireDeviceUnlock="true"` keeps the service silent while the device is locked. Wallets that allow locked payments (e.g., for transit) do so deliberately and compensate with amount limits.
+* An app can claim a conflicting `other`-category AID (e.g., a building's access-control AID) and race the legitimate app. In a review, check that your service validates *who* it is talking to (mutual authentication or a cryptogram), not just which AID was selected.
+
+---
+
+## 6. Attack Surface: Relay Attacks and NFC Malware
+
+### Relay attacks
+
+Contactless protocols assume the card is physically near the reader. A **relay attack** breaks that assumption by forwarding APDUs over the network:
+
+```text
+[Victim card] ⇄ NFC ⇄ [Phone A: reader mode] ⇄ Internet ⇄ [Phone B: HCE] ⇄ NFC ⇄ [Terminal / ATM]
+```
+
+Francis et al. demonstrated this with two off-the-shelf NFC phones in 2011–2012, and the open-source **NFCGate** research tool (TU Darmstadt) made it a reusable Android app. EMV's main defence is timing: a transaction must finish within strict time limits, and the *relay resistance protocol* in newer contactless kernels (introduced in Mastercard's) measures round-trip time precisely. Terminals that don't support it, and the generous timeouts many actually allow, still leave room for Internet relays.
+
+### From research to crime: NGate (2024)
+
+In August 2024 ESET documented **NGate**, Android malware built on NFCGate and targeting customers of Czech banks. Victims were phished into installing a fake banking app, asked to "verify" their card by tapping it on the phone, and asked for the PIN. The app relayed the card's NFC traffic to the attacker's phone, which then withdrew cash at ATMs. No card cloning was needed, and the phone never had to be rooted. This is why banking apps should never ask users to tap their physical card, and why reader-mode access to payment AIDs is worth monitoring.
+
+### Other attack surfaces
+
+* **NFC stack bugs**: the NCI/NFC HAL parses attacker-controlled RF data, which makes it a remote (proximity) attack surface. Several critical RCE bugs in `libnfc-nci` have been fixed in monthly bulletins.
+* **NDEF tag handling**: malicious tags can trigger intents (URLs, app launches). Apps with an `NDEF_DISCOVERED` filter must validate tag content like any other untrusted input.
+* **HCE apps on rooted devices**: the LUK and cryptogram logic live in app memory, so HCE wallets add root/integrity checks and keep only a few LUKs at a time.
+
+---
+
+## 7. Assessment Checklist
+
+1. List HCE services and AIDs: `adb shell dumpsys nfc` (look for the registered AID cache and routing).
+2. Check `requireDeviceUnlock`, the AID category, and whether the service authenticates the reader.
+3. For payment apps: confirm keys are limited-use and replenished server-side, and that no static card data (PAN, CVV) is stored on the device.
+4. Fuzz `processCommandApdu()` with malformed APDUs (wrong `Lc`, truncated data). It is an IPC entry point fed by a radio.
 
 ---
 
@@ -189,8 +239,11 @@ In [Chapter 12: SELinux in Android](/posts/android-security-internals-chapter-12
 1. Elenkov, Nikolay. *Android Security Internals*. No Starch Press, 2015. Chapter 11: "NFC and Secure Elements," pp. 289–318.
 2. [Android Developers - Host-based Card Emulation Overview](https://developer.android.com/develop/connectivity/nfc/hce)
 3. ISO/IEC 7816-4: *Identification cards - Integrated circuit cards*.
-4. EMVCo: *EMV Contactless Specifications for Payment Systems*.
-5. Francis, Lishoy, et al. *Practical Relay Attack on Contactless POS Terminals*. IEEE RFID, 2012.
+4. [EMVCo: *EMV Contactless Specifications for Payment Systems*](https://www.emvco.com/specifications/)
+5. [Francis, Lishoy, et al. *Practical Relay Attack on Contactless Transactions by Using NFC Mobile Phones*. IACR ePrint 2011/618 (RFIDSec Asia 2012)](https://eprint.iacr.org/2011/618)
+6. [Android Developers - `android.se.omapi.SEService` (Open Mobile API)](https://developer.android.com/reference/android/se/omapi/SEService)
+7. [NFCGate - NFC research toolkit (TU Darmstadt)](https://github.com/nfcgate/nfcgate)
+8. [ESET Research - NGate Android malware relays NFC traffic to steal cash, 2024](https://www.welivesecurity.com/en/eset-research/ngate-android-malware-relays-nfc-traffic-to-steal-cash/)
 
 ---
 

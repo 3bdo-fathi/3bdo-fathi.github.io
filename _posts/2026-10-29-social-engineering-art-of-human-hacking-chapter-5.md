@@ -1,4 +1,5 @@
 ---
+math: true
 mermaid: true
 title: "Book Summary: Social Engineering - The Art of Human Hacking (Chapter 5: Mind Tricks & Psychology)"
 date: 2026-10-29 13:00:00 +0300

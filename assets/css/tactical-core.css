@@ -82,32 +82,42 @@ html[data-bs-theme="light"] {
   --toc-highlight-color: var(--tac-green) !important;
 }
 
-/* ── Smooth Navigation & View Transitions (Eliminate Native Wheel Stutter) ── */
-:root,
+/* ── Scrolling ──
+   Wheel/trackpad scrolling is never affected by scroll-behavior; it only
+   animates anchor jumps (TOC links, #fragments) and scrollTo() calls.
+   scroll-padding-top keeps jumped-to headings clear of the sticky header. */
 html {
-  scroll-behavior: auto !important;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 @view-transition {
   navigation: auto;
 }
 
+/* Cross-fade only: scaling the root snapshot blurs text mid-transition. */
 ::view-transition-old(root) {
-  animation: 180ms cubic-bezier(0.4, 0, 1, 1) both pageFadeOut;
+  animation: 140ms cubic-bezier(0.4, 0, 1, 1) both pageFadeOut;
 }
 
 ::view-transition-new(root) {
-  animation: 220ms cubic-bezier(0, 0, 0.2, 1) both pageFadeIn;
+  animation: 200ms cubic-bezier(0, 0, 0.2, 1) both pageFadeIn;
 }
 
 @keyframes pageFadeOut {
-  from { opacity: 1; transform: scale(1); }
-  to { opacity: 0; transform: scale(0.996); }
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 @keyframes pageFadeIn {
-  from { opacity: 0; transform: scale(1.004); }
-  to { opacity: 1; transform: scale(1); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .view-fade-enter {
@@ -126,8 +136,16 @@ body {
   font-family: var(--tac-font) !important;
   margin: 0 !important;
   padding: 0 !important;
-  overflow-x: hidden !important;
+  /* clip (not hidden): hidden would force overflow-y:auto and turn <body> into
+     a second scroll container, leaving the bottom of the page behind an inner
+     scrollbar. clip blocks horizontal overflow without creating one. */
+  overflow-x: clip !important;
   position: relative !important;
+}
+
+@supports not (overflow-x: clip) {
+  html { overflow-x: hidden; }
+  body { overflow-x: visible !important; }
 }
 
 /* ── Ambient Tactical Glow Orbs (High-Performance GPU Gradients, Zero Scroll Lag) ── */
@@ -226,10 +244,17 @@ main,
 
 .reading-progress-bar {
   height: 100%;
-  width: 0%;
+  width: 100%;
   background: var(--tac-green);
-  transition: width 0.1s ease-out;
   box-shadow: 0 0 8px var(--tac-green);
+  /* Driven by transform: scaleX() from JS — compositor-only, no layout per frame */
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+.reading-progress-bar.is-navigating {
+  transition: transform 0.4s cubic-bezier(0.1, 0.9, 0.2, 1);
 }
 
 /* ── Global Tactical Top Header ── */
@@ -241,8 +266,10 @@ main,
   z-index: 1000;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  padding: 0.85rem 0;
-  transition: padding 0.25s cubic-bezier(0.4, 0, 0.2, 1), background 0.25s, border-color 0.25s, box-shadow 0.25s;
+  padding: 0.7rem 0;
+  /* Height stays constant when .scrolled toggles: animating padding forced a
+     relayout of the whole page and made content jump near the threshold. */
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 html[data-mode="light"] .site-header,
@@ -251,7 +278,6 @@ html[data-bs-theme="light"] .site-header {
 }
 
 .site-header.scrolled {
-  padding: 0.6rem 0;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
   border-bottom-color: var(--tac-border-strong);
 }
@@ -587,6 +613,8 @@ html[data-bs-theme="light"] .site-header.scrolled {
 
 /* ── Global Tactical Footer ── */
 .site-footer {
+  /* Chirpy gives every <footer> a fixed 5-6rem height; ours is much taller */
+  height: auto !important;
   border-top: 1px solid var(--tac-border);
   background: var(--tac-bg);
   padding: 3.5rem 0 4rem;
@@ -939,6 +967,38 @@ blockquote,
 
 .prompt-danger {
   border-left-color: var(--tac-danger) !important;
+}
+
+/* Prompt callouts: reserve a gutter for the theme's icon so it never covers text */
+blockquote[class^='prompt-'],
+blockquote[class*=' prompt-'] {
+  position: relative !important;
+  padding: 1.05rem 1.35rem 1.05rem 3.1rem !important;
+  font-style: normal !important;
+  color: var(--tac-text) !important;
+}
+blockquote[class^='prompt-']::before,
+blockquote[class*=' prompt-']::before {
+  position: absolute !important;
+  left: 0.95rem !important;
+  top: 1.1rem !important;
+  width: 1.3rem !important;
+  margin: 0 !important;
+  font-size: 1.05rem !important;
+  line-height: 1.6 !important;
+  text-align: center !important;
+  color: var(--tac-green) !important;
+}
+blockquote.prompt-warning::before { color: var(--tac-accent-warn) !important; }
+blockquote.prompt-danger::before { color: var(--tac-danger) !important; }
+blockquote[class^='prompt-'] > p,
+blockquote[class*=' prompt-'] > p,
+#article-prose-content blockquote[class^='prompt-'] > p { margin: 0 0 0.7em !important; font-style: normal !important; }
+blockquote[class^='prompt-'] > :last-child,
+#article-prose-content blockquote[class^='prompt-'] > p:last-child { margin-bottom: 0 !important; }
+@media (max-width: 576px) {
+  blockquote[class^='prompt-'], blockquote[class*=' prompt-'] { padding-left: 2.7rem !important; }
+  blockquote[class^='prompt-']::before, blockquote[class*=' prompt-']::before { left: 0.75rem !important; }
 }
 
 /* Inline Code Badges */
@@ -1662,6 +1722,23 @@ figcaption::before {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
+/* The frame already provides spacing/border; nested Rouge wrappers must not
+   add their own margins, or an empty band appears above and below the code. */
+.code-window-frame .highlighter-rouge,
+.code-window-frame .highlight,
+.code-window-frame figure.highlight {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.code-window-frame pre.highlight,
+.code-window-frame .highlight > pre {
+  margin: 0 !important;
+  padding: 0.75rem 0 !important;
+}
+
 .code-window-bar {
   display: flex;
   align-items: center;
@@ -2016,7 +2093,14 @@ html[data-bs-theme="light"] .code-window-bar {
   pointer-events: none;
   background-size: 200% 100%;
   animation: laserBorderSweep 3.5s linear infinite;
+  /* Invisible until hover/focus, so don't repaint it every frame meanwhile */
+  animation-play-state: paused;
   z-index: 1;
+}
+
+.command-bar:focus-within::after,
+.command-bar:hover::after {
+  animation-play-state: running;
 }
 
 .command-bar:focus-within::after,
@@ -2068,11 +2152,10 @@ html[data-bs-theme="light"] .code-window-bar {
 .clean-card,
 .lead-mission-banner,
 .folder-row {
-  transition: opacity 0.35s ease,
-              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+  transition: opacity 0.45s ease var(--reveal-delay, 0ms),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
               border-color 0.25s ease,
               box-shadow 0.25s ease !important;
-  will-change: transform, opacity;
 }
 
 .tac-motion-ready .post-card:not(.revealed),
@@ -2080,7 +2163,7 @@ html[data-bs-theme="light"] .code-window-bar {
 .tac-motion-ready .lead-mission-banner:not(.revealed),
 .tac-motion-ready .folder-row:not(.revealed) {
   opacity: 0;
-  transform: translate3d(0, 8px, 0);
+  transform: translate3d(0, 14px, 0);
 }
 
 .tac-motion-ready .post-card.revealed,
@@ -2470,3 +2553,55 @@ html[data-bs-theme="light"] .code-window-bar {
   }
 }
 
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   Motion & scroll performance
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Phones: the blurred sticky header must re-blur everything scrolling under
+   it on every frame, which is the main source of mobile scroll jank. Use an
+   (almost) opaque background instead. The drifting background orbs are also
+   paused, since they keep the GPU busy for a barely visible effect. */
+@media (max-width: 768px), (hover: none) {
+  .site-header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(9, 12, 10, 0.97);
+  }
+
+  html[data-mode="light"] .site-header,
+  html[data-bs-theme="light"] .site-header {
+    background: rgba(248, 250, 252, 0.97);
+  }
+
+  body::before,
+  body::after {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+/* Respect the OS "reduce motion" setting everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .tac-motion-ready .post-card,
+  .tac-motion-ready .clean-card,
+  .tac-motion-ready .lead-mission-banner,
+  .tac-motion-ready .folder-row {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
+}

@@ -1,4 +1,5 @@
 ---
+math: true
 mermaid: true
 title: "Android Security Internals: Chapter 4 - User Management"
 date: 2026-11-01 12:00:00 +0300
@@ -48,7 +49,7 @@ flowchart TD
 
 To accommodate multiple human profiles without altering the fundamental rule that each application must run in an isolated Linux UID sandbox, Android established a mathematical UID translation layer:
 
-$$	ext{Linux UID} = (	ext{User\_ID} 	imes 100000) + 	ext{App\_ID}$$
+$$\text{Linux UID} = (\text{User\_ID} \times 100000) + \text{App\_ID}$$
 
 Where:
 * `User_ID`: Integer identifying the human user profile (starting at `0` for the primary owner, followed by `10`, `11`, `12` for secondary accounts).

@@ -22,26 +22,20 @@
     {% endfor %}
 
     {% if prev_post or next_post %}
-      <div class="series-nav-controls">
+      <div class="series-nav-controls ed-series-bottom">
         {% if prev_post %}
-          <a href="{{ prev_post.url | relative_url }}" class="series-nav-btn text-start">
-            <div class="series-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-            <div class="series-nav-content">
-              <span class="direction">Previous in Series</span>
-              <span class="target-title">{{ prev_post.title }}</span>
-            </div>
+          <a href="{{ prev_post.url | relative_url }}" class="series-nav-btn" rel="prev">
+            <span class="direction">&larr; Previous in series</span>
+            <span class="target-title">{{ prev_post.title }}</span>
           </a>
         {% else %}
           <div></div>
         {% endif %}
 
         {% if next_post %}
-          <a href="{{ next_post.url | relative_url }}" class="series-nav-btn text-end">
-            <div class="series-nav-content">
-              <span class="direction">Next in Series</span>
-              <span class="target-title">{{ next_post.title }}</span>
-            </div>
-            <div class="series-nav-arrow"><i class="fas fa-arrow-right"></i></div>
+          <a href="{{ next_post.url | relative_url }}" class="series-nav-btn is-next" rel="next">
+            <span class="direction">Next in series &rarr;</span>
+            <span class="target-title">{{ next_post.title }}</span>
           </a>
         {% else %}
           <div></div>

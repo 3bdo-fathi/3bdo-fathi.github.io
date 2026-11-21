@@ -1,399 +1,79 @@
-<!-- Series Navigation & Syllabus Component -->
+<!-- Series navigation (top of a post). Styles live in assets/css/editorial.css -->
 {% if page.series %}
   {% assign series_posts = site.posts | where: "series", page.series | reverse %}
   {% assign total_count = series_posts.size %}
-  
+
   {% if total_count > 1 %}
     {% assign current_idx = 0 %}
+    {% assign prev_post = nil %}
+    {% assign next_post = nil %}
     {% for p in series_posts %}
       {% if p.url == page.url %}
         {% assign current_idx = forloop.index %}
-        {% assign prev_post = nil %}
-        {% assign next_post = nil %}
-        
         {% assign prev_idx = forloop.index0 | minus: 1 %}
         {% assign next_idx = forloop.index0 | plus: 1 %}
-        
-        {% if prev_idx >= 0 %}
-          {% assign prev_post = series_posts[prev_idx] %}
-        {% endif %}
-        {% if next_idx < total_count %}
-          {% assign next_post = series_posts[next_idx] %}
-        {% endif %}
+        {% if prev_idx >= 0 %}{% assign prev_post = series_posts[prev_idx] %}{% endif %}
+        {% if next_idx < total_count %}{% assign next_post = series_posts[next_idx] %}{% endif %}
       {% endif %}
     {% endfor %}
+    {% assign series_meta = site.data.series[page.series] %}
+    {% assign progress_pct = current_idx | times: 100 | divided_by: total_count %}
 
-    <style>
-      .series-banner-card {
-        margin: 1.75rem 0;
-        padding: 1.15rem 1.25rem;
-        background: #000000;
-        border: 1px solid #2f3336;
-        border-left: 4px solid #1d9bf0;
-        border-radius: 12px;
-        box-shadow: 0 4px 16px rgba(1, 4, 9, 0.4);
-        font-family: 'Atkinson Hyperlegible', 'Tajawal', sans-serif;
-      }
+    <nav class="ed-series-box" aria-label="Series: {{ page.series | xml_escape }}">
+      <div class="ed-series-box-head">
+        <div>
+          <span class="ed-series-box-kicker">Series · Part {{ current_idx }} of {{ total_count }}</span>
+          <span class="ed-series-box-name">{{ series_meta.title | default: page.series }}</span>
+        </div>
+        <a href="#lab-solutions-summary" id="fast-solve-top-pill" class="fast-solve-top-pill" style="display: none;" title="Jump to the targets & answers summary">
+          <span>Summary (<span class="flags-count-num">0</span>)</span>
+        </a>
+      </div>
 
-      html[data-mode="light"] .series-banner-card,
-      html[data-bs-theme="light"] .series-banner-card {
-        background: #ffffff !important;
-        border: 1px solid #dde2ea !important;
-        border-left: 4px solid #1e3fc2 !important;
-        box-shadow: 0 2px 8px rgba(140, 149, 159, 0.12) !important;
-      }
+      <div class="ed-series-box-progress" role="progressbar" aria-valuemin="1" aria-valuemax="{{ total_count }}" aria-valuenow="{{ current_idx }}" aria-label="Position in series">
+        <span style="width: {{ progress_pct }}%"></span>
+      </div>
 
-      .series-title-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-bottom: 0.5rem;
-      }
-
-      .series-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        font-size: 0.78rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #1d9bf0;
-      }
-
-      html[data-mode="light"] .series-badge,
-      html[data-bs-theme="light"] .series-badge {
-        color: #0969da !important;
-      }
-
-      .series-progress-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.3rem;
-        font-size: 0.75rem;
-        font-weight: 600;
-        padding: 0.2rem 0.55rem;
-        border-radius: 20px;
-        background: rgba(88, 166, 255, 0.12);
-        border: 1px solid rgba(88, 166, 255, 0.3);
-        color: #1d9bf0;
-      }
-
-      html[data-mode="light"] .series-progress-pill,
-      html[data-bs-theme="light"] .series-progress-pill {
-        background: rgba(9, 105, 218, 0.08) !important;
-        border-color: rgba(9, 105, 218, 0.25) !important;
-        color: #0969da !important;
-      }
-
-      .series-name {
-        font-size: 1.05rem;
-        font-weight: 600;
-        color: #c9d1d9;
-        margin-bottom: 0.35rem;
-      }
-
-      html[data-mode="light"] .series-name,
-      html[data-bs-theme="light"] .series-name {
-        color: #24292f !important;
-      }
-
-      .series-details {
-        margin-top: 0.75rem;
-        font-size: 0.85rem;
-      }
-
-      .series-details summary {
-        cursor: pointer;
-        user-select: none;
-        color: #8b949e;
-        font-weight: 500;
-        transition: color 0.2s ease;
-        outline: none;
-      }
-
-      .series-details summary:hover {
-        color: #1d9bf0;
-      }
-
-      html[data-mode="light"] .series-details summary,
-      html[data-bs-theme="light"] .series-details summary {
-        color: #57606a !important;
-      }
-
-      html[data-mode="light"] .series-details summary:hover,
-      html[data-bs-theme="light"] .series-details summary:hover {
-        color: #0969da !important;
-      }
-
-      .series-list {
-        list-style: none;
-        padding: 0;
-        margin: 0.75rem 0 0 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-      }
-
-      html[data-mode="light"] .series-list,
-      html[data-bs-theme="light"] .series-list {
-        border-top-color: #d0d7de !important;
-      }
-
-      .series-list-item {
-        display: flex;
-        align-items: baseline;
-        gap: 0.65rem;
-        padding: 0.45rem 0.2rem;
-        border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
-        font-size: 0.84rem;
-        line-height: 1.4;
-      }
-
-      html[data-mode="light"] .series-list-item,
-      html[data-bs-theme="light"] .series-list-item {
-        border-bottom-color: rgba(0, 0, 0, 0.08) !important;
-      }
-
-      .series-list-item a {
-        color: #8b949e;
-        text-decoration: none;
-        transition: color 0.2s ease;
-      }
-
-      .series-list-item a:hover {
-        color: #1d9bf0;
-        text-decoration: underline;
-      }
-
-      html[data-mode="light"] .series-list-item a,
-      html[data-bs-theme="light"] .series-list-item a {
-        color: #57606a !important;
-      }
-
-      html[data-mode="light"] .series-list-item a:hover,
-      html[data-bs-theme="light"] .series-list-item a:hover {
-        color: #0969da !important;
-      }
-
-      .series-list-item.active {
-        font-weight: 600;
-      }
-
-      .series-list-item.active a {
-        color: #1d9bf0;
-      }
-
-      html[data-mode="light"] .series-list-item.active a,
-      html[data-bs-theme="light"] .series-list-item.active a {
-        color: #0969da !important;
-      }
-
-      .series-part-num {
-        font-family: monospace;
-        font-size: 0.75rem;
-        color: #6e7681;
-        min-width: 20px;
-      }
-
-      .series-nav-controls {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.85rem;
-        margin: 1.5rem 0;
-      }
-
-      @media (max-width: 576px) {
-        .series-nav-controls {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .series-nav-btn {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 0.75rem 1rem;
-        border-radius: 10px;
-        background: #16181c;
-        border: 1px solid #2f3336;
-        text-decoration: none !important;
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .series-nav-btn:hover {
-        border-color: #1d9bf0;
-        background: rgba(56, 189, 248, 0.08);
-        transform: translateY(-2px);
-      }
-
-      html[data-mode="light"] .series-nav-btn,
-      html[data-bs-theme="light"] .series-nav-btn {
-        background: #f4f6fa !important;
-        border: 1px solid #dde2ea !important;
-      }
-
-      html[data-mode="light"] .series-nav-btn:hover,
-      html[data-bs-theme="light"] .series-nav-btn:hover {
-        border-color: #1e3fc2 !important;
-        background: #eef2fd !important;
-      }
-
-      .series-nav-arrow {
-        width: 32px;
-        height: 32px;
-        border-radius: 8px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        font-size: 0.85rem;
-        background: rgba(56, 189, 248, 0.1);
-        border: 1px solid rgba(56, 189, 248, 0.25);
-        color: #58a6ff;
-        transition: all 0.2s ease;
-      }
-
-      html[data-mode="light"] .series-nav-arrow,
-      html[data-bs-theme="light"] .series-nav-arrow {
-        background: rgba(30, 63, 194, 0.08);
-        border: 1px solid rgba(30, 63, 194, 0.2);
-        color: #1e3fc2;
-      }
-
-      .series-nav-btn:hover .series-nav-arrow {
-        background: #1d9bf0;
-        color: #ffffff;
-        border-color: #1d9bf0;
-      }
-
-      html[data-mode="light"] .series-nav-btn:hover .series-nav-arrow,
-      html[data-bs-theme="light"] .series-nav-btn:hover .series-nav-arrow {
-        background: #1e3fc2;
-        color: #ffffff;
-        border-color: #1e3fc2;
-      }
-
-      .series-nav-content {
-        flex: 1;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .series-nav-btn .direction {
-        font-size: 0.7rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #1d9bf0;
-        margin-bottom: 0.15rem;
-      }
-
-      html[data-mode="light"] .series-nav-btn .direction,
-      html[data-bs-theme="light"] .series-nav-btn .direction {
-        color: #0969da !important;
-      }
-
-      .series-nav-btn .target-title {
-        font-size: 0.85rem;
-        color: #c9d1d9;
-        line-height: 1.35;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-
-      html[data-mode="light"] .series-nav-btn .target-title,
-      html[data-bs-theme="light"] .series-nav-btn .target-title {
-        color: #24292f !important;
-      }
-    </style>
-
-    <div class="series-banner-card">
-      <div class="series-title-row">
-        <span class="series-badge">
-          {% if page.series contains "Lab" or page.series contains "HTB" or page.series contains "CPTS" %}
-            <i class="fas fa-terminal"></i> Technical Walkthroughs
-          {% else %}
-            <i class="fas fa-layer-group"></i> Research Series
-          {% endif %}
-        </span>
-        <div class="d-flex align-items-center gap-2">
-          <a href="#lab-solutions-summary" id="fast-solve-top-pill" class="fast-solve-top-pill" style="display: none;" title="Jump directly to targets and exercise summary">
-            <i class="fas fa-list-check text-info"></i>
-            <span>Summary (<span class="flags-count-num">0</span>)</span>
+      <div class="series-nav-controls">
+        {% if prev_post %}
+          <a href="{{ prev_post.url | relative_url }}" class="series-nav-btn" rel="prev">
+            <span class="direction">&larr; Previous</span>
+            <span class="target-title">{{ prev_post.title }}</span>
           </a>
-          <span class="series-progress-pill">
-            Part {{ current_idx }} of {{ total_count }}
+        {% else %}
+          <span class="series-nav-btn is-empty">
+            <span class="direction">Start of series</span>
+            <span class="target-title">You're on the first part</span>
           </span>
-        </div>
+        {% endif %}
+        {% if next_post %}
+          <a href="{{ next_post.url | relative_url }}" class="series-nav-btn is-next" rel="next">
+            <span class="direction">Next &rarr;</span>
+            <span class="target-title">{{ next_post.title }}</span>
+          </a>
+        {% else %}
+          <span class="series-nav-btn is-next is-empty">
+            <span class="direction">Latest part</span>
+            <span class="target-title">Nothing newer yet</span>
+          </span>
+        {% endif %}
       </div>
-      <div class="series-name">{{ page.series }}</div>
-      <div class="text-muted mb-3" style="font-size: 0.82rem;">
-        This article is part of the {{ page.series }} series. Follow along or explore other parts in the syllabus below.
-      </div>
 
-      <!-- Quick Part Navigation (Top) -->
-      {% if prev_post or next_post %}
-        <div class="series-nav-controls my-2">
-          {% if prev_post %}
-            <a href="{{ prev_post.url | relative_url }}" class="series-nav-btn text-start">
-              <div class="series-nav-arrow"><i class="fas fa-arrow-left"></i></div>
-              <div class="series-nav-content">
-                <span class="direction">Previous Part</span>
-                <span class="target-title">{{ prev_post.title }}</span>
-              </div>
-            </a>
-          {% else %}
-            <div class="series-nav-btn text-start opacity-50 pe-none">
-              <div class="series-nav-arrow"><i class="fas fa-flag"></i></div>
-              <div class="series-nav-content">
-                <span class="direction text-muted">First Part</span>
-                <span class="target-title text-muted">You are at the start of this series</span>
-              </div>
-            </div>
-          {% endif %}
-
-          {% if next_post %}
-            <a href="{{ next_post.url | relative_url }}" class="series-nav-btn text-end">
-              <div class="series-nav-content">
-                <span class="direction">Next Part</span>
-                <span class="target-title">{{ next_post.title }}</span>
-              </div>
-              <div class="series-nav-arrow"><i class="fas fa-arrow-right"></i></div>
-            </a>
-          {% else %}
-            <div class="series-nav-btn text-end opacity-50 pe-none">
-              <div class="series-nav-content">
-                <span class="direction text-muted">Series Finale</span>
-                <span class="target-title text-muted">Latest published part in this series</span>
-              </div>
-              <div class="series-nav-arrow"><i class="fas fa-check-circle"></i></div>
-            </div>
-          {% endif %}
-        </div>
-      {% endif %}
-
-      <details class="series-details pt-2 border-top" style="border-color: rgba(255, 255, 255, 0.08) !important;">
-        <summary>
-          <i class="fas fa-list-ul me-1"></i> View Full Series Syllabus ({{ total_count }} parts)
-        </summary>
-        <ul class="series-list">
+      <details class="ed-series-box-all">
+        <summary>All {{ total_count }} parts</summary>
+        <ol class="ed-series-box-list">
           {% for p in series_posts %}
-            <li class="series-list-item {% if p.url == page.url %}active{% endif %}">
-              <span class="series-part-num">#{{ forloop.index }}</span>
+            <li{% if p.url == page.url %} class="is-current" aria-current="page"{% endif %}>
+              <span class="num">{{ forloop.index }}</span>
               {% if p.url == page.url %}
-                <span class="fw-semibold text-primary">{{ p.title }} <span class="badge bg-primary ms-1" style="font-size: 0.65rem;">Current Chapter</span></span>
+                <span>{{ p.title }}</span>
               {% else %}
                 <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
               {% endif %}
             </li>
           {% endfor %}
-        </ul>
+        </ol>
       </details>
-    </div>
+    </nav>
   {% endif %}
 {% endif %}
-

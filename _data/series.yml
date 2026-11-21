@@ -44,3 +44,9 @@
   category: "mobile-security"
   unit: "Parts"
 
+
+"Open Source Intelligence Techniques":
+  title: "Open Source Intelligence Techniques"
+  desc: "Chapter-by-chapter notes on Michael Bazzell's OSINT book: investigation setup, search, people and network lookups, and reporting."
+  category: "osint"
+  unit: "Chapters"

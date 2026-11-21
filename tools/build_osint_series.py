@@ -484,7 +484,7 @@ def generate_cover(c):
     draw.rounded_rectangle([(70, 48), (70 + bw, 48 + bh)], radius=5, fill=(24, 30, 52), outline=accent, width=1)
     draw.text((82, 54), badge, fill=accent, font=font_badge)
 
-    domain_text = "0x3bdo.github.io"
+    domain_text = "3bdo-fathi.github.io"
     d_bbox = draw.textbbox((0, 0), domain_text, font=font_badge)
     dw = d_bbox[2] - d_bbox[0] + 20
     draw.rounded_rectangle([(w - 70 - dw, 48), (w - 70, 48 + bh)], radius=5, fill=(20, 26, 38), outline=(40, 50, 70), width=1)

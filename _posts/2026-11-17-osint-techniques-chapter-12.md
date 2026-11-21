@@ -1,4 +1,5 @@
 ---
+math: true
 mermaid: true
 title: "OSINT Techniques: Chapter 12 - Online Maps & GEOINT"
 date: 2026-11-17 20:00:00 +0300
@@ -68,7 +69,7 @@ Every day, the sun traverses the sky along an arc determined mathematically by l
 #### How to Calculate Date & Time via Shadows:
 1. **Identify North**: Determine geographic orientation using road directions, building walls, or compass indicators in satellite imagery.
 2. **Measure the Shadow Angle (Azimuth)**: Measure the clockwise angle in degrees from True North to the shadow's direction.
-3. **Calculate Solar Altitude**: Use basic trigonometry ($	an(	heta) = rac{	ext{Height}}{	ext{Shadow Length}}$).
+3. **Calculate Solar Altitude**: Use basic trigonometry ($\tan(\theta) = \frac{\text{Height}}{\text{Shadow Length}}$).
 4. **Input Parameters into SunCalc**:
    * Navigate to `suncalc.org`.
    * Set the suspected geographic location.

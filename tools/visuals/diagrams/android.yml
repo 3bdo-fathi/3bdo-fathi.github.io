@@ -1,0 +1,346 @@
+# Android Security Internals (Elenkov) + Mobile Pentesting series
+
+assets/images/posts/android-security/ch1-android-architecture.png:
+  eyebrow: Android Security Internals · Chapter 1
+  title: Android's layered architecture and where security lives
+  subtitle: Every layer adds its own boundary. An exploit usually has to cross several of them.
+  sections:
+    - type: layers
+      items:
+        - {title: Applications, sub: one Linux UID each, tone: green, chips: [System apps, Privileged apps, Third-party apps, "Each runs in its own sandbox (UID + SELinux domain)"]}
+        - {title: Android framework, sub: system_server, tone: blue, chips: [ActivityManager, PackageManager, WindowManager, AccountManager, "Permission checks on every Binder call"]}
+        - {title: Native userspace, sub: init · zygote · daemons, tone: teal, chips: [ART runtime, zygote, servicemanager, installd, vold, netd, keystore2, "bionic · BoringSSL"]}
+        - {title: Hardware abstraction (HAL), sub: AIDL / HIDL (Treble), tone: amber, chips: [Camera, Audio, KeyMint, Gatekeeper, Fingerprint, "Vendor code, isolated since Android 8"]}
+        - {title: Linux kernel, sub: GKI on Android 12+, tone: violet, chips: [Binder driver, SELinux (LSM), "Process & memory isolation", Device drivers]}
+    - type: note
+      tone: green
+      title: The three primitives everything else builds on
+      text: "**UIDs** separate apps (DAC), **SELinux** confines every process even when it runs as root (MAC), and **Binder** tells each service exactly which UID/PID is calling."
+
+assets/images/posts/android-security/ch1-binder-ipc.png:
+  eyebrow: Android Security Internals · Chapter 1
+  title: A Binder call, end to end
+  subtitle: The kernel stamps the caller's identity on every transaction, so a service can trust who is asking.
+  sections:
+    - type: flow
+      items:
+        - {tag: Client process, title: "Proxy.transact()", text: "App calls an AIDL method; arguments are flattened into a `Parcel`.", tone: blue}
+        - {tag: Kernel, title: /dev/binder driver, text: "Copies the parcel once into the target's memory and records the sender's **UID, PID and SELinux context**.", tone: violet}
+        - {tag: Service process, title: "Stub.onTransact()", text: "Unpacks the call and checks `Binder.getCallingUid()` / `checkCallingPermission()` before doing anything.", tone: green}
+    - type: columns
+      cols: 3
+      items:
+        - {title: servicemanager, tone: teal, items: ["Name → handle registry (`activity`, `package`, ...)", "Only allowed processes may register a name (SELinux `service_manager` class)"]}
+        - {title: Why it's secure, tone: green, items: ["Caller identity comes from the kernel, not the payload", "Binder objects are unforgeable capabilities", "Death notifications clean up after crashed clients"]}
+        - {title: Where bugs happen, tone: red, items: ["Services that forget the permission check", "Parcel read/write mismatches (bundle mismatch bugs)", "Binder driver bugs, e.g. CVE-2019-2215"]}
+
+assets/images/posts/android-security/ch2-permission-enforcement.png:
+  eyebrow: Android Security Internals · Chapter 2
+  title: How a permission is declared, granted and enforced
+  subtitle: The same permission can be checked in up to three different places.
+  sections:
+    - type: vflow
+      items:
+        - {title: Declare, text: "App lists `<uses-permission>` in its manifest; the defining app sets the `protectionLevel`.", tone: blue}
+        - {title: Grant, text: "PackageManagerService grants **normal** and **signature** permissions at install; **dangerous** ones need a runtime prompt (Android 6+).", tone: green}
+        - {title: "Enforce: kernel", text: "A few permissions map to Linux groups, e.g. `INTERNET` → GID `inet` (3003) checked by the kernel on `socket()`.", tone: violet}
+        - {title: "Enforce: framework", text: "system_server services call `checkCallingPermission()` on each Binder request.", tone: teal}
+        - {title: "Enforce: components", text: "`android:permission` on activities, services, receivers and providers; URI grants give temporary, per-URI access.", tone: amber}
+    - type: table
+      head: [Protection level, Granted to, Typical use]
+      rows:
+        - [normal, Any app that asks, "Low-risk features (e.g. `VIBRATE`)"]
+        - [dangerous, Apps the user approves at runtime, "Camera, location, contacts, microphone"]
+        - [signature, Apps signed with the same key as the definer, "Private APIs between one vendor's apps"]
+        - ["signature|privileged", "Same key, or privileged apps in `/system/priv-app` (allow-listed)", "OEM and platform components"]
+
+assets/images/posts/android-security/ch3-apk-signing.png:
+  eyebrow: Android Security Internals · Chapter 3
+  title: APK signature schemes, v1 to v4
+  subtitle: Each scheme fixed a weakness of the previous one. Installers verify the newest scheme the APK carries.
+  sections:
+    - type: columns
+      cols: 5
+      items:
+        - {tag: "v1 · JAR", title: Per-file digests, tone: red, items: ["`MANIFEST.MF`, `CERT.SF`, `CERT.RSA`", "ZIP metadata not covered", "Janus bug (CVE-2017-13156)"]}
+        - {tag: "v2 · Android 7.0", title: Whole-file signature, tone: amber, items: ["APK Signing Block before the central directory", "Any byte change breaks it", "Faster verification"]}
+        - {tag: "v3 · Android 9", title: Key rotation, tone: green, items: ["Proof-of-rotation lineage", "Old key vouches for the new one", "Updates keep working"]}
+        - {tag: "v3.1 · Android 13", title: Targeted rotation, tone: teal, items: ["Rotate only on newer platform versions", "Keeps older devices on the original key"]}
+        - {tag: "v4 · Android 11", title: Incremental install, tone: blue, items: ["Separate `.idsig` file", "fs-verity Merkle tree", "Used with ADB incremental"]}
+    - type: note
+      tone: green
+      title: Why the signing key matters
+      text: "Android has no CA for apps. The key **is** the developer's identity: updates must be signed with the same key (or a rotated one), and `signature` permissions and `sharedUserId` are granted by key match."
+
+assets/images/posts/android-security/ch4-multiuser-storage.png:
+  eyebrow: Android Security Internals · Chapter 4
+  title: Multi-user isolation and per-user storage
+  subtitle: "Every Android user gets its own UID range, its own app data directories and its own encryption keys."
+  sections:
+    - type: note
+      tone: green
+      title: "UID = userId × 100000 + appId"
+      text: "App IDs start at 10000. App `10087` runs as UID **10087** for user 0 and as UID **1010087** for user 10 (for example a work profile)."
+    - type: layers
+      items:
+        - {title: "/data/user/<userId>/<pkg>", sub: Credential Encrypted (CE), tone: green, text: "Private app data. Unlocked only after the user enters their PIN/password."}
+        - {title: "/data/user_de/<userId>/<pkg>", sub: Device Encrypted (DE), tone: amber, text: "Available right after boot (Direct Boot). Keep secrets out of here."}
+        - {title: "/data/media/<userId>", sub: Shared storage, tone: blue, text: "Photos, downloads. Exposed through FUSE with scoped storage (Android 10/11+)."}
+        - {title: "/data/misc/keystore", sub: keystore2, tone: violet, text: "Keys namespaced per UID, so the same app on two users has separate keys."}
+    - type: columns
+      cols: 4
+      items:
+        - {title: System user (0), tone: green, text: Owner of the device; always running.}
+        - {title: Secondary users, tone: blue, text: Separate people on a shared tablet; full isolation.}
+        - {title: Work profile, tone: amber, text: "Managed profile (often user 10) controlled by a Profile Owner."}
+        - {title: Guest, tone: gray, text: Temporary user wiped on exit.}
+
+assets/images/posts/android-security/ch5-crypto-architecture.png:
+  eyebrow: Android Security Internals · Chapter 5
+  title: The Java Cryptography Architecture on Android
+  subtitle: Apps ask for an algorithm by name; the provider list decides which implementation answers.
+  sections:
+    - type: layers
+      items:
+        - {title: App code, sub: javax.crypto · java.security, tone: blue, chips: [Cipher, MessageDigest, Mac, Signature, KeyStore, SecureRandom]}
+        - {title: JCA provider framework, sub: ordered provider list, tone: teal, text: "`Cipher.getInstance(\"AES/GCM/NoPadding\")` returns the first provider that implements it."}
+        - {title: Providers, sub: what actually runs, tone: green, chips: ["AndroidOpenSSL / Conscrypt → BoringSSL", "AndroidKeyStore → keystore2 / TEE", "BC (legacy subset, mostly deprecated)"]}
+        - {title: Entropy, sub: kernel, tone: violet, text: "`SecureRandom` reads from the kernel CSPRNG (`getrandom()` / `/dev/urandom`)."}
+    - type: columns
+      cols: 2
+      items:
+        - {title: "Lesson from CVE-2013-7372", tone: red, items: ["Android 4.1–4.3 could seed `SecureRandom` badly", "Bitcoin wallets reused ECDSA nonces and lost funds", "Fixed by seeding from `/dev/urandom`"]}
+        - {title: Safe defaults for app code, tone: green, items: ["Use AES-GCM; never `Cipher.getInstance(\"AES\")` (defaults to ECB)", "Never hard-code keys; generate them in AndroidKeyStore", "Don't pick a provider by name unless you must"]}
+
+assets/images/posts/android-security/ch6-network-pki.png:
+  eyebrow: Android Security Internals · Chapter 6
+  title: How an Android app decides whether to trust a TLS server
+  subtitle: Network Security Config (Android 7+) changed the defaults that made MITM easy.
+  sections:
+    - type: flow
+      items:
+        - {title: App opens HTTPS, text: "`HttpsURLConnection`, OkHttp, Cronet or a WebView starts the TLS handshake.", tone: blue}
+        - {title: Chain building, text: "TrustManager builds a path from the server certificate to a trusted root CA.", tone: teal}
+        - {title: Hostname check, text: "The certificate's SAN must match the host the app asked for.", tone: green}
+        - {title: Network Security Config, text: "Per-app rules: which CA stores to trust, pins, cleartext policy.", tone: amber}
+    - type: table
+      head: [Trust source, Default for apps targeting API 24+]
+      rows:
+        - ["System CA store (`/system/etc/security/cacerts`, updatable via the Conscrypt APEX on Android 14+)", Trusted]
+        - [User-installed CAs, "**Not** trusted unless the app's config opts in, which is why a Burp CA alone doesn't intercept modern apps"]
+        - ["`<pin-set>` in network_security_config.xml", "Extra check: the chain must contain one of the pinned keys"]
+        - [Cleartext HTTP, "Blocked by default from API 28 (`cleartextTrafficPermitted=false`)"]
+
+assets/images/posts/android-security/ch7-keystore-architecture.png:
+  eyebrow: Android Security Internals · Chapter 7
+  title: Hardware-backed key storage
+  subtitle: The app holds a handle; the key material stays inside the TEE or a separate security chip.
+  sections:
+    - type: layers
+      items:
+        - {title: App, sub: AndroidKeyStore provider, tone: blue, text: "Generates and uses keys through `KeyGenParameterSpec`; never sees raw private key bytes."}
+        - {title: keystore2 daemon, sub: Rust · Android 12+, tone: green, text: "`persistent.sqlite` stores encrypted key blobs by domain/namespace/alias; access checked by UID **and** SELinux."}
+        - {title: KeyMint HAL, sub: AIDL, tone: teal, text: "Forwards operations to the secure environment."}
+        - {title: TEE, sub: "Trusty · QSEE · Kinibi", tone: violet, text: "Runs on the main CPU in the secure world (ARM TrustZone). Fast, but shares the chip."}
+        - {title: StrongBox (optional), sub: "Titan M2 · Knox Vault", tone: amber, text: "Separate chip with its own CPU and memory. Slower, smaller algorithm set, resistant to physical attacks."}
+    - type: note
+      tone: green
+      title: Key Attestation
+      text: "On request, the secure hardware signs a certificate chain up to a Google root that records the security level, boot state and requesting app, so a **server** can verify where a key really lives."
+
+assets/images/posts/android-security/ch8-account-manager.png:
+  eyebrow: Android Security Internals · Chapter 8
+  title: How an app gets an auth token from AccountManager
+  subtitle: Apps never see the user's password; they ask the system for a token and the authenticator decides.
+  sections:
+    - type: flow
+      items:
+        - {tag: Client app, title: "getAuthToken()", text: "Asks for a token for an account and scope.", tone: blue}
+        - {tag: system_server, title: AccountManagerService, text: "Same signer as the authenticator → silent. Otherwise → user consent (`grants` table). Visibility rules apply (Android 8+).", tone: green}
+        - {tag: Authenticator, title: AbstractAccountAuthenticator, text: "Uses its stored refresh token to fetch a fresh access token.", tone: teal}
+        - {tag: Identity provider, title: OAuth 2.0 server, text: "Login via Custom Tab + PKCE; returns short-lived tokens.", tone: violet}
+    - type: columns
+      cols: 2
+      items:
+        - {title: Where tokens are stored (Android 7+), tone: amber, items: ["`/data/system_de/<user>/accounts_de.db`: account names, visibility", "`/data/system_ce/<user>/accounts_ce.db`: passwords and cached tokens, **not encrypted by the framework**"]}
+        - {title: Classic attack surface, tone: red, items: ["Authenticator returns a malicious `KEY_INTENT` (LaunchAnyWhere, CVE-2014-8609)", "Bundle mismatch bugs bypassed the fix (2017–18)", "Real passwords stored with `setPassword()`"]}
+
+assets/images/posts/android-security/ch9-enterprise-knox.png:
+  eyebrow: Android Security Internals · Chapter 9
+  title: Enterprise management modes
+  subtitle: The book's Device Administration API has been replaced by Device Owner and Profile Owner modes.
+  sections:
+    - type: columns
+      cols: 4
+      items:
+        - {tag: Legacy, title: Device Admin API, tone: red, items: ["Android 2.2 – 9", "Password rules, lock, wipe", "Abused by ransomware", "Blocked for new apps (Android 10)"]}
+        - {tag: Company-owned, title: Device Owner, tone: blue, items: ["Fully managed device", "Set only during setup (QR, NFC, zero-touch)", "Kiosk / lock task mode"]}
+        - {tag: BYOD, title: Profile Owner, tone: green, items: ["Work profile = separate Android user", "Admin controls only the work side", "Wipe work data, keep personal data"]}
+        - {tag: Android 11+, title: Work profile on company device, tone: teal, items: ["Profile Owner + a few device-wide policies", "Replaced the old COMP mode for privacy"]}
+    - type: layers
+      items:
+        - {title: Personal profile, sub: user 0, tone: gray, text: "Personal apps and data. The admin cannot read them."}
+        - {between: "multi-user boundary · only admin-approved cross-profile intents pass"}
+        - {title: Work profile, sub: user 10 · FLAG_MANAGED_PROFILE, tone: green, text: "Work apps, own data directories, own keys, badged icons."}
+    - type: note
+      tone: amber
+      title: Samsung Knox on top
+      text: "Warranty-bit eFuse blown by unsigned boot images, Real-time Kernel Protection (RKP) in a hypervisor, and Knox Vault for keys."
+
+assets/images/posts/android-security/ch10-fde-dmverity.png:
+  eyebrow: Android Security Internals · Chapter 10
+  title: Storage encryption and Verified Boot
+  subtitle: Encryption keeps data confidential at rest; Verified Boot makes sure the OS reading it hasn't been tampered with.
+  sections:
+    - type: columns
+      cols: 2
+      items:
+        - {tag: "Android 4.4 – 9 · removed in 13", title: Full-Disk Encryption (FDE), tone: amber, items: ["`dm-crypt` over the whole `/data` block device", "`aes-cbc-essiv:sha256`, one key for everything", "Key in `crypt_mnt_ftr`, bound to the TEE via Keymaster", "Phone is useless until the PIN is entered"]}
+        - {tag: "Android 7.0+ · mandatory from 10", title: File-Based Encryption (FBE), tone: green, items: ["`fscrypt` with per-file keys (AES-256-XTS)", "**CE** storage: unlocked by the user's credential", "**DE** storage: available at boot (Direct Boot)", "Metadata encryption from Android 9"]}
+    - type: flow
+      label: Chain of trust at boot
+      numbered: false
+      items:
+        - {title: Boot ROM, text: Immutable; verifies the bootloader., tone: gray}
+        - {title: Bootloader, text: "Verifies `vbmeta` with the OEM (or user-set) key.", tone: violet}
+        - {title: vbmeta, text: Signed hashes and hash-tree roots for each partition., tone: blue}
+        - {title: "boot / vendor_boot", text: Whole-image hash check before use., tone: teal}
+        - {title: "system / vendor", text: "`dm-verity` checks each block lazily as it is read.", tone: green}
+    - type: table
+      head: [Boot state, Meaning]
+      rows:
+        - [GREEN, "Locked bootloader, verified with the OEM key"]
+        - [YELLOW, "Locked, verified with a user-set key (custom OS like GrapheneOS)"]
+        - [ORANGE, "Bootloader unlocked: no verification, warning screen"]
+        - [RED, Verification failed on a locked device; refuses to boot]
+
+assets/images/posts/android-security/ch11-hce-apdu.png:
+  eyebrow: Android Security Internals · Chapter 11
+  title: Host-based Card Emulation (HCE)
+  subtitle: Since Android 4.4 an app can answer a contactless terminal directly, without a secure element.
+  sections:
+    - type: flow
+      items:
+        - {tag: Terminal, title: SELECT AID, text: "POS or transit gate sends an ISO 7816-4 command APDU over 13.56 MHz.", tone: gray}
+        - {tag: NFC controller, title: Routing table, text: "Routes by AID: to the host (HCE) or to a secure element.", tone: violet}
+        - {tag: system_server, title: NfcService, text: "Picks the registered `HostApduService` (payment = user's default app).", tone: blue}
+        - {tag: App, title: "processCommandApdu()", text: "Builds the response; ends with status word `90 00`.", tone: green}
+    - type: columns
+      cols: 3
+      items:
+        - {title: Secure element path, tone: teal, items: ["UICC (SIM) or embedded SE", "Applet keys controlled by the SE owner", "Apps reach it through OMAPI + access rules"]}
+        - {title: HCE + tokenization, tone: green, items: ["Device-specific token (DPAN), not the real card number", "Limited-use keys (LUK) refreshed from the cloud", "One cryptogram per transaction"]}
+        - {title: Attack surface, tone: red, items: ["NFC relay attacks (NFCGate; NGate malware, 2024)", "AID conflicts between apps", "Fuzzing `processCommandApdu()`"]}
+
+assets/images/posts/android-security/ch12-selinux-mac.png:
+  eyebrow: Android Security Internals · Chapter 12
+  title: How SELinux decides on every access
+  subtitle: "Mandatory access control: even a process running as root is confined to its domain."
+  sections:
+    - type: flow
+      items:
+        - {title: System call, text: "A process (subject) tries e.g. `open()` on a file (object).", tone: blue}
+        - {title: DAC check, text: "Normal Linux UID/GID permissions first. Denied here → fails immediately.", tone: gray}
+        - {title: LSM hook → AVC, text: "SELinux looks up the (source, target, class) decision in the access vector cache.", tone: violet}
+        - {title: Policy decision, text: "Allowed → continue. Denied → `EACCES` and an `avc: denied` audit log line.", tone: green}
+    - type: columns
+      cols: 3
+      items:
+        - {title: "A security context", tone: green, items: ["`u:r:untrusted_app:s0:c512,c768`", "user : role : **type (domain)** : level", "Categories isolate apps and users from each other"]}
+        - {title: Where policy comes from, tone: blue, items: ["`plat_sepolicy` (Google) + `vendor_sepolicy` (OEM)", "`seapp_contexts`: which domain an app gets", "`file_contexts`: labels on files", "`neverallow` rules enforced at build time"]}
+        - {title: Rollout, tone: amber, items: ["4.3: permissive (log only)", "4.4: enforcing for a few daemons", "5.0: enforcing everywhere", "8.0: Treble split policy"]}
+
+assets/images/posts/android-security/ch13-root-evolution.png:
+  eyebrow: Android Security Internals · Chapter 13
+  title: How rooting evolved
+  subtitle: Each platform defence pushed root a layer lower, from /system to the boot image to the kernel.
+  sections:
+    - type: vflow
+      items:
+        - {title: "Exploit + su in /system (Android 1–5)", text: "Kernel or daemon exploit, then a setuid `su` binary copied into `/system`.", tone: red}
+        - {title: "Systemless root (Android 6+)", text: "dm-verity made `/system` changes fatal, so SuperSU, then Magisk, patched the boot image instead.", tone: amber}
+        - {title: "Magisk (2016 – today)", text: "Patches `boot` / `init_boot`; MagiskSU, modules overlay files at runtime, Zygisk injects into apps.", tone: green}
+        - {title: "KernelSU / APatch (2022+)", text: "Root implemented inside GKI kernels (Android 12+); fewer userspace traces, but still detectable.", tone: blue}
+    - type: columns
+      cols: 2
+      items:
+        - {title: What every method needs, tone: gray, items: ["An unlocked bootloader (unlocking wipes user data)", "Or an exploit chain on a locked device"]}
+        - {title: What detects it now, tone: violet, items: ["Play Integrity with hardware-backed attestation", "Boot state ORANGE is reported by the TEE, not by Android", "Bypass usually means leaked attestation keys, which Google revokes"]}
+
+assets/images/posts/android-security/mobile-pentest-ch1-architecture.png:
+  eyebrow: Mobile Penetration Testing Guide · Chapter 1
+  title: An Android app assessment, phase by phase
+  subtitle: Following the OWASP MASTG and mapping findings to MASVS.
+  sections:
+    - type: flow
+      items:
+        - {title: Lab setup, text: "Rooted AVD or test phone, Burp CA in the system store, ADB.", tone: gray}
+        - {title: Static analysis, text: "Manifest, decompiled code, secrets, crypto, storage.", tone: blue}
+        - {title: Dynamic analysis, text: "Hook and observe the running app; abuse exported components.", tone: green}
+        - {title: Network, text: "Intercept traffic; bypass pinning; test the API.", tone: amber}
+        - {title: Report, text: Map each finding to a MASVS control., tone: violet}
+    - type: columns
+      cols: 4
+      items:
+        - {title: Device, tone: gray, items: [adb, "Magisk (root)", "Android Studio AVD"]}
+        - {title: Static, tone: blue, items: ["jadx / jadx-gui", apktool, MobSF]}
+        - {title: Dynamic, tone: green, items: [Frida, objection, drozer]}
+        - {title: Network, tone: amber, items: [Burp Suite, "mitmproxy", "Frida pinning bypass scripts"]}
+
+assets/images/posts/android-security/mobile-pentest-ch2-static-analysis.png:
+  eyebrow: Mobile Penetration Testing Guide · Chapter 2
+  title: Static analysis and patching an APK
+  subtitle: Read the code in Java, change it in smali, then rebuild and re-sign.
+  sections:
+    - type: flow
+      items:
+        - {title: Decode, text: "`apktool d app.apk` → manifest, resources, smali.", tone: blue}
+        - {title: Read, text: "`jadx-gui` for Java; find the check to change.", tone: teal}
+        - {title: Patch, text: "Edit smali, e.g. make `isRooted()` return `false`.", tone: amber}
+        - {title: Rebuild, text: "`apktool b` then `zipalign -p 4`.", tone: violet}
+        - {title: Sign & install, text: "`apksigner sign`, then `adb install`.", tone: green}
+    - type: columns
+      cols: 3
+      items:
+        - {title: Smali registers, tone: blue, items: ["`v0, v1…` local registers", "`p0` = `this` in instance methods", "`.locals N` declares how many"]}
+        - {title: Type descriptors, tone: teal, items: ["`Z` boolean · `I` int · `J` long", "`Ljava/lang/String;` object", "`[B` byte array"]}
+        - {title: Common patch, tone: amber, items: ["`const/4 v0, 0x0`", "`return v0`", "Placed at the top of the method body"]}
+
+assets/images/posts/android-security/mobile-pentest-ch3-dynamic-frida.png:
+  eyebrow: Mobile Penetration Testing Guide · Chapter 3
+  title: Attacking an app through its exported components
+  subtitle: Anything exported can be called by any other app on the device.
+  sections:
+    - type: flow
+      items:
+        - {title: Map the surface, text: "`run app.package.attacksurface <pkg>` in drozer; read the manifest.", tone: blue}
+        - {title: Pick a target, text: "Exported activity, receiver, service or content provider.", tone: teal}
+        - {title: Craft the intent, text: "`adb shell am start -n …` or drozer with extras.", tone: amber}
+        - {title: Observe with Frida, text: Hook the handler to see what the app does with your input., tone: green}
+    - type: columns
+      cols: 4
+      items:
+        - {title: Activities, tone: blue, text: "Open screens past a login or PIN check."}
+        - {title: Broadcast receivers, tone: amber, text: "Inject or sniff broadcasts without permissions."}
+        - {title: Intent redirection, tone: red, text: "Make the app launch its own private components for you (confused deputy)."}
+        - {title: Deep links, tone: violet, text: "URIs that reach WebViews or sensitive actions from a browser."}
+    - type: note
+      tone: green
+      title: Android 12+ rule
+      text: "Any component with an intent filter must declare `android:exported` explicitly, which made accidental exposure rarer but not extinct."
+
+assets/images/posts/android-security/mobile-tls-pinning-diagram.png:
+  eyebrow: Advanced Mobile Pentesting Playbook
+  title: The three layers of TLS defence, and how each is bypassed
+  subtitle: Work down the list; most apps fall at the first or second layer.
+  sections:
+    - type: table
+      head: [Layer, What it does, Typical bypass in a lab]
+      rows:
+        - ["1 · Network Security Config", "Apps targeting API 24+ ignore user-installed CAs", "Install the proxy CA as a **system** CA (Magisk module; APEX store on Android 14+)"]
+        - ["2 · App-level pinning", "OkHttp `CertificatePinner` or a custom `TrustManager` only accepts known keys", "Frida hooks on `CertificatePinner.check` and `TrustManagerImpl`, or objection `android sslpinning disable`"]
+        - ["3 · Flutter / BoringSSL", "Dart's own TLS stack in `libflutter.so`: ignores the system proxy and CA store", "Pattern-scan for `ssl_verify_peer_cert` and patch its result; route traffic transparently (iptables, VPN-based proxy)"]
+    - type: note
+      tone: amber
+      title: Defender's view
+      text: "Pinning slows testers and malware down but can't stop someone who controls the device. Pair it with Play Integrity, server-side checks and short-lived tokens."

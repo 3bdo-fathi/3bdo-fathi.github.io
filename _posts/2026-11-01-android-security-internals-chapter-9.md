@@ -41,7 +41,7 @@ flowchart TD
         DPMS["DevicePolicyManagerService (DPMS)"] -->|Enforces Security Policies| WorkProfile
         DPMS -->|Remote Wipe, Passcode Rules, Disallow Camera| PersonalSpace
         
-        Knox["Samsung Knox Real-Time Kernel Protection (RKP)"] -->|Monitors Page Tables & Kernel Text| DPMS
+        Knox["Samsung Knox Real-Time Kernel Protection (RKP)"] -->|Protects kernel page tables & credentials| Kernel["Linux Kernel"]
     end
 ```
 
@@ -57,8 +57,15 @@ The public framework class used by enterprise applications to query policy state
 ### 2. `DevicePolicyManagerService` (DPMS)
 The privileged system service running inside `system_server` (UID `1000`). It coordinates with other core system services (`WindowManagerService`, `Keyguard`, `vold`) to enforce policies in real time.
 
+You can see the current state on any device without root:
+
+```bash
+adb shell dumpsys device_policy | head -60   # active admins, owners, policies
+adb shell dpm list-owners                     # Device Owner / Profile Owners (Android 11+)
+```
+
 ### 3. Policy State Persistence: `device_policies.xml`
-The active administrators and their policy configurations are saved in `/data/system/device_policies.xml`:
+The active administrators and their policy configurations are saved in `/data/system/device_policies.xml` (per-user copies live under `/data/system/users/<id>/`):
 
 ```xml
 <policies setup-complete="true">
@@ -119,22 +126,37 @@ To solve this, the industry shifted toward **dual-persona containerization**.
 ### Samsung KNOX Architecture
 
 Samsung developed KNOX to provide enterprise containerization backed by hardware security:
-* **TrustZone-based Integrity Measurement Architecture (TIMA)**: Monitored the Linux kernel in real-time. If the kernel was exploited or rooted, TIMA permanently blew an electronic hardware fuse (eFuse / KNOX warranty bit), permanently revoking access to the encrypted enterprise container.
-* **Real-time Kernel Protection (RKP)**: Executes at ARM exception level 2 (EL2 hypervisor), trapping unauthorized modifications to kernel page tables.
+* **Knox Warranty Bit (eFuse)**: Samsung's bootloader checks the signature of the boot images it loads. If it ever boots an image *not* signed by Samsung (custom kernel, Magisk-patched boot image, custom recovery), it permanently blows a one-time-programmable fuse. From then on, Knox-protected features (Knox containers/Secure Folder, Samsung Pay, Knox Vault-backed keys) refuse to work, even after the stock firmware is restored.
+* **TrustZone-based Integrity Measurement Architecture (TIMA)**: Measured the kernel and boot state from the TEE and fed the result into Knox attestation, so a server can tell a tampered device from a clean one.
+* **Real-time Kernel Protection (RKP)**: Runs in a more privileged context than the kernel (TrustZone on early devices, and Samsung's EL2 hypervisor "uH" on later ones). It makes kernel code and page tables read-only to the kernel itself and guards `cred` structures, so a kernel write primitive can't simply patch credentials. Project Zero's 2017 research ("Lifting the (Hyper) Visor") showed it is a strong but bypassable layer.
 
 ### Android for Work (Managed Profiles)
 
 Beginning in Android 5.0, Google integrated native containerization into AOSP via **Managed Profiles**:
-* A work profile is created as a secondary user profile (e.g., `UserHandle(11)`) with the `FLAG_MANAGED_PROFILE` flag.
+* A work profile is created as a separate Android user (typically user ID `10`, so work apps run as UIDs like `1010xxx`) with the `FLAG_MANAGED_PROFILE` flag. Because it is a separate user, it gets its own app data directories, its own FBE keys and its own Keystore namespace.
 * Work applications and personal applications run side-by-side in the launcher, with work apps marked by a distinctive "work badge" briefcase icon.
-* Data sharing between personal apps and work apps is blocked by default across the Binder IPC layer unless explicitly whitelisted by the enterprise admin.
-* IT administrators can remotely wipe the work profile (`wipeData()`) without touching a single byte of the user's personal photos, messages, or apps!
+* Cross-profile data flow is blocked by default by the **multi-user boundary** itself: intents only cross profiles when the admin adds *cross-profile intent filters* (`addCrossProfileIntentFilter()`), and features like clipboard, contacts lookup and widgets are separately controllable with user restrictions.
+* IT administrators can remotely wipe the work profile without touching a single byte of the user's personal photos, messages, or apps!
+
+### The Modern Model: Android Enterprise Management Modes
+
+The Device Administration API described in the book has been replaced. Since **Android 9** many of its policies are deprecated, and since **Android 10** an app targeting API 29+ gets a `SecurityException` if it tries to use the old admin-only password, camera and keyguard policies. Enterprise management now goes through a **Device Policy Controller (DPC)** that runs in one of these modes:
+
+| Mode | Who controls what | Typical use |
+| :--- | :--- | :--- |
+| **Device Owner** (fully managed) | Admin controls the whole device | Company-owned phones, kiosks |
+| **Profile Owner** (work profile) | Admin controls only the work profile | BYOD |
+| **Work profile on company-owned device** (Android 11+) | Profile Owner plus a limited set of device-wide policies | Company-owned but personally used. Replaced the old "COMP" mode for privacy |
+| **Dedicated device / Lock Task** | Device Owner pins one or more apps | Kiosks, POS, logistics scanners |
+
+Device Owner can only be set during setup (QR code, NFC, zero-touch, or `adb shell dpm set-device-owner` on a device with no accounts), which is what makes it hard for malware to obtain.
+
 
 ---
 
 ## 4. Malicious Abuse: Android Ransomware
 
-Between 2014 and 2018, the Device Administration API became the weapon of choice for mobile ransomware families, including **Koler**, **Svpeng**, and **Simplocker**.
+Between 2014 and 2018, Device Administrator privileges were a favourite tool of mobile ransomware and banking trojans. Families such as **Koler** and **Simplocker** locked or encrypted devices, and **Android/LockerPin** (ESET, 2015) was the first widespread family to actually *change the lock-screen PIN* via Device Admin. MITRE tracks this as **ATT&CK for Mobile T1626.001 – Device Administrator Permissions**.
 
 ### The Ransomware Attack Flow
 
@@ -149,12 +171,29 @@ Between 2014 and 2018, the Device Administration API became the weapon of choice
    Android blocks uninstallation of active Device Admin packages!
 ```
 
+LockerPin also defeated removal: when the user opened *Device administrators* to deactivate it, the malware's callback (`onDisableRequested`) put an overlay on top of the confirmation dialog, so the user could never reach the "Deactivate" button.
+
 ### Defense: Booting into Safe Mode
 
 The primary countermeasure against Device Admin ransomware is **Safe Mode**:
-1. When Android boots into Safe Mode (holding Power + Volume Down during startup), the system boots with all third-party applications disabled.
-2. The user navigates to Settings, safely revokes Device Admin privileges from the malware, and uninstalls the package cleanly.
-3. In Android 7.0+, Google deprecated `resetPassword()` for third-party administrators, preventing apps from changing existing lockscreen credentials.
+1. When Android boots into Safe Mode (on most devices: long-press *Power off* on the power menu, or hold Volume Down while the device boots), the system starts with all third-party applications disabled.
+2. The user navigates to Settings, safely revokes Device Admin privileges from the malware, and uninstalls the package cleanly. If the PIN was already changed, Safe Mode doesn't help; a factory reset (or Find My Device erase) is the only option without a backup.
+3. **Platform hardening that closed the hole:**
+   * **Android 7.0**: `resetPassword()` from a plain device admin can only *set* a password when none exists; it can no longer change an existing one.
+   * **Android 8.0**: Device/Profile Owners must use `resetPasswordWithToken()`, which needs a token that was activated while the user was unlocked.
+   * **Android 9–10**: the remaining admin-only policies were deprecated and then blocked for new apps.
+   * **Google Play** policy and Play Protect now flag apps that request Device Admin without a legitimate enterprise purpose.
+
+Modern Android banking trojans (e.g., Anatsa, Hook, Octo) have moved on from Device Admin to the **Accessibility Service**, which lets them read the screen and click on the user's behalf. Because of that, Android 13+ blocks Accessibility for sideloaded apps by default ("Restricted settings").
+
+---
+
+## 5. Assessment Checklist
+
+1. **For an MDM/DPC app**: confirm it uses Device Owner / Profile Owner APIs, not the deprecated Device Admin policies, and that its enrollment flow can't be triggered by another app (check exported activities and `PROVISION_*` intents).
+2. **For any app requesting `BIND_DEVICE_ADMIN`**: list the policies in `device_admin.xml`; `wipe-data`, `reset-password` and `force-lock` in a non-enterprise app are a red flag.
+3. **For BYOD reviews**: verify which cross-profile intent filters and user restrictions are set (`dumpsys device_policy`). Overly broad filters leak work data to personal apps.
+4. **For incident response**: `dumpsys device_policy` and `/data/system/device_policies.xml` show which package became an admin and when. This is a quick triage step on a locked-out device.
 
 ---
 
@@ -175,7 +214,12 @@ In [Chapter 10: Device Security](/posts/android-security-internals-chapter-10/),
 2. [Android Developers - Device Administration API Overview](https://developer.android.com/guide/topics/admin/device-admin)
 3. [Android Enterprise - Work Profile Architecture](https://source.android.com/docs/devices/admin/managed-profiles)
 4. [Samsung Knox Platform Whitepaper](https://docs.samsungknox.com/admin/fundamentals/whitepaper/)
-5. Securelist - *The Evolution of Android Ransomware and Device Admin Abuse*. Kaspersky Lab, 2016.
+5. [Android Developers - Build a Device Policy Controller](https://developer.android.com/work/dpc/build-dpc)
+6. [Android Developers - DevicePolicyManager API reference](https://developer.android.com/reference/android/app/admin/DevicePolicyManager)
+7. [MITRE ATT&CK for Mobile - T1626.001 Device Administrator Permissions](https://attack.mitre.org/techniques/T1626/001/)
+8. [ESET WeLiveSecurity - Aggressive Android ransomware spreading in the USA (LockerPin), 2015](https://www.welivesecurity.com/2015/09/10/aggressive-android-ransomware-spreading-in-the-usa/)
+9. [ESET - The Rise of Android Ransomware (whitepaper), 2016](https://www.welivesecurity.com/wp-content/uploads/2016/02/Rise_of_Android_Ransomware.pdf)
+10. [Google Project Zero - Lifting the (Hyper) Visor: Bypassing Samsung's Real-Time Kernel Protection, 2017](https://googleprojectzero.blogspot.com/2017/02/lifting-hyper-visor-bypassing-samsungs.html)
 
 ---
 

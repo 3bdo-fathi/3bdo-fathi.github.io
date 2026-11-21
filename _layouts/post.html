@@ -10,57 +10,47 @@ tail_includes:
 {% include lang.html %}
 
 {% include toc-status.html %}
-{% include reading-progress.html %}
+
+{% include reader.html %}
 
 <article class="px-1" data-toc="{{ enable_toc }}">
-  <header>
+  <header class="ed-post-head">
+    {% if page.series %}
+      {% assign _series_meta = site.data.series[page.series] %}
+      <span class="ed-post-kicker">{{ _series_meta.title | default: page.series }}</span>
+    {% elsif page.categories.size > 0 %}
+      {% assign _cat = page.categories | last %}
+      <a class="ed-post-kicker" href="{{ site.baseurl }}/categories/{{ _cat | slugify | url_encode }}/">{{ _cat }}</a>
+    {% endif %}
     <h1 data-toc-skip>{{ page.title }}</h1>
     {% if page.description %}
-      <p class="post-desc fw-light mb-4">{{ page.description }}</p>
+      <p class="post-desc">{{ page.description }}</p>
     {% endif %}
 
-    <!-- Unified Post Meta: Author, Date, Updated -->
-    <div class="post-meta text-muted d-flex flex-wrap align-items-center gap-2 mb-2">
-      <span>
-        {% if page.author %}
-          {% assign authors = page.author %}
-        {% elsif page.authors %}
-          {% assign authors = page.authors %}
+    {% if page.author %}
+      {% assign authors = page.author %}
+    {% elsif page.authors %}
+      {% assign authors = page.authors %}
+    {% endif %}
+    <div class="post-meta ed-post-meta">
+      <span class="ed-post-author">
+        {% if authors %}
+          {% for author in authors %}
+            {% if site.data.authors[author].url -%}
+              <a href="{{ site.data.authors[author].url }}">{{ site.data.authors[author].name }}</a>
+            {%- else -%}
+              {{ site.data.authors[author].name }}
+            {%- endif %}{% unless forloop.last %}, {% endunless %}
+          {% endfor %}
+        {% else %}
+          <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>
         {% endif %}
-
-        <i class="fi fi-br-circle-user me-1" aria-hidden="true"></i>
-        {{ site.data.locales[lang].post.written_by }}
-
-        <em>
-          {% if authors %}
-            {% for author in authors %}
-              {% if site.data.authors[author].url -%}
-                <a href="{{ site.data.authors[author].url }}">{{ site.data.authors[author].name }}</a>
-              {%- else -%}
-                {{ site.data.authors[author].name }}
-              {%- endif %}
-              {% unless forloop.last %}{{ '</em>, <em>' }}{% endunless %}
-            {% endfor %}
-          {% else %}
-            <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>
-          {% endif %}
-        </em>
       </span>
-
-      <span>
-        <i class="fi fi-br-calendar me-1" aria-hidden="true"></i>
-        {{ site.data.locales[lang].post.posted }}
-        {% include datetime.html date=page.date tooltip=true lang=lang %}
-      </span>
-
+      <span>{% include datetime.html date=page.date tooltip=true lang=lang %}</span>
       {% assign post_day = page.date | date: '%Y%m%d' | plus: 0 %}
       {% assign update_day = page.last_modified_at | date: '%Y%m%d' | plus: 0 %}
       {% if page.last_modified_at and update_day > post_day %}
-        <span>
-          <i class="fi fi-br-time-past me-1" aria-hidden="true"></i>
-          {{ site.data.locales[lang].post.updated }}
-          {% include datetime.html date=page.last_modified_at tooltip=true lang=lang %}
-        </span>
+        <span>Updated {% include datetime.html date=page.last_modified_at tooltip=true lang=lang %}</span>
       {% endif %}
     </div>
 
@@ -109,7 +99,7 @@ tail_includes:
     <aside class="toc-sticky-sidebar" id="toc-sticky-sidebar" aria-label="Table of Contents">
       <div class="toc-title">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
-        <span>TOC // INDEX</span>
+        <span>On this page</span>
       </div>
       <ul class="toc-nav-list" id="dynamic-toc-list"></ul>
     </aside>
@@ -490,30 +480,69 @@ tail_includes:
           });
 
           // Scroll spy for TOC highlight
+          // The observer tracks which headings are above a line ~30% down the
+          // viewport; the active section is the last of them. This works in
+          // both scroll directions (the old version only updated on the way down).
           const links = Array.from(tocList.querySelectorAll('.toc-link'));
+          let activeIdx = -1;
+          let lockUntil = 0;     // while a TOC-click smooth scroll runs, keep the clicked entry
+          let pendingIdx = -1;
+
+          function setActive(idx) {
+            if (idx === activeIdx) return;
+            if (activeIdx >= 0 && links[activeIdx]) links[activeIdx].classList.remove('active');
+            activeIdx = idx;
+            const link = links[idx];
+            if (!link) return;
+            link.classList.add('active');
+            // Keep the active entry visible inside a long, scrollable TOC without
+            // touching the page scroll (scrollIntoView would scroll the window too).
+            const box = tocSidebar;
+            if (box.scrollHeight > box.clientHeight) {
+              const top = link.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+              if (top < box.scrollTop + 40 || top > box.scrollTop + box.clientHeight - 60) {
+                box.scrollTo({ top: Math.max(0, top - box.clientHeight / 3), behavior: 'smooth' });
+              }
+            }
+          }
+
           if ('IntersectionObserver' in window) {
+            const above = new Array(headings.length).fill(false);
             const observer = new IntersectionObserver(function(entries) {
               entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                  const id = entry.target.id;
-                  links.forEach(function(l) {
-                    if (l.getAttribute('href') === '#' + id) {
-                      l.classList.add('active');
-                    } else {
-                      l.classList.remove('active');
-                    }
-                  });
-                }
+                const i = headings.indexOf(entry.target);
+                // Not intersecting + top above the band = already scrolled past.
+                above[i] = entry.isIntersecting || entry.boundingClientRect.top < entry.rootBounds.top;
               });
-            }, { rootMargin: '0px 0px -65% 0px' });
+              let idx = 0;
+              for (let i = 0; i < above.length; i++) { if (above[i]) idx = i; }
+              if (performance.now() < lockUntil) { pendingIdx = idx; return; }
+              setActive(idx);
+            }, { rootMargin: '0px 0px -70% 0px' });
 
             headings.forEach(function(h) { observer.observe(h); });
           }
+
+          // Highlight immediately on click instead of waiting for the smooth scroll to finish.
+          function unlock() {
+            if (!lockUntil) return;
+            lockUntil = 0;
+            if (pendingIdx >= 0) setActive(pendingIdx);
+          }
+          tocList.addEventListener('click', function(e) {
+            const a = e.target.closest('.toc-link');
+            if (!a) return;
+            setActive(links.indexOf(a));
+            lockUntil = performance.now() + 1500;   // fallback if 'scrollend' is unsupported
+            pendingIdx = -1;
+            setTimeout(unlock, 1550);
+          });
+          window.addEventListener('scrollend', unlock, { passive: true });
         }
 
         // 2. macOS Terminal Code Blocks Enhancement
         function initTerminalWindows() {
-          const codeBlocks = document.querySelectorAll('#article-prose-content .highlighter-rouge, #article-prose-content figure.highlight');
+          const codeBlocks = document.querySelectorAll('#article-prose-content div.highlighter-rouge, #article-prose-content figure.highlight');
           codeBlocks.forEach(function(block) {
             if (block.closest('.code-window-frame')) return;
 

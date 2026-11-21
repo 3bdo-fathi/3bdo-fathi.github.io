@@ -1,4 +1,5 @@
 ---
+math: true
 title: "Practical Reverse Engineering: Chapter 5 - Software Obfuscation and Deobfuscation"
 date: 2026-11-03 17:00:00 +0300
 categories: [Cyber Security, Reverse Engineering]

@@ -1,4 +1,5 @@
 ---
+math: true
 mermaid: true
 title: "Android Security Internals: Chapter 5 - Cryptographic Providers"
 date: 2026-11-01 13:00:00 +0300
@@ -143,8 +144,8 @@ Where:
 
 If an attacker observes two distinct signatures $(r, s_1)$ and $(r, s_2)$ that share the same $r$ value, it proves that the exact same nonce $k$ was reused! The attacker can compute the private key $d_A$ algebraically:
 
-$$k = rac{z_1 - z_2}{s_1 - s_2} \pmod n$$
-$$d_A = rac{s_1 \cdot k - z_1}{r} \pmod n$$
+$$k = \frac{z_1 - z_2}{s_1 - s_2} \pmod n$$
+$$d_A = \frac{s_1 \cdot k - z_1}{r} \pmod n$$
 
 ### Practical Python Proof of Concept: Private Key Recovery
 

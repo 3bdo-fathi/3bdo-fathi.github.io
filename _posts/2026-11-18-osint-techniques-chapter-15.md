@@ -1,4 +1,5 @@
 ---
+math: true
 mermaid: true
 title: "OSINT Techniques: Chapter 15 - Video Analysis & Forensics"
 date: 2026-11-18 11:00:00 +0300
@@ -111,8 +112,8 @@ ffmpeg -i target_video.mp4        -vf "select='gt(scene,0.3)',showinfo"        -
 
 In tactical or crisis video analysis (e.g., artillery strikes, explosions, gunfire), audio and video travel at vastly different speeds:
 
-* **Speed of Light**: $pprox 300,000	ext{ km/s}$ (observed flash is effectively instantaneous).
-* **Speed of Sound in Air**: $pprox 343	ext{ m/s}$ at $20^\circ	ext{C}$.
+* **Speed of Light**: $\approx 300,000\text{ km/s}$ (observed flash is effectively instantaneous).
+* **Speed of Sound in Air**: $\approx 343\text{ m/s}$ at $20^\circ\text{C}$.
 
 ```text
 Distance to Explosion (Meters) = Delta Time (Seconds between Flash and Bang) * 343
@@ -126,7 +127,7 @@ Distance to Explosion (Meters) = Delta Time (Seconds between Flash and Bang) * 3
 2. Open `audio_track.wav` in **Audacity** or **Sonic Visualiser**.
 3. Identify the exact video frame where the optical flash occurs (Time $T_0$).
 4. Locate the sharp acoustic pressure spike in the waveform where the explosion sound wave impacts the microphone (Time $T_1$).
-5. Calculate $\Delta T = T_1 - T_0$. If $\Delta T = 4.2	ext{ seconds}$, the explosion occurred exactly $4.2 	imes 343 = 1,440.6	ext{ meters}$ (1.44km) from the camera.
+5. Calculate $\Delta T = T_1 - T_0$. If $\Delta T = 4.2\text{ seconds}$, the explosion occurred exactly $4.2 \times 343 = 1,440.6\text{ meters}$ (1.44km) from the camera.
 
 ---
 

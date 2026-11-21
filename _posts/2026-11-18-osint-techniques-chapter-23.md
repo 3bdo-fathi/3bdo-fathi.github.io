@@ -1,4 +1,5 @@
 ---
+math: true
 mermaid: true
 title: "OSINT Techniques: Chapter 23 - Radio Frequency & SIGINT"
 date: 2026-11-18 19:00:00 +0300
@@ -66,8 +67,8 @@ flowchart TD
 The RTL-SDR started as an inexpensive DVB-T television tuner based on the **Realtek RTL2832U** demodulator chip. When researchers discovered the chip could deliver raw 8-bit I/Q radio frequency samples directly to host software, it revolutionized open-source signals intelligence:
 
 #### Technical Specifications of Modern RTL-SDR v4:
-* **Frequency Tuning Range**: $pprox 500	ext{ kHz}$ to $1.766	ext{ GHz}$ (covers HF, VHF, UHF bands).
-* **Instantaneous Bandwidth**: Up to $3.2	ext{ MHz}$ (2.4 MSPS recommended stable).
+* **Frequency Tuning Range**: $\approx 500\text{ kHz}$ to $1.766\text{ GHz}$ (covers HF, VHF, UHF bands).
+* **Instantaneous Bandwidth**: Up to $3.2\text{ MHz}$ (2.4 MSPS recommended stable).
 * **Bias-Tee Support**: Provides software-switchable 4.5V DC power through the coaxial cable to power Low Noise Amplifiers (LNAs).
 * **TCXO (Temperature Compensated Crystal Oscillator)**: 1 PPM frequency stability to prevent tuning drift.
 
@@ -172,7 +173,7 @@ For corporate jet operators, maritime captains, and privacy-conscious executives
 
 1. **Enroll in Privacy ICAO Address (PIA) Programs**: In the United States, the FAA offers the PIA program, allowing aircraft operators to use temporary, randomized 24-bit ICAO addresses that change frequently to hinder long-term flight tracking.
 2. **Utilize Flight Block Lists for Web Display**: Enroll in the FAA's LADD program to ensure commercial tracking platforms do not display executive tail numbers to the general public.
-3. **Be Aware of Line-of-Sight RF Realities**: Remember that physical radio waves cannot be encrypted under international aviation and maritime safety treaties; any broadcast signal can be captured by an amateur radio within line-of-sight ($100-250	ext{ miles}$ for aircraft at cruise altitude).
+3. **Be Aware of Line-of-Sight RF Realities**: Remember that physical radio waves cannot be encrypted under international aviation and maritime safety treaties; any broadcast signal can be captured by an amateur radio within line-of-sight ($100-250\text{ miles}$ for aircraft at cruise altitude).
 
 ---
 

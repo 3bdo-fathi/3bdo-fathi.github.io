@@ -2,8 +2,8 @@
 <style>
   .mermaid-wrapper {
     margin: 2rem 0 !important;
-    padding: 1.25rem 1rem !important;
-    border-radius: 12px !important;
+    padding: 1.5rem 1.25rem !important;
+    border-radius: 14px !important;
     text-align: center !important;
     overflow-x: auto !important;
     transition: background-color 0.25s ease, border-color 0.25s ease !important;
@@ -14,9 +14,9 @@
   html:not([data-mode="light"]):not([data-bs-theme="light"]) .mermaid-wrapper,
   html[data-mode="dark"] .mermaid-wrapper,
   html[data-bs-theme="dark"] .mermaid-wrapper {
-    background: #111613 !important;
+    background: #0f1512 !important;
     border: 1px solid #202922 !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+    box-shadow: none !important;
   }
 
   /* Light mode */
@@ -24,7 +24,7 @@
   html[data-bs-theme="light"] .mermaid-wrapper {
     background: #ffffff !important;
     border: 1px solid #e5e7eb !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+    box-shadow: none !important;
   }
 
   .mermaid-wrapper svg {
@@ -32,7 +32,23 @@
     height: auto !important;
     display: block !important;
     margin: 0 auto !important;
-    font-family: 'JetBrains Mono', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  }
+
+  /* Mermaid sizes each label box while measuring off-page; article prose
+     rules (line-height, margins, font) would make the visible text larger
+     than that box and clip it. Keep labels neutral. */
+  /* Labels may be measured a few px narrower than they render; let them spill
+     instead of cutting off the last letters (common on subgraph titles). */
+  .mermaid-wrapper foreignObject { overflow: visible !important; }
+
+  .mermaid-wrapper foreignObject div,
+  .mermaid-wrapper foreignObject span,
+  .mermaid-wrapper foreignObject p {
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    letter-spacing: normal !important;
+    font-size: inherit !important;
   }
 
   /* Smooth loading pulse */
@@ -58,91 +74,76 @@
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
 
+  // Calm, readable theme: neutral nodes and lines, green only as an accent
+  // (borders of primary nodes, sequence arrows). Same structure in both modes.
   function getMermaidConfig(dark) {
-    if (dark) {
-      return {
-        startOnLoad: false,
-        theme: 'dark',
-        securityLevel: 'loose',
-        fontFamily: "'JetBrains Mono', 'Inter', sans-serif",
-        themeVariables: {
-          darkMode: true,
-          background: '#111613',
-          mainBkg: '#111613',
-          nodeBorder: '#34d399',
-          lineColor: '#34d399',
-          primaryColor: '#18201b',
-          primaryTextColor: '#f3f4f6',
-          primaryBorderColor: '#34d399',
-          secondaryColor: '#111613',
-          secondaryTextColor: '#f3f4f6',
-          secondaryBorderColor: '#202922',
-          tertiaryColor: '#111613',
-          tertiaryTextColor: '#9ca3af',
-          tertiaryBorderColor: '#202922',
-          actorBkg: '#18201b',
-          actorBorder: '#34d399',
-          actorTextColor: '#f3f4f6',
-          actorLineColor: '#34d399',
-          signalColor: '#34d399',
-          signalTextColor: '#f3f4f6',
-          labelBoxBkgColor: '#111613',
-          labelBoxBorderColor: '#202922',
-          labelTextColor: '#f3f4f6',
-          loopTextColor: '#f3f4f6',
-          noteBkgColor: '#18201b',
-          noteBorderColor: '#34d399',
-          noteTextColor: '#f3f4f6',
-          activationBkgColor: '#18201b',
-          activationBorderColor: '#34d399',
-          sequenceNumberColor: '#111613'
-        }
-      };
-    } else {
-      return {
-        startOnLoad: false,
-        theme: 'default',
-        securityLevel: 'loose',
-        fontFamily: "'JetBrains Mono', 'Inter', sans-serif",
-        themeVariables: {
-          darkMode: false,
-          background: '#ffffff',
-          mainBkg: '#f8fafc',
-          nodeBorder: '#059669',
-          lineColor: '#059669',
-          primaryColor: '#f0fdf4',
-          primaryTextColor: '#111827',
-          primaryBorderColor: '#059669',
-          secondaryColor: '#ffffff',
-          secondaryTextColor: '#111827',
-          secondaryBorderColor: '#e5e7eb',
-          tertiaryColor: '#ffffff',
-          tertiaryTextColor: '#4b5563',
-          tertiaryBorderColor: '#e5e7eb',
-          actorBkg: '#f0fdf4',
-          actorBorder: '#059669',
-          actorTextColor: '#111827',
-          actorLineColor: '#059669',
-          signalColor: '#059669',
-          signalTextColor: '#111827',
-          labelBoxBkgColor: '#ffffff',
-          labelBoxBorderColor: '#e5e7eb',
-          labelTextColor: '#111827',
-          loopTextColor: '#111827',
-          noteBkgColor: '#f0fdf4',
-          noteBorderColor: '#059669',
-          noteTextColor: '#111827',
-          activationBkgColor: '#f0fdf4',
-          activationBorderColor: '#059669',
-          sequenceNumberColor: '#ffffff'
-        }
-      };
-    }
+    const c = dark ? {
+      bg: '#0f1512', node: '#151d18', node2: '#111814', border: '#2f6b51', line: '#7d9186',
+      text: '#e5e7eb', muted: '#9ca3af', cluster: '#0c120f', clusterBorder: '#243029',
+      note: '#1a2219', noteBorder: '#3f5a4a', accent: '#34d399', labelBg: '#0f1512'
+    } : {
+      bg: '#ffffff', node: '#f3faf6', node2: '#ffffff', border: '#7cc4a5', line: '#64748b',
+      text: '#0f172a', muted: '#475569', cluster: '#f8fafc', clusterBorder: '#e2e8f0',
+      note: '#fefce8', noteBorder: '#e5d78a', accent: '#059669', labelBg: '#ffffff'
+    };
+    return {
+      startOnLoad: false,
+      theme: 'base',
+      securityLevel: 'loose',
+      fontFamily: "Inter, -apple-system, 'Segoe UI', sans-serif",
+      flowchart: { curve: 'basis', padding: 14, nodeSpacing: 36, rankSpacing: 48, htmlLabels: true, useMaxWidth: true },
+      sequence: { mirrorActors: false, actorMargin: 56, boxMargin: 8, noteMargin: 10, messageMargin: 34, useMaxWidth: true, wrap: true },
+      themeVariables: {
+        darkMode: dark,
+        fontSize: '14px',
+        background: c.bg,
+        mainBkg: c.node,
+        primaryColor: c.node,
+        primaryTextColor: c.text,
+        primaryBorderColor: c.border,
+        secondaryColor: c.node2,
+        secondaryTextColor: c.text,
+        secondaryBorderColor: c.clusterBorder,
+        tertiaryColor: c.cluster,
+        tertiaryTextColor: c.muted,
+        tertiaryBorderColor: c.clusterBorder,
+        nodeBorder: c.border,
+        nodeTextColor: c.text,
+        lineColor: c.line,
+        textColor: c.text,
+        clusterBkg: c.cluster,
+        clusterBorder: c.clusterBorder,
+        titleColor: c.muted,
+        edgeLabelBackground: c.labelBg,
+        actorBkg: c.node,
+        actorBorder: c.border,
+        actorTextColor: c.text,
+        actorLineColor: c.clusterBorder,
+        signalColor: c.accent,
+        signalTextColor: c.text,
+        labelBoxBkgColor: c.node,
+        labelBoxBorderColor: c.clusterBorder,
+        labelTextColor: c.text,
+        loopTextColor: c.muted,
+        noteBkgColor: c.note,
+        noteBorderColor: c.noteBorder,
+        noteTextColor: c.text,
+        activationBkgColor: c.node2,
+        activationBorderColor: c.accent,
+        sequenceNumberColor: dark ? '#0b100d' : '#ffffff',
+        pie1: '#34d399', pie2: '#60a5fa', pie3: '#fbbf24', pie4: '#f472b6', pie5: '#c084fc', pie6: '#2dd4bf'
+      }
+    };
   }
 
   async function renderAllMermaid() {
     if (typeof mermaid === 'undefined') {
       return;
+    }
+
+    // Measure labels with the final web font, not the fallback.
+    if (document.fonts && document.fonts.ready) {
+      try { await document.fonts.ready; } catch (e) {}
     }
 
     const dark = isDarkMode();

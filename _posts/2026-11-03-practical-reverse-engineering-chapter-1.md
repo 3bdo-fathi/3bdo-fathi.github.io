@@ -1,4 +1,5 @@
 ---
+math: true
 title: "Practical Reverse Engineering: Chapter 1 - x86 and x64 Architecture"
 date: 2026-11-03 09:00:00 +0300
 categories: [Cyber Security, Reverse Engineering]

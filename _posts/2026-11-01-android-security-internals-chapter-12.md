@@ -53,6 +53,18 @@ Under traditional Linux Discretionary Access Control (DAC):
 
 To contain vulnerabilities, Android integrated the NSA's **Security-Enhanced Linux (SELinux)** framework, operating on the principle of **Least Privilege**.
 
+### Rollout Timeline
+
+| Release | SELinux state |
+| :--- | :--- |
+| Android 4.3 (2013) | Shipped in **permissive** mode: denials were only logged |
+| Android 4.4 | **Enforcing** for a few root daemons (`installd`, `netd`, `vold`, `zygote`); everything else permissive |
+| Android 5.0 | **Full enforcing** for all domains; CTS fails a device that ships permissive |
+| Android 8.0 | Treble split policy (Section 4) |
+| Android 9+ | Per-app MCS categories for apps targeting API 28+, and `untrusted_app` split by `targetSdkVersion` |
+
+This is the period the book covers: Elenkov wrote it as 4.4 was shipping, which is why he spends time on permissive vs. enforcing domains.
+
 ---
 
 ## 2. SEAndroid Architecture & Kernel Mediation
@@ -90,6 +102,29 @@ u:r:untrusted_app:s0:c512,c768
 +--------------------------> User (u = system default user)
 ```
 
+### What the MCS Categories Mean
+
+The two categories on an app process are not random. For apps targeting API 28+ they are derived from the **app ID and the user ID**, so every app on every user gets a unique pair. Files in the app's private directory are labelled with the same categories, and policy only allows access when the categories match. That means a bug in app A that leaks a file descriptor or path to app B's private data is still blocked by SELinux, even though DAC (UIDs) alone might allow it.
+
+```bash
+adb shell ps -AZ | grep -E 'untrusted_app|platform_app' | head   # process labels
+adb shell ls -Z /data/data/com.android.chrome                    # file labels
+adb shell getenforce                                             # Enforcing / Permissive
+```
+
+### Domains You Will Meet
+
+| Domain | Who runs in it |
+| :--- | :--- |
+| `untrusted_app`, `untrusted_app_25/27/29/30/32` | Third-party apps; the suffix tracks the `targetSdkVersion`, so newer apps get a stricter policy |
+| `isolated_app` | `android:isolatedProcess` services, e.g., browser renderers; almost no permissions |
+| `platform_app` / `system_app` | Apps signed with the platform key / running as `system` |
+| `priv_app` | Privileged apps in `/system/priv-app` |
+| `shell` | `adb shell`, which is why `adb` can't read app data |
+| `init`, `vold`, `zygote`, `system_server` | Core platform processes |
+
+Which domain an app lands in is decided by `seapp_contexts` at fork time, matching on `user=`, `seinfo=` (from `mac_permissions.xml`, i.e., the signing certificate), `isPrivApp=` and `minTargetSdkVersion=`.
+
 ### The Type Enforcement Rule Syntax
 
 ```text
@@ -116,21 +151,46 @@ This prevents hardware vendors from accidentally weakening core application sand
 
 ---
 
-## 5. Kernel-Level SELinux Exploitation
+Treble also introduced **`neverallow` enforcement in CTS/VTS**: vendor policy is compiled together with the platform policy, and any rule that violates a platform `neverallow` (e.g., letting a vendor daemon write to `/system`) fails compilation. That is how Google keeps OEMs from quietly weakening the sandbox.
 
-When security researchers achieve arbitrary kernel read/write, how do they neutralize SELinux?
+---
 
-### 1. Overwriting `selinux_enforcing`
-In older kernels, the global variable `selinux_enforcing` determined the enforcement state:
-```bash
-# Setting this integer to 0 transitions SELinux to Permissive mode!
+## 5. Working With Policy: Denials, `audit2allow` and Analysis
+
+When something is blocked you will see an audit record like this in `logcat` or `dmesg`:
+
+```text
+avc: denied { read } for pid=4321 comm="myservice" name="config.json"
+  dev="dm-5" ino=1234 scontext=u:r:myservice:s0
+  tcontext=u:object_r:system_data_file:s0 tclass=file permissive=0
 ```
 
-### 2. Overwriting Process Credentials (`current->cred`)
-In modern kernels with read-only memory protections on `selinux_enforcing`, attackers locate their process's `task_struct` in kernel memory:
-* Locates the `cred` struct pointer.
-* Overwrites `cred->security` with the security label of the `kernel` or `init` domain (`u:r:kernel:s0`).
-* The process immediately inherits unrestricted kernel privileges, bypassing all AVC checks!
+Read it as: *subject* `myservice` tried `read` on a `file` labelled `system_data_file` and was denied. `audit2allow` will turn it into `allow myservice system_data_file:file read;`, which is almost always the **wrong fix**. The right fix is to give the file its own type in `file_contexts` and allow access to that type only. For auditing a device, `sesearch` (setools) answers questions like "which domains can write to block devices?":
+
+```bash
+adb pull /sys/fs/selinux/policy ./policy             # the live, compiled policy
+sesearch --allow -t block_device -c blk_file ./policy # who can touch raw block devices?
+sesearch --allow -s untrusted_app -p ioctl ./policy | wc -l   # app ioctl surface
+```
+
+For security research this is a map of the attack surface: the drivers and services reachable from `untrusted_app` are where a sandbox escape has to start.
+
+---
+
+## 6. Kernel-Level SELinux Exploitation
+
+SELinux runs *inside* the kernel, so it can't protect against an attacker who can already write kernel memory. Once an exploit has an arbitrary kernel read/write primitive, two classic techniques neutralize SELinux:
+
+### 1. Flipping the enforcement flag
+Older kernels kept enforcement in a global `int selinux_enforcing` (newer ones moved it into `struct selinux_state`). Writing `0` there turns the whole system permissive. It is simple but noisy: `getenforce` and many integrity checks see it immediately, and production builds often compile the "develop" switch out or protect the variable (Samsung RKP, for example). On those devices it is not an option.
+
+### 2. Rewriting the process's own security ID
+Each task's credentials (`task_struct->cred`) point to a `task_security_struct` (`cred->security`) holding the SID of its domain. An exploit overwrites that SID with the SID of a powerful domain such as `kernel` or `init`, and usually also overwrites the UID/GID fields and capability sets in the same `cred`. From then on, AVC checks for that one process are evaluated as if it were `init`. The rest of the system stays enforcing, which is much stealthier.
+
+### 3. Policy-level attacks
+Instead of touching memory, an attacker with root can load a modified policy. This is exactly what **Magisk** does (`magiskpolicy` injects rules for its own `magisk` domain at boot) and why root detectors look for that domain.
+
+Modern mitigations aim at making these primitives harder to get or use: **CFI** and **shadow call stacks** in the kernel, **PAN/PXN**, **MTE** (available on Pixel 8 and later), read-only `cred` and policy data on vendor hypervisors, and shrinking the ioctl surface reachable from `untrusted_app`.
 
 ---
 
@@ -149,9 +209,14 @@ In [Chapter 13: System Updates and Root Access](/posts/android-security-internal
 
 1. Elenkov, Nikolay. *Android Security Internals*. No Starch Press, 2015. Chapter 12: "SELinux," pp. 319–348.
 2. [Android Open Source Project - Security-Enhanced Linux in Android](https://source.android.com/docs/security/features/selinux)
-3. Smalley, Stephen, and Craig, Robert. *Security Enhanced (SE) Android: Bringing Flexible MAC to Android*. NDSS, 2013.
-4. [AOSP Documentation - Security-Enhanced Linux in Android](https://source.android.com/docs/security/features/selinux)
-5. Tresys Technology. *SELinux by Example: Using Security Engineered Linux*. Prentice Hall, 2006.
+3. [Smalley, Stephen, and Craig, Robert. *Security Enhanced (SE) Android: Bringing Flexible MAC to Android*. NDSS, 2013](https://www.ndss-symposium.org/ndss2013/ndss-2013-programme/security-enhanced-se-android-bringing-flexible-mac-android/)
+4. [AOSP - SELinux Concepts](https://source.android.com/docs/security/features/selinux/concepts)
+5. [AOSP - Implementing SELinux (seapp_contexts, file_contexts)](https://source.android.com/docs/security/features/selinux/implement)
+6. [AOSP - Policy Compatibility (Treble split policy)](https://source.android.com/docs/security/features/selinux/compatibility)
+7. [AOSP - Validating SELinux (reading denials, audit2allow)](https://source.android.com/docs/security/features/selinux/validate)
+8. [AOSP - Application Sandbox (per-app MCS categories)](https://source.android.com/docs/security/app-sandbox)
+9. [The SELinux Notebook (SELinuxProject)](https://github.com/SELinuxProject/selinux-notebook)
+10. Mayer, Frank; MacMillan, Karl; Caplan, David. *SELinux by Example: Using Security Enhanced Linux*. Prentice Hall, 2006.
 
 ---
 

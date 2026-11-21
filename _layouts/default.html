@@ -32,6 +32,7 @@ layout: compress
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ '/assets/css/tactical-core.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/uicons-bold-rounded.css' | relative_url }}">
   </head>
 
@@ -42,82 +43,57 @@ layout: compress
       <div class="reading-progress-bar" id="global-progress-bar"></div>
     </div>
 
-    <!-- Global Tactical Top Header -->
-    <header class="site-header" role="banner">
+    <!-- Site header -->
+    <header class="site-header ed-header" role="banner">
       <div class="tac-container header-row">
-        <div class="header-brand-group">
-          <a href="{{ '/' | relative_url }}" class="brand-link" aria-label="0x3bdo Security, home">
-            <span class="prompt-sym">&gt;</span>0x3bdo<span class="cursor-blink">_</span>
-          </a>
-          <span class="header-divider" aria-hidden="true"></span>
-          <div class="header-socials">
-            <a href="https://github.com/3bdo-fathi" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-4 1-4-2-6-2m12 5v-3.5c0-1 .1-1.6-.5-2.3 3-.3 6-1.5 6-6.5 0-1.4-.5-2.5-1.3-3.4.1-.4.6-1.7-.1-3.3 0 0-1-.3-3.6 1.3a12 12 0 0 0-6.5 0C6 2.7 5 3 5 3c-.7 1.6-.2 2.9-.1 3.3C4 7.2 3.5 8.3 3.5 9.7c0 5 3 6.2 6 6.5-.5.5-.7 1.2-.7 2.3V22"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/3bdo-fathi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <a href="https://twitter.com/3bdofathii" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X" title="Twitter / X">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
-            </a>
-            <a href="https://t.me/abdofathii" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram (@abdofathii)">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 10-4 4 6 6 4-16-18 7 4 2 2 6 3-4"/></svg>
-            </a>
-          </div>
-        </div>
+        <a href="{{ '/' | relative_url }}" class="brand-link" aria-label="0x3bdo, home">
+          <span class="prompt-sym">&gt;</span>0x3bdo<span class="cursor-blink">_</span>
+        </a>
+
+        <nav class="desktop-nav ed-nav" aria-label="Main navigation">
+          <a href="{{ '/' | relative_url }}" class="nav-link-item {% if page.url == '/' or page.url == '/index.html' %}active{% endif %}">Home</a>
+          <a href="{{ '/archives/' | relative_url }}" class="nav-link-item {% if page.layout == 'post' or page.url contains '/archives' or page.url contains '/categories' or page.url contains '/tags' %}active{% endif %}">Writeups</a>
+          <a href="{{ '/roadmaps/' | relative_url }}" class="nav-link-item {% if page.url contains '/roadmaps' %}active{% endif %}">Roadmaps</a>
+          <a href="{{ '/thanks/' | relative_url }}" class="nav-link-item {% if page.url contains '/thanks' %}active{% endif %}">Contributors</a>
+          <a href="{{ '/about/' | relative_url }}" class="nav-link-item {% if page.url contains '/about' %}active{% endif %}">About</a>
+          <a href="{{ '/contact-me/' | relative_url }}" class="nav-link-item {% if page.url contains '/contact' %}active{% endif %}">Contact</a>
+        </nav>
 
         <div class="header-nav-wrap">
-          <nav class="desktop-nav" aria-label="Main Navigation">
-            <a href="{{ '/' | relative_url }}" class="nav-link-item {% if page.url == '/' or page.url == '/index.html' %}active{% endif %}">Home</a>
-            <a href="{{ '/roadmaps/' | relative_url }}" class="nav-link-item {% if page.url contains '/roadmaps' %}active{% endif %}">
-              <span>Roadmaps</span>
-              <span class="nav-badge">{{ stat_hub_total }}</span>
-            </a>
-            <a href="{{ '/thanks/' | relative_url }}" class="nav-link-item {% if page.url contains '/thanks' %}active{% endif %}">
-              <span>Contributors</span>
-              <span class="nav-badge">{{ stat_contributors }}</span>
-            </a>
-            <a href="{{ '/archives/' | relative_url }}" class="nav-link-item {% if page.url contains '/archives' %}active{% endif %}">Archives</a>
-            <a href="{{ '/contact-me/' | relative_url }}" class="nav-link-item {% if page.url contains '/contact' %}active{% endif %}">Contact</a>
-          </nav>
-
-          <a href="{{ '/about/' | relative_url }}" class="whoami-btn {% if page.url contains '/about' %}active{% endif %}" aria-label="About the Researcher">
-            <span>$ whoami_</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <button type="button" class="shortcuts-trigger-btn" id="btn-trigger-shortcuts" aria-label="Keyboard Shortcuts" title="Tactical Keyboard Shortcuts (?)">
-            <kbd>?</kbd>
+          <button type="button" class="ed-header-search" data-open-search aria-haspopup="dialog" aria-label="Search writeups">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="ed-header-search-label">Search</span>
+            <span class="ed-kbd">Ctrl K</span>
           </button>
 
-          <button type="button" class="shortcuts-trigger-btn" id="btn-toggle-sfx" aria-label="Toggle Tactical Audio Feedback" title="Tactical Audio Feedback (Click to toggle)">
-            <span id="sfx-lbl" style="font-size: 10px; font-weight: 700; letter-spacing: 0.05em;">SFX</span>
+          <button type="button" class="shortcuts-trigger-btn ed-icon-btn" id="btn-trigger-shortcuts" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 15h10"/></svg>
           </button>
 
-          <button type="button" class="theme-toggle-btn mode-toggle-btn" data-action="toggle-theme" aria-label="Toggle Theme" title="Toggle Theme">
+          <button type="button" class="shortcuts-trigger-btn ed-icon-btn" id="btn-toggle-sfx" aria-label="Toggle interface sounds" title="Interface sounds (click to toggle)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="sfx-wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+            <span id="sfx-lbl" class="visually-hidden">Sounds off</span>
+          </button>
+
+          <button type="button" class="theme-toggle-btn mode-toggle-btn ed-icon-btn" data-action="toggle-theme" aria-label="Toggle theme" title="Toggle theme (T)">
             <i class="fi fi-br-sun" style="font-size: 14px;"></i>
           </button>
 
-          <button type="button" class="mobile-menu-btn" id="btn-mobile-nav" aria-label="Toggle Navigation Menu" aria-expanded="false">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          <button type="button" class="mobile-menu-btn ed-icon-btn" id="btn-mobile-nav" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
           </button>
         </div>
       </div>
 
-      <!-- Mobile Navigation Drawer -->
+      <!-- Mobile navigation drawer -->
       <div class="mobile-nav-drawer" id="mobile-nav-drawer">
         <a href="{{ '/' | relative_url }}" class="mobile-nav-link {% if page.url == '/' or page.url == '/index.html' %}active{% endif %}">Home</a>
-        <a href="{{ '/roadmaps/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/roadmaps' %}active{% endif %}">
-          <span>Roadmaps &amp; Resources</span>
-          <span class="nav-badge">{{ stat_hub_total }}</span>
-        </a>
-        <a href="{{ '/thanks/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/thanks' %}active{% endif %}">
-          <span>Contributors</span>
-          <span class="nav-badge">{{ stat_contributors }}</span>
-        </a>
-        <a href="{{ '/archives/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/archives' %}active{% endif %}">Archives</a>
+        <a href="{{ '/archives/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/archives' %}active{% endif %}"><span>Writeups</span><span class="nav-badge">{{ stat_posts }}</span></a>
+        <a href="{{ '/roadmaps/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/roadmaps' %}active{% endif %}"><span>Roadmaps &amp; resources</span><span class="nav-badge">{{ stat_hub_total }}</span></a>
+        <a href="{{ '/thanks/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/thanks' %}active{% endif %}"><span>Contributors</span><span class="nav-badge">{{ stat_contributors }}</span></a>
+        <a href="{{ '/about/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/about' %}active{% endif %}">About</a>
         <a href="{{ '/contact-me/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/contact' %}active{% endif %}">Contact</a>
-        <a href="{{ '/about/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/about' %}active{% endif %}" style="color: var(--tac-green); font-weight: 700;">$ whoami_ &#8599;</a>
+        <button type="button" class="mobile-nav-link ed-drawer-search" data-open-search>Search writeups</button>
       </div>
     </header>
 
@@ -130,48 +106,53 @@ layout: compress
       </div>
     </div>
 
-    <!-- Global Tactical Footer -->
-    <footer class="site-footer" role="contentinfo">
+    <!-- Site footer -->
+    <footer class="site-footer ed-footer" role="contentinfo">
       <div class="tac-container">
-        <div class="footer-row-main">
-          <div class="footer-brand-box">
-            <a href="{{ '/' | relative_url }}" class="footer-logo">&gt; 0x3bdo_</a>
-            <p class="footer-mission">
-              An open offensive security research laboratory documenting hands-on adversary tradecraft, exploit analysis, and red teaming playbooks by Abdulrahman M. Fathi.
-            </p>
+        <div class="ed-footer-grid">
+          <div class="ed-footer-about">
+            <a href="{{ '/' | relative_url }}" class="footer-logo"><span class="prompt-sym">&gt;</span>0x3bdo_</a>
+            <p>Offensive security notes by Abdulrahman M. Fathi: book breakdowns, lab walkthroughs and field research, written to be read slowly and checked against the sources.</p>
+            <div class="ed-footer-social">
+              <a href="https://github.com/3bdo-fathi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-4 1-4-2-6-2m12 5v-3.5c0-1 .1-1.6-.5-2.3 3-.3 6-1.5 6-6.5 0-1.4-.5-2.5-1.3-3.4.1-.4.6-1.7-.1-3.3 0 0-1-.3-3.6 1.3a12 12 0 0 0-6.5 0C6 2.7 5 3 5 3c-.7 1.6-.2 2.9-.1 3.3C4 7.2 3.5 8.3 3.5 9.7c0 5 3 6.2 6 6.5-.5.5-.7 1.2-.7 2.3V22"/></svg></a>
+              <a href="https://www.linkedin.com/in/3bdo-fathi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+              <a href="https://twitter.com/3bdofathii" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a>
+              <a href="https://t.me/abdofathii" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 10-4 4 6 6 4-16-18 7 4 2 2 6 3-4"/></svg></a>
+              <a href="{{ '/feed.xml' | relative_url }}" aria-label="RSS feed"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a>
+            </div>
           </div>
 
-          <div class="footer-links-box">
-            <div class="footer-col-nav">
-              <span class="footer-col-title">Navigation</span>
-              <a href="{{ '/' | relative_url }}">Home</a>
-              <a href="{{ '/roadmaps/' | relative_url }}">Roadmaps &amp; Tools</a>
-              <a href="{{ '/thanks/' | relative_url }}">Knowledge Contributors</a>
-              <a href="{{ '/archives/' | relative_url }}">Article Archives</a>
-            </div>
+          <div class="ed-footer-col">
+            <span class="ed-footer-title">Read</span>
+            <a href="{{ '/' | relative_url }}#series">Series</a>
+            <a href="{{ '/archives/' | relative_url }}">All writeups</a>
+            <a href="{{ '/categories/' | relative_url }}">Categories</a>
+            <a href="{{ '/tags/' | relative_url }}">Tags</a>
+          </div>
 
-            <div class="footer-col-nav">
-              <span class="footer-col-title">Identity</span>
-              <a href="{{ '/about/' | relative_url }}">$ whoami_</a>
-              <a href="{{ '/contact-me/' | relative_url }}">Contact Lab</a>
-              <a href="https://github.com/3bdo-fathi" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
-              <a href="https://www.linkedin.com/in/3bdo-fathi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </div>
+          <div class="ed-footer-col">
+            <span class="ed-footer-title">Learn</span>
+            <a href="{{ '/roadmaps/' | relative_url }}">Roadmaps &amp; resources</a>
+            <a href="{{ '/thanks/' | relative_url }}">Contributors</a>
+            <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
+          </div>
 
-            <div class="footer-col-nav">
-              <span class="footer-col-title">Feeds</span>
-              <a href="{{ '/feed.xml' | relative_url }}">RSS Research Feed</a>
-              <a href="https://t.me/abdofathii" target="_blank" rel="noopener noreferrer">Telegram (@abdofathii)</a>
-            </div>
+          <div class="ed-footer-col">
+            <span class="ed-footer-title">About</span>
+            <a href="{{ '/about/' | relative_url }}">About me</a>
+            <a href="{{ '/contact-me/' | relative_url }}">Contact</a>
+            <a href="https://t.me/abdofathii" target="_blank" rel="noopener noreferrer">Telegram</a>
           </div>
         </div>
 
-        <div class="footer-bottom-row">
-          <span>&copy; {{ site.time | date: "%Y" }} 0x3bdo Security. Open Offensive Knowledge.</span>
-          <span>Tactical Cyber Research Architecture</span>
+        <div class="ed-footer-bottom">
+          <span>&copy; {{ site.time | date: "%Y" }} Abdulrahman M. Fathi. Free to read, no paywalls.</span>
+          <span>Press <span class="ed-kbd">?</span> for keyboard shortcuts</span>
         </div>
       </div>
     </footer>
+
+    {% include search-palette.html %}
 
     <!-- Back to Top Button -->
     <aside aria-label="Scroll to Top">
@@ -186,7 +167,7 @@ layout: compress
         <div class="shortcuts-header">
           <div class="shortcuts-title">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M8 16h8"/></svg>
-            <span>TACTICAL SHORTCUTS // HUD</span>
+            <span>Keyboard shortcuts</span>
           </div>
           <button type="button" class="shortcuts-close-btn" id="btn-close-shortcuts" aria-label="Close Shortcuts Modal">&times;</button>
         </div>
@@ -194,35 +175,39 @@ layout: compress
           <tbody>
             <tr>
               <td><kbd class="kbd-badge">Ctrl+K</kbd> / <kbd class="kbd-badge">/</kbd></td>
-              <td>Focus Search &amp; CLI Command Bar</td>
+              <td>Search writeups</td>
             </tr>
             <tr>
               <td><kbd class="kbd-badge">?</kbd></td>
-              <td>Toggle this keyboard shortcuts cheat-sheet</td>
+              <td>Show or hide this list</td>
             </tr>
             <tr>
               <td><kbd class="kbd-badge">T</kbd></td>
-              <td>Toggle Tactical Dark / Light mode</td>
+              <td>Switch dark / light theme</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-badge">F</kbd></td>
+              <td>Focus mode on posts (text only)</td>
             </tr>
             <tr>
               <td><kbd class="kbd-badge">G</kbd> then <kbd class="kbd-badge">H</kbd></td>
-              <td>Navigate to Home Laboratory</td>
+              <td>Go to the homepage</td>
             </tr>
             <tr>
               <td><kbd class="kbd-badge">G</kbd> then <kbd class="kbd-badge">R</kbd></td>
-              <td>Open Curated Roadmaps ({{ stat_hub_total }} resources)</td>
+              <td>Roadmaps &amp; resources ({{ stat_hub_total }})</td>
             </tr>
             <tr>
               <td><kbd class="kbd-badge">G</kbd> then <kbd class="kbd-badge">T</kbd></td>
-              <td>View Knowledge Contributors ({{ stat_contributors }} researchers)</td>
+              <td>Contributors ({{ stat_contributors }})</td>
             </tr>
             <tr>
               <td><kbd class="kbd-badge">G</kbd> then <kbd class="kbd-badge">A</kbd></td>
-              <td>Browse Writeups Archive &amp; Timeline</td>
+              <td>All writeups by date</td>
             </tr>
             <tr>
               <td><kbd class="kbd-badge">Esc</kbd></td>
-              <td>Dismiss active modal or search results</td>
+              <td>Close any open dialog</td>
             </tr>
           </tbody>
         </table>
@@ -237,11 +222,11 @@ layout: compress
       <div class="tac-lightbox-backdrop" id="tac-lightbox-backdrop"></div>
       <div class="tac-lightbox-container">
         <div class="tac-lightbox-topbar">
-          <span class="tac-lightbox-title" id="tac-lightbox-title">// TELEMETRY INSPECTOR</span>
+          <span class="tac-lightbox-title" id="tac-lightbox-title">Image</span>
           <button type="button" class="tac-lightbox-close" id="tac-lightbox-close" aria-label="Close Inspector">&times;</button>
         </div>
         <div class="tac-lightbox-img-wrap">
-          <img src="" alt="" id="tac-lightbox-img">
+          <img alt="" id="tac-lightbox-img" data-proofer-ignore>
         </div>
       </div>
     </div>
@@ -253,34 +238,59 @@ layout: compress
         const bttBtn = document.getElementById('back-to-top');
         const header = document.querySelector('.site-header');
 
-        // Smooth Header Scroll & Reading Progress Tracker (60fps requestAnimationFrame ticking)
+        // Scroll-linked UI (header state, progress bar, back-to-top).
+        // The scroll handler only reads window.scrollY: the scrollable height is
+        // cached and refreshed by ResizeObserver, so no layout is forced per frame.
+        // The bar is driven by transform: scaleX(), which stays on the compositor.
         let scrollTicking = false;
-        window.addEventListener('scroll', function() {
-          if (!scrollTicking) {
-            window.requestAnimationFrame(function() {
-              const scY = window.scrollY;
-              if (header) {
-                if (scY > 20) header.classList.add('scrolled');
-                else header.classList.remove('scrolled');
-              }
-              const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-              if (totalHeight > 0 && progressBar) {
-                const progress = (scY / totalHeight) * 100;
-                progressBar.style.width = Math.min(100, Math.max(0, progress)) + '%';
-              }
-              if (bttBtn) {
-                if (scY > 350) bttBtn.classList.add('visible');
-                else bttBtn.classList.remove('visible');
-              }
-              scrollTicking = false;
-            });
-            scrollTicking = true;
+        let scrollable = 1;
+        let headerScrolled = null;
+        let bttVisible = null;
+
+        function measureScrollable() {
+          scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        }
+
+        function applyScrollState() {
+          scrollTicking = false;
+          const scY = window.scrollY;
+          const isScrolled = scY > 20;
+          if (header && isScrolled !== headerScrolled) {
+            headerScrolled = isScrolled;
+            header.classList.toggle('scrolled', isScrolled);
           }
-        }, { passive: true });
+          if (progressBar) {
+            const p = Math.min(1, Math.max(0, scY / scrollable));
+            progressBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+          }
+          const showBtt = scY > 350;
+          if (bttBtn && showBtt !== bttVisible) {
+            bttVisible = showBtt;
+            bttBtn.classList.toggle('visible', showBtt);
+          }
+        }
+
+        function requestScrollUpdate() {
+          if (!scrollTicking) {
+            scrollTicking = true;
+            window.requestAnimationFrame(applyScrollState);
+          }
+        }
+
+        measureScrollable();
+        applyScrollState();
+        window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+        window.addEventListener('resize', function() { measureScrollable(); requestScrollUpdate(); }, { passive: true });
+        window.addEventListener('load', function() { measureScrollable(); requestScrollUpdate(); });
+        if ('ResizeObserver' in window) {
+          // Images, Mermaid diagrams and fonts change the page height after load.
+          new ResizeObserver(function() { measureScrollable(); requestScrollUpdate(); }).observe(document.body);
+        }
 
         if (bttBtn) {
           bttBtn.addEventListener('click', function() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
           });
         }
 
@@ -336,17 +346,27 @@ layout: compress
 
           // Smooth Progress Bar Feedback on Internal Navigation Clicks
           document.addEventListener('click', function(e) {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
             const a = e.target.closest('a');
-            if (!a || !a.href || a.target === '_blank' || a.getAttribute('download') || a.getAttribute('href').startsWith('#')) return;
+            if (!a || !a.href || a.target === '_blank' || a.getAttribute('download') || (a.getAttribute('href') || '').startsWith('#')) return;
             try {
               const u = new URL(a.href, window.location.origin);
               if (u.origin === window.location.origin && u.pathname !== window.location.pathname) {
                 if (progressBar) {
-                  progressBar.style.transition = 'width 0.4s cubic-bezier(0.1, 0.9, 0.2, 1)';
-                  progressBar.style.width = '70%';
+                  progressBar.classList.add('is-navigating');
+                  progressBar.style.transform = 'scaleX(0.7)';
                 }
               }
             } catch (err) {}
+          });
+
+          // Coming back through the back/forward cache must not leave the bar stuck at 70%.
+          window.addEventListener('pageshow', function(e) {
+            if (e.persisted && progressBar) {
+              progressBar.classList.remove('is-navigating');
+              measureScrollable();
+              applyScrollState();
+            }
           });
         }
         initInstantPrefetch();
@@ -365,8 +385,8 @@ layout: compress
             lbImg.src = src;
             lbImg.alt = alt || 'Visual Telemetry';
             if (lbTitle) {
-              const label = alt ? alt.replace(/^[#\s]+/, '').trim() : 'LAB TELEMETRY';
-              lbTitle.textContent = '// TELEMETRY INSPECTOR: ' + label.substring(0, 48);
+              const label = alt ? alt.replace(/^[#\s]+/, '').trim() : 'Image';
+              lbTitle.textContent = label.substring(0, 80);
             }
             lb.classList.add('active');
             lb.setAttribute('aria-hidden', 'false');
@@ -376,7 +396,7 @@ layout: compress
           function closeLb() {
             lb.classList.remove('active');
             lb.setAttribute('aria-hidden', 'true');
-            lbImg.src = '';
+            lbImg.removeAttribute('src');
             document.body.style.overflow = '';
           }
 
@@ -530,10 +550,12 @@ layout: compress
           if (sfxBtn) {
             if (isAct) {
               sfxBtn.classList.add('sfx-active');
-              if (sfxLbl) sfxLbl.textContent = 'SFX: ON';
+              sfxBtn.setAttribute('aria-pressed', 'true');
+              if (sfxLbl) sfxLbl.textContent = 'Sounds on';
             } else {
               sfxBtn.classList.remove('sfx-active');
-              if (sfxLbl) sfxLbl.textContent = 'SFX';
+              sfxBtn.setAttribute('aria-pressed', 'false');
+              if (sfxLbl) sfxLbl.textContent = 'Sounds off';
             }
           }
         }
@@ -570,10 +592,8 @@ layout: compress
 
           if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
-            const cmdInput = document.getElementById('command-input');
-            if (cmdInput) {
-              cmdInput.focus();
-              cmdInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (window.TacPalette) {
+              window.TacPalette.open();
             } else {
               window.location.href = '/?focus=cli';
             }
@@ -582,10 +602,8 @@ layout: compress
 
           if (e.key === '/') {
             e.preventDefault();
-            const cmdInput = document.getElementById('command-input');
-            if (cmdInput) {
-              cmdInput.focus();
-              cmdInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (window.TacPalette) {
+              window.TacPalette.open();
             } else {
               window.location.href = '/?focus=cli';
             }

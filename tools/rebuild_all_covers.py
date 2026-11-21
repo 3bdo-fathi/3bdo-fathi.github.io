@@ -74,7 +74,7 @@ def render_cover(data):
     draw.rounded_rectangle([(70, 48), (70 + bw, 48 + bh)], radius=5, fill=(accent[0], accent[1], accent[2], 25), outline=(accent[0], accent[1], accent[2], 140), width=1)
     draw.text((82, 54), badge, fill=accent, font=FONT_BADGE)
     
-    domain_text = "0x3bdo.github.io"
+    domain_text = "3bdo-fathi.github.io"
     d_bbox = draw.textbbox((0, 0), domain_text, font=FONT_BADGE)
     dw = d_bbox[2] - d_bbox[0] + 20
     draw.rounded_rectangle([(w - 70 - dw, 48), (w - 70, 48 + bh)], radius=5, fill=(255, 255, 255, 8), outline=(255, 255, 255, 25), width=1)

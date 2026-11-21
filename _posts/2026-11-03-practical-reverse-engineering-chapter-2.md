@@ -1,4 +1,5 @@
 ---
+math: true
 title: "Practical Reverse Engineering: Chapter 2 - ARM Architecture and Assembly"
 date: 2026-11-03 11:00:00 +0300
 categories: [Cyber Security, Reverse Engineering]

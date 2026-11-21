@@ -414,10 +414,14 @@
     const track = document.getElementById("news-stream-track");
     if (!viewport || !track) return;
 
-    let isPaused = false;
-    let animFrameId = null;
-    let scrollPos = 0.0;
-    const scrollSpeed = 0.45; // Pixels per frame
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const SPEED = 27;            // px per second (time-based: same on 60 Hz and 120 Hz screens)
+    let hoverPaused = false;     // pointer over the list or a finger on it
+    let onScreen = false;        // only animate while the ticker is visible
+    let loopHeight = 0;          // height of one copy of the rows (cached, not read per frame)
+    let pos = 0;
+    let last = 0;
+    let rafId = null;
 
     // Clone rows once for infinite loop illusion
     const originalRows = Array.from(track.children);
@@ -429,32 +433,47 @@
       });
     }
 
-    viewport.addEventListener("mouseenter", () => { isPaused = true; });
-    viewport.addEventListener("mouseleave", () => { isPaused = false; });
-    viewport.addEventListener("touchstart", () => { isPaused = true; }, { passive: true });
-    viewport.addEventListener("touchend", () => { isPaused = false; }, { passive: true });
+    function measure() { loopHeight = track.scrollHeight / 2; }
+    measure();
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(track);
 
-    function step() {
-      if (!isPaused) {
-        scrollPos += scrollSpeed;
-        const halfHeight = track.scrollHeight / 2;
-
-        if (scrollPos >= halfHeight) {
-          scrollPos -= halfHeight;
-        }
-
-        viewport.scrollTop = Math.floor(scrollPos);
-      } else {
-        scrollPos = viewport.scrollTop;
-      }
-      animFrameId = requestAnimationFrame(step);
+    function frame(now) {
+      rafId = null;
+      if (!canRun()) return;
+      const dt = last ? Math.min(now - last, 64) : 16; // clamp after tab switches / long frames
+      last = now;
+      pos += SPEED * dt / 1000;
+      if (loopHeight > 0 && pos >= loopHeight) pos -= loopHeight;
+      viewport.scrollTop = pos;   // fractional values scroll at device-pixel precision
+      rafId = requestAnimationFrame(frame);
     }
 
-    animFrameId = requestAnimationFrame(step);
+    function canRun() { return !reduceMotion && !hoverPaused && onScreen && !document.hidden; }
 
-    window.addEventListener("beforeunload", () => {
-      if (animFrameId) cancelAnimationFrame(animFrameId);
-    });
+    function sync() {
+      if (canRun()) {
+        if (!rafId) { pos = viewport.scrollTop; last = 0; rafId = requestAnimationFrame(frame); }
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    viewport.addEventListener("mouseenter", () => { hoverPaused = true; sync(); });
+    viewport.addEventListener("mouseleave", () => { hoverPaused = false; sync(); });
+    viewport.addEventListener("touchstart", () => { hoverPaused = true; sync(); }, { passive: true });
+    viewport.addEventListener("touchend", () => { setTimeout(() => { hoverPaused = false; sync(); }, 1200); }, { passive: true });
+    document.addEventListener("visibilitychange", sync);
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        onScreen = entries[0].isIntersecting;
+        sync();
+      }).observe(viewport);
+    } else {
+      onScreen = true;
+      sync();
+    }
   })();
 </script>
 

@@ -1,12 +1,9 @@
 ---
-layout: page
-# The Archives of posts.
+layout: default
+# Every post, grouped by year. Styles: assets/css/editorial.css (.ed-archive)
 ---
 
 {% include lang.html %}
-
-{% assign df_strftime_m = site.data.locales[lang].df.archives.strftime | default: '/ %m' %}
-{% assign df_dayjs_m = site.data.locales[lang].df.archives.dayjs | default: '/ MM' %}
 
 {% assign archive_years = '' | split: '' %}
 {% for post in site.posts %}
@@ -16,49 +13,43 @@ layout: page
   {% endunless %}
 {% endfor %}
 
-{% if content != '' %}
-<div class="taxonomy-intro">{{ content }}</div>
-{% endif %}
+<div class="ed-page ed-archive">
+  <header class="ed-page-head">
+    <span class="ed-eyebrow">Archive</span>
+    <h1 class="ed-page-title">All writeups</h1>
+    <p class="ed-page-lede">
+      {{ site.posts.size }} posts, newest first. Browse by
+      <a href="{{ '/categories/' | relative_url }}">category</a> or
+      <a href="{{ '/tags/' | relative_url }}">tag</a>, or press <span class="ed-kbd">Ctrl K</span> to search.
+    </p>
+    {% if archive_years.size > 1 %}
+      <nav class="ed-chip-row" aria-label="Jump to year">
+        {% for y in archive_years %}<a class="ed-chip" href="#year-{{ y }}">{{ y }}</a>{% endfor %}
+      </nav>
+    {% endif %}
+  </header>
 
-{% if archive_years.size > 1 %}
-<nav class="archive-year-nav pl-xl-3" aria-label="Jump to year">
-  {% for y in archive_years %}
-    <a href="#year-{{ y }}">{{ y }}</a>
-  {% endfor %}
-</nav>
-{% endif %}
-
-<div id="archives" class="taxonomy-archives pl-xl-3">
   {% for post in site.posts %}
     {% assign cur_year = post.date | date: '%Y' %}
-
     {% if cur_year != last_year %}
-      {% unless forloop.first %}</ul>{% endunless %}
-
-      <time class="year lead d-block" id="year-{{ cur_year }}">{{ cur_year }}</time>
-      {{ '<ul class="list-unstyled">' }}
-
+      {% unless forloop.first %}</ol></section>{% endunless %}
+      <section class="ed-archive-year" aria-labelledby="year-{{ cur_year }}">
+        <h2 class="ed-archive-year-title" id="year-{{ cur_year }}">{{ cur_year }}</h2>
+        {{ '<ol class="ed-archive-list">' }}
       {% assign last_year = cur_year %}
     {% endif %}
 
-    <li>
-      {% assign ts = post.date | date: '%s' %}
-      <span class="date day" data-ts="{{ ts }}" data-df="DD">{{ post.date | date: '%d' }}</span>
-      <span class="date month small text-muted ms-1" data-ts="{{ ts }}" data-df="{{ df_dayjs_m }}">
-        {{ post.date | date: df_strftime_m }}
-      </span>
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      <span class="archive-read-time" data-post-path="{{ post.url }}">
-        <i class="fas fa-clock" aria-hidden="true"></i>{% include calc-read-time.html content=post.content %} min
-        <span class="post-meta-mini" style="margin-left:0.35rem">
-          <i class="fas fa-eye" aria-hidden="true"></i><span class="mini-views">—</span>
+    <li class="ed-archive-item">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %d' }}</time>
+      <div class="ed-archive-main">
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        <span class="ed-archive-sub">
+          {% if post.series %}{% assign s_meta = site.data.series[post.series] %}{{ s_meta.title | default: post.series }}{% else %}{{ post.categories | last }}{% endif %}
         </span>
-      </span>
+      </div>
+      <span class="ed-archive-read">{% include calc-read-time.html content=post.content %} min</span>
     </li>
 
-    {% if forloop.last %}</ul>{% endif %}
+    {% if forloop.last %}</ol></section>{% endif %}
   {% endfor %}
 </div>
-
-{% include post-stats-styles.html %}
-{% include post-analytics.html %}

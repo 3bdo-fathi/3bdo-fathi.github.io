@@ -1,0 +1,154 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0f1512; }
+
+  #frame {
+    width: 1200px;
+    padding: 44px 48px 48px;
+    background: #0f1512;
+    color: #e5e7eb;
+    font: 400 15px/1.5 Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* tones: used as accents only (title colour, thin borders, dots) */
+  .t-green  { --tone: #34d399; } .t-blue  { --tone: #60a5fa; } .t-amber { --tone: #fbbf24; }
+  .t-red    { --tone: #f87171; } .t-violet{ --tone: #c084fc; } .t-teal  { --tone: #2dd4bf; }
+  .t-pink   { --tone: #f472b6; } .t-gray  { --tone: #9ca3af; }
+
+  header { margin-bottom: 30px; }
+  .eyebrow { font: 600 13px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #34d399; }
+  h1 { font-size: 30px; line-height: 1.2; font-weight: 800; letter-spacing: -.025em; color: #f9fafb; margin-top: 8px; }
+  .subtitle { font-size: 16px; color: #9ca3af; margin-top: 8px; max-width: 980px; }
+
+  section + section { margin-top: 26px; }
+  .label { font: 600 12px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #6b7280; margin-bottom: 12px; }
+
+  code { font: 500 .9em "JetBrains Mono", monospace; color: #d1fae5; background: rgba(52,211,153,.08); border-radius: 4px; padding: 1px 5px; }
+  b { color: #f3f4f6; font-weight: 600; }
+
+  .card {
+    background: #151d18;
+    border: 1px solid #243029;
+    border-radius: 12px;
+    padding: 16px 18px;
+    min-width: 0;
+  }
+  .card-title { font-weight: 700; font-size: 16px; color: #f3f4f6; letter-spacing: -.01em; }
+  .card .tag { display: block; font: 600 11.5px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--tone, #34d399); margin-bottom: 6px; }
+  .card .text { color: #a1a8b3; font-size: 14px; margin-top: 6px; }
+  .card ul { list-style: none; margin-top: 8px; }
+  .card li { position: relative; padding-left: 15px; font-size: 14px; color: #c3c9d1; line-height: 1.5; }
+  .card li + li { margin-top: 5px; }
+  .card li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--tone, #34d399); opacity: .85; }
+  .card .foot { margin-top: 10px; padding-top: 10px; border-top: 1px solid #243029; font-size: 13px; color: #9ca3af; }
+  .card.accent { border-top: 3px solid var(--tone, #34d399); }
+
+  /* flow: horizontal steps with arrows */
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .flow .card { flex: 1 1 0; }
+  .flow .arrow { flex: 0 0 34px; display: flex; align-items: center; justify-content: center; color: #4b5d52; font-size: 22px; }
+  .num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: color-mix(in srgb, var(--tone, #34d399) 16%, transparent); color: var(--tone, #34d399); font: 700 12.5px "JetBrains Mono", monospace; margin-bottom: 8px; }
+
+  /* vflow: vertical numbered steps joined by a line */
+  .vflow { display: flex; flex-direction: column; gap: 10px; position: relative; }
+  .vflow .step { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; position: relative; }
+  .vflow .step:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 34px; bottom: -12px; width: 2px; background: #243029; }
+  .vflow .step .num { width: 34px; height: 34px; font-size: 14px; margin: 0; position: relative; z-index: 1; }
+  .vflow .step .card { padding: 12px 16px; }
+  .vflow .row { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+  .vflow .row .text { margin-top: 0; }
+
+  /* columns */
+  .cols { display: grid; gap: 14px; }
+
+  /* layers: full-width stacked bands */
+  .layers { display: flex; flex-direction: column; gap: 8px; }
+  .layer { display: grid; grid-template-columns: 250px 1fr; gap: 18px; align-items: center; background: #151d18; border: 1px solid #243029; border-left: 3px solid var(--tone, #34d399); border-radius: 10px; padding: 13px 18px; }
+  .layer .card-title { font-size: 15.5px; }
+  .layer .sub { font-size: 12.5px; color: var(--tone, #34d399); font-family: "JetBrains Mono", monospace; margin-top: 2px; }
+  .layer .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 13px; color: #d1d5db; background: #0f1512; border: 1px solid #2a3730; border-radius: 999px; padding: 3px 10px; }
+  .layer .text { font-size: 14px; color: #a1a8b3; }
+  .layers .between { text-align: center; font: 600 12px "JetBrains Mono", monospace; letter-spacing: .1em; color: #6b7280; padding: 2px 0; }
+
+  /* note */
+  .note { border: 1px solid #243029; border-left: 3px solid var(--tone, #34d399); background: #131a16; border-radius: 10px; padding: 14px 18px; }
+  .note .card-title { font-size: 15px; color: var(--tone, #34d399); }
+  .note .text { margin-top: 4px; color: #c3c9d1; font-size: 14.5px; }
+
+  /* table */
+  table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid #243029; border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 16px; font-size: 14px; vertical-align: top; }
+  th { font: 600 12px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #9ca3af; background: #151d18; }
+  td { color: #c3c9d1; border-top: 1px solid #1d2621; }
+  td:first-child { color: #f3f4f6; font-weight: 600; white-space: nowrap; }
+  tr:nth-child(even) td { background: #121915; }
+</style>
+</head>
+<body>
+<div id="frame"></div>
+<script>
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // tiny inline markup: `code` and **bold**
+  const md = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  const tone = t => 't-' + (t || 'green');
+
+  function card(it, opts = {}) {
+    const n = opts.num != null ? `<span class="num">${opts.num}</span>` : '';
+    const tag = it.tag ? `<span class="tag">${md(it.tag)}</span>` : '';
+    const title = it.title ? `<div class="card-title">${md(it.title)}</div>` : '';
+    const text = it.text ? `<div class="text">${md(it.text)}</div>` : '';
+    const items = it.items ? `<ul>${it.items.map(x => `<li>${md(x)}</li>`).join('')}</ul>` : '';
+    const foot = it.foot ? `<div class="foot">${md(it.foot)}</div>` : '';
+    return `<div class="card ${tone(it.tone)} ${opts.accent ? 'accent' : ''}">${n}${tag}${title}${text}${items}${foot}</div>`;
+  }
+
+  const kinds = {
+    flow(s) {
+      const parts = s.items.map((it, i) => card(it, { num: s.numbered === false ? null : i + 1 }));
+      return `<div class="flow">${parts.join('<div class="arrow">→</div>')}</div>`;
+    },
+    vflow(s) {
+      return `<div class="vflow">${s.items.map((it, i) =>
+        `<div class="step ${tone(it.tone)}"><span class="num">${i + 1}</span><div class="card ${tone(it.tone)}"><div class="row"><div class="card-title">${md(it.title)}</div>${it.text ? `<div class="text">${md(it.text)}</div>` : ''}</div></div></div>`).join('')}</div>`;
+    },
+    columns(s) {
+      const n = s.cols || s.items.length;
+      return `<div class="cols" style="grid-template-columns: repeat(${n}, minmax(0, 1fr))">${s.items.map(it => card(it, { accent: true })).join('')}</div>`;
+    },
+    layers(s) {
+      return `<div class="layers">${s.items.map(it => {
+        if (it.between) return `<div class="between">${md(it.between)}</div>`;
+        const right = it.chips ? `<div class="chips">${it.chips.map(c => `<span class="chip">${md(c)}</span>`).join('')}</div>` : `<div class="text">${md(it.text || '')}</div>`;
+        return `<div class="layer ${tone(it.tone)}"><div><div class="card-title">${md(it.title)}</div>${it.sub ? `<div class="sub">${md(it.sub)}</div>` : ''}</div>${right}</div>`;
+      }).join('')}</div>`;
+    },
+    note(s) {
+      return `<div class="note ${tone(s.tone || 'amber')}">${s.title ? `<div class="card-title">${md(s.title)}</div>` : ''}<div class="text">${md(s.text)}</div></div>`;
+    },
+    table(s) {
+      const head = s.head ? `<tr>${s.head.map(h => `<th>${md(h)}</th>`).join('')}</tr>` : '';
+      return `<table>${head}${s.rows.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+    }
+  };
+
+  window.render = async function (d) {
+    const f = document.getElementById('frame');
+    let html = `<header>${d.eyebrow ? `<div class="eyebrow">${md(d.eyebrow)}</div>` : ''}<h1>${md(d.title)}</h1>${d.subtitle ? `<div class="subtitle">${md(d.subtitle)}</div>` : ''}</header>`;
+    for (const s of d.sections) {
+      if (!kinds[s.type]) throw new Error('unknown section type ' + s.type);
+      html += `<section>${s.label ? `<div class="label">${md(s.label)}</div>` : ''}${kinds[s.type](s)}</section>`;
+    }
+    f.innerHTML = html;
+  };
+</script>
+</body>
+</html>

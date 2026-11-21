@@ -1,0 +1,262 @@
+{%- comment -%}
+  Post reading experience: font/size settings, focus mode, minutes left,
+  resume-where-you-stopped, mobile TOC sheet, and RTL for Arabic blocks.
+  Styles live in assets/css/editorial.css (search "Reader").
+  Preferences are per-browser conveniences (localStorage); the page works
+  normally if storage is unavailable.
+{%- endcomment -%}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+
+<script>
+  /* Apply saved preferences before the article paints (no flash). */
+  (function () {
+    var d = document.documentElement;
+    var prefs = {};
+    try { prefs = JSON.parse(localStorage.getItem('reader-prefs') || '{}') || {}; } catch (e) {}
+    d.setAttribute('data-read-size', String(prefs.size != null ? prefs.size : 2));
+    d.setAttribute('data-read-font', prefs.font || 'sans');
+    if (prefs.focus) d.setAttribute('data-read-focus', '1');
+  })();
+</script>
+
+<div class="ed-reader" id="ed-reader" aria-label="Reading tools">
+  <span class="ed-reader-left" id="ed-reader-left" aria-live="off"></span>
+  <span class="ed-reader-sep" aria-hidden="true"></span>
+  <button type="button" class="ed-reader-btn ed-reader-toc" id="ed-reader-toc" aria-haspopup="dialog" title="Contents">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+    <span class="visually-hidden">Contents</span>
+  </button>
+  <button type="button" class="ed-reader-btn" id="ed-reader-aa" aria-haspopup="true" aria-expanded="false" aria-controls="ed-reader-panel" title="Text settings">
+    <span class="ed-reader-aa">Aa</span>
+  </button>
+  <button type="button" class="ed-reader-btn" id="ed-reader-focus" aria-pressed="false" title="Focus mode (F)">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg>
+    <span class="visually-hidden">Focus mode</span>
+  </button>
+
+  <div class="ed-reader-panel" id="ed-reader-panel" role="group" aria-label="Text settings" hidden>
+    <div class="ed-reader-row">
+      <span>Size</span>
+      <div class="ed-reader-seg">
+        <button type="button" data-size-step="-1" aria-label="Smaller text">A−</button>
+        <button type="button" data-size-step="1" aria-label="Larger text">A+</button>
+      </div>
+    </div>
+    <div class="ed-reader-row">
+      <span>Font</span>
+      <div class="ed-reader-seg" role="radiogroup" aria-label="Font">
+        <button type="button" role="radio" data-font="sans">Sans</button>
+        <button type="button" role="radio" data-font="serif" style="font-family:'Source Serif 4',Georgia,serif">Serif</button>
+        <button type="button" role="radio" data-font="access" style="font-family:'Atkinson Hyperlegible',sans-serif" title="Atkinson Hyperlegible, designed for low-vision readers">Easy</button>
+      </div>
+    </div>
+    <button type="button" class="ed-reader-reset" id="ed-reader-reset">Reset to default</button>
+  </div>
+</div>
+
+<div class="ed-resume" id="ed-resume" role="status" hidden>
+  <span id="ed-resume-text">Continue where you left off?</span>
+  <button type="button" class="ed-resume-go" id="ed-resume-go">Continue</button>
+  <button type="button" class="ed-resume-x" id="ed-resume-x" aria-label="Dismiss">&times;</button>
+</div>
+
+<div class="ed-toc-sheet" id="ed-toc-sheet" role="dialog" aria-modal="true" aria-label="Contents" hidden>
+  <div class="ed-toc-sheet-panel">
+    <div class="ed-toc-sheet-head">
+      <span>Contents</span>
+      <button type="button" class="ed-reader-btn" id="ed-toc-close" aria-label="Close contents">&times;</button>
+    </div>
+    <nav class="ed-toc-sheet-list" id="ed-toc-sheet-list"></nav>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const d = document.documentElement;
+    const prose = document.getElementById('article-prose-content');
+    const article = document.querySelector('article[data-toc]');
+    const bar = document.getElementById('ed-reader');
+    if (!prose || !article || !bar) return;
+
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SIZES = 5;
+    const store = {
+      get(k, fb) { try { const v = localStorage.getItem(k); return v == null ? fb : JSON.parse(v); } catch (e) { return fb; } },
+      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+      del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+    };
+
+    /* ── 1. Text settings ─────────────────────────────────────────── */
+    const panel = document.getElementById('ed-reader-panel');
+    const aaBtn = document.getElementById('ed-reader-aa');
+    const focusBtn = document.getElementById('ed-reader-focus');
+    let prefs = store.get('reader-prefs', {}) || {};
+
+    function applyPrefs() {
+      const size = prefs.size != null ? prefs.size : 2;
+      d.setAttribute('data-read-size', String(size));
+      d.setAttribute('data-read-font', prefs.font || 'sans');
+      if (prefs.focus) d.setAttribute('data-read-focus', '1'); else d.removeAttribute('data-read-focus');
+      focusBtn.setAttribute('aria-pressed', prefs.focus ? 'true' : 'false');
+      panel.querySelectorAll('[data-font]').forEach(function (b) {
+        b.setAttribute('aria-checked', (prefs.font || 'sans') === b.getAttribute('data-font') ? 'true' : 'false');
+      });
+      panel.querySelector('[data-size-step="-1"]').disabled = size <= 0;
+      panel.querySelector('[data-size-step="1"]').disabled = size >= SIZES - 1;
+    }
+    function savePrefs() { store.set('reader-prefs', prefs); applyPrefs(); measure(); }
+
+    function togglePanel(open) {
+      const show = open != null ? open : panel.hidden;
+      panel.hidden = !show;
+      aaBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    }
+    aaBtn.addEventListener('click', function (e) { e.stopPropagation(); togglePanel(); });
+    document.addEventListener('click', function (e) { if (!panel.hidden && !bar.contains(e.target)) togglePanel(false); });
+    panel.addEventListener('click', function (e) {
+      const step = e.target.closest('[data-size-step]');
+      const font = e.target.closest('[data-font]');
+      if (step) {
+        const cur = prefs.size != null ? prefs.size : 2;
+        prefs.size = Math.max(0, Math.min(SIZES - 1, cur + Number(step.getAttribute('data-size-step'))));
+        savePrefs();
+      } else if (font) {
+        prefs.font = font.getAttribute('data-font');
+        savePrefs();
+      }
+    });
+    document.getElementById('ed-reader-reset').addEventListener('click', function () {
+      prefs = { focus: prefs.focus };
+      savePrefs();
+    });
+
+    function setFocus(on) {
+      // keep the reader's place: remember the progress, restore it after layout changes
+      const p = progress();
+      prefs.focus = on;
+      savePrefs();
+      requestAnimationFrame(function () { scrollToProgress(p, false); });
+    }
+    focusBtn.addEventListener('click', function () { setFocus(!prefs.focus); });
+    document.addEventListener('keydown', function (e) {
+      const el = document.activeElement;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'f' || e.key === 'F') { e.preventDefault(); setFocus(!prefs.focus); }
+      else if (e.key === 'Escape') {
+        if (!panel.hidden) togglePanel(false);
+        else if (!sheet.hidden) closeSheet();
+        else if (prefs.focus) setFocus(false);
+      }
+    });
+
+    /* ── 2. Progress, minutes left, resume ─────────────────────────── */
+    const words = (prose.innerText || '').trim().split(/\s+/).length;
+    const totalMin = Math.max(1, Math.round(words / 200));
+    const left = document.getElementById('ed-reader-left');
+    let top = 0, height = 1;
+
+    function measure() {
+      const r = prose.getBoundingClientRect();
+      top = r.top + window.scrollY;
+      height = Math.max(1, r.height - window.innerHeight * 0.6);
+    }
+    function progress() { return Math.min(1, Math.max(0, (window.scrollY - top + window.innerHeight * 0.25) / height)); }
+    function scrollToProgress(p, smooth) {
+      window.scrollTo({ top: Math.max(0, top + p * height - window.innerHeight * 0.25), behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+    }
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const p = progress();
+      const minsLeft = Math.ceil(totalMin * (1 - p));
+      left.textContent = p >= 0.985 ? 'Finished' : minsLeft + ' min left';
+      bar.classList.toggle('is-visible', window.scrollY > top - 200 || prefs.focus);
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', function () { measure(); update(); }, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); update(); }).observe(prose);
+
+    // Saving happens only when scrolling settles or the page is left, never per frame.
+    const KEY = 'read-pos:' + location.pathname;
+    function save() {
+      const p = progress();
+      if (p > 0.97) store.del(KEY);          // finished: forget the position
+      else if (p > 0.03) store.set(KEY, { p: Math.round(p * 1000) / 1000, t: Date.now() });
+    }
+    let saveTimer = null;
+    window.addEventListener('scroll', function () { clearTimeout(saveTimer); saveTimer = setTimeout(save, 600); }, { passive: true });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') save(); });
+    window.addEventListener('pagehide', save);
+
+    const resume = document.getElementById('ed-resume');
+    function offerResume() {
+      if (location.hash) return;                         // user came for a specific section
+      const saved = store.get(KEY, null);
+      if (!saved || saved.p < 0.05 || saved.p > 0.95) return;
+      if (Date.now() - saved.t > 1000 * 60 * 60 * 24 * 90) { store.del(KEY); return; }
+      if (window.scrollY > top) return;                  // browser already restored the scroll
+      document.getElementById('ed-resume-text').textContent = 'Continue where you left off (' + Math.round(saved.p * 100) + '%)?';
+      resume.hidden = false;
+      requestAnimationFrame(function () { resume.classList.add('is-in'); });
+      const hide = function () { resume.classList.remove('is-in'); setTimeout(function () { resume.hidden = true; }, 250); };
+      document.getElementById('ed-resume-go').onclick = function () { hide(); measure(); scrollToProgress(saved.p, true); };
+      document.getElementById('ed-resume-x').onclick = function () { hide(); store.del(KEY); };
+      setTimeout(hide, 12000);
+    }
+
+    /* ── 3. Mobile TOC sheet ───────────────────────────────────────── */
+    const sheet = document.getElementById('ed-toc-sheet');
+    const sheetList = document.getElementById('ed-toc-sheet-list');
+    const tocBtn = document.getElementById('ed-reader-toc');
+    let lastFocus = null;
+    function openSheet() {
+      const src = document.getElementById('dynamic-toc-list');
+      if (!src || !src.children.length) return;
+      sheetList.innerHTML = src.innerHTML;
+      const active = src.querySelector('.toc-link.active');
+      sheet.hidden = false;
+      lastFocus = document.activeElement;
+      d.classList.add('ed-palette-lock');
+      requestAnimationFrame(function () {
+        sheet.classList.add('is-open');
+        const a = active && sheetList.querySelector('a[href="' + active.getAttribute('href') + '"]');
+        if (a) a.scrollIntoView({ block: 'center' });
+        (a || sheetList.querySelector('a') || document.getElementById('ed-toc-close')).focus({ preventScroll: true });
+      });
+    }
+    function closeSheet() {
+      sheet.classList.remove('is-open');
+      d.classList.remove('ed-palette-lock');
+      setTimeout(function () { sheet.hidden = true; }, 220);
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    tocBtn.addEventListener('click', openSheet);
+    document.getElementById('ed-toc-close').addEventListener('click', closeSheet);
+    sheet.addEventListener('click', function (e) {
+      if (e.target === sheet) closeSheet();
+      else if (e.target.closest('a')) closeSheet();      // the anchor jump itself still happens
+    });
+
+    /* ── 4. Arabic blocks read right-to-left ───────────────────────── */
+    const firstStrong = /[A-Za-zÀ-ɏ֐-ࣿיִ-﷿ﹰ-﻿]/;
+    const arabic = /[֐-ࣿיִ-﷿ﹰ-﻿]/;
+    prose.querySelectorAll('p, li, h2, h3, h4, blockquote, td, th, dd, figcaption').forEach(function (el) {
+      if (el.closest('pre, code, .ed-series-box, .mermaid-wrapper') || el.hasAttribute('dir')) return;
+      const m = (el.textContent || '').match(firstStrong);
+      if (m && arabic.test(m[0])) { el.setAttribute('dir', 'rtl'); el.classList.add('is-ar'); }
+    });
+    prose.querySelectorAll('ul, ol').forEach(function (list) {
+      const items = list.querySelectorAll(':scope > li');
+      if (items.length && Array.prototype.every.call(items, function (li) { return li.classList.contains('is-ar'); })) {
+        list.setAttribute('dir', 'rtl');
+      }
+    });
+
+    applyPrefs();
+    measure();
+    update();
+    window.addEventListener('load', function () { measure(); update(); offerResume(); });
+  });
+</script>
