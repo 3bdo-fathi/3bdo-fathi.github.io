@@ -193,8 +193,10 @@ compress_html:
   endings: all
   profile: false
   blanklines: false
+  # The compressor mangles Rouge code blocks with line numbers (nested <pre>),
+  # so it stays off everywhere. GitHub Pages gzips responses anyway.
   ignore:
-    envs: [development]
+    envs: all
 
 exclude:
   - "3bdo-fathi.github.io"
