@@ -174,10 +174,10 @@
   <aside id="aside">
     <div class="brand"><span class="dot">&gt;</span> Blog Control</div>
     <nav class="side" id="sidenav">
-      <a data-view="overview" class="active"><span class="ico">▚</span> Overview</a>
-      <a data-view="posts"><span class="ico">✎</span> Posts</a>
-      <a data-view="data"><span class="ico">▤</span> Site data</a>
-      <a data-view="settings"><span class="ico">⚙</span> Settings</a>
+      <a href="#" data-view="overview" class="active"><span class="ico">▚</span> Overview</a>
+      <a href="#" data-view="posts"><span class="ico">✎</span> Posts</a>
+      <a href="#" data-view="data"><span class="ico">▤</span> Site data</a>
+      <a href="#" data-view="settings"><span class="ico">⚙</span> Settings</a>
     </nav>
     <div class="side-foot">
       <div class="who" id="whoami">—</div>
@@ -561,7 +561,7 @@ VIEWS.settings=function(root){
 $("#loginBtn").onclick=doLogin;
 $("#tok").addEventListener("keydown",function(e){if(e.key==="Enter")doLogin();});
 $("#logout").onclick=logout;
-document.querySelectorAll("#sidenav a").forEach(function(a){a.onclick=function(){route(a.getAttribute("data-view"));};});
+document.querySelectorAll("#sidenav a").forEach(function(a){a.onclick=function(e){e.preventDefault();route(a.getAttribute("data-view"));};});
 $("#menuBtn").onclick=function(){$("#aside").classList.add("open");$("#scrim").classList.add("show");};
 $("#scrim").onclick=function(){$("#aside").classList.remove("open");$("#scrim").classList.remove("show");};
 
