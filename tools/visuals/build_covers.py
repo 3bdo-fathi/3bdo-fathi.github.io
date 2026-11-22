@@ -31,6 +31,7 @@ ACCENTS = {
     "eCPPTv3 Certified Professional Penetration Tester": "#fbbf24",
     "Practical Reverse Engineering": "#f472b6",
     "Social Engineering: The Art of Human Hacking": "#c084fc",
+    "OWASP Web Security Testing Guide": "#fb923c",
 }
 CATEGORY_ACCENTS = {"Threat Intelligence": "#f87171", "Application Security": "#38bdf8", "Scripts": "#a3e635"}
 
