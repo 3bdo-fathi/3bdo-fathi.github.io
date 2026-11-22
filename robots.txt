@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /dashboard/
 
 Sitemap: https://3bdo-fathi.github.io/sitemap.xml
 
