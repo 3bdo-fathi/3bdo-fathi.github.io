@@ -214,6 +214,72 @@ Also check whether the action works as a **GET** (even easier to force), and whe
 
 ---
 
+## Worked Example: CSRF on "Change Email" and Its Fix (SESS-05)
+
+If a state-changing request is authenticated **only** by the session cookie, the browser attaches that cookie automatically, even when the request is triggered by another site.
+
+**Vulnerable** (Express) — no anti-CSRF token, cookie is default `SameSite`:
+
+```javascript
+app.post('/account/email', requireLogin, async (req, res) => {
+  await db.users.update(req.user.id, { email: req.body.email });  // trusts the cookie alone
+  res.redirect('/account');
+});
+```
+
+**Exploit** — a page on the attacker's site that auto-submits as the logged-in victim:
+
+```html
+<!-- hosted on evil.example; fires the moment the victim opens it -->
+<form id="x" action="https://app.example.com/account/email" method="POST">
+  <input name="email" value="attacker@evil.example">
+</form>
+<script>document.getElementById('x').submit()</script>
+```
+
+The victim's browser sends their session cookie with the request; their account email is changed, and the attacker then uses "forgot password" to take over.
+
+**Fixed** — two layers: a per-session CSRF token the attacker cannot read, **and** `SameSite` cookies:
+
+```javascript
+// 1. issue the session cookie with SameSite (blocks the cross-site send by default)
+app.use(session({
+  cookie: { httpOnly: true, secure: true, sameSite: 'lax' }
+}));
+
+// 2. require a synchroniser token on every state-changing request
+const csrf = require('csurf');
+app.use(csrf());
+app.post('/account/email', requireLogin, async (req, res) => {
+  // csurf rejects the request if the token is missing or wrong (403)
+  await db.users.update(req.user.id, { email: req.body.email });
+  res.redirect('/account');
+});
+```
+
+```html
+<!-- the real form includes the token; the attacker's page cannot read it -->
+<form action="/account/email" method="POST">
+  <input type="hidden" name="_csrf" value="{{ csrfToken }}">
+  <input name="email">
+</form>
+```
+
+For the highest-value actions (change password, change email, transfer), also **re-authenticate** or require the current password, so a single CSRF or XSS cannot complete them silently.
+
+> **Note on `SameSite`.** Modern browsers default cookies to `SameSite=Lax`, which blocks the simplest cross-site `POST`. That is real defence in depth, but do not rely on it alone: `GET`-based state changes, sibling-subdomain attacks, and older clients still need explicit anti-CSRF tokens.
+{: .prompt-tip }
+
+---
+
+## Hands-on Practice
+
+* **PortSwigger Academy** — the [CSRF](https://portswigger.net/web-security/csrf) labs walk through token-validation flaws, `SameSite` bypasses and method-based bypasses; the [session](https://portswigger.net/web-security/sessions) material covers fixation and token weaknesses.
+* **Juice Shop** — the CSRF and "Change the href of..." challenges.
+* **Burp Sequencer** — capture a few hundred session tokens from a test app and measure their entropy (SESS-01).
+
+---
+
 ## Checklist: Session Management
 
 | ID | Test | Main tools |
@@ -244,3 +310,9 @@ Also check whether the action works as a **GET** (even easier to force), and whe
 * [WSTG-SESS-08 Session Puzzling](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/06-Session_Management_Testing/08-Testing_for_Session_Puzzling/)
 * [WSTG-SESS-09 Session Hijacking](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/06-Session_Management_Testing/09-Testing_for_Session_Hijacking/)
 * [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
+
+### Further reading
+
+* [OWASP CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) · [Cookie Theft / SameSite guidance](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#samesite-cookie-attribute).
+* [web.dev — SameSite cookies explained](https://web.dev/articles/samesite-cookies-explained).
+* [PortSwigger: CSRF](https://portswigger.net/web-security/csrf) and [cross-site WebSocket hijacking](https://portswigger.net/web-security/websockets/cross-site-websocket-hijacking).

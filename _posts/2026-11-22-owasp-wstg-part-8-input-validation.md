@@ -311,6 +311,117 @@ url=file:///etc/passwd        url=gopher://...        (other schemes)
 
 ---
 
+## Worked Example 1: SQL Injection → Parameterised Query (INPV-05)
+
+**Vulnerable** (PHP) — the search term is concatenated straight into the query:
+
+```php
+// product search
+$q = $_GET['q'];
+$sql = "SELECT id, name, price FROM products WHERE name LIKE '%$q%'";
+$rows = $db->query($sql);     // attacker's input becomes SQL
+```
+
+**Exploit** — break out of the string, then pull data from another table with UNION:
+
+```text
+# 1. confirm injection: a quote breaks the query (error or different result)
+q = test'
+
+# 2. find the column count
+q = test' ORDER BY 3-- -        (works)      ORDER BY 4-- -   (error -> 3 columns)
+
+# 3. exfiltrate credentials via UNION
+q = x' UNION SELECT username, password, 3 FROM users-- -
+```
+
+Or just let `sqlmap` do the detection and extraction on an authorised target:
+
+```bash
+sqlmap -u 'https://example.com/search?q=test' --batch --technique=U --dump -T users
+```
+
+**Fixed** — a parameterised (prepared) statement: the driver sends the query and the data separately, so input can never be parsed as SQL:
+
+```php
+$stmt = $db->prepare("SELECT id, name, price FROM products WHERE name LIKE ?");
+$stmt->execute(['%' . $_GET['q'] . '%']);   // the '%' are data, not the query
+$rows = $stmt->fetchAll();
+```
+
+Parameterisation is the fix in **every** language — it is not about escaping harder:
+
+```python
+# Python (psycopg2) — correct
+cur.execute("SELECT * FROM products WHERE name LIKE %s", ('%' + q + '%',))
+```
+```javascript
+// Node (pg) — correct
+await pool.query('SELECT * FROM products WHERE name LIKE $1', [`%${q}%`]);
+```
+
+Add least-privilege DB accounts and input allow-listing as defence in depth, but the prepared statement is what closes the hole.
+
+---
+
+## Worked Example 2: SSRF Reaching Cloud Metadata (INPV-19)
+
+**Vulnerable** (Python) — a "fetch image from URL" feature calls any URL the user supplies:
+
+```python
+@app.post("/import-avatar")
+def import_avatar():
+    url = request.form["url"]
+    img = requests.get(url, timeout=5).content   # server fetches attacker's URL
+    return save_avatar(img)
+```
+
+**Exploit** — point it at the cloud metadata service to steal instance credentials:
+
+```text
+url = http://169.254.169.254/latest/meta-data/iam/security-credentials/webapp-role
+# -> AccessKeyId / SecretAccessKey / Token for the instance's IAM role
+```
+
+Prove it blind first with an out-of-band callback, then escalate:
+
+```text
+url = http://YOUR-ID.oast.site/           (confirms the server makes the request)
+url = http://localhost:6379/              (reach internal-only services)
+```
+
+**Fixed** — allow-list the destinations and block internal ranges after resolving the name (to defeat DNS-rebinding), and disable redirects and unused schemes:
+
+```python
+import ipaddress, socket
+from urllib.parse import urlparse
+
+ALLOWED_HOSTS = {"images.cdn.example.com"}
+
+def safe_fetch(url):
+    u = urlparse(url)
+    if u.scheme != "https" or u.hostname not in ALLOWED_HOSTS:
+        raise ValueError("destination not allowed")
+    # resolve and reject private / link-local addresses
+    ip = ipaddress.ip_address(socket.gethostbyname(u.hostname))
+    if ip.is_private or ip.is_loopback or ip.is_link_local:
+        raise ValueError("blocked address")
+    return requests.get(url, timeout=5, allow_redirects=False).content
+```
+
+On AWS, also require **IMDSv2** (session-token metadata), which blocks the simplest SSRF-to-metadata path entirely.
+
+> **Real-world case — Capital One (2019).** An SSRF through a misconfigured WAF reached the EC2 metadata service and retrieved IAM credentials, which were used to read ~100 million records from S3. SSRF moved from "interesting" to "critical" in the industry's mind after this breach, and is now **#7** in the OWASP API Security Top 10.
+{: .prompt-warning }
+
+---
+
+## Hands-on Practice
+
+The free [PortSwigger Web Security Academy](https://portswigger.net/web-security) has dedicated, graded labs for almost every test here: [SQL injection](https://portswigger.net/web-security/sql-injection), [XSS](https://portswigger.net/web-security/cross-site-scripting), [SSRF](https://portswigger.net/web-security/ssrf), [SSTI](https://portswigger.net/web-security/server-side-template-injection), [command injection](https://portswigger.net/web-security/os-command-injection), [XXE](https://portswigger.net/web-security/xxe), [HTTP request smuggling](https://portswigger.net/web-security/request-smuggling) and [host header](https://portswigger.net/web-security/host-header). Also: **Juice Shop** (SQLi login bypass, DOM/stored XSS, SSRF), **DVWA** and **WebGoat** (guided injection lessons).
+
+---
+
 ## Checklist: Input Validation
 
 | ID | Test | Key tools |
@@ -347,4 +458,11 @@ url=file:///etc/passwd        url=gopher://...        (other schemes)
 * [WSTG-INPV-17 Host Header Injection](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/17-Testing_for_Host_Header_Injection/)
 * [WSTG-INPV-18 Server-side Template Injection](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/18-Testing_for_Server-side_Template_Injection/)
 * [WSTG-INPV-19 Server-Side Request Forgery](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/19-Testing_for_Server-Side_Request_Forgery/)
-* OWASP Cheat Sheets: [XSS Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) · [SQL Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) · [SSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) · [XXE Prevention](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html)
+* OWASP Cheat Sheets: [XSS Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) · [SQL Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) · [SSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) · [XXE Prevention](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html) · [Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html)
+
+### Further reading & tooling
+
+* [OWASP Top 10 2021 — A03 Injection](https://owasp.org/Top10/A03_2021-Injection/).
+* [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) — curated payloads for every injection class.
+* Tools: [sqlmap](https://github.com/sqlmapproject/sqlmap) · [commix](https://github.com/commixproject/commix) (command injection) · [tplmap](https://github.com/epinna/tplmap) (SSTI) · [NoSQLMap](https://github.com/codingo/NoSQLMap) · [Burp Collaborator](https://portswigger.net/burp/documentation/collaborator) (OAST).
+* **The Web Application Hacker's Handbook** — ch. 9 (injection), ch. 12 (XSS). **Bug Bounty Bootcamp** (Vickie Li) for modern practical chains.

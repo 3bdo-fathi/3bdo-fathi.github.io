@@ -252,6 +252,76 @@ done
 
 ---
 
+## Worked Example: Password-Reset Poisoning via the Host Header (ATHN-09)
+
+A reset link should be built from a value **the server controls**. When it is built from the incoming `Host` header instead, an attacker changes that header so the victim's reset token is delivered to the attacker's server.
+
+**Vulnerable** (Python/Flask) — the link uses `request.host`:
+
+```python
+@app.post("/forgot-password")
+def forgot():
+    user = User.query.filter_by(email=request.form["email"]).first()
+    if user:
+        token = secrets.token_urlsafe(32)
+        save_reset_token(user, token)
+        # the attacker controls request.host -> they control the link
+        link = f"https://{request.host}/reset?token={token}"
+        send_email(user.email, f"Reset your password: {link}")
+    return "If an account exists, we've sent a link."   # (good: no enumeration)
+```
+
+**Exploit** — set the `Host` header to a server the attacker controls:
+
+```http
+POST /forgot-password HTTP/1.1
+Host: evil.attacker.site
+Content-Type: application/x-www-form-urlencoded
+
+email=victim@corp.com
+```
+
+The victim receives `https://evil.attacker.site/reset?token=...`. If they click, the attacker's server logs the token and resets the victim's password. Some stacks also honour `X-Forwarded-Host`, so test that too.
+
+**Fixed** — build absolute URLs from configuration, and validate the Host against an allow-list:
+
+```python
+BASE_URL = "https://app.corp.com"          # from config, never from the request
+
+@app.post("/forgot-password")
+def forgot():
+    user = User.query.filter_by(email=request.form["email"]).first()
+    if user:
+        token = secrets.token_urlsafe(32)   # long, random, single-use, short expiry
+        save_reset_token(user, token, ttl_minutes=15)
+        link = f"{BASE_URL}/reset?token={token}"
+        send_email(user.email, f"Reset your password: {link}")
+    return "If an account exists, we've sent a link."
+```
+
+```nginx
+# defence in depth: reject unexpected Host headers at the edge
+server {
+    server_name app.corp.com;
+    if ($host != app.corp.com) { return 421; }   # Misdirected Request
+}
+```
+
+Also make the token **long, random, single-use and short-lived**, and never leak it through the `Referer` header to third-party resources on the reset page.
+
+> **Real-world case.** Host-header password-reset poisoning has been reported against numerous production applications (and is a staple of bug-bounty write-ups) because frameworks make `request.host` the path of least resistance. The same class of bug also enables web-cache poisoning ([Part 8, INPV-17](/posts/owasp-wstg-part-8-input-validation/)).
+{: .prompt-warning }
+
+---
+
+## Hands-on Practice
+
+* **PortSwigger Academy** — [Authentication](https://portswigger.net/web-security/authentication) and [Host header attacks](https://portswigger.net/web-security/host-header) labs include password-reset poisoning and brute-force/2FA bypass.
+* **Juice Shop** — "Reset the password of Bender", "Login Bender", and the 2FA challenges.
+* **DVWA** — the brute-force module (with lockout off) for safe rate-limit practice.
+
+---
+
 ## Checklist: Authentication
 
 | ID | Test | Main tools |
@@ -285,3 +355,10 @@ done
 * [WSTG-ATHN-10 Weaker Authentication in Alternative Channel](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/04-Authentication_Testing/10-Testing_for_Weaker_Authentication_in_Alternative_Channel/)
 * [NIST SP 800-63B Digital Identity Guidelines](https://pages.nist.gov/800-63-3/sp800-63b.html)
 * [OWASP Forgot Password Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html)
+
+### Further reading
+
+* OWASP Cheat Sheets: [Credential Stuffing Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html) · [Multifactor Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html).
+* [Have I Been Pwned — Pwned Passwords API](https://haveibeenpwned.com/API/v3#PwnedPasswords) (block breached passwords, k-anonymity model).
+* [jwt_tool](https://github.com/ticarpi/jwt_tool) — testing JWT-based authentication (`alg:none`, key confusion).
+* **The Web Application Hacker's Handbook** — ch. 6–7, authentication and session attacks.

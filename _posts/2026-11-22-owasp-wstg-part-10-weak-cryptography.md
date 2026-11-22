@@ -136,6 +136,61 @@ For password hashes you recover elsewhere, the format often reveals the algorith
 
 ---
 
+## Worked Example: Password Storage Done Wrong, Then Right (CRYP-04)
+
+If a database is ever leaked, the difference between a minor incident and mass account takeover is entirely in **how the passwords were hashed**.
+
+**Vulnerable** — a fast, unsalted hash:
+
+```python
+import hashlib
+def store(pw):
+    return hashlib.md5(pw.encode()).hexdigest()   # fast, unsalted -> instantly cracked
+# "password" -> 5f4dcc3b5aa765d61d8327deb882cf99  (same for every user, in every wordlist)
+```
+
+Why it is fatal once leaked:
+
+```bash
+# an attacker cracks millions of MD5/SHA-1 hashes per second on a single GPU
+hashcat -m 0 -a 0 leaked_md5.txt rockyou.txt        # MD5
+# unsalted means identical passwords share a hash -> sort | uniq -c reveals the common ones
+```
+
+**Fixed** — a slow, salted, purpose-built password hash (bcrypt, scrypt or argon2):
+
+```python
+import bcrypt
+def store(pw):
+    # bcrypt generates a unique salt per user and is deliberately slow (cost=12)
+    return bcrypt.hashpw(pw.encode(), bcrypt.gensalt(rounds=12)).decode()
+
+def verify(pw, stored):
+    return bcrypt.checkpw(pw.encode(), stored.encode())
+```
+
+```javascript
+// Node equivalent with argon2id (the current first choice)
+const argon2 = require('argon2');
+const hash = await argon2.hash(password, { type: argon2.argon2id });
+const ok   = await argon2.verify(hash, password);
+```
+
+The same "fast vs authenticated/strong" theme runs through the whole category: use **AES-256-GCM** (not ECB) for data, **unique random IVs/nonces**, a **CSPRNG** for tokens (`secrets`/`crypto.randomBytes`, never `rand()`/`Math.random()`), and keys in a secrets manager.
+
+> **Real-world case.** Breaches that exposed MD5/SHA-1 or unsalted hashes (LinkedIn 2012, and many since) led to tens of millions of passwords being cracked within days, feeding the credential-stuffing lists that drive the attacks in [Part 5](/posts/owasp-wstg-part-5-authentication/). The hash choice made at development time decided the blast radius years later.
+{: .prompt-warning }
+
+---
+
+## Hands-on Practice
+
+* **PortSwigger Academy** — the [authentication](https://portswigger.net/web-security/authentication) and JWT labs touch weak-secret and algorithm issues; test TLS config against your own host with `testssl.sh`.
+* **CryptoHack** ([cryptohack.org](https://cryptohack.org/)) — hands-on crypto challenges including padding oracles and weak modes.
+* Point `testssl.sh` / `sslscan` at a deliberately weak TLS endpoint (e.g. badssl.com) to see every flag a scan can raise.
+
+---
+
 ## Checklist: Weak Cryptography
 
 | ID | Test | Main tools |
@@ -157,3 +212,9 @@ For password hashes you recover elsewhere, the format often reveals the algorith
 * [WSTG-CRYP-04 Weak Encryption](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/09-Testing_for_Weak_Cryptography/04-Testing_for_Weak_Encryption/)
 * [Mozilla SSL Configuration Generator](https://ssl-config.mozilla.org/)
 * OWASP Cheat Sheets: [Transport Layer Protection](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.html) · [Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) · [Cryptographic Storage](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html)
+
+### Further reading
+
+* [OWASP Top 10 2021 — A02 Cryptographic Failures](https://owasp.org/Top10/A02_2021-Cryptographic_Failures/).
+* [NIST SP 800-52r2](https://csrc.nist.gov/pubs/sp/800/52/r2/final) (TLS guidance) and the [SSL Labs test](https://www.ssllabs.com/ssltest/) for a public grade.
+* **Serious Cryptography** (Jean-Philippe Aumasson) — the best accessible reference for *why* these rules exist.

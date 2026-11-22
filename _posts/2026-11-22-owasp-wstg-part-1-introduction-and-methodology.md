@@ -229,6 +229,40 @@ Severity is usually rated with **CVSS 3.1** or the **OWASP Risk Rating Methodolo
 
 ---
 
+## Recommended Tooling, Books and Labs
+
+A dependable toolkit and a steady practice habit matter more than any single trick. What I reach for across this series:
+
+**Core tools**
+
+| Job | Tools |
+|---|---|
+| Intercepting proxy | Burp Suite, OWASP ZAP |
+| Recon & content discovery | nmap, whatweb, ffuf, gobuster, amass, subfinder, httpx |
+| Injection & exploitation | sqlmap, commix, tplmap, nuclei, PayloadsAllTheThings |
+| TLS & crypto | testssl.sh, sslscan, SSL Labs |
+| Out-of-band (OAST) | Burp Collaborator, interact.sh |
+| API | Postman, Burp InQL, Hoppscotch |
+
+**Books**
+
+* **The Web Application Hacker's Handbook** (Stuttard & Pinto) — still the best single reference for the *mechanics* behind every WSTG test.
+* **Real-World Bug Hunting** (Peter Yaworski) and **Bug Bounty Bootcamp** (Vickie Li) — how these tests play out in real disclosed reports.
+* **The Tangled Web** (Michał Zalewski) — the browser security model behind client-side testing.
+* **Hacking APIs** (Corey Ball) — modern REST/GraphQL testing.
+
+**Hands-on labs** (use these, not production, to learn)
+
+* [PortSwigger Web Security Academy](https://portswigger.net/web-security) — free, graded, maps almost one-to-one onto WSTG.
+* [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/), [DVWA](https://github.com/digininja/DVWA), [WebGoat](https://owasp.org/www-project-webgoat/), [crAPI](https://github.com/OWASP/crAPI) and [DVGA](https://github.com/dolevf/Damn-Vulnerable-GraphQL-Application) — deliberately vulnerable targets you run yourself.
+* [HackTheBox](https://www.hackthebox.com/) and [TryHackMe](https://tryhackme.com/) — guided and challenge-based web tracks.
+
+**Related standards to keep open**
+
+* [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) (the requirements) · [OWASP Top 10](https://owasp.org/www-project-top-ten/) and [API Security Top 10](https://owasp.org/API-Security/) (the risks) · [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) (the fixes).
+
+---
+
 ## References
 
 * [OWASP Web Security Testing Guide v4.2](https://wstg.owasp.org/v4.2/) (the source of this series)

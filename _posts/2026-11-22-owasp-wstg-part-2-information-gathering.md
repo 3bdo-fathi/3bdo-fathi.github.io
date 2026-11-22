@@ -314,6 +314,60 @@ Draw the result as a simple diagram. It tells you, for example, that a WAF may b
 
 ---
 
+## Worked Example: Turning Recon into an Entry Point
+
+Recon rarely gives you the vulnerability directly; it gives you the thread to pull. Here is the full chain for a single finding, a source map leak (WSTG-INFO-05) that reveals a hidden admin API.
+
+**1. The leak** — a production build still ships its source map:
+
+```bash
+$ curl -sI https://shop.example.com/static/js/main.4f2a.js.map
+HTTP/2 200
+content-type: application/json
+```
+
+**2. Rebuild the original source** from the minified bundle + map:
+
+```bash
+# unpack a .js.map into the original tree of source files
+npx source-map-explorer main.4f2a.js main.4f2a.js.map   # visualise
+# or extract the original sources programmatically:
+python3 - <<'PY'
+import json, os, urllib.request
+m = json.load(urllib.request.urlopen("https://shop.example.com/static/js/main.4f2a.js.map"))
+for path, src in zip(m["sources"], m["sourcesContent"]):
+    out = "recovered/" + path.replace("../", "").lstrip("/")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "w").write(src or "")
+print(f"recovered {len(m['sources'])} source files")
+PY
+```
+
+**3. Mine the recovered source** for routes and secrets the UI never shows:
+
+```bash
+grep -rEn "/api/(admin|internal|v[0-9])" recovered/ | sort -u
+# recovered/src/services/admin.ts:12:  const ADMIN = "/api/internal/admin/users";
+grep -rEin "api[_-]?key|secret|token|firebase|password" recovered/
+```
+
+That single `admin.ts` file hands you an endpoint to take into [Part 6 (Authorization)](/posts/owasp-wstg-part-6-authorization/) and any key into [Part 10 (crypto)](/posts/owasp-wstg-part-10-weak-cryptography/). This is why recon findings, individually "low", compound.
+
+> **Real-world case — Uber source map leak (2016/2019).** Researchers repeatedly recovered internal JavaScript and endpoint maps from Uber and other large apps because production builds shipped `.map` files. Attackers do not need to guess your API when your bundle describes it for them.
+{: .prompt-warning }
+
+---
+
+## Hands-on Practice
+
+Reproduce these tests safely before using them on a real engagement:
+
+* **OWASP Juice Shop** — the "Confidential Document", "Error Handling" and "Access a developer's forgotten file" challenges exercise metafiles, directory listing and leaked files.
+* **PortSwigger Web Security Academy** — the [Information disclosure](https://portswigger.net/web-security/information-disclosure) labs (free) cover source maps, debug pages, backup files and version disclosure.
+* **Your own lab** — stand up DVWA/WebGoat behind nginx and practise `whatweb`, `ffuf` directory brute-forcing, and `crt.sh` subdomain discovery against them.
+
+---
+
 ## Checklist: Information Gathering
 
 | ID | Test | Main tools |
@@ -345,3 +399,11 @@ Draw the result as a simple diagram. It tells you, for example, that a WAF may b
 * [WSTG-INFO-10 Map Application Architecture](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/10-Map_Application_Architecture/)
 * [RFC 9116: security.txt](https://www.rfc-editor.org/rfc/rfc9116)
 * [SecLists wordlists](https://github.com/danielmiessler/SecLists)
+
+### Further reading
+
+* **The Web Application Hacker's Handbook** (Stuttard & Pinto) — ch. 4, "Mapping the Application", is the classic treatment of recon.
+* **Real-World Bug Hunting** (Peter Yaworski) — how disclosed reports start from exactly this kind of recon.
+* [PortSwigger Web Security Academy](https://portswigger.net/web-security) — free, hands-on, maps closely to WSTG.
+* [OWASP Amass](https://github.com/owasp-amass/amass) and [Project Discovery tools](https://github.com/projectdiscovery) (subfinder, httpx, nuclei) — modern recon tooling.
+* [HackerOne & Bugcrowd disclosed reports](https://hackerone.com/hacktivity) — real recon-to-finding chains.

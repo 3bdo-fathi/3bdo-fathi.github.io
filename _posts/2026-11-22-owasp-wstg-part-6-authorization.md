@@ -186,6 +186,68 @@ ffuf -u 'https://example.com/api/invoices/FUZZ' -H 'Authorization: Bearer <userA
 
 ---
 
+## Worked Example: An IDOR and Its Fix (ATHZ-04 / BOLA)
+
+IDOR is almost always a **missing ownership check**: the handler fetches the object by the ID in the request and returns it, trusting that the user would only ask for their own.
+
+**Vulnerable** (Node/Express) — fetches by `id`, never checks who owns it:
+
+```javascript
+app.get('/api/invoices/:id', requireLogin, async (req, res) => {
+  const invoice = await db.invoices.findById(req.params.id);  // any id works
+  res.json(invoice);
+});
+```
+
+**Exploit** — authenticated as user A, walk the ID space to read everyone's invoices:
+
+```bash
+# A's own invoice is 10231; try the neighbours with A's valid session
+for id in 10229 10230 10231 10232 10233; do
+  printf '%-6s ' "$id"
+  curl -s https://example.com/api/invoices/$id -H "Authorization: Bearer $A_TOKEN" \
+    | jq -c '{id, customer, total}'
+done
+# 10230  {"id":10230,"customer":"Bravo Ltd","total":4200}   <- not A's
+```
+
+Automate the sweep and keep only the successful reads:
+
+```bash
+ffuf -u 'https://example.com/api/invoices/FUZZ' \
+     -H "Authorization: Bearer $A_TOKEN" \
+     -w <(seq 10000 10999) -mc 200 -ac -o idor.json
+```
+
+**Fixed** — scope the query to the authenticated user, so the database itself enforces ownership:
+
+```javascript
+app.get('/api/invoices/:id', requireLogin, async (req, res) => {
+  // ownerId comes from the verified session, never from the request
+  const invoice = await db.invoices.findOne({
+    _id: req.params.id,
+    ownerId: req.user.id,            // the authorization check
+  });
+  if (!invoice) return res.sendStatus(404);   // 404, not 403: don't confirm it exists
+  res.json(invoice);
+});
+```
+
+The most robust version centralises this so every data access goes through one authorization layer (a policy/guard), rather than relying on each route to remember the check. **Unguessable IDs (UUIDs) are not a fix**: a leaked or shared UUID still works without the ownership check.
+
+> **Real-world case.** Broken access control is **#1** in the OWASP Top 10 (2021), and IDOR/BOLA is the **#1** API risk. It is consistently the single most-reported and highest-paid bug class on HackerOne and Bugcrowd, exactly because the pattern above is so easy to write and so easy to miss.
+{: .prompt-warning }
+
+---
+
+## Hands-on Practice
+
+* **PortSwigger Academy** — the [Access control](https://portswigger.net/web-security/access-control) labs cover IDOR, horizontal/vertical bypass and privilege escalation end to end.
+* **Juice Shop** — "View another user's shopping basket", "Access the administration section", and the "Forged" challenges.
+* **Burp Autorize / AuthMatrix** — configure two sessions and let them flag every request a lower role should not have been able to make.
+
+---
+
 ## Checklist: Authorization
 
 | ID | Test | Main tools |
@@ -207,3 +269,10 @@ ffuf -u 'https://example.com/api/invoices/FUZZ' -H 'Authorization: Bearer <userA
 * [WSTG-ATHZ-04 Insecure Direct Object References](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/05-Authorization_Testing/04-Testing_for_Insecure_Direct_Object_References/)
 * [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
 * [OWASP API Security Top 10: BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)
+
+### Further reading
+
+* [OWASP Top 10 2021 — A01 Broken Access Control](https://owasp.org/Top10/A01_2021-Broken_Access_Control/).
+* [PortSwigger: Access control & IDOR](https://portswigger.net/web-security/access-control/idor).
+* [OWASP IDOR Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html).
+* [Burp Autorize](https://github.com/Quitten/Autorize) · [AuthMatrix](https://github.com/SecurityInnovation/AuthMatrix) — automated authorization testing.

@@ -343,6 +343,62 @@ aws s3 cp proof.txt s3://example-assets/proof.txt --no-sign-request   # write? (
 
 ---
 
+## Worked Example: An Exposed `.git` Folder → Full Source + Secrets
+
+Deploying by running `git pull` on the server is convenient and dangerous: it leaves a `.git/` directory in the web root. Anyone can reconstruct the **entire source history**, including secrets that were committed and later "removed" (they stay in history).
+
+**1. Detect** the exposed repository (CONF-04):
+
+```bash
+$ curl -s https://example.com/.git/HEAD
+ref: refs/heads/main          # <-- the repo is served
+```
+
+**2. Dump it** with a tool that walks the git objects over HTTP:
+
+```bash
+git-dumper https://example.com/.git/ ./loot
+cd loot && git log --oneline | head
+```
+
+**3. Harvest secrets from history** — the payoff is usually in old commits:
+
+```bash
+# scan the whole history, not just the current tree
+trufflehog git file://./loot --only-verified
+git log -p -- config/database.yml | grep -iE 'password|secret|key'
+```
+
+A single `.git` leak often yields database credentials, API keys and the exact application version for a targeted CVE search.
+
+**The fix is configuration, not code.** Block dotfiles at the edge and deploy artifacts, not repositories:
+
+```nginx
+# nginx: deny access to VCS metadata and other dotfiles
+location ~ /\.(git|svn|hg|env|aws)(/|$) { deny all; return 404; }
+```
+
+```apache
+# Apache: same idea
+<DirectoryMatch "/\.(git|svn|hg)">
+    Require all denied
+</DirectoryMatch>
+```
+
+> **Real-world case — Capital One (2019).** A misconfigured WAF allowed an SSRF that reached AWS instance metadata, exposing credentials to an S3 bucket with ~100 million records. It is the textbook example of how a single deployment/config mistake (over-permissive IAM + reachable metadata + public-ish storage) cascades into a breach. It ties CONF-11 (cloud storage), INPV-19 (SSRF) and cloud IAM together.
+{: .prompt-warning }
+
+---
+
+## Hands-on Practice
+
+* **PortSwigger Academy** — [HTTP Host header attacks](https://portswigger.net/web-security/host-header) and the information-disclosure labs cover CONF-06/07 and backup files.
+* **Juice Shop** — "Deprecated Interface" and "Access a confidential document" map to file-handling and backup findings.
+* **Local lab** — enable `PUT`/`TRACE` on a test nginx/Apache and practise the method tests; drop a `.git` folder in a container's web root and dump it with `git-dumper`.
+* **gitls / DotGit** browser extension — flags exposed `.git` folders as you browse (useful during recon).
+
+---
+
 ## Checklist: Configuration and Deployment Management
 
 | ID | Test | Main tools |
@@ -378,3 +434,10 @@ aws s3 cp proof.txt s3://example-assets/proof.txt --no-sign-request   # write? (
 * [WSTG-CONF-11 Cloud Storage](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/11-Test_Cloud_Storage/)
 * [can-i-take-over-xyz](https://github.com/EdOverflow/can-i-take-over-xyz)
 * [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks)
+
+### Further reading & tooling
+
+* [git-dumper](https://github.com/arthaud/git-dumper) · [trufflehog](https://github.com/trufflesecurity/trufflehog) · [gitleaks](https://github.com/gitleaks/gitleaks) — recovering source and secrets.
+* [ScoutSuite](https://github.com/nccgroup/ScoutSuite) · [Prowler](https://github.com/prowler-cloud/prowler) — cloud configuration auditing (CONF-11).
+* [Mozilla Observatory](https://observatory.mozilla.org/) — quick header/config grade for a site.
+* **The Web Application Hacker's Handbook** — ch. 18, "Attacking the Application Server".

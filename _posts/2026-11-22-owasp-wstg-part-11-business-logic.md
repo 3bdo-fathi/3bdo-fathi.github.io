@@ -183,6 +183,66 @@ Whether this becomes dangerous depends on how the file is stored and served (nex
 
 ---
 
+## Worked Example: A Race Condition That Double-Spends a Coupon (BUSL-04/05)
+
+The request is valid and the user is authenticated. The flaw is that the "has this coupon been used?" check and the "mark it used" write happen as **two separate steps**, so many requests fired at once all pass the check before any of them records the use.
+
+**Vulnerable** (Node) — check-then-act with a gap in between:
+
+```javascript
+app.post('/redeem', requireLogin, async (req, res) => {
+  const coupon = await db.coupons.findOne({ code: req.body.code });
+  if (!coupon || coupon.used) return res.status(400).json({ error: 'invalid' });
+  await applyDiscount(req.user.id, coupon.value);   // <-- gap
+  coupon.used = true;                                //     another request already
+  await coupon.save();                               //     passed the check here
+  res.json({ ok: true });
+});
+```
+
+**Exploit** — fire many redemptions of the same single-use code **concurrently** so they overlap in the gap:
+
+```bash
+# 30 parallel requests; several land the discount before any writes used=true
+seq 30 | xargs -P30 -I{} curl -s -X POST https://example.com/redeem \
+  -H "Cookie: SESS=$SESSION" -d 'code=SAVE50' -o /dev/null -w '%{http_code}\n' | sort | uniq -c
+#   27 200      <- the coupon applied 27 times instead of once
+#    3 400
+```
+
+The same pattern double-spends gift-card balances, over-withdraws accounts and bypasses "one per customer" limits.
+
+**Fixed** — make the check-and-update a **single atomic operation**, so the database serialises the concurrent requests:
+
+```javascript
+app.post('/redeem', requireLogin, async (req, res) => {
+  // atomically flip used:false -> true; only ONE request can match
+  const claimed = await db.coupons.findOneAndUpdate(
+    { code: req.body.code, used: false },
+    { $set: { used: true, usedBy: req.user.id } },
+    { returnDocument: 'after' }
+  );
+  if (!claimed) return res.status(400).json({ error: 'invalid or already used' });
+  await applyDiscount(req.user.id, claimed.value);
+  res.json({ ok: true });
+});
+```
+
+In SQL the equivalent is a `UNIQUE` constraint, `SELECT ... FOR UPDATE`, or a conditional `UPDATE ... WHERE used = false` whose affected-row count you check. An **idempotency key** per request is the general pattern for payment-style flows.
+
+> **Real-world case.** Concurrency/limit-overrun bugs are a recurring high-value bug-bounty class, promo codes stacked, gift cards redeemed multiple times, "one vote per user" defeated, because so much code is written as check-then-act without a transaction. Burp's **Turbo Intruder** and the "send group in parallel" feature exist specifically to test them.
+{: .prompt-warning }
+
+---
+
+## Hands-on Practice
+
+* **PortSwigger Academy** — dedicated labs for [race conditions](https://portswigger.net/web-security/race-conditions) and [business logic vulnerabilities](https://portswigger.net/web-security/logic-flaws).
+* **Juice Shop** — the coupon, basket-manipulation and "negative quantity" challenges.
+* **Burp Turbo Intruder** — the tool for firing many requests in a tight window to hit the race.
+
+---
+
 ## Checklist: Business Logic
 
 | ID | Test | Approach |
@@ -209,3 +269,9 @@ Whether this becomes dangerous depends on how the file is stored and served (nex
 * [WSTG-BUSL-09 Upload of Malicious Files](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/09-Test_Upload_of_Malicious_Files/)
 * [OWASP File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
 * [OWASP AppSensor (detection of misuse)](https://owasp.org/www-project-appsensor/)
+
+### Further reading
+
+* [PortSwigger: Business logic](https://portswigger.net/web-security/logic-flaws) and [race conditions](https://portswigger.net/web-security/race-conditions) (James Kettle's research).
+* **The Web Application Hacker's Handbook** — ch. 11, "Attacking Application Logic".
+* [Burp Turbo Intruder](https://github.com/PortSwigger/turbo-intruder) — high-rate request tooling for race testing.

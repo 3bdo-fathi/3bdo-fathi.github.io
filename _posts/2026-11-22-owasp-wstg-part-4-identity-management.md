@@ -167,6 +167,69 @@ awk '{print tolower(substr($1,1,1) $2)}' names.txt > candidates.txt   # jbloggs 
 
 ---
 
+## Worked Example: Fixing Account Enumeration (IDNT-04)
+
+Enumeration is usually a **code** problem: the login handler branches differently for "no such user" and "wrong password", and often skips the password hash entirely when the user is missing, which leaks through both the message **and** the timing.
+
+**Vulnerable** (Node/Express) — two leaks in one function:
+
+```javascript
+app.post('/login', async (req, res) => {
+  const user = await db.users.findByEmail(req.body.email);
+  if (!user) {
+    // leak 1: distinct message.  leak 2: returns instantly (no hash computed)
+    return res.status(404).json({ error: 'No account with this email' });
+  }
+  if (!bcrypt.compareSync(req.body.password, user.hash)) {
+    return res.status(401).json({ error: 'Incorrect password' });
+  }
+  // ...issue session
+});
+```
+
+**Exploit** — the attacker does not even need the messages; timing alone separates valid from invalid emails:
+
+```bash
+# valid email -> server computes bcrypt (~80ms); invalid -> returns in ~2ms
+for e in alice@corp.com nobody@corp.com; do
+  printf '%-18s ' "$e"
+  curl -s -o /dev/null -w '%{time_total}s  code=%{http_code}\n' \
+    https://example.com/login -d "email=$e&password=x"
+done
+# alice@corp.com     0.084s  code=401     <- exists
+# nobody@corp.com    0.003s  code=404     <- does not
+```
+
+**Fixed** — one response, and constant work whether or not the user exists:
+
+```javascript
+const DUMMY_HASH = '$2b$12$C6......invalidbutwellformed';  // precomputed once
+app.post('/login', async (req, res) => {
+  const user = await db.users.findByEmail(req.body.email);
+  // always run bcrypt so timing is identical for valid and invalid emails
+  const ok = await bcrypt.compare(req.body.password, user ? user.hash : DUMMY_HASH);
+  if (!ok || !user) {
+    return res.status(401).json({ error: 'Invalid email or password' });
+  }
+  // ...issue session
+});
+```
+
+Apply the same discipline to **registration** ("If this email is new, we'll send a confirmation") and **password reset** ("If an account exists, we'll email a link"), the three places enumeration hides.
+
+> **Real-world case.** User-enumeration findings are among the most frequently reported on bug-bounty platforms precisely because this branching pattern is so common. On its own it is usually Low/Medium, but it is the first step of every password-spray and credential-stuffing campaign, which is why it feeds directly into [Part 5](/posts/owasp-wstg-part-5-authentication/).
+{: .prompt-warning }
+
+---
+
+## Hands-on Practice
+
+* **PortSwigger Academy** — [Authentication labs](https://portswigger.net/web-security/authentication) include "Username enumeration via different responses" and "...via response timing".
+* **Juice Shop** — the login and registration flows leak enough to practise IDNT-04/05.
+* **Burp Intruder / Comparer** — load a username list, diff the responses by length, status and time to spot the tell.
+
+---
+
 ## Checklist: Identity Management
 
 | ID | Test | Main tools |
@@ -190,3 +253,9 @@ awk '{print tolower(substr($1,1,1) $2)}' names.txt > candidates.txt   # jbloggs 
 * [WSTG-IDNT-05 Weak or Unenforced Username Policy](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/03-Identity_Management_Testing/05-Testing_for_Weak_or_Unenforced_Username_Policy/)
 * [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
 * [OWASP Mass Assignment Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html)
+
+### Further reading
+
+* [PortSwigger: Authentication vulnerabilities](https://portswigger.net/web-security/authentication) (hands-on labs).
+* **The Web Application Hacker's Handbook** — ch. 6, "Attacking Authentication".
+* [OWASP ASVS v4 — V2 Authentication](https://owasp.org/www-project-application-security-verification-standard/) (the requirements these tests verify).

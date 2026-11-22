@@ -96,6 +96,58 @@ That trace alone tells you the language, the data layer, the class names and whe
 
 ---
 
+## Worked Example: From Leaky Stack Trace to Safe Errors
+
+**Vulnerable** (Flask with debug on) — an unhandled exception returns the interactive debugger, which prints the source, local variables and even an interactive console:
+
+```python
+app = Flask(__name__)
+app.config["DEBUG"] = True        # <- never in production
+
+@app.get("/user/<int:uid>")
+def user(uid):
+    u = db.get_user(uid)
+    return render_template("user.html", name=u["name"])   # KeyError if u is None
+```
+
+**Exploit** — the attacker just sends a value that breaks it and reads the response:
+
+```bash
+curl -s https://example.com/user/999999 | grep -iE 'Traceback|File "|line [0-9]'
+# Traceback (most recent call last):
+#   File "/srv/app/views.py", line 14, in user
+#     return render_template("user.html", name=u["name"])
+# TypeError: 'NoneType' object is not subscriptable
+```
+
+That one response reveals the framework, the file path, the exact line and the data layer, everything needed to sharpen a [SQLi](/posts/owasp-wstg-part-8-input-validation/) or a CVE search.
+
+**Fixed** — debug off, generic responses to users, full detail only to the logs:
+
+```python
+import logging, uuid
+app.config["DEBUG"] = False
+
+@app.errorhandler(Exception)
+def handle(e):
+    ref = uuid.uuid4().hex[:8]
+    logging.exception("unhandled error ref=%s", ref)   # full trace -> protected log
+    # user sees nothing internal, just a reference to quote to support
+    return jsonify(error="Something went wrong.", ref=ref), 500
+```
+
+Set the equivalent in every stack: `APP_DEBUG=false` (Laravel), `DEBUG=False` (Django), `customErrors mode="On"` (ASP.NET), `server.error.include-stacktrace=never` (Spring Boot).
+
+---
+
+## Hands-on Practice
+
+* **PortSwigger Academy** — the [Information disclosure](https://portswigger.net/web-security/information-disclosure) labs include error-message and debug-page leaks.
+* **Juice Shop** — the "Error Handling" challenge returns a verbose stack trace.
+* Try the wrong-type / malformed-input tricks above against a local DVWA or WebGoat and watch what each framework reveals by default.
+
+---
+
 ## Checklist: Error Handling
 
 | ID | Test | Approach |
