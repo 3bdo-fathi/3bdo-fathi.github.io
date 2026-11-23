@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-11-22 23:00 UTC",
+  "last_updated": "2026-11-23 04:54 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -217,6 +217,18 @@
       "timestamp": 1795250953
     },
     {
+      "title": "How Security Vendors Are Tackling Access-Control Challenges for AI Agents",
+      "link": "https://www.darkreading.com/identity-access-management-security/ai-agents-bring-enterprises-new-access-control-challenges",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "AI Security",
+      "desc": "Identity, runtime and development controls are converging as enterprises are tasked with keeping agents within their assigned tasks. But vendors' approaches vary, so CISOs face a choice.",
+      "date": "Nov 21, 2026",
+      "iso_date": "2026-11-21T01:31:23+00:00",
+      "timestamp": 1795224683
+    },
+    {
       "title": "CTO of ‘RansomwareHelp’ Indicted for Wire Fraud",
       "link": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
       "source": "Krebs on Security",
@@ -359,18 +371,6 @@
       "date": "Nov 20, 2026",
       "iso_date": "2026-11-20T16:01:02+00:00",
       "timestamp": 1795190462
-    },
-    {
-      "title": "In Other News: Norwegian Energy Firm Cyberattacks, Supercomputer Hack, New Nightmare Eclipse Exploit",
-      "link": "https://www.securityweek.com/in-other-news-norwegian-energy-firm-cyberattacks-supercomputer-hack-new-nightmare-eclipse-exploit/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "Malware",
-      "desc": "Noteworthy stories that might have slipped under the radar: EU adds NoName057(16) to cyber sanctions list, malware targets CACs left in personal computers, Gemini agents targeted Epoch AI...",
-      "date": "Nov 20, 2026",
-      "iso_date": "2026-11-20T14:56:23+00:00",
-      "timestamp": 1795186583
     }
   ]
 }
