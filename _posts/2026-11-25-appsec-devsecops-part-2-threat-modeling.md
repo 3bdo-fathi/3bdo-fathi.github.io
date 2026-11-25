@@ -14,9 +14,9 @@ toc: true
 
 The cheapest vulnerability to fix is the one you never write. **Threat modeling** is how you get there: a structured look at a system *while it's still a design*, so you can find what could go wrong and decide what to do about it **before a single line of code exists.** It's the first real discipline of Application Security, and the one every later activity depends on.
 
-This is Part 2. We'll define threat modeling properly, see exactly where it sits in the lifecycle, learn the building blocks (data flow diagrams, trust boundaries), compare the major frameworks, and then **build a complete model for a bookstore web app** — the same worked scenario used in the lesson — mapping each component to concrete threats and mitigations.
+This is Part 2. We'll define threat modeling properly, see exactly where it sits in the lifecycle, learn the building blocks (data flow diagrams, trust boundaries), compare the major frameworks, and then **build a complete model for a bookstore web app** — a worked scenario carried all the way to code — mapping each component to concrete threats and mitigations.
 
-> **About this series:** written, corrected and expanded English notes from the Arabic *"AppSec & DevOps بالعربي"* course. This part follows the lesson *"Introduction to Threat Modeling with Threat Canvas"* by **Mohamed Talaat** (AppSec Academy) and adds the STRIDE detail, diagrams and sources around it.
+> **About this series:** this is my complete, self-contained study guide to **Application Security & DevSecOps** — written to teach the *subject*, not to transcribe a video. It grows from the Arabic *"AppSec & DevOps بالعربي"* course by **Mohamed Talaat** (AppSec Academy), re-explained in English, corrected where the captions slipped, and expanded with diagrams, worked code and authoritative sources (OWASP, NIST, Microsoft) so each part stands on its own as a reference.
 {: .prompt-info }
 
 ---

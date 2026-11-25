@@ -117,7 +117,7 @@ toc: true
 
 comments:
   # Global switch for the post-comment system. Keeping it empty means disabled.
-  provider: giscus # [disqus | utterances | giscus]
+  provider: # [disqus | utterances | giscus] — disabled site-wide
   # Rendered by _includes/giscus.html (GitHub Discussions, one thread per post URL).
   # IDs come from https://giscus.app for this repository.
   giscus:
