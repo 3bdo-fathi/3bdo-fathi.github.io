@@ -527,3 +527,12 @@ html[data-mode="light"] .lp-stack-card { box-shadow: 0 16px 36px rgba(15, 23, 42
   .lp-topic:hover img { transform: none; }
   .lp-stack-1 { transform: rotate(-2.5deg); }
 }
+
+/* ── Series section merged into the Writeups (archives) page ── */
+.arch-series { margin: 0 0 2.5rem; }
+.arch-series-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+.arch-series-title { font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 800; letter-spacing: -0.01em; margin: 0; color: var(--tac-text); }
+.arch-series-sub { color: var(--tac-muted); font-size: 0.85rem; }
+.arch-divider { display: flex; align-items: center; gap: 1rem; margin: 0 0 2rem; color: var(--tac-muted); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.arch-divider::before, .arch-divider::after { content: ""; flex: 1; height: 1px; background: var(--tac-border); }
+.arch-divider span { white-space: nowrap; }

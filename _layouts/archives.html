@@ -19,6 +19,37 @@ layout: default
     </p>
   </header>
 
+  {% assign series_groups = site.posts | where_exp: 'item', 'item.series' | group_by: 'series' | sort: 'size' | reverse %}
+  {% if series_groups.size > 0 %}
+  <section class="arch-series" id="series" aria-labelledby="arch-series-title">
+    <div class="arch-series-head">
+      <h2 class="arch-series-title" id="arch-series-title">Series</h2>
+      <span class="arch-series-sub">{{ series_groups.size }} multi-part guides, read front to back</span>
+    </div>
+    <div class="mg-grid">
+      {% for group in series_groups %}
+        {% assign meta = site.data.series[group.name] %}
+        {% assign ordered = site.posts | where: "series", group.name | reverse %}
+        {% assign first_part = ordered.first %}
+        {% assign unit = meta.unit | default: "Parts" | downcase %}
+        {% if group.items.size == 1 %}{% assign unit = unit | append: "#" | replace: "s#", "" | remove: "#" %}{% endif %}
+        {% assign s_img = first_part.image.path | default: first_part.image | default: "/assets/images/default-cover.png" %}
+        <a class="mg-series" href="{{ first_part.url | relative_url }}">
+          <span class="mg-series-cover"><img src="{{ s_img }}" alt="" loading="lazy" decoding="async"></span>
+          <span class="mg-series-body">
+            <span class="mg-kicker">{{ group.items.size }} {{ unit }}</span>
+            <span class="mg-series-title">{{ meta.title | default: group.name }}</span>
+            <span class="mg-series-desc">{{ meta.desc | default: first_part.description | strip_html | truncatewords: 16 }}</span>
+            <span class="mg-series-go">Start from part 1 &rarr;</span>
+          </span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="arch-divider" role="separator" aria-label="All writeups"><span>All writeups</span></div>
+  {% endif %}
+
   {% assign filter_defs = "Web Security|web security;Hack The Box|hack the box;Penetration Testing|penetration testing;Android Security|android security;Mobile Security|mobile security;OSINT|osint;Social Engineering|social engineering;Reverse Engineering|reverse engineering;Network Security|network security;Threat Intelligence|threat intelligence;Scripts|scripts" | split: ";" %}
 
   <div class="mg-toolbar">

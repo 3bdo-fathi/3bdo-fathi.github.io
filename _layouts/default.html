@@ -66,7 +66,6 @@ layout: compress
         <nav class="desktop-nav ed-nav" aria-label="Main navigation">
           <a href="{{ '/' | relative_url }}" class="nav-link-item {% if page.url == '/' or page.url == '/index.html' %}active{% endif %}">Home</a>
           <a href="{{ '/archives/' | relative_url }}" class="nav-link-item {% if page.layout == 'post' or page.url contains '/archives' or page.url contains '/categories' or page.url contains '/tags' %}active{% endif %}">Writeups</a>
-          <a href="{{ '/series/' | relative_url }}" class="nav-link-item {% if page.url contains '/series' %}active{% endif %}">Series</a>
           <a href="{{ '/roadmaps/' | relative_url }}" class="nav-link-item {% if page.url contains '/roadmaps' %}active{% endif %}">Roadmaps</a>
           <a href="{{ '/thanks/' | relative_url }}" class="nav-link-item {% if page.url contains '/thanks' %}active{% endif %}">Contributors</a>
           <a href="{{ '/about/' | relative_url }}" class="nav-link-item {% if page.url contains '/about' %}active{% endif %}">About</a>
@@ -94,7 +93,6 @@ layout: compress
       <div class="mobile-nav-drawer" id="mobile-nav-drawer">
         <a href="{{ '/' | relative_url }}" class="mobile-nav-link {% if page.url == '/' or page.url == '/index.html' %}active{% endif %}">Home</a>
         <a href="{{ '/archives/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/archives' %}active{% endif %}"><span>Writeups</span><span class="nav-badge">{{ stat_posts }}</span></a>
-        <a href="{{ '/series/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/series' %}active{% endif %}"><span>Series</span><span class="nav-badge">{{ site.posts | where_exp: 'item', 'item.series' | group_by: 'series' | size }}</span></a>
         <a href="{{ '/roadmaps/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/roadmaps' %}active{% endif %}"><span>Roadmaps &amp; resources</span><span class="nav-badge">{{ stat_hub_total }}</span></a>
         <a href="{{ '/thanks/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/thanks' %}active{% endif %}"><span>Contributors</span><span class="nav-badge">{{ stat_contributors }}</span></a>
         <a href="{{ '/about/' | relative_url }}" class="mobile-nav-link {% if page.url contains '/about' %}active{% endif %}">About</a>

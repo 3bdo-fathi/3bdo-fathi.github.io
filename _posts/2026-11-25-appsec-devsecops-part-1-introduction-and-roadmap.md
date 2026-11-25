@@ -82,7 +82,7 @@ It is written for:
 - **DevOps engineers** who want to add the "Sec" and become DevSecOps engineers.
 - **Developers** who want to understand vulnerabilities and write secure code from the start.
 
-> **Prerequisite, not gatekeeping:** if you're missing the CS background, that's fixable. A little time with a language you like, basic web fundamentals, and the [OWASP WSTG series on this blog](/series/) will get you ready.
+> **Prerequisite, not gatekeeping:** if you're missing the CS background, that's fixable. A little time with a language you like, basic web fundamentals, and the [OWASP WSTG series on this blog](/posts/owasp-wstg-part-1-introduction-and-methodology/) will get you ready.
 {: .prompt-tip }
 
 ---
@@ -291,7 +291,7 @@ AppSec isn't improvised — it stands on well-known, free standards. You'll meet
 - **OWASP SAMM** (Software Assurance Maturity Model) — how to *measure and grow* an AppSec program. This is the architect's map.
 - **OWASP ASVS** (Application Security Verification Standard) — a concrete, testable list of security requirements by level. Great source of **security requirements**.
 - **OWASP Top 10** — the most common web risk categories; the shared vocabulary of the field.
-- **OWASP WSTG** — how to *test* for issues (covered in depth in the [WSTG series on this blog](/series/)).
+- **OWASP WSTG** — how to *test* for issues (covered in depth in the [WSTG series on this blog](/posts/owasp-wstg-part-1-introduction-and-methodology/)).
 - **OWASP Threat Modeling** + **STRIDE** (Microsoft) — structured ways to find threats at design time.
 - **Microsoft SDL** (Security Development Lifecycle) — the original blueprint for a secure SDLC.
 - **NIST SSDF — SP 800-218** (Secure Software Development Framework) — the US government's baseline for building software securely.
