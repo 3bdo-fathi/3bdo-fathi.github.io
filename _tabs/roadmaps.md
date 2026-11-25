@@ -273,48 +273,49 @@ description: "Curated cybersecurity learning roadmaps and hand-picked tools, lab
 
   /* ── Linear Rows List (سطور تحت بعض) ── */
   .clean-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+    gap: 1rem;
     margin-bottom: 2rem;
   }
 
   .clean-card {
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.015);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-left: 3px solid transparent;
-    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    background: var(--tac-surface);
+    border: 1px solid var(--tac-border);
+    border-top: 2px solid transparent;
+    padding: 1.05rem 1.15rem 0.95rem;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem;
-    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+    height: 100%;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     box-sizing: border-box;
   }
 
   .clean-card:hover {
-    background: rgba(255, 255, 255, 0.035);
-    border-color: color-mix(in srgb, var(--tac-green) 35%, transparent);
-    border-left-color: var(--tac-green, var(--tac-green));
-    transform: translateX(3px);
+    border-color: var(--tac-border-strong);
+    border-top-color: var(--tac-green);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
   }
 
   html[data-mode="light"] .clean-card,
   html[data-bs-theme="light"] .clean-card {
     background: #ffffff;
     border-color: #e2e8f0;
-    border-left-color: transparent;
+    border-top-color: transparent;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
   }
 
   html[data-mode="light"] .clean-card:hover,
   html[data-bs-theme="light"] .clean-card:hover {
-    background: #f8fafc;
+    background: #ffffff;
     border-color: #cbd5e1;
-    border-left-color: var(--tac-green);
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--tac-green) 8%, transparent);
-    transform: translateX(3px);
+    border-top-color: var(--tac-green);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--tac-green) 10%, rgba(0, 0, 0, 0.06));
+    transform: translateY(-3px);
   }
 
   .clean-row-main {
@@ -364,10 +365,12 @@ description: "Curated cybersecurity learning roadmaps and hand-picked tools, lab
   }
 
   .clean-card-title {
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 700;
     line-height: 1.35;
-    margin: 0;
+    margin: 0.1rem 0 0;
+    flex-basis: 100%;
+    width: 100%;
   }
 
   .clean-card-title a {
@@ -402,6 +405,8 @@ description: "Curated cybersecurity learning roadmaps and hand-picked tools, lab
     display: flex;
     align-items: center;
     flex-shrink: 0;
+    margin-top: auto;
+    padding-top: 0.25rem;
   }
 
   .clean-btn {
@@ -440,13 +445,10 @@ description: "Curated cybersecurity learning roadmaps and hand-picked tools, lab
 
   @media (max-width: 640px) {
     .clean-card {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.65rem;
-      padding: 0.75rem 0.85rem;
+      padding: 0.9rem 1rem;
     }
     .clean-card-action {
-      align-self: flex-end;
+      align-self: flex-start;
     }
   }
 
