@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-11-24 16:45 UTC",
+  "last_updated": "2026-11-25 01:46 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,150 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "An Unclassified CIA System Was Breached in a Cyberattack, AP Source Says",
+      "link": "https://www.securityweek.com/an-unclassified-cia-system-was-breached-in-a-cyberattack-ap-source-says/",
+      "source": "SecurityWeek",
+      "source_code": "SecurityWeek",
+      "badge_class": "src-secweek",
+      "tag": "Zero-Day / Exploit",
+      "desc": "It was not clear what specific information was compromised or who was responsible. The post An Unclassified CIA System Was Breached in a Cyberattack, AP Source Says appeared first on Secu...",
+      "date": "Nov 24, 2026",
+      "iso_date": "2026-11-24T22:41:58+00:00",
+      "timestamp": 1795560118
+    },
+    {
+      "title": "Satellites Have a Ground-Level Cybersecurity Problem",
+      "link": "https://www.darkreading.com/cyber-risk/satellites-ground-level-cybersecurity-problem",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "Cyber Intelligence",
+      "desc": "Weaknesses in the ground-based infrastructure supporting satellite services are becoming more consequential as a new space race gathers pace.",
+      "date": "Nov 24, 2026",
+      "iso_date": "2026-11-24T22:05:34+00:00",
+      "timestamp": 1795557934
+    },
+    {
+      "title": "Webworm APT Slithers Into Networks With Customized SoftEther VPN",
+      "link": "https://www.darkreading.com/perimeter/webworm-slithers-customized-softether-vpn",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "Zero-Day / Exploit",
+      "desc": "The China-aligned espionage group rebuilt the open source VPN software from source, stripping out the artifacts that would normally expose it to defenders.",
+      "date": "Nov 24, 2026",
+      "iso_date": "2026-11-24T21:48:06+00:00",
+      "timestamp": 1795556886
+    },
+    {
+      "title": "Rackspace shuts down Spot cloud platform after security breach",
+      "link": "https://www.bleepingcomputer.com/news/security/rackspace-shuts-down-spot-cloud-platform-after-security-breach/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Rackspace is shutting down its Rackspace Spot cloud platform after a security breach allowed hackers to access customer Kubernetes clusters and secrets, giving customers until December 8 ...",
+      "date": "Nov 24, 2026",
+      "iso_date": "2026-11-24T16:37:30-05:00",
+      "timestamp": 1795556250
+    },
+    {
+      "title": "'God Mode' Flaws Could Wreak Border-Control Havoc",
+      "link": "https://www.darkreading.com/vulnerabilities-threats/god-mode-flaws-wreak-border-control-havoc",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Attackers could have disrupted traveler entry into Nigeria, Ethiopia, Zambia, Sri Lanka, Fiji, and Ghana via several vulnerabilities in their online visa and immigration systems.",
+      "date": "Nov 24, 2026",
+      "iso_date": "2026-11-24T21:36:11+00:00",
+      "timestamp": 1795556171
+    },
+    {
+      "title": "Colorado says cyberattack took down myColorado app, warns 150,000 had data stolen",
+      "link": "https://therecord.media/mycolorado-app-down-data-breach",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Cyber Intelligence",
+      "desc": "Cybercriminals likely stole data from 150,000 users of myColorado, which residents typically use for digital identification, document storage and accessing state government services.",
+      "date": "Nov 24, 2026",
+      "iso_date": "2026-11-24T20:52:00+00:00",
+      "timestamp": 1795553520
+    },
+    {
+      "title": "New Inception extortion gang launches large-scale vishing campaign",
+      "link": "https://www.bleepingcomputer.com/news/security/new-inception-extortion-gang-launches-large-scale-vishing-campaign/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "AI Security",
+      "desc": "A newly formed data extortion group named 'Inception' has been linked to a large-scale campaign that targets single sign-on (SSO) credentials of multiple global brands and firms. [...]",
+      "date": "Nov 24, 2026",
+      "iso_date": "2026-11-24T15:21:20-05:00",
+      "timestamp": 1795551680
+    },
+    {
+      "title": "California privacy agency director Kemp to leave after two-year tenure",
+      "link": "https://therecord.media/california-privacy-agency-kemp",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "AI Security",
+      "desc": "The director of the trailblazing California Privacy Protection Agency announced his departure following implementation of a first-in-the-nation platform allowing consumers to easily opt o...",
+      "date": "Nov 24, 2026",
+      "iso_date": "2026-11-24T19:30:00+00:00",
+      "timestamp": 1795548600
+    },
+    {
+      "title": "Turnitin discloses cyberattack affecting customer-facing systems",
+      "link": "https://www.bleepingcomputer.com/news/security/turnitin-discloses-cyberattack-affecting-customer-facing-systems/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "AI Security",
+      "desc": "Turnitin disclosed via a statement from its CEO, Chris Caren, that it recently detected unauthorized activity involving certain customer-facing systems. [...]",
+      "date": "Nov 24, 2026",
+      "iso_date": "2026-11-24T13:59:52-05:00",
+      "timestamp": 1795546792
+    },
+    {
+      "title": "Radware discloses breach exposing customer cloud access keys",
+      "link": "https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Cybersecurity company Radware says attackers gained access to some of its customers' account details and cloud access keys through an unsecured internal Cloud WAF (Web Application Firewal...",
+      "date": "Nov 24, 2026",
+      "iso_date": "2026-11-24T12:49:05-05:00",
+      "timestamp": 1795542545
+    },
+    {
+      "title": "Lawmakers warn ID verification companies to bolster security after September hack",
+      "link": "https://therecord.media/idscan-data-breach-warning-congressional-letter",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Data Breach",
+      "desc": "A bicameral, bipartisan letter from lawmakers said identity verification companies still have significant security work to do in the wake of a data breach at IDscan in September.",
+      "date": "Nov 24, 2026",
+      "iso_date": "2026-11-24T17:49:00+00:00",
+      "timestamp": 1795542540
+    },
+    {
+      "title": "Iran-Aligned Volant Manticore Uses IPFS-Based KuboShell Backdoor in Espionage Campaigns",
+      "link": "https://thehackernews.com/2026/11/iran-aligned-volant-manticore-uses-ipfs.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Malware",
+      "desc": "A previously undocumented Iran-aligned cyber espionage group called Volant Manticore has targeted telecommunications companies, airlines, and critical infrastructure in Cyprus. Central to...",
+      "date": "Nov 24, 2026",
+      "iso_date": "2026-11-24T22:24:07+05:30",
+      "timestamp": 1795539247
+    },
     {
       "title": "VMware Updates Patch Critical ESX, vCenter Vulnerabilities",
       "link": "https://www.securityweek.com/vmware-updates-patch-critical-esx-vcenter-vulnerabilities/",
@@ -85,18 +229,6 @@
       "timestamp": 1795533010
     },
     {
-      "title": "From Vulnerability Noise to Resilience: Rethinking Security in the AI Era",
-      "link": "https://www.bleepingcomputer.com/news/security/from-vulnerability-noise-to-resilience-rethinking-security-in-the-ai-era/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "AI-driven development is adding complexity to software supply chains, leaving security teams overwhelmed by vulnerabilities that may pose little actual risk. RapidFort explains how runtim...",
-      "date": "Nov 24, 2026",
-      "iso_date": "2026-11-24T10:01:11-05:00",
-      "timestamp": 1795532471
-    },
-    {
       "title": "CISA warns of exploited N-able bug as company restores email platform",
       "link": "https://therecord.media/cisa-nable-cybersecurity-bug",
       "source": "The Record",
@@ -133,42 +265,6 @@
       "timestamp": 1795530116
     },
     {
-      "title": "McDonald's Japan data breach exposes customer location information",
-      "link": "https://www.bleepingcomputer.com/news/security/mcdonalds-japan-data-breach-exposes-customer-location-information/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Data Breach",
-      "desc": "McDonald's Japan, the fast-food giant's Japanese subsidiary, has disclosed a data breach after attackers accessed a database containing sensitive information for users of the company's of...",
-      "date": "Nov 24, 2026",
-      "iso_date": "2026-11-24T09:09:37-05:00",
-      "timestamp": 1795529377
-    },
-    {
-      "title": "UK cyber agency seeing ‘marked rise’ in AI-driven attacks",
-      "link": "https://therecord.media/cyberattacks-uk-artificial-intelligence",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "AI Security",
-      "desc": "Britain’s National Cyber Security Centre said it has observed “a marked rise” since September in cyberattacks assisted by artificial intelligence and warned the technology was increasing ...",
-      "date": "Nov 24, 2026",
-      "iso_date": "2026-11-24T13:45:00+00:00",
-      "timestamp": 1795527900
-    },
-    {
-      "title": "New Shirudo tool uses AI to shield unpatched Linux systems from exploits",
-      "link": "https://www.bleepingcomputer.com/news/security/new-shirudo-tool-uses-ai-to-shield-unpatched-linux-systems-from-exploits/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "OpenAI and Cisco launched an open-source Linux security tool named Shirudo that deploys temporary runtime protections to block vulnerability exploitation while administrators prepare and ...",
-      "date": "Nov 24, 2026",
-      "iso_date": "2026-11-24T08:34:23-05:00",
-      "timestamp": 1795527263
-    },
-    {
       "title": "Anthropic Expands Enterprise Safeguards for Detecting AI Misuse",
       "link": "https://www.securityweek.com/anthropic-expands-enterprise-safeguards-for-detecting-ai-misuse/",
       "source": "SecurityWeek",
@@ -203,18 +299,6 @@
       "date": "Nov 24, 2026",
       "iso_date": "2026-11-24T18:58:21+05:30",
       "timestamp": 1795526901
-    },
-    {
-      "title": "McDonald’s Japan discloses breach exposing customer purchase and location data",
-      "link": "https://therecord.media/japan-mcdonalds-cyberattack-breach",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "Data Breach",
-      "desc": "McDonald’s Japan disclosed a cybersecurity breach that exposed customers’ purchase histories and mobile device location data.",
-      "date": "Nov 24, 2026",
-      "iso_date": "2026-11-24T13:00:00+00:00",
-      "timestamp": 1795525200
     },
     {
       "title": "Hackers Found a Way Around GitHub SHA Pinning. This Webinar Explains How to Close the Gap",
@@ -265,13 +349,13 @@
       "timestamp": 1795521714
     },
     {
-      "title": "Schneider Electric EcoStruxure Power Build Rapsody software",
-      "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-328-02",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "link": "https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog",
       "source": "CISA Alerts",
       "source_code": "CISA",
       "badge_class": "src-cisa",
       "tag": "Zero-Day / Exploit",
-      "desc": "View CSAF Summary Schneider Electric is aware of a vulnerability in its EcoStruxure™ Power Build Rapsody product. The EcoStruxure™ Power Build Rapsody is used to enter or import the singl...",
+      "desc": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-131914 Idunno AntiCsrf Deserialization of...",
       "date": "Nov 24, 2026",
       "iso_date": "2026-11-24T12:00:00+00:00",
       "timestamp": 1795521600
@@ -287,90 +371,6 @@
       "date": "Nov 24, 2026",
       "iso_date": "2026-11-24T12:00:00+00:00",
       "timestamp": 1795521600
-    },
-    {
-      "title": "AutomationDirect C-More EA9 Programming Software",
-      "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-328-01",
-      "source": "CISA Alerts",
-      "source_code": "CISA",
-      "badge_class": "src-cisa",
-      "tag": "Zero-Day / Exploit",
-      "desc": "View CSAF Summary Successful exploitation of this vulnerability could allow attackers to corrupt application memory and cause instability or a crash, potentially leading to arbitrary code...",
-      "date": "Nov 24, 2026",
-      "iso_date": "2026-11-24T12:00:00+00:00",
-      "timestamp": 1795521600
-    },
-    {
-      "title": "1.5 Million Impacted by Data Breach at South Korean Electric Company KEPCO",
-      "link": "https://www.securityweek.com/1-5-million-impacted-by-data-breach-at-south-korean-electric-company-kepco/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "Data Breach",
-      "desc": "Hackers stole personal information from the company’s customer portal and supplier relationship management platform. The post 1.5 Million Impacted by Data Breach at South Korean Electric ...",
-      "date": "Nov 24, 2026",
-      "iso_date": "2026-11-24T11:50:21+00:00",
-      "timestamp": 1795521021
-    },
-    {
-      "title": "Microsoft Fixes Azure API Management Classic Flaw as Actor Targets Customer Secrets",
-      "link": "https://thehackernews.com/2026/11/microsoft-fixes-azure-api-management.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Norway's National Security Authority (NSM) has disclosed that it became aware of a security vulnerability in Microsoft's Azure API Management (APIM) that has affected multiple businesses ...",
-      "date": "Nov 24, 2026",
-      "iso_date": "2026-11-24T16:14:49+05:30",
-      "timestamp": 1795517089
-    },
-    {
-      "title": "WHMCS SQL Injection Could Expose Customer Data and Admin Password Hashes without Login",
-      "link": "https://thehackernews.com/2026/11/whmcs-sql-injection-flaw-could-expose.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "A flaw in WHMCS's shopping cart, the billing and automation platform many web hosting companies use to run their businesses, could allow anyone on the internet to retrieve customer record...",
-      "date": "Nov 24, 2026",
-      "iso_date": "2026-11-24T14:04:20+05:30",
-      "timestamp": 1795509260
-    },
-    {
-      "title": "OpenAI and Cisco Unveil AI-Assisted Linux Security Tool to Block Exploits Before Patching",
-      "link": "https://thehackernews.com/2026/11/openai-and-cisco-unveil-ai-assisted.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "OpenAI and Cisco have teamed up to launch Shirudo (meaning \"shield\" in Japanese), an open-source Linux runtime that allows artificial intelligence (AI) agents to defend systems without do...",
-      "date": "Nov 24, 2026",
-      "iso_date": "2026-11-24T11:32:57+05:30",
-      "timestamp": 1795500177
-    },
-    {
-      "title": "LaLiga hacked: Spain’s top football league confirms theft of fans’ personal data",
-      "link": "https://therecord.media/laliga-hacked-spain-top-professional-league-confirms-cyber-incident",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "AI Security",
-      "desc": "Spain’s professional soccer league LaLiga said Monday hackers stole personal information belonging to fans in a cyberattack affecting its digital services and those of several Spanish clubs.",
-      "date": "Nov 24, 2026",
-      "iso_date": "2026-11-24T00:00:00+00:00",
-      "timestamp": 1795478400
-    },
-    {
-      "title": "Industrial Serial Gateways Broadcast That They're Insecure",
-      "link": "https://www.darkreading.com/ics-ot-security/industrial-serial-gateways-broadcast-insecure",
-      "source": "Dark Reading",
-      "source_code": "DarkReading",
-      "badge_class": "src-darkreading",
-      "tag": "Cyber Intelligence",
-      "desc": "Critical OT access devices will often tell you, and anyone else, whether they're protected by authentication — and many aren't.",
-      "date": "Nov 23, 2026",
-      "iso_date": "2026-11-23T22:02:46+00:00",
-      "timestamp": 1795471366
     }
   ]
 }
