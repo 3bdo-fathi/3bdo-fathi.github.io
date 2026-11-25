@@ -453,7 +453,7 @@ Those requirements are the hand-off into **Part 3 (Secure SDLC)**, where they be
 - Model a real app you know, end to end: draw the DFD, run STRIDE per element, and produce a triaged risk list.
 - Read the **[OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)** and compare your model to its checklist.
 
-Next up, **Part 3: Secure SDLC** — turning the threats you just found into security requirements and controls across the whole lifecycle.
+Next up, **Part 3: Hands-On Threat Modeling with Threat Dragon** — we rebuild a model in a second, open-source tool, go deeper on STRIDE from the attacker's side, and model a realistic multi-tier (DMZ) architecture.
 
 ---
 
