@@ -56,3 +56,9 @@
   desc: "The OWASP Web Security Testing Guide v4.2, one category per part: what each test checks, how to run it with real tools, and how to fix what it finds."
   category: "web-security"
   unit: "Parts"
+
+"Application Security & DevSecOps":
+  title: "Application Security & DevSecOps"
+  desc: "Thinking like an AppSec engineer and architect: threat modeling, secure SDLC, CI/CD security, DevOps principles, and the SAST/DAST/SCA tool landscape — building security in instead of bolting it on."
+  category: "application-security"
+  unit: "Parts"
