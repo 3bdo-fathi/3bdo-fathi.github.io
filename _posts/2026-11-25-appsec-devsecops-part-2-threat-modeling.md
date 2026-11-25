@@ -112,6 +112,29 @@ flowchart LR
 
 That distinction changes the threats: a one-way push has no response channel to tamper with or exfiltrate through.
 
+### DFD notation at a glance
+
+Different shapes mean different things. You'll see the same vocabulary in every tool (Threat Dragon, Threat Canvas, the Microsoft tool), so it's worth memorising once:
+
+```mermaid
+flowchart LR
+    E(["Entity / actor<br/>(a user or external system)"])
+    P["Process<br/>(code that does something)"]
+    DS[("Data store<br/>(a place data rests)")]
+    subgraph TB["Trust boundary — trust changes here"]
+      C["any component inside a zone"]
+    end
+    E -->|"labelled data flow"| P
+    P -->|"query"| DS
+```
+
+- **Entity** — a rounded/stadium shape: a person or external system you don't control.
+- **Process** — a rectangle: your running code (a service, an API, a worker).
+- **Data store** — a cylinder: anything data rests in (DB, bucket, queue, file).
+- **Trust boundary** — a dashed container: the exact line where the level of trust changes. **Threats concentrate on the flows that cross these lines.**
+
+A practical habit: before hunting threats, mark every place a flow crosses a boundary. Those crossings are where you'll spend most of your analysis.
+
 ---
 
 ## The Frameworks
@@ -196,6 +219,92 @@ The skill here is **relevance**: you meet the owner/stakeholder, walk through *e
 
 Injection types that can't apply to this architecture are deliberately **excluded** — a threat model is only useful if it reflects reality, not a generic checklist.
 
+### Step 2b — Run STRIDE against every element
+
+Selecting threats "for the app" is a good start, but the rigorous way is to take **each DFD element** and ask the STRIDE letters that apply to its *type*. That's how you catch the threats intuition misses:
+
+| Element | S | T | R | I | D | E | Concrete threat on the bookstore |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | --- |
+| **User (entity)** | ✓ | | ✓ | | | | account spoofing; denying an order was placed |
+| **Web app (process)** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | the full surface — auth, XSS, logging, privesc |
+| **User ↔ App (flow)** | | ✓ | | ✓ | ✓ | | MITM / tampering, token theft over the wire |
+| **App ↔ DB (flow)** | | ✓ | | ✓ | | | SQL injection, reading other customers' rows |
+| **App ↔ S3 (flow)** | | ✓ | | ✓ | | ✓ | malicious upload, public-bucket leak |
+| **Customer DB (store)** | | ✓ | | ✓ | ✓ | | data tampering, PII disclosure |
+| **S3 bucket (store)** | | ✓ | | ✓ | | | world-readable objects, overwrite |
+
+The matrix turns a blank page into a finite checklist: every ✓ is one threat to write down and decide on.
+
+### Step 2c — Three threats in depth
+
+A model is more convincing when a few threats are followed all the way to code. Here are three from the table above, each shown **vulnerable → fixed**.
+
+**1 · File upload → stored XSS (the profile-image flow).** Users upload images that are served back to other users. If the app trusts the filename and content type, an attacker uploads an SVG containing script, and every viewer runs it.
+
+```js
+// VULNERABLE — trusts whatever the client sends
+app.post("/profile/avatar", upload.single("img"), (req, res) => {
+  const key = req.file.originalname;                 // attacker-controlled name
+  s3.putObject({ Bucket, Key: key, Body: req.file.buffer,
+                 ContentType: req.file.mimetype });  // e.g. image/svg+xml with <script>
+  res.redirect("/profile");
+});
+```
+
+```js
+// FIXED — validate, re-encode, randomise, and neutralise the content type
+const ok = ["image/png", "image/jpeg", "image/webp"];
+if (!ok.includes(req.file.mimetype)) return res.status(400).send("bad type");
+const safe = await sharp(req.file.buffer).rotate().png().toBuffer();   // re-encode, strips SVG/scripts
+const key = `avatars/${crypto.randomUUID()}.png`;                      // random name, fixed ext
+await s3.putObject({ Bucket, Key: key, Body: safe,
+                     ContentType: "image/png",
+                     ContentDisposition: "attachment" });              // never render inline
+```
+
+**2 · SQL injection (the app ↔ DB flow).** The database only exists because we store customer data — which is exactly why SQLi made the list.
+
+```python
+# VULNERABLE — string-built query
+q = f"SELECT * FROM books WHERE title LIKE '%{term}%'"
+cur.execute(q)                      #  term = "' UNION SELECT password,2,3 FROM users -- "
+```
+
+```python
+# FIXED — parameterised query; the driver separates code from data
+cur.execute("SELECT * FROM books WHERE title LIKE %s", (f"%{term}%",))
+```
+
+**3 · Clickjacking (the payment page).** The brief flagged clickjacking on checkout — an attacker frames the real payment page invisibly over their own site and hijacks the click.
+
+```nginx
+# FIXED — forbid framing at the response-header level
+add_header Content-Security-Policy "frame-ancestors 'self';" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+```
+
+This is the payoff of threat modeling: each abstract threat on the diagram becomes a **specific, testable control** the team can implement and verify.
+
+### Step 2d — Think in attack trees
+
+Some threats are reached by *chains*, not single bugs. An **attack tree** makes the attacker's options explicit — here, the goal of taking over a user's account:
+
+```mermaid
+flowchart TD
+    G["GOAL: Take over a registered user's account"]
+    G --> A["Steal an active session"]
+    G --> B["Reset the victim's password"]
+    G --> C["Guess credentials"]
+    A --> A1["Stored XSS via profile image<br/>exfiltrates the session cookie"]
+    A --> A2["Token stolen over the wire<br/>(no HTTPS / weak cookie flags)"]
+    B --> B1["Password-reset flow with<br/>no rate limit or weak token"]
+    B --> B2["Host-header poisoning<br/>sends the reset link to attacker"]
+    C --> C1["No lockout plus leaked<br/>password list (credential stuffing)"]
+    style G fill:#312e81,stroke:#818cf8,color:#e7e9ea
+```
+
+Read it as "to reach the goal, do A **or** B **or** C." Each leaf is a threat you've already seen in the DFD (XSS, weak session flags, no rate limit) — the tree just shows how they combine. Cut one branch and that whole path closes.
+
 ### Step 3 — Decide mitigations and track status
 
 Each threat goes back to the owner, developers or architect, who judge the control. Every entry carries a **description, a status, a rationale, the control meant to be applied, and notes**. The statuses:
@@ -217,6 +326,113 @@ A **risk threshold** sets what you act on: e.g. "fix only critical and high," so
 - the **risk threshold** you're operating under.
 
 In the Pro version of Threat Canvas you can also **commit the model to Git** — which is how threat models become living documents that evolve with the code, not one-off PDFs.
+
+---
+
+## Scoring and Prioritising Threats
+
+You will always find more threats than you can fix at once, so each one needs a **priority**. The simplest, most durable model is:
+
+> **Risk = Likelihood × Impact**
+
+- **Likelihood** — how easy and probable is this attack? (exposure, skill required, is it internet-facing, does an exploit exist?)
+- **Impact** — how bad is the outcome? (data loss, money, safety, reputation, regulatory).
+
+Plot the two and you get a **risk matrix** that turns a flat list into an ordered one:
+
+```mermaid
+flowchart TD
+    subgraph M["Likelihood (→) vs Impact (↑)"]
+      direction TB
+      H1["HIGH impact / LOW likelihood<br/>→ plan a fix"]:::med
+      H2["HIGH impact / HIGH likelihood<br/>→ fix now"]:::crit
+      L1["LOW impact / LOW likelihood<br/>→ accept / defer"]:::low
+      L2["LOW impact / HIGH likelihood<br/>→ fix when cheap"]:::med
+    end
+    classDef crit fill:#7f1d1d,stroke:#f87171,color:#fff
+    classDef med fill:#78350f,stroke:#fbbf24,color:#fff
+    classDef low fill:#14532d,stroke:#4ade80,color:#fff
+```
+
+The **risk threshold** is just a line drawn on this matrix: "we fix critical and high now, accept the rest for this release." SQL injection on a PII database is high/high — **fix now**. Clickjacking on a page with no sensitive action might be low/low — **accept**.
+
+> **Tip:** Microsoft's **DREAD** (Damage, Reproducibility, Exploitability, Affected users, Discoverability) is an older way to score each threat 1–10 and rank them. It's subjective, but useful when a team needs numbers to argue from. Likelihood × Impact is the modern default.
+{: .prompt-tip }
+
+---
+
+## Threat Libraries: Don't Start from Scratch
+
+You don't have to invent threats from memory. Mature programs map their models onto **public libraries**, which also makes findings comparable across teams:
+
+- **[OWASP Top 10](https://owasp.org/www-project-top-ten/)** — the ten most common web risk categories; the shared language for *what* goes wrong.
+- **[MITRE ATT&CK](https://attack.mitre.org/)** — real-world adversary **tactics and techniques**; great for "how would an attacker actually chain this?"
+- **[MITRE CAPEC](https://capec.mitre.org/)** — a catalogue of **attack patterns** you can attach directly to DFD elements.
+- **[CWE](https://cwe.mitre.org/)** — the weakness taxonomy your SAST tool already speaks; links a threat to the exact code flaw.
+
+Mapping our bookstore threats makes this concrete:
+
+| Bookstore threat | OWASP Top 10 | CWE |
+| --- | --- | --- |
+| SQL injection | A03: Injection | CWE-89 |
+| Broken authorization / IDOR | A01: Broken Access Control | CWE-639 |
+| Stored XSS via avatar | A03: Injection | CWE-79 |
+| Unrestricted file upload | A04/A05 | CWE-434 |
+| Insufficient logging | A09: Logging & Monitoring Failures | CWE-778 |
+
+---
+
+## Threat Modeling at DevOps Speed
+
+A whiteboard model that is drawn once and never touched again rots as the code changes. In a DevOps world the fix is **continuous, lightweight threat modeling** — a small model updated on every meaningful change, and where possible, **threat-model-as-code**: the model lives in the repo as text, is reviewed in pull requests, and can even run in CI.
+
+```mermaid
+flowchart LR
+    DESIGN["Design / change"] --> MODEL["Update threat model<br/>(text in the repo)"]
+    MODEL --> PR["Pull request review<br/>security + dev"]
+    PR --> CI["CI runs the model<br/>generates DFD + report"]
+    CI --> BUILD["Build / test<br/>(SAST, DAST from Part 1)"]
+    BUILD -. "new threats found" .-> MODEL
+```
+
+Tools like **[pytm](https://github.com/izar/pytm)** (OWASP) and **[Threagile](https://threagile.io/)** let you *write* the model and *generate* the diagram and report:
+
+```python
+# pytm — the bookstore model as code (excerpt)
+from pytm import TM, Server, Datastore, Actor, Boundary, Dataflow
+
+tm = TM("Bookstore")
+inet, internal = Boundary("Internet"), Boundary("Internal network")
+
+user = Actor("Registered User");  user.inBoundary = inet
+app  = Server("Bookstore Web App")
+db   = Datastore("Customer DB");  db.inBoundary = internal
+
+Dataflow(user, app, "browse / order / login")
+Dataflow(app, db, "SQL query")          # pytm auto-flags SQLi, tampering, disclosure here
+tm.process()                            # emits the DFD + a STRIDE report
+```
+
+Because it's code, the model is diffable, reviewable, and version-controlled — exactly the "commit the model to Git" idea, taken to its conclusion.
+
+---
+
+## From Threats to Security Requirements
+
+A threat model's real output isn't a diagram — it's a set of **requirements** the team now has to meet. Each threat becomes a testable "the system shall…" statement, ideally pinned to a line in the **[OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)**:
+
+| Threat found | Derived security requirement | ASVS area |
+| --- | --- | --- |
+| Account spoofing | Enforce MFA and a strong password policy | V2 Authentication |
+| Broken authorization | Verify object ownership on every request | V4 Access Control |
+| SQL injection | Use parameterised queries everywhere | V5 Validation |
+| Session theft | `Secure`, `HttpOnly`, `SameSite` cookies over HTTPS | V3 Session Management |
+| No logging | Log security events with no sensitive data | V7 Logging |
+
+Those requirements are the hand-off into **Part 3 (Secure SDLC)**, where they become acceptance criteria, code-review checklist items, and automated tests. A threat found at design and written as a requirement is a vulnerability that never ships.
+
+> **Real-world reminder:** the 2019 **Capital One** breach — ~100 million records — came down to a server-side request forgery reaching cloud metadata and over-permissioned credentials. Both the SSRF flow across a trust boundary and the excessive privilege are exactly the kinds of things a trust-boundary-first threat model surfaces *on the diagram*, before any code runs.
+{: .prompt-warning }
 
 ---
 
