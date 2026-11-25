@@ -322,32 +322,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
-  margin-top: clamp(1.25rem, 3vw, 2.25rem);
-  padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem);
-  border: 1px solid var(--tac-border);
-  border-radius: 24px;
-  overflow: hidden;
-  isolation: isolate;
-  background:
-    radial-gradient(70% 90% at 0% 0%, var(--tac-green-glow), transparent 60%),
-    radial-gradient(60% 80% at 100% 100%, color-mix(in srgb, var(--tac-green) 7%, transparent), transparent 60%),
-    var(--tac-surface);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.5rem, 4vw, 3rem) 0;
 }
-/* faint grid texture */
-.lp-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(var(--tac-border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--tac-border) 1px, transparent 1px);
-  background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(80% 80% at 70% 40%, #000, transparent 75%);
-          mask-image: radial-gradient(80% 80% at 70% 40%, #000, transparent 75%);
-  opacity: 0.55;
-}
+/* editorial: open hero, no box or texture */
+.lp-hero::before { content: none; }
 .lp-eyebrow {
   display: inline-flex;
   align-items: center;
