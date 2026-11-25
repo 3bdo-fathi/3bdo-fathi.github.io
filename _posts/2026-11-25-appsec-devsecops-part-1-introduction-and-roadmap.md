@@ -277,6 +277,11 @@ People throw around tool names like **SAST and DAST, and so on.** Those are cate
 
 No single tool "does security." A real program layers them: **SCA + SAST + secret scanning** catch most issues cheaply at build time, **DAST/IAST** validate the running app, and **monitoring/RASP** cover what slips through to production.
 
+To make one category concrete, here's a **DAST** tool — **OWASP ZAP** — proxying a target app: it records every request/response, flags alerts by severity, and lets you attack the running site from the outside:
+
+![The OWASP ZAP desktop proxying a web app, showing the sites tree, request/response panes and a history of alerts by severity](/assets/images/posts/appsec-devsecops/zap-dark-desktop.png)
+_OWASP ZAP (a DAST tool) intercepting traffic and listing alerts by severity. Screenshot: OWASP ZAP website, MIT licence._
+
 ---
 
 ## The Frameworks That Underpin the Field
@@ -334,3 +339,6 @@ Next up, **Part 2: Threat Modeling** — we take a real application apart, map h
 * Book: Julien Vehent, *Securing DevOps*
 * Book: Tanya Janca, *Alice and Bob Learn Application Security*
 * Book: Gene Kim et al., *The Phoenix Project* and *The DevOps Handbook* (the Three Ways)
+
+> **Image credits:** the OWASP ZAP screenshot is from the [OWASP ZAP website](https://github.com/zaproxy/zaproxy-website) (MIT licence).
+{: .prompt-info }

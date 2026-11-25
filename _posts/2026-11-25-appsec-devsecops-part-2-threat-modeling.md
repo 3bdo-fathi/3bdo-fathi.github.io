@@ -135,6 +135,11 @@ flowchart LR
 
 A practical habit: before hunting threats, mark every place a flow crosses a boundary. Those crossings are where you'll spend most of your analysis.
 
+Here are those same four shapes as a real tool draws them — the component palette in **OWASP Threat Dragon**:
+
+![The component palette in OWASP Threat Dragon: Process (circle), Store (open-sided box), Actor (rectangle) and Data Flow (curved line)](/assets/images/posts/appsec-devsecops/td-components.png)
+_The DFD building blocks in OWASP Threat Dragon — Process, Store, Actor and Data Flow. Screenshot: OWASP Threat Dragon, Apache-2.0._
+
 ---
 
 ## The Frameworks
@@ -201,6 +206,11 @@ flowchart LR
 ```
 
 Notice the user and the app are *both* on the internet, but only the app is **internet-facing** (reachable by domain). The database sits behind an internal boundary; S3 in the cloud boundary. Those boundaries drive every later decision.
+
+In a tool, a finished model looks like this — components, flows and boundaries on one canvas, ready to attach threats to:
+
+![Two example threat-model diagrams built in OWASP Threat Dragon, each showing components and flows](/assets/images/posts/appsec-devsecops/td-example-models.png)
+_Example threat models in OWASP Threat Dragon. Screenshot: OWASP Threat Dragon, Apache-2.0._
 
 ### Step 2 — Select the threats that actually apply
 
@@ -468,3 +478,6 @@ Next up, **Part 3: Hands-On Threat Modeling with Threat Dragon** — we rebuild 
 * [PASTA: Process for Attack Simulation and Threat Analysis](https://owasp.org/www-pdf-archive/AppSecEU2012_PASTA.pdf)
 * [NIST SP 800-154: Guide to Data-Centric System Threat Modeling](https://csrc.nist.gov/pubs/sp/800/154/ipd)
 * Book: Adam Shostack, *Threat Modeling: Designing for Security* (the four-question framework)
+
+> **Image credits:** the Threat Dragon screenshots are from the [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon) project documentation (Apache-2.0 licence).
+{: .prompt-info }
