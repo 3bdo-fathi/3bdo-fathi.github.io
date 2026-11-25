@@ -52,7 +52,21 @@ flowchart LR
 
 ### Tampering, concretely
 
-"Modify a request in transit" sounds abstract until you see it. An attacker on the path (open Wi-Fi, a malicious proxy) intercepts an unprotected request and rewrites it:
+"Modify a request in transit" sounds abstract until you see it. An attacker on the path (open Wi-Fi, a malicious proxy) sits between the user and the server, intercepts an unprotected request, and rewrites it before forwarding:
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant M as Attacker (on-path)
+    participant S as Server
+    U->>M: POST /transfer {to: alice, amount: 100}
+    Note over M: intercepts and rewrites the body
+    M->>S: POST /transfer {to: attacker, amount: 10000}
+    S-->>M: 200 OK (transfer done)
+    M-->>U: 200 OK (looks normal)
+```
+
+Here is the same thing as raw requests — what the user sent, and what the server actually received:
 
 ```http
 # Original request the user sent
@@ -168,9 +182,50 @@ flowchart LR
     AS --> DB[("Internal<br/>Database (encrypted)")]
 ```
 
-### Step 3 — The web server carries the most threats
+### Step 3 — Run STRIDE across every element
 
-When you run STRIDE across every element, one result is realistic and worth internalising: **the web server ends up with most of the threats.** That's not a quirk — it's the **exposed, internet-facing** component, so nearly every STRIDE category applies to it. Attack surface concentrates at the edge, which is also why the heaviest controls (WAF, TLS, rate limiting, hardening) live there.
+Just like the bookstore in Part 2, we take each element and tick the STRIDE letters that apply to its *type*. On a multi-tier app the pattern jumps out immediately:
+
+| Element | S | T | R | I | D | E | Notes |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | --- |
+| **User / Admin (actors)** | ✓ | | ✓ | | | | spoofed identity, denied actions |
+| **Web server (process, edge)** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | the exposed front door — every category |
+| **User ↔ Web (flow, crosses internet)** | | ✓ | | ✓ | ✓ | | MITM, token theft, flooding |
+| **Web ↔ App (flow)** | | ✓ | | ✓ | | ✓ | internal tampering, request smuggling |
+| **App server (process)** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | business logic, authz decisions |
+| **App ↔ DB (flow)** | | ✓ | | ✓ | | | SQLi, reading other tenants' rows |
+| **Internal DB (store)** | | ✓ | | ✓ | ✓ | | data tampering, PII disclosure |
+
+Count the ticks per element and the result is realistic and worth internalising: **the two internet-reachable components — the web server and the user↔web flow — carry the most threats.**
+
+```mermaid
+flowchart LR
+    W["Web server (edge)<br/>6 categories"]:::hot
+    A["App server<br/>6 categories"]:::warm
+    F["User ↔ Web flow<br/>3 categories"]:::warm
+    DB["Internal DB<br/>3 categories"]:::cool
+    U["Actors<br/>2 categories"]:::cool
+    classDef hot fill:#7f1d1d,stroke:#f87171,color:#fff
+    classDef warm fill:#78350f,stroke:#fbbf24,color:#fff
+    classDef cool fill:#14532d,stroke:#4ade80,color:#fff
+```
+
+That's not a quirk — the **exposed, internet-facing** components attract nearly every STRIDE category, which is exactly why the heaviest controls (WAF, TLS, rate limiting, hardening) live at the edge. **Attack surface concentrates where trust boundaries meet the internet.**
+
+### Step 3b — Why tiering matters: lateral movement
+
+Tiering isn't bureaucracy — it's what *contains* a breach. If an attacker compromises the exposed web server, segmentation decides whether that's the end or the beginning:
+
+```mermaid
+flowchart LR
+    ATT["Attacker"] -->|"1 - exploit the edge"| WS["Web server (DMZ)"]
+    WS -->|"2 - pivot inward"| AS["App server"]
+    AS -->|"3 - reach the data"| DB[("Database")]
+    WS -. "blocked by<br/>network segmentation" .-x AS
+    AS -. "blocked by<br/>least-privilege DB creds" .-x DB
+```
+
+Each dashed line is a control that **breaks the chain**: network segmentation stops the web server from freely reaching the app tier; least-privilege database credentials stop the app tier from dumping the whole database. Defence in depth means an attacker has to defeat *several* independent controls, not one.
 
 ### Step 4 — Threats and mitigations, per STRIDE
 
@@ -209,6 +264,64 @@ The full model also carries the rest of the categories; here's the summary a rev
 | Information disclosure | DB / traffic data leak | TLS, encryption at rest, least privilege | High |
 | Denial of service | login or site flooded | rate limiting, WAF, autoscaling | Medium |
 | Elevation of privilege | user reaches admin functions | server-side authorization on every action | High |
+
+### Step 4b — The other four categories, in code
+
+Spoofing and Tampering got worked examples above. Here are the remaining four, each as the concrete control a developer would actually write.
+
+**Repudiation → tamper-evident audit logging.** Repudiation is really a *logging* problem: can you prove who did what? Log security-relevant events as structured, append-only records — and never log secrets:
+
+```json
+{
+  "ts": "2026-11-25T10:14:32Z",
+  "event": "funds.transfer",
+  "actor_id": "u_8821",
+  "source_ip": "203.0.113.9",
+  "detail": { "to": "alice", "amount": 100 },
+  "request_id": "req_6f1c…",
+  "result": "success"
+}
+```
+
+Ship these to a store the app can't rewrite (append-only / WORM, or a SIEM), and for high-value actions, **sign** each entry so tampering is detectable. Now "wasn't me" has an answer.
+
+**Information disclosure → least privilege + encryption.** Don't let the app account read more than it needs; encrypt data in transit and at rest. A huge amount of disclosure risk disappears with one good `GRANT`:
+
+```sql
+-- The app connects as a role that can touch only what it must
+CREATE ROLE app_rw LOGIN PASSWORD '…';
+GRANT SELECT, INSERT, UPDATE ON orders, users TO app_rw;  -- no DROP, no DELETE, no admin
+REVOKE ALL ON pg_catalog.pg_authid FROM app_rw;           -- can't read password hashes
+```
+
+Pair that with TLS on every hop and encryption at rest, and a compromised app tier leaks far less.
+
+**Denial of service → rate limiting and shed load.** Protect expensive and auth endpoints, and let a WAF / CDN absorb volumetric floods:
+
+```nginx
+# Cap total request rate per IP, with a small burst
+limit_req_zone $binary_remote_addr zone=api:10m rate=20r/s;
+
+location /api/ {
+    limit_req zone=api burst=40 nodelay;   # 429 beyond the limit
+    limit_conn_status 429;
+    proxy_pass http://app_server;
+}
+```
+
+**Elevation of privilege → authorize every action, server-side.** The web app enforced in Part 2's IDOR fix applies here too: never trust a role or an object reference from the client. Check ownership and role on the server, on every request:
+
+```python
+def get_order(order_id, current_user):
+    order = db.orders.find(order_id)
+    if order is None:
+        abort(404)
+    if order.owner_id != current_user.id and not current_user.is_admin:
+        abort(403)                      # deny horizontal + vertical escalation
+    return order
+```
+
+Five categories, five controls — and the sixth (Tampering) covered earlier. That mapping from *abstract threat* to *line of code* is the entire value of the exercise.
 
 ### Step 5 — Export the report (as code)
 
