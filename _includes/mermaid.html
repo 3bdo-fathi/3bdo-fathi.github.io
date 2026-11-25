@@ -64,7 +64,7 @@
     cursor: pointer;
   }
   .mermaid-expand svg { display: inline-block !important; width: 14px !important; height: 14px !important; margin: 0 !important; }
-  .mermaid-expand:hover { border-color: var(--tac-green, #1d9bf0); color: var(--tac-green, #1d9bf0); }
+  .mermaid-expand:hover { border-color: var(--tac-green, #00ba7c); color: var(--tac-green, #00ba7c); }
   .mermaid-viewer {
     position: fixed;
     inset: 0;
@@ -159,13 +159,13 @@
   // (borders of primary nodes, sequence arrows). Same structure in both modes.
   function getMermaidConfig(dark) {
     const c = dark ? {
-      bg: '#000000', node: '#16181c', node2: '#0f1012', border: '#2f6f9e', line: '#71767b',
+      bg: '#000000', node: '#16181c', node2: '#0f1012', border: '#2f7f5e', line: '#71767b',
       text: '#e7e9ea', muted: '#8b98a5', cluster: '#0a0b0c', clusterBorder: '#2f3336',
-      note: '#1c1f23', noteBorder: '#3e4144', accent: '#1d9bf0', labelBg: '#000000'
+      note: '#1c1f23', noteBorder: '#3e4144', accent: '#00ba7c', labelBg: '#000000'
     } : {
-      bg: '#ffffff', node: '#f1f8fe', node2: '#ffffff', border: '#8ecdf7', line: '#536471',
+      bg: '#ffffff', node: '#eafaf3', node2: '#ffffff', border: '#86d9bd', line: '#536471',
       text: '#0f1419', muted: '#536471', cluster: '#f7f9f9', clusterBorder: '#e1e8ed',
-      note: '#fffbe6', noteBorder: '#e8d78a', accent: '#1a8cd8', labelBg: '#ffffff'
+      note: '#fffbe6', noteBorder: '#e8d78a', accent: '#059669', labelBg: '#ffffff'
     };
     return {
       startOnLoad: false,
@@ -213,7 +213,7 @@
         activationBkgColor: c.node2,
         activationBorderColor: c.accent,
         sequenceNumberColor: '#ffffff',
-        pie1: '#1d9bf0', pie2: '#00ba7c', pie3: '#fbbf24', pie4: '#f472b6', pie5: '#c084fc', pie6: '#2dd4bf'
+        pie1: '#818cf8', pie2: '#00ba7c', pie3: '#fbbf24', pie4: '#f472b6', pie5: '#c084fc', pie6: '#2dd4bf'
       }
     };
   }

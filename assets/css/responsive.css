@@ -238,7 +238,7 @@ html body .ed-table table:not(.rouge-table) td:first-child { color: var(--tac-te
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 :root:root .code-copy-btn:hover { background: #2a2d31; color: #e7e9ea; }
-:root:root .code-copy-btn.is-copied { color: #1d9bf0; }
+:root:root .code-copy-btn.is-copied { color: #00ba7c; }
 :root:root .code-copy-btn span { font-size: 0.78rem !important; }
 
 /* code area */

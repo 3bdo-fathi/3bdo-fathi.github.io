@@ -1602,7 +1602,7 @@ html body .channel-left, html body .channel-meta { min-width: 0 !important; }
 :root,
 html[data-mode="dark"],
 html[data-bs-theme="dark"] {
-  /* X (Twitter) "Lights out". --tac-green is the site accent (now X blue). */
+  /* X (Twitter) "Lights out" base. --tac-green is the site accent (terminal green). */
   --tac-bg: #000000;
   --tac-surface: #16181c;
   --tac-elevated: #202327;
@@ -1611,10 +1611,10 @@ html[data-bs-theme="dark"] {
   --tac-text: #e7e9ea;
   --tac-muted: #a3a8ad;
   --tac-faint: #71767b;
-  --tac-green: #1d9bf0;
-  --tac-border-glow: #1d9bf0;
-  --tac-green-glow: rgba(29, 155, 240, 0.14);
-  --tac-green-dim: #0b2a40;
+  --tac-green: #00ba7c;
+  --tac-border-glow: #00ba7c;
+  --tac-green-glow: rgba(0, 186, 124, 0.14);
+  --tac-green-dim: #06281d;
   --tac-accent-warn: #ffd400;
   --tac-danger: #f4212e;
 }
@@ -1629,10 +1629,10 @@ html[data-bs-theme="light"] {
   --tac-text: #0f1419;
   --tac-muted: #536471;
   --tac-faint: #6b7b86;
-  --tac-green: #1a8cd8;
-  --tac-border-glow: #1a8cd8;
-  --tac-green-glow: rgba(29, 155, 240, 0.10);
-  --tac-green-dim: #e8f5fd;
+  --tac-green: #059669;
+  --tac-border-glow: #059669;
+  --tac-green-glow: rgba(5, 150, 105, 0.10);
+  --tac-green-dim: #e6f7f0;
   --tac-accent-warn: #b88a00;
   --tac-danger: #e0245e;
 }
