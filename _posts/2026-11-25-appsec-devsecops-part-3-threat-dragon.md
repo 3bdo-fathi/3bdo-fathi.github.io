@@ -102,6 +102,9 @@ And, always, the server re-checks **authorization**: can *this* user move money 
 
 **[OWASP Threat Dragon](https://owasp.org/www-project-threat-dragon/)** is a free, open-source threat-modeling tool that implements **STRIDE**. The workflow is the same loop as any model: drop the DFD components, define trust boundaries and flows, identify threats per asset, attach mitigations — then export.
 
+![The OWASP Threat Dragon landing page, with the option to start a local session](/assets/images/posts/appsec-devsecops/td-landing.png)
+_The Threat Dragon landing page — run it in the browser with a local session, no account needed. Screenshot: OWASP Threat Dragon, Apache-2.0._
+
 ```mermaid
 flowchart LR
     M["Model the DFD<br/>(drag and drop)"] --> ID["Identify threats<br/>per STRIDE category"]
@@ -164,6 +167,11 @@ flowchart TD
     WS -->|"proxied request"| AS
     AS -->|"SQL query"| DB
 ```
+
+Threat Dragon lets you set properties on each flow that feed the threat analysis directly — whether it's **bidirectional** (two-way) and whether it crosses a **public network** or is **encrypted**:
+
+![The data flow properties panel in Threat Dragon, showing bidirectional, protocol, encrypted and public-network options](/assets/images/posts/appsec-devsecops/td-dataflow.png)
+_A data-flow's properties in Threat Dragon. "Bidirectional", "Encrypted" and "Public Network" map straight onto the threats that flow attracts. Screenshot: OWASP Threat Dragon, Apache-2.0._
 
 ### Step 2 — Trust boundaries
 
@@ -229,7 +237,12 @@ Each dashed line is a control that **breaks the chain**: network segmentation st
 
 ### Step 4 — Threats and mitigations, per STRIDE
 
-Each threat is filed under its STRIDE category, with a mitigation and a **priority**. Two worked entries, as built in the tool:
+Each threat is filed under its STRIDE category, with a mitigation and a **priority**. This is exactly the dialog you fill in for every threat — a title, the STRIDE **type**, a **status** (Open / Mitigated / N/A), a **severity**, and the **mitigation**:
+
+![The Edit Threat dialog in Threat Dragon showing type, status, severity and mitigation fields](/assets/images/posts/appsec-devsecops/td-edit-threat.png)
+_Threat Dragon's threat editor: STRIDE type, status, severity and mitigation — the fields that turn a diagram into a tracked risk list. Screenshot: OWASP Threat Dragon, Apache-2.0._
+
+Two worked entries, as built in the tool:
 
 **Spoofing — user impersonation via credential theft** *(Priority: High)*
 Attack paths: brute force, credential stuffing, token theft.
@@ -383,3 +396,6 @@ Next up, **Part 4: Secure SDLC** — turning the threats you've now found (acros
 * [OWASP Cheat Sheet: Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
 * [OWASP Cheat Sheet: Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 * [NIST SP 800-41: Guidelines on Firewalls (DMZ design)](https://csrc.nist.gov/pubs/sp/800/41/r1/final)
+
+> **Image credits:** the Threat Dragon screenshots are from the [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon) project documentation, used under the **Apache-2.0** licence.
+{: .prompt-info }
