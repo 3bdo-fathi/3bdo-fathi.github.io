@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-11-25 16:32 UTC",
+  "last_updated": "2026-11-26 01:21 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,90 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "Palo Alto Networks warns of Fragnesia flaw exploited in PAN-OS attacks",
+      "link": "https://www.bleepingcomputer.com/news/security/palo-alto-networks-warns-of-fragnesia-flaw-exploited-in-pan-os-attacks/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Threat actors are chaining exploits for the PHP2Shell and Fragnesia vulnerabilities to target Palo Alto Networks devices with management interfaces exposed to the internet. [...]",
+      "date": "Nov 25, 2026",
+      "iso_date": "2026-11-25T17:05:09-05:00",
+      "timestamp": 1795644309
+    },
+    {
+      "title": "1Password customer data stolen after employee GitHub account breach",
+      "link": "https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "1Password has disclosed a data breach after a an employee's corporate GitHub account was hacked and used to deploy malicious code to the company's backend services to steal customer data....",
+      "date": "Nov 25, 2026",
+      "iso_date": "2026-11-25T16:33:33-05:00",
+      "timestamp": 1795642413
+    },
+    {
+      "title": "Microsoft: China’s Salt Typhoon hackers are using Artex",
+      "link": "https://therecord.media/microsoft-china-salt-typhoon-using-artex-ai-tool",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Data Breach",
+      "desc": "An AI tool implicated in several high-profile breaches is rapidly being integrated into the hacking suites of groups from China and North Korea, Microsoft said.",
+      "date": "Nov 25, 2026",
+      "iso_date": "2026-11-25T21:18:00+00:00",
+      "timestamp": 1795641480
+    },
+    {
+      "title": "FIFA says hackers accessed ‘limited set of personal and business information’",
+      "link": "https://therecord.media/fifa-data-breach-limited",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Zero-Day / Exploit",
+      "desc": "The Switzerland-based international governing body for soccer says it's working with relevant authorities and law enforcement to investigate a recent breach.",
+      "date": "Nov 25, 2026",
+      "iso_date": "2026-11-25T20:40:00+00:00",
+      "timestamp": 1795639200
+    },
+    {
+      "title": "Italy and Switzerland warn of autonomous AI-driven cyberattacks",
+      "link": "https://www.bleepingcomputer.com/news/security/italy-and-switzerland-warn-of-autonomous-ai-driven-cyberattacks/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "AI Security",
+      "desc": "Swiss and Italian cybersecurity agencies are warning about automated cyberattacks powered by AI agents targeting organizations in the critical infrastructure sector. [...]",
+      "date": "Nov 25, 2026",
+      "iso_date": "2026-11-25T14:39:31-05:00",
+      "timestamp": 1795635571
+    },
+    {
+      "title": "Florida ransomware recovery CEO indicted for allegedly paying hacker ransoms",
+      "link": "https://therecord.media/ransomware-doj-indictment-recovery",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Ransomware",
+      "desc": "The CEO of a ransomware recovery firm was indicted by a federal grand jury over allegations he lied about his services and paid out ransoms to cybercriminals.",
+      "date": "Nov 25, 2026",
+      "iso_date": "2026-11-25T17:30:00+00:00",
+      "timestamp": 1795627800
+    },
+    {
+      "title": "Australia passes tough legislation requiring big tech to preempt foreseeable harms",
+      "link": "https://therecord.media/australia-passes-online-safety-legislation-preempt-harms",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "AI Security",
+      "desc": "The Digital Duty of Care Act sailed through Australia's Parliament. It will mandate that online providers establish protocols to protect users from threats of violence and rape as well as...",
+      "date": "Nov 25, 2026",
+      "iso_date": "2026-11-25T17:07:00+00:00",
+      "timestamp": 1795626420
+    },
     {
       "title": "CISA warns of critical unpatched flaw in Danfoss refrigeration controllers",
       "link": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-unpatched-flaw-in-danfoss-refrigeration-controllers/",
@@ -181,6 +265,18 @@
       "timestamp": 1795609808
     },
     {
+      "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+      "link": "https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Alerts",
+      "source_code": "CISA",
+      "badge_class": "src-cisa",
+      "tag": "Zero-Day / Exploit",
+      "desc": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2023-25914 Danfoss AK-SM 800A Series Path Travers...",
+      "date": "Nov 25, 2026",
+      "iso_date": "2026-11-25T12:00:00+00:00",
+      "timestamp": 1795608000
+    },
+    {
       "title": "Credential Remediation Is Slow When You Don’t Know What Will Break",
       "link": "https://thehackernews.com/2026/11/credential-remediation-is-slow-when-you.html",
       "source": "The Hacker News",
@@ -241,18 +337,6 @@
       "timestamp": 1795603207
     },
     {
-      "title": "Treasury's FinCEN takes systems offline after cybersecurity incident",
-      "link": "https://therecord.media/treasury-fincen-takes-systems-offline-after-cyber-incident",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "Cyber Intelligence",
-      "desc": "The Treasury Department has taken some systems offline after a cybersecurity incident that “resulted in unauthorized access to a limited subset of its systems.”",
-      "date": "Nov 25, 2026",
-      "iso_date": "2026-11-25T10:15:00+00:00",
-      "timestamp": 1795601700
-    },
-    {
       "title": "Hackers now exploit critical Drupal RCE flaw to hijack sites",
       "link": "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-critical-drupal-rce-flaw-to-hijack-sites/",
       "source": "BleepingComputer",
@@ -287,90 +371,6 @@
       "date": "Nov 25, 2026",
       "iso_date": "2026-11-25T09:05:13+00:00",
       "timestamp": 1795597513
-    },
-    {
-      "title": "Microsoft confirms authentication issues after November updates",
-      "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-authentication-issues-after-november-updates/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Microsoft has confirmed that customers may experience authentication issues after installing November security updates that address a high-severity remote code execution vulnerability. [...]",
-      "date": "Nov 25, 2026",
-      "iso_date": "2026-11-25T04:02:57-05:00",
-      "timestamp": 1795597377
-    },
-    {
-      "title": "Hackers reportedly breached CIA intelligence analysis system",
-      "link": "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breached-cia-intelligence-analysis-system/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Unknown attackers have reportedly breached an open-source intelligence analysis system at the US Central Intelligence Agency (CIA) [...]",
-      "date": "Nov 25, 2026",
-      "iso_date": "2026-11-25T02:45:03-05:00",
-      "timestamp": 1795592703
-    },
-    {
-      "title": "Hackers Compromise 24 Check Point Management Servers in Suspected AI-Driven Attack Campaign",
-      "link": "https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "AI Security",
-      "desc": "An unknown threat actor has been using artificial intelligence (AI)-driven offensive tooling in a campaign targeting Check Point Security Management servers, impacting 22 distinct organiz...",
-      "date": "Nov 25, 2026",
-      "iso_date": "2026-11-25T12:20:19+05:30",
-      "timestamp": 1795589419
-    },
-    {
-      "title": "Com-Affiliated Hackers Hijack Cloud Accounts via Vishing for Data Theft and Extortion",
-      "link": "https://thehackernews.com/2026/11/com-affiliated-hackers-hijack-cloud.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Cloud Security",
-      "desc": "Palo Alto Networks Unit 42 has disclosed that it's tracking and has responded to \"numerous waves of vishing attacks\" orchestrated by Com-affiliated threat actors since August 2026 that ha...",
-      "date": "Nov 25, 2026",
-      "iso_date": "2026-11-25T12:07:06+05:30",
-      "timestamp": 1795588626
-    },
-    {
-      "title": "Satellites Have a Ground-Level Cybersecurity Problem",
-      "link": "https://www.darkreading.com/cyber-risk/satellites-ground-level-cybersecurity-problem",
-      "source": "Dark Reading",
-      "source_code": "DarkReading",
-      "badge_class": "src-darkreading",
-      "tag": "Cyber Intelligence",
-      "desc": "Weaknesses in the ground-based infrastructure supporting satellite services are becoming more consequential as a new space race gathers pace.",
-      "date": "Nov 24, 2026",
-      "iso_date": "2026-11-24T22:05:34+00:00",
-      "timestamp": 1795557934
-    },
-    {
-      "title": "Webworm APT Slithers Into Networks With Customized SoftEther VPN",
-      "link": "https://www.darkreading.com/perimeter/webworm-slithers-customized-softether-vpn",
-      "source": "Dark Reading",
-      "source_code": "DarkReading",
-      "badge_class": "src-darkreading",
-      "tag": "Zero-Day / Exploit",
-      "desc": "The China-aligned espionage group rebuilt the open source VPN software from source, stripping out the artifacts that would normally expose it to defenders.",
-      "date": "Nov 24, 2026",
-      "iso_date": "2026-11-24T21:48:06+00:00",
-      "timestamp": 1795556886
-    },
-    {
-      "title": "Rackspace shuts down Spot cloud platform after security breach",
-      "link": "https://www.bleepingcomputer.com/news/security/rackspace-shuts-down-spot-cloud-platform-after-security-breach/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Data Breach",
-      "desc": "Rackspace is shutting down its Rackspace Spot cloud platform after a security breach allowed hackers to access customer Kubernetes clusters and secrets, giving customers until December 8 ...",
-      "date": "Nov 24, 2026",
-      "iso_date": "2026-11-24T16:37:30-05:00",
-      "timestamp": 1795556250
     }
   ]
 }
