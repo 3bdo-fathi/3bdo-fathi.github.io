@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-11-26 16:04 UTC",
+  "last_updated": "2026-11-27 01:20 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,66 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "OpenAI warns GPT-6.2 Astra will hit usage limits 40% faster because it fixed a bug",
+      "link": "https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "AI Security",
+      "desc": "OpenAI confirmed that it fixed a 'bug' that incorrectly discounted GPT-6.2 usage, which means you'll now hit GPT usage limits 40% faster than before. [...]",
+      "date": "Nov 26, 2026",
+      "iso_date": "2026-11-26T16:06:22-05:00",
+      "timestamp": 1795727182
+    },
+    {
+      "title": "ThreatsDay: 10M NGINX Services at Risk, 250+ Malicious Extensions, AI Server Hijacking + 17 More Stories",
+      "link": "https://thehackernews.com/2026/11/threatsday-250-rogue-extensions-10m.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "AI Security",
+      "desc": "A website can look perfectly fine to the person running it. Log out, visit the same page, and things might look different. Something similar is happening with browser extensions, where ev...",
+      "date": "Nov 27, 2026",
+      "iso_date": "2026-11-27T01:09:57+05:30",
+      "timestamp": 1795721997
+    },
+    {
+      "title": "NordVPN Black Friday Deal: Get 78% off VPN plans in 2026",
+      "link": "https://www.bleepingcomputer.com/news/security/nordvpn-black-friday-deal-get-78-percent-off-vpn-plans-in-2026/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Cyber Intelligence",
+      "desc": "NordVPN's 2026 Black Friday and Cyber Monday deal is now live, offering savings of up to 78% on VPN subscriptions, plus three extra months of protection. [...]",
+      "date": "Nov 26, 2026",
+      "iso_date": "2026-11-26T12:58:42-05:00",
+      "timestamp": 1795715922
+    },
+    {
+      "title": "Fake paid expert interviews impersonate brands to steal Google logins",
+      "link": "https://www.bleepingcomputer.com/news/apple/fake-paid-expert-interviews-impersonate-brands-to-steal-google-logins/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "AI Security",
+      "desc": "An ongoing phishing campaign dubbed \"GoodGuys\" impersonates major brands, including Google, Nvidia, Accenture, and SpaceX, to steal corporate Google and Okta credentials using fake invita...",
+      "date": "Nov 26, 2026",
+      "iso_date": "2026-11-26T12:15:27-05:00",
+      "timestamp": 1795713327
+    },
+    {
+      "title": "FIFA Says It Has Been Victim of a Cyberattack Accessing ‘Personal and Business Information’",
+      "link": "https://www.securityweek.com/fifa-says-it-has-been-victim-of-a-cyberattack-accessing-personal-and-business-information/",
+      "source": "SecurityWeek",
+      "source_code": "SecurityWeek",
+      "badge_class": "src-secweek",
+      "tag": "Cyber Intelligence",
+      "desc": "FIFA didn’t say when the cyberattack took place, or the precise nature of the hacked information. The post FIFA Says It Has Been Victim of a Cyberattack Accessing &#8216;Personal and Busi...",
+      "date": "Nov 26, 2026",
+      "iso_date": "2026-11-26T17:06:55+00:00",
+      "timestamp": 1795712815
+    },
     {
       "title": "Remus malware steals Gmail messages via fake Google Sheets extension",
       "link": "https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/",
@@ -265,18 +325,6 @@
       "timestamp": 1795626420
     },
     {
-      "title": "CISA warns of critical unpatched flaw in Danfoss refrigeration controllers",
-      "link": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-unpatched-flaw-in-danfoss-refrigeration-controllers/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) is warning about a critical vulnerability in Danfoss AK-SM 8xxA Series controllers used by food retailers to manage commer...",
-      "date": "Nov 25, 2026",
-      "iso_date": "2026-11-25T11:13:40-05:00",
-      "timestamp": 1795623220
-    },
-    {
       "title": "Attackers Target .NET Developers With Poisoned Job Assessments",
       "link": "https://www.darkreading.com/threat-intelligence/attackers-net-developers-poisoned-job-assessments",
       "source": "Dark Reading",
@@ -313,30 +361,6 @@
       "timestamp": 1795620027
     },
     {
-      "title": "More Pentests Without More Pentesters: Where AI Safely Helps",
-      "link": "https://www.bleepingcomputer.com/news/security/more-pentests-without-more-pentesters-where-ai-safely-helps/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "AI Security",
-      "desc": "Penetration testers spend a significant portion of their engagements on documentation, reporting, and other tasks outside of testing. PentestPad explains how AI can reduce this workload, ...",
-      "date": "Nov 25, 2026",
-      "iso_date": "2026-11-25T10:00:10-05:00",
-      "timestamp": 1795618810
-    },
-    {
-      "title": "InfraTrust warns of exploited supply chain flaws in network appliances",
-      "link": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-supply-chain-flaws-in-network-appliances/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Eclypsium's November InfraTrust report warns that most infrastructure security advisories addressing exploited vulnerabilities over the past month involve flaws in third-party software bu...",
-      "date": "Nov 25, 2026",
-      "iso_date": "2026-11-25T10:00:00-05:00",
-      "timestamp": 1795618800
-    },
-    {
       "title": "Cyber Insurers See New Divide: AI Defense 'Haves' & 'Have Nots'",
       "link": "https://www.darkreading.com/cybersecurity-operations/cyber-insurers-see-new-ai-divide",
       "source": "Dark Reading",
@@ -347,30 +371,6 @@
       "date": "Nov 25, 2026",
       "iso_date": "2026-11-25T15:00:00+00:00",
       "timestamp": 1795618800
-    },
-    {
-      "title": "ShinyHunters Claims Comeback, New Inception Group Rejects Alleged Ties",
-      "link": "https://www.securityweek.com/shinyhunters-claims-comeback-new-inception-group-rejects-alleged-ties/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "AI Security",
-      "desc": "An account tied to ShinyHunters announced the group’s return, as Okta spots possible links between Inception and ShinyHunters hackers. The post ShinyHunters Claims Comeback, New Inception...",
-      "date": "Nov 25, 2026",
-      "iso_date": "2026-11-25T14:15:25+00:00",
-      "timestamp": 1795616125
-    },
-    {
-      "title": "Latin America Sees Cyberattacks on Ports, Pipelines & Manufacturing",
-      "link": "https://www.darkreading.com/cyberattacks-data-breaches/latin-america-cyberattacks-ports-pipelines-manufacturing",
-      "source": "Dark Reading",
-      "source_code": "DarkReading",
-      "badge_class": "src-darkreading",
-      "tag": "Cyber Intelligence",
-      "desc": "From the Port of Santos in Brazil to a pipeline in Argentina, cyberattacks are increasingly affecting industrial systems throughout the region.",
-      "date": "Nov 25, 2026",
-      "iso_date": "2026-11-25T14:00:00+00:00",
-      "timestamp": 1795615200
     }
   ]
 }
