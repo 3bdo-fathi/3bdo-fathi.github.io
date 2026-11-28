@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-11-27 15:53 UTC",
+  "last_updated": "2026-11-28 00:54 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,66 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "pCloud confirms password manager hack after suspicious login alerts",
+      "link": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Cloud Security",
+      "desc": "The pCloud Pass password manager suffered a cyberattack, with users reporting that unknown devices had connected to their accounts even with two-factor authentication (2FA) enabled. [...]",
+      "date": "Nov 27, 2026",
+      "iso_date": "2026-11-27T14:26:04-05:00",
+      "timestamp": 1795807564
+    },
+    {
+      "title": "New Boston Scientific data breach exposes personal, medical info",
+      "link": "https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Medical technology company Boston Scientific is sending data breach notices to individuals affected by a cyberattack on the firm. [...]",
+      "date": "Nov 27, 2026",
+      "iso_date": "2026-11-27T13:57:42-05:00",
+      "timestamp": 1795805862
+    },
+    {
+      "title": "Unpatched Cacti zero-day with public PoC gives remote code execution",
+      "link": "https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Zero-Day / Exploit",
+      "desc": "A zero-day vulnerability in the Cacti network monitoring platform has been publicly disclosed, along with a proof-of-concept exploit that lets unauthenticated attackers execute commands o...",
+      "date": "Nov 27, 2026",
+      "iso_date": "2026-11-27T12:06:13-05:00",
+      "timestamp": 1795799173
+    },
+    {
+      "title": "Suspected Vietnam-Linked Hackers Target Southeast Asia in South China Sea Espionage Campaign",
+      "link": "https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Cyber Espionage",
+      "desc": "A Vietnam-sponsored hacking group has been attributed to attacks targeting Southeast Asian military, government, and legislative organizations with an aim to gather intelligence on South ...",
+      "date": "Nov 27, 2026",
+      "iso_date": "2026-11-27T22:06:11+05:30",
+      "timestamp": 1795797371
+    },
+    {
+      "title": "Matters.AI Lands India’s Largest Cybersecurity Pre-Series A Round to Fight AI Data Risks",
+      "link": "https://www.darkreading.com/cyber-risk/matters-india-cybersecurity-pre-series-ai-data-risks",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "AI Security",
+      "desc": "The security startup consolidates four legacy security tools into an autonomous platform that uses context-aware AI to trace sensitive data lineage, analyze user intent, and automatically...",
+      "date": "Nov 27, 2026",
+      "iso_date": "2026-11-27T15:27:20+00:00",
+      "timestamp": 1795793240
+    },
     {
       "title": "US Air Force cloud platform reportedly hacked in latest federal breach",
       "link": "https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/",
@@ -85,6 +145,18 @@
       "timestamp": 1795785300
     },
     {
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "link": "https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Alerts",
+      "source_code": "CISA",
+      "badge_class": "src-cisa",
+      "tag": "Zero-Day / Exploit",
+      "desc": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-120705 OSGeo GeoServer XML Injection Vuln...",
+      "date": "Nov 27, 2026",
+      "iso_date": "2026-11-27T12:00:00+00:00",
+      "timestamp": 1795780800
+    },
+    {
       "title": "Microsoft Store App Found Delivering Vinci RAT Capable of Remote System Control",
       "link": "https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html",
       "source": "The Hacker News",
@@ -145,18 +217,6 @@
       "timestamp": 1795774215
     },
     {
-      "title": "SAP confirms security incident after suspicious GitHub activity",
-      "link": "https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Cyber Intelligence",
-      "desc": "SAP has confirmed to BleepingComputer that it took urgent action to protect its customers after detecting suspicious activity in its IT environment. [...]",
-      "date": "Nov 27, 2026",
-      "iso_date": "2026-11-27T04:56:36-05:00",
-      "timestamp": 1795773396
-    },
-    {
       "title": "100,000 Potentially Impacted by Colorado Data Breach",
       "link": "https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/",
       "source": "SecurityWeek",
@@ -179,30 +239,6 @@
       "date": "Nov 27, 2026",
       "iso_date": "2026-11-27T14:59:30+05:30",
       "timestamp": 1795771770
-    },
-    {
-      "title": "Microsoft pushes emergency hotpatch to fix Windows Server crashes",
-      "link": "https://www.bleepingcomputer.com/news/microsoft/new-out-of-band-oob-emergency-hotpatch-fixes-windows-server-2025-crashes/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Cyber Intelligence",
-      "desc": "Microsoft has released an emergency hotpatch update to address Windows Server 2025 crashes triggered after installing this month's security hotpatch update (KB5131077). [...]",
-      "date": "Nov 27, 2026",
-      "iso_date": "2026-11-27T04:08:16-05:00",
-      "timestamp": 1795770496
-    },
-    {
-      "title": "New NFS2ROOT Linux flaw can let attackers gain root privileges",
-      "link": "https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "​A 12-year-old critical vulnerability in the Linux kernel's Network File System (NFS) server, tracked as CVE-2026-99362, allows remote attackers to gain root privileges. [...]",
-      "date": "Nov 27, 2026",
-      "iso_date": "2026-11-27T03:06:58-05:00",
-      "timestamp": 1795766818
     },
     {
       "title": "Hex Package Manager Warns of Potential Data Breach",
@@ -325,18 +361,6 @@
       "timestamp": 1795698246
     },
     {
-      "title": "Most Wanted: The Phishing Kits and Techniques Getting Past Security Controls",
-      "link": "https://thehackernews.com/2026/11/most-wanted-phishing-kits-and.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "AI Security",
-      "desc": "Every phishing attack has to get past email security, web filtering, and safe browsing before it reaches an employee. Some kits manage that far more often than others, and those are the k...",
-      "date": "Nov 26, 2026",
-      "iso_date": "2026-11-26T16:27:55+05:30",
-      "timestamp": 1795690675
-    },
-    {
       "title": "Cyprus Becomes Espionage Target for Iranian Hackers",
       "link": "https://www.darkreading.com/cyberattacks-data-breaches/cyprus-espionage-target-iranian-hackers",
       "source": "Dark Reading",
@@ -347,30 +371,6 @@
       "date": "Nov 26, 2026",
       "iso_date": "2026-11-26T08:00:00+00:00",
       "timestamp": 1795680000
-    },
-    {
-      "title": "UK’s long-awaited National Cyber Action Plan delayed until December",
-      "link": "https://therecord.media/britain-delays-national-cyber-action-plan-again",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "AI Security",
-      "desc": "Officials, who had planned to publish the document in mid-November, now aim to unveil the strategy for defending the wider economy against state-backed and criminal hackers on December 9.",
-      "date": "Nov 26, 2026",
-      "iso_date": "2026-11-26T00:00:00+00:00",
-      "timestamp": 1795651200
-    },
-    {
-      "title": "Attackers Target .NET Developers With Poisoned Job Assessments",
-      "link": "https://www.darkreading.com/threat-intelligence/attackers-net-developers-poisoned-job-assessments",
-      "source": "Dark Reading",
-      "source_code": "DarkReading",
-      "badge_class": "src-darkreading",
-      "tag": "Malware",
-      "desc": "Researchers discovered 13 malicious NuGet packages as part of a fake recruitment campaign that spreads malware and gives attackers access to developers' machines.",
-      "date": "Nov 25, 2026",
-      "iso_date": "2026-11-25T15:48:04+00:00",
-      "timestamp": 1795621684
     }
   ]
 }
