@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-11-28 00:54 UTC",
+  "last_updated": "2026-11-28 14:48 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,18 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts",
+      "link": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Cloud Security",
+      "desc": "Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack ...",
+      "date": "Nov 28, 2026",
+      "iso_date": "2026-11-28T13:38:11+05:30",
+      "timestamp": 1795853291
+    },
     {
       "title": "pCloud confirms password manager hack after suspicious login alerts",
       "link": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
@@ -335,18 +347,6 @@
       "date": "Nov 26, 2026",
       "iso_date": "2026-11-26T17:06:55+00:00",
       "timestamp": 1795712815
-    },
-    {
-      "title": "North Korea-Linked PolinRider Poisons Over 7,600 GitHub Repositories to Spread Malware",
-      "link": "https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Data Breach",
-      "desc": "The threat actors behind the PolinRider campaign have compromised over 7,600 GitHub repositories, in some cases planting a Python loader capable of delivering next-stage payloads, as evid...",
-      "date": "Nov 26, 2026",
-      "iso_date": "2026-11-26T20:43:41+05:30",
-      "timestamp": 1795706021
     },
     {
       "title": "Critical Juniper Session Smart Conductor Flaw Exploited in Attacks",
