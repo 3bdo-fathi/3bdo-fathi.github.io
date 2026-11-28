@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-11-28 14:48 UTC",
+  "last_updated": "2026-11-28 23:09 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,30 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "College Board confirms data breach after unauthorized password changes",
+      "link": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its acc...",
+      "date": "Nov 28, 2026",
+      "iso_date": "2026-11-28T12:45:59-05:00",
+      "timestamp": 1795887959
+    },
+    {
+      "title": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT",
+      "link": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware. [...]",
+      "date": "Nov 28, 2026",
+      "iso_date": "2026-11-28T10:32:49-05:00",
+      "timestamp": 1795879969
+    },
     {
       "title": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts",
       "link": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
@@ -181,18 +205,6 @@
       "timestamp": 1795780174
     },
     {
-      "title": "Microsoft removes WSUS server role in Windows Server 2028",
-      "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-removes-wsus-server-role-in-windows-server-2028/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Cyber Intelligence",
-      "desc": "Microsoft will remove the WSUS server role from Windows Server 2028, the next major release of its server operating system. [...]",
-      "date": "Nov 27, 2026",
-      "iso_date": "2026-11-27T06:18:36-05:00",
-      "timestamp": 1795778316
-    },
-    {
       "title": "In Other News: Tanker Cyberattacks, EU Quantum Act, New VirusTotal Capabilities",
       "link": "https://www.securityweek.com/in-other-news-tanker-cyberattacks-eu-quantum-act-new-virustotal-capabilities/",
       "source": "SecurityWeek",
@@ -215,18 +227,6 @@
       "date": "Nov 27, 2026",
       "iso_date": "2026-11-27T16:02:18+05:30",
       "timestamp": 1795775538
-    },
-    {
-      "title": "Drupal warns of new site takeover flaw exploited in attacks",
-      "link": "https://www.bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "The Drupal security team says attackers are exploiting a second critical vulnerability that lets them breach and hijack unpatched websites. [...]",
-      "date": "Nov 27, 2026",
-      "iso_date": "2026-11-27T05:10:15-05:00",
-      "timestamp": 1795774215
     },
     {
       "title": "100,000 Potentially Impacted by Colorado Data Breach",

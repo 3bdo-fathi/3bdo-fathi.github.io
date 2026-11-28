@@ -1,13 +1,30 @@
 {
   "catalog_version": "2026.11.28",
   "total_catalog_count": 24,
-  "last_updated": "2026-11-28 14:48 UTC",
+  "last_updated": "2026-11-28 23:09 UTC",
   "sources": [
     "CISA KEV (Actively Exploited)",
     "GitHub Advisory Database (GHSA Criticals)",
     "NIST NVD"
   ],
   "advisories": [
+    {
+      "id": "CVE-2026-138082",
+      "source": "GitHub GHSA",
+      "source_code": "GHSA",
+      "vendor": "OpenSource",
+      "product": "Package",
+      "name": "A vulnerability has been found in Tenda AC10U 15.03.06.48_multi_TDE01. This vulnerability affects...",
+      "desc": "A vulnerability has been found in Tenda AC10U 15.03.06.48_multi_TDE01. This vulnerability affects...",
+      "date": "Nov 28, 2026",
+      "raw_date": "2026-11-28",
+      "tag": "Critical RCE",
+      "severity": "HIGH",
+      "score": "CVSS 9.8",
+      "trend": "▲ SURGE",
+      "trend_class": "trend-warning",
+      "link": "https://github.com/advisories/GHSA-fmg4-9mxh-pxj2"
+    },
     {
       "id": "CVE-2026-138005",
       "source": "GitHub GHSA",
@@ -245,23 +262,6 @@
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
       "link": "https://github.com/advisories/GHSA-85vr-596v-fxx3"
-    },
-    {
-      "id": "CVE-2026-124981",
-      "source": "GitHub GHSA",
-      "source_code": "GHSA",
-      "vendor": "OpenSource",
-      "product": "Package",
-      "name": "A vulnerability has been identified in Mendix OIDC Provider (Mendix 10 compatible) (All versions ...",
-      "desc": "A vulnerability has been identified in Mendix OIDC Provider (Mendix 10 compatible) (All versions ...",
-      "date": "Nov 27, 2026",
-      "raw_date": "2026-11-27",
-      "tag": "Critical RCE",
-      "severity": "HIGH",
-      "score": "CVSS 9.8",
-      "trend": "▲ SURGE",
-      "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-jhqq-r4p8-hffj"
     },
     {
       "id": "CVE-2026-103406",
