@@ -1,13 +1,30 @@
 {
   "catalog_version": "2026.11.29",
   "total_catalog_count": 24,
-  "last_updated": "2026-11-29 04:47 UTC",
+  "last_updated": "2026-11-29 14:48 UTC",
   "sources": [
     "CISA KEV (Actively Exploited)",
     "GitHub Advisory Database (GHSA Criticals)",
     "NIST NVD"
   ],
   "advisories": [
+    {
+      "id": "CVE-2026-138165",
+      "source": "GitHub GHSA",
+      "source_code": "GHSA",
+      "vendor": "OpenSource",
+      "product": "Package",
+      "name": "A flaw has been found in D-Link R15 up to 1.22. Affected is an unknown function of the file ...",
+      "desc": "A flaw has been found in D-Link R15 up to 1.22. Affected is an unknown function of the file ...",
+      "date": "Nov 29, 2026",
+      "raw_date": "2026-11-29",
+      "tag": "Critical RCE",
+      "severity": "HIGH",
+      "score": "CVSS 9.8",
+      "trend": "▲ SURGE",
+      "trend_class": "trend-warning",
+      "link": "https://github.com/advisories/GHSA-rcxx-rqp4-92pc"
+    },
     {
       "id": "CVE-2026-138091",
       "source": "GitHub GHSA",
@@ -245,23 +262,6 @@
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
       "link": "https://github.com/advisories/GHSA-9xxg-pfx4-gxx2"
-    },
-    {
-      "id": "CVE-2026-85258",
-      "source": "GitHub GHSA",
-      "source_code": "GHSA",
-      "vendor": "OpenSource",
-      "product": "Package",
-      "name": "A Missing Authorization vulnerability in the private console API in Google Cloud Vertex AI ...",
-      "desc": "A Missing Authorization vulnerability in the private console API in Google Cloud Vertex AI ...",
-      "date": "Nov 27, 2026",
-      "raw_date": "2026-11-27",
-      "tag": "Critical RCE",
-      "severity": "HIGH",
-      "score": "CVSS 9.8",
-      "trend": "▲ SURGE",
-      "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-v8hh-3g3q-46jx"
     },
     {
       "id": "CVE-2026-103406",
