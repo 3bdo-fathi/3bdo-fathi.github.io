@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-11-29 14:48 UTC",
+  "last_updated": "2026-11-29 23:33 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,18 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "New Balance Japan suffers breach exposing 3.7 million customer records",
+      "link": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store. [...]",
+      "date": "Nov 29, 2026",
+      "iso_date": "2026-11-29T10:16:42-05:00",
+      "timestamp": 1795965402
+    },
     {
       "title": "Webz.io launches self-service dark web APIs with free monthly credits",
       "link": "https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/",
@@ -143,18 +155,6 @@
       "date": "Nov 27, 2026",
       "iso_date": "2026-11-27T10:09:40-05:00",
       "timestamp": 1795792180
-    },
-    {
-      "title": "Your Firewall Isn't Enough: The Hidden Risk of Unmanaged VMs",
-      "link": "https://www.bleepingcomputer.com/news/security/your-firewall-isnt-enough-the-hidden-risk-of-unmanaged-vms/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "AI Security",
-      "desc": "Forgotten virtual machines, unpatched servers, and excessive access permissions can create security blind spots across IT infrastructure. ISPsystem explains how centralized infrastructure...",
-      "date": "Nov 27, 2026",
-      "iso_date": "2026-11-27T10:00:10-05:00",
-      "timestamp": 1795791610
     },
     {
       "title": "Japan’s education ministry discloses breach of government procurement system",
