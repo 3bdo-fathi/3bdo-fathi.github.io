@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-05 05:24 UTC",
+  "last_updated": "2026-12-05 14:57 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,78 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "CTM360: Fake Google Play and App Store pages push casino scams",
+      "link": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Cyber Intelligence",
+      "desc": "[...]",
+      "date": "Dec 05, 2026",
+      "iso_date": "2026-12-05T09:10:19-05:00",
+      "timestamp": 1796479819
+    },
+    {
+      "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
+      "link": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "AI Security",
+      "desc": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, startin...",
+      "date": "Dec 05, 2026",
+      "iso_date": "2026-12-05T16:47:01+05:30",
+      "timestamp": 1796469421
+    },
+    {
+      "title": "The State of Cybersecurity in the Age of AI",
+      "link": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Cloud Security",
+      "desc": "Insights and innovations from the companies shaping what comes next Featuring: Cybersecurity is entering a period of rapid change. Cloud environments, interconnected applications, digital...",
+      "date": "Dec 05, 2026",
+      "iso_date": "2026-12-05T16:46:48+05:30",
+      "timestamp": 1796469408
+    },
+    {
+      "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
+      "link": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Zero-Day / Exploit",
+      "desc": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabi...",
+      "date": "Dec 05, 2026",
+      "iso_date": "2026-12-05T16:34:59+05:30",
+      "timestamp": 1796468699
+    },
+    {
+      "title": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
+      "link": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Malware",
+      "desc": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new f...",
+      "date": "Dec 05, 2026",
+      "iso_date": "2026-12-05T11:25:22+05:30",
+      "timestamp": 1796450122
+    },
+    {
+      "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
+      "link": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Zero-Day / Exploit",
+      "desc": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure A...",
+      "date": "Dec 05, 2026",
+      "iso_date": "2026-12-05T11:21:09+05:30",
+      "timestamp": 1796449869
+    },
     {
       "title": "G.SKILL website hacked to distribute malware in software downloads",
       "link": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
@@ -289,18 +361,6 @@
       "timestamp": 1796384041
     },
     {
-      "title": "ARTEX Was Taken Down But 7,596 New Consoles Showed Up Anyway",
-      "link": "https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "On October 8, 2026, the developer behind ARTEX pulled the project from GitHub and said it would go closed source. By then, security vendors had already tied the LLM-driven penetration tes...",
-      "date": "Dec 04, 2026",
-      "iso_date": "2026-12-04T16:31:47+05:30",
-      "timestamp": 1796382107
-    },
-    {
       "title": "JetBrains TeamCity Vulnerability Exploited One Day After Disclosure",
       "link": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/",
       "source": "SecurityWeek",
@@ -311,66 +371,6 @@
       "date": "Dec 04, 2026",
       "iso_date": "2026-12-04T10:51:24+00:00",
       "timestamp": 1796381484
-    },
-    {
-      "title": "Hackers now exploiting critical Veeam flaws patched in August",
-      "link": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security. [...]",
-      "date": "Dec 04, 2026",
-      "iso_date": "2026-12-04T05:50:25-05:00",
-      "timestamp": 1796381425
-    },
-    {
-      "title": "UK Advances Targeted Ransomware Payment Ban",
-      "link": "https://www.securityweek.com/uk-advances-targeted-ransomware-payment-ban/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "Ransomware",
-      "desc": "Public sector organizations and critical infrastructure operators will be banned from paying ransoms, and larger firms must report attacks. The post UK Advances Targeted Ransomware Paymen...",
-      "date": "Dec 04, 2026",
-      "iso_date": "2026-12-04T10:42:06+00:00",
-      "timestamp": 1796380926
-    },
-    {
-      "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
-      "link": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "AI Security",
-      "desc": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, startin...",
-      "date": "Dec 04, 2026",
-      "iso_date": "2026-12-04T15:26:39+05:30",
-      "timestamp": 1796378199
-    },
-    {
-      "title": "Meta faces massive EU fine over Facebook, Instagram scam ads",
-      "link": "https://www.bleepingcomputer.com/news/security/meta-faces-massive-eu-fine-over-facebook-instagram-scam-ads/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "AI Security",
-      "desc": "The European Commission warned Meta on Thursday that it could face a fine of up to 6% of its total worldwide annual turnover for failing to protect Instagram and Facebook users from milli...",
-      "date": "Dec 04, 2026",
-      "iso_date": "2026-12-04T04:44:22-05:00",
-      "timestamp": 1796377462
-    },
-    {
-      "title": "New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets",
-      "link": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecur...",
-      "date": "Dec 04, 2026",
-      "iso_date": "2026-12-04T12:56:58+05:30",
-      "timestamp": 1796369218
     }
   ]
 }
