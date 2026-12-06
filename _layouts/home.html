@@ -43,14 +43,15 @@ layout: default
   {% assign lead_post = posts.first %}
   <section class="lp-hero" aria-labelledby="ed-hero-title">
     <div class="lp-hero-text">
-      <span class="lp-eyebrow"><span class="lp-dot" aria-hidden="true"></span>Offensive security notebook</span>
-      <h1 class="lp-title" id="ed-hero-title">Offensive security,<br><em>explained in&nbsp;depth.</em></h1>
+      <span class="lp-eyebrow"><span class="lp-dot" aria-hidden="true"></span>Personal security &amp; tech notebook</span>
+      <h1 class="lp-title" id="ed-hero-title">Ideas and experiments,<br><em>explained in&nbsp;depth.</em></h1>
       <p class="lp-lede">
-        Book breakdowns, lab walkthroughs and field notes on Active Directory, Android internals,
-        OSINT, reverse engineering and social engineering. Written by Abdulrahman M. Fathi, with sources you can follow.
+        A personal space for sharing knowledge, ideas, technical insights, practical experiments
+        and lessons learned along the way — exploring technology, cybersecurity, software and
+        everything worth learning. Written by Abdulrahman M. Fathi.
       </p>
       <div class="lp-actions">
-        {% if lead_post %}<a class="ed-btn ed-btn-primary lp-btn" href="{{ lead_post.url | relative_url }}">Start reading</a>{% endif %}
+        <a class="ed-btn ed-btn-primary lp-btn" href="{{ '/start-here/' | relative_url }}">Start here</a>
         <a class="ed-btn lp-btn" href="{{ '/archives/' | relative_url }}">Browse writeups</a>
         <button type="button" class="ed-btn ed-btn-search lp-search" id="btn-focus-cli" aria-haspopup="dialog" data-open-search>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -66,14 +67,33 @@ layout: default
       </dl>
     </div>
 
-    <div class="lp-stack" aria-label="Latest covers">
-      {% for post in posts limit: 3 %}
-        {% assign c_img = post.image.dark | default: post.image.path | default: post.image | default: "/assets/images/default-cover.png" %}
-        <a class="lp-stack-card lp-stack-{{ forloop.index }}" href="{{ post.url | relative_url }}" {% unless forloop.first %}tabindex="-1" aria-hidden="true"{% endunless %}>
-          <img src="{{ c_img }}" alt="{% if forloop.first %}{{ post.title | xml_escape }}{% endif %}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
-          {% if forloop.first %}<span class="lp-stack-label">Latest · {{ post.date | date: "%b %d" }}</span>{% endif %}
-        </a>
+    {% if lead_post %}
+      {% assign f_img = lead_post.image.dark | default: lead_post.image.path | default: lead_post.image | default: "/assets/images/default-cover.png" %}
+      <a class="lp-feature" href="{{ lead_post.url | relative_url }}" aria-label="Latest writeup: {{ lead_post.title | xml_escape }}">
+        <span class="lp-feature-frame">
+          <img class="lp-feature-img" src="{{ f_img }}" alt="{{ lead_post.title | xml_escape }}" fetchpriority="high" decoding="async">
+        </span>
+        <span class="lp-feature-cap">
+          <span class="lp-feature-tag"><span class="lp-feature-pip" aria-hidden="true"></span>Latest · {{ lead_post.date | date: "%b %d, %Y" }}</span>
+          <span class="lp-feature-go">Read the writeup &rarr;</span>
+        </span>
+      </a>
+    {% endif %}
+  </section>
+
+  <!-- ── Latest writeups ───────────────────────────────── -->
+  <section class="mg-section" aria-labelledby="lp-latest-title">
+    <div class="mg-section-head">
+      <h2 class="mg-section-title" id="lp-latest-title">Latest writeups</h2>
+      <a class="mg-section-link" href="{{ '/archives/' | relative_url }}">All {{ posts.size }} writeups &rarr;</a>
+    </div>
+    <div class="mg-grid">
+      {% for post in posts offset: 1 limit: 6 %}
+        {% include mg-card.html post=post %}
       {% endfor %}
+    </div>
+    <div class="mg-more">
+      <a class="ed-btn ed-btn-primary" href="{{ '/archives/' | relative_url }}">Browse all {{ posts.size }} writeups</a>
     </div>
   </section>
 
@@ -105,23 +125,6 @@ layout: default
     </div>
   </section>
 
-  <!-- ── Latest ────────────────────────────────────────── -->
-  <section class="mg-section" aria-labelledby="lp-latest-title">
-    <div class="mg-section-head">
-      <h2 class="mg-section-title" id="lp-latest-title">Latest</h2>
-      <a class="mg-section-link" href="{{ '/archives/' | relative_url }}">All {{ posts.size }} writeups &rarr;</a>
-    </div>
-    <div class="mg-lead">
-      {% if lead_post %}{% include mg-card.html post=lead_post variant="lead" %}{% endif %}
-      <div class="mg-side">
-        <h3 class="mg-side-head">Just published</h3>
-        {% for post in posts offset: 1 limit: 4 %}
-          {% include mg-card.html post=post variant="side" %}
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
   <!-- ── Series shelf ──────────────────────────────────── -->
   <section class="mg-section" id="series" aria-labelledby="mg-series-title">
     <div class="mg-section-head">
@@ -150,22 +153,6 @@ layout: default
           </span>
         </a>
       {% endfor %}
-    </div>
-  </section>
-
-  <!-- ── More writeups ─────────────────────────────────── -->
-  <section class="mg-section" id="writeups" aria-labelledby="mg-latest-title">
-    <div class="mg-section-head">
-      <h2 class="mg-section-title" id="mg-latest-title">More writeups</h2>
-      <a class="mg-section-link" href="{{ '/archives/' | relative_url }}">All {{ posts.size }} writeups &rarr;</a>
-    </div>
-    <div class="mg-grid">
-      {% for post in posts offset: 5 limit: 6 %}
-        {% include mg-card.html post=post %}
-      {% endfor %}
-    </div>
-    <div class="mg-more">
-      <a class="ed-btn ed-btn-primary" href="{{ '/archives/' | relative_url }}">Browse all {{ posts.size }} writeups</a>
     </div>
   </section>
 
@@ -218,13 +205,13 @@ layout: default
   <section class="mg-section" aria-label="More from the site">
     <div class="ed-cta-grid">
       <a class="ed-cta" href="{{ '/roadmaps/' | relative_url }}">
-        <div class="ed-cta-num">{{ stat_hub_total }}</div>
+        <span class="ed-cta-eyebrow">Learn</span>
         <div class="ed-cta-title">Roadmaps &amp; resources</div>
         <p>{{ stat_hub_roadmaps }} learning roadmaps and {{ stat_hub_resources }} hand-picked tools, labs and references, sorted by topic.</p>
         <span class="ed-series-go">Open the hub &rarr;</span>
       </a>
       <a class="ed-cta" href="{{ '/thanks/' | relative_url }}">
-        <div class="ed-cta-num">{{ stat_contributors }}</div>
+        <span class="ed-cta-eyebrow">Community</span>
         <div class="ed-cta-title">Contributors &amp; supporters</div>
         <p>The researchers who reviewed and added to the material, and everyone who helps keep the labs and hosting running.</p>
         <span class="ed-series-go">Meet them &amp; support the work &rarr;</span>

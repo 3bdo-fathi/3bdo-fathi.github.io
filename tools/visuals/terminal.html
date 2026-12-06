@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Readex+Pro:wght@500;600&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #060911; }
+
+  #frame {
+    width: 1120px;
+    background: #0b0f17;
+    border: 1px solid #1c2534;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .bar {
+    display: flex; align-items: center; gap: 14px;
+    padding: 13px 18px;
+    background: #0d1320;
+    border-bottom: 1px solid #1c2534;
+  }
+  .dots { display: flex; gap: 8px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.r { background: #f4212e; } .dot.y { background: #e0a106; } .dot.g { background: #00ba7c; }
+  .title { font: 500 13.5px "JetBrains Mono", monospace; color: #8b98a5; letter-spacing: .01em; }
+  .title .path { color: #5a6676; }
+
+  .body { padding: 22px 26px 26px; font: 400 16px/1.72 "JetBrains Mono", monospace; }
+
+  .row { white-space: pre-wrap; word-break: break-word; }
+  .gap { height: 14px; }
+
+  .prompt { color: #2f7cf4; font-weight: 600; }  /* $ */
+  .user   { color: #00ba7c; font-weight: 600; }
+  .cmd    { color: #e7ecf3; }
+  .flag   { color: #ffb020; }
+  .out    { color: #9aa6b4; }
+  .dim    { color: #5a6676; }
+  .leak   { color: #f4212e; font-weight: 600; }
+  .add    { color: #00ba7c; }
+  .del    { color: #f4212e; }
+  .ok     { color: #00ba7c; font-weight: 600; }
+  .warn   { color: #e0a106; font-weight: 600; }
+  .key    { color: #818cf8; font-weight: 600; }
+  .label  { color: #2f7cf4; font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="frame"></div>
+<script>
+  const esc = s => String(s == null ? '' : s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  // inline spans: [[cls:text]]
+  const span = s => esc(s).replace(/\[\[(\w+):(.*?)\]\]/g, (_, c, t) => `<span class="${c}">${t}</span>`);
+
+  window.render = async function (d) {
+    const f = document.getElementById('frame');
+    let rows = '';
+    for (const r of (d.rows || [])) {
+      if (r.gap) { rows += `<div class="gap"></div>`; continue; }
+      if (r.cmd != null) {
+        rows += `<div class="row"><span class="user">${esc(d.user || 'analyst@lab')}</span><span class="dim">:</span><span class="label">~/app</span><span class="dim">$ </span><span class="cmd">${span(r.cmd)}</span></div>`;
+      } else {
+        rows += `<div class="row ${r.cls || 'out'}">${span(r.out == null ? '' : r.out)}</div>`;
+      }
+    }
+    const title = d.title || 'bash';
+    f.innerHTML =
+      `<div class="bar"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>` +
+      `<div class="title">${span(title)}</div></div>` +
+      `<div class="body">${rows}</div>`;
+  };
+</script>
+</body>
+</html>

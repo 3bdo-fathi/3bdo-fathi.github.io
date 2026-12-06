@@ -16,9 +16,6 @@ The cheapest vulnerability to fix is the one you never write. **Threat modeling*
 
 This is Part 2. We'll define threat modeling properly, see exactly where it sits in the lifecycle, learn the building blocks (data flow diagrams, trust boundaries), compare the major frameworks, and then **build a complete model for a bookstore web app** — a worked scenario carried all the way to code — mapping each component to concrete threats and mitigations.
 
-> **About this series:** this is my complete, self-contained study guide to **Application Security & DevSecOps** — written to teach the *subject*, not to transcribe a video. It grows from the Arabic *"AppSec & DevOps بالعربي"* course by **Mohamed Talaat** (AppSec Academy), re-explained in English, corrected where the captions slipped, and expanded with diagrams, worked code and authoritative sources (OWASP, NIST, Microsoft) so each part stands on its own as a reference.
-{: .prompt-info }
-
 ---
 
 ## Key Takeaways
@@ -32,7 +29,7 @@ This is Part 2. We'll define threat modeling properly, see exactly where it sits
 
 ---
 
-## What Threat Modeling Is
+## What is threat modeling?
 
 > Threat modeling is the process of **identifying the potential threats facing your application or system before attackers find them.**
 
@@ -57,7 +54,7 @@ Everything that follows is just these four questions, made concrete.
 
 ---
 
-## Why Bother — The Business Case
+## Why bother? The business case
 
 Threat modeling is not box-ticking. It pays for itself:
 
@@ -68,7 +65,7 @@ Threat modeling is not box-ticking. It pays for itself:
 
 ---
 
-## Where It Sits in the SDLC
+## Where does it sit in the SDLC?
 
 Threat modeling happens in the **design phase** — whatever methodology you run (Waterfall, Agile, DevOps). The phases are roughly the same: *analysis → design → development → testing → deployment → maintenance*. The model is built while the design is still on the whiteboard: data flows drawn, use cases and user stories defined, **before code is written.**
 
@@ -87,7 +84,7 @@ The AppSec engineer sits with that design and models the risk of each step. Doin
 
 ---
 
-## The Building Blocks and the DFD
+## What are the building blocks (and the DFD)?
 
 A threat model is drawn from four kinds of building block. Get these right and the rest follows.
 
@@ -142,7 +139,7 @@ _The DFD building blocks in OWASP Threat Dragon — Process, Store, Actor and Da
 
 ---
 
-## The Frameworks
+## Which frameworks can you use?
 
 Four well-known frameworks exist; each works differently and suits a different audience. This series focuses on **STRIDE**.
 
@@ -339,7 +336,7 @@ In the Pro version of Threat Canvas you can also **commit the model to Git** —
 
 ---
 
-## Scoring and Prioritising Threats
+## How do you score and prioritise threats?
 
 You will always find more threats than you can fix at once, so each one needs a **priority**. The simplest, most durable model is:
 
@@ -371,7 +368,7 @@ The **risk threshold** is just a line drawn on this matrix: "we fix critical and
 
 ---
 
-## Threat Libraries: Don't Start from Scratch
+## Which threat libraries can you reuse?
 
 You don't have to invent threats from memory. Mature programs map their models onto **public libraries**, which also makes findings comparable across teams:
 
@@ -392,7 +389,7 @@ Mapping our bookstore threats makes this concrete:
 
 ---
 
-## Threat Modeling at DevOps Speed
+## How do you threat model at DevOps speed?
 
 A whiteboard model that is drawn once and never touched again rots as the code changes. In a DevOps world the fix is **continuous, lightweight threat modeling** — a small model updated on every meaningful change, and where possible, **threat-model-as-code**: the model lives in the repo as text, is reviewed in pull requests, and can even run in CI.
 
@@ -427,7 +424,7 @@ Because it's code, the model is diffable, reviewable, and version-controlled —
 
 ---
 
-## From Threats to Security Requirements
+## How do threats become security requirements?
 
 A threat model's real output isn't a diagram — it's a set of **requirements** the team now has to meet. Each threat becomes a testable "the system shall…" statement, ideally pinned to a line in the **[OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)**:
 
@@ -463,7 +460,33 @@ Those requirements are the hand-off into **Part 3 (Secure SDLC)**, where they be
 - Model a real app you know, end to end: draw the DFD, run STRIDE per element, and produce a triaged risk list.
 - Read the **[OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)** and compare your model to its checklist.
 
-Next up, **Part 3: Hands-On Threat Modeling with Threat Dragon** — we rebuild a model in a second, open-source tool, go deeper on STRIDE from the attacker's side, and model a realistic multi-tier (DMZ) architecture.
+---
+
+## Frequently Asked Questions
+
+**What four questions does threat modeling answer?**  
+Adam Shostack's canonical set: *What are we building?* (draw the DFD), *What can go wrong?* (find threats with STRIDE), *What are we going to do about it?* (mitigate, accept or defer), and *Did we do a good job?* (review and iterate). Every method is just these four questions made concrete.
+
+**What does STRIDE stand for?**  
+Spoofing (breaks authentication), Tampering (integrity), Repudiation (non-repudiation), Information disclosure (confidentiality), Denial of service (availability), and Elevation of privilege (authorization). Each letter maps to a security property it violates and to the DFD elements it usually applies to, turning "what can go wrong?" into a per-element checklist.
+
+**When in the lifecycle should I threat model?**  
+In the **design phase**, while the architecture is still on the whiteboard — before code is written. That's exactly what "shift left" means in practice. And it's not one-and-done: revisit the model whenever the architecture changes, because a model that no longer tracks the system is worse than none.
+
+**Why do trust boundaries matter so much?**  
+A trust boundary is the edge where the level of trust changes — internet vs internal, cloud vs on-prem. Threats concentrate on the flows that *cross* these lines, so marking every crossing before hunting threats is where you'll spend most of your analysis and find most of your real findings.
+
+**How do I decide which threats to fix first?**  
+Score each with **Risk = Likelihood × Impact**, plot them on a risk matrix, and draw a threshold line (e.g. "fix critical and high now, accept the rest this release"). SQL injection on a PII database is high/high — fix now; clickjacking on a page with no sensitive action may be low/low — accept and document.
+
+---
+
+## Related
+
+- **[Part 1: Introduction and Roadmap](/posts/appsec-devsecops-part-1-introduction-and-roadmap/)** — where threat modeling sits in the wider AppSec picture and the "shift left" argument behind it.
+- **[Part 3: Hands-On Threat Modeling with Threat Dragon](/posts/appsec-devsecops-part-3-threat-dragon/)** — the next part: rebuilding a model in a second open-source tool and modeling a multi-tier architecture.
+- **[Part 11: Secure Design Principles](/posts/appsec-devsecops-part-11-secure-design-principles/)** — the design rules (least privilege, defense in depth) that turn threat-model findings into durable controls.
+- **[OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)** — the authoritative checklist to compare your model against.
 
 ---
 
@@ -481,3 +504,7 @@ Next up, **Part 3: Hands-On Threat Modeling with Threat Dragon** — we rebuild 
 
 > **Image credits:** the Threat Dragon screenshots are from the [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon) project documentation (Apache-2.0 licence).
 {: .prompt-info }
+
+---
+
+Next up, **[Part 3: Hands-On Threat Modeling with Threat Dragon](/posts/appsec-devsecops-part-3-threat-dragon/)** — we rebuild a model in a second, open-source tool, go deeper on STRIDE from the attacker's side, and model a realistic multi-tier (DMZ) architecture.

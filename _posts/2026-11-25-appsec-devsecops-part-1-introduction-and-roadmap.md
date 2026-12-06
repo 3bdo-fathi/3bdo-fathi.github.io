@@ -16,7 +16,7 @@ Most people enter security from the **offensive** side: they learn to *find* vul
 
 This is Part 1: the introduction. It frames the whole journey — what AppSec and DevSecOps are, how the roles differ, the big ideas you need up front, the roadmap of everything we'll cover, and the tooling landscape — with diagrams and references you can keep going back to.
 
-> **About this series:** this is my complete, self-contained study guide to **Application Security & DevSecOps** — written to teach the *subject*, not to transcribe a video. It grows from the Arabic *"AppSec & DevOps بالعربي"* course by **Mohamed Talaat** (AppSec Academy), re-explained in English, corrected where the captions slipped, and expanded with diagrams, worked code and authoritative sources (OWASP, NIST, Microsoft) so each part stands on its own as a reference.
+> **About this series:** my English study guide to **Application Security & DevSecOps**, built from **Mohamed Talaat**'s Arabic course **[Application Security & DevSecOps بالعربي](https://www.youtube.com/playlist?list=PLnEu5z2HM4uyIl-361XCrPR-WV0iLGvT4)** — re-explained in my own words and expanded with diagrams, worked code and authoritative sources (OWASP, NIST). Each part is written to stand on its own as a reference.
 {: .prompt-info }
 
 ---
@@ -31,7 +31,7 @@ This is Part 1: the introduction. It frames the whole journey — what AppSec an
 
 ---
 
-## Where You'll Be by the End
+## Where will you be by the end?
 
 The end goal of this series is to **think like an Application Security Engineer or Application Security Architect** — not only like a penetration tester. That is a real change in perspective:
 
@@ -70,7 +70,7 @@ Concretely, by the end of the series you will be able to:
 
 ---
 
-## Who This Series Is For
+## Who is this series for?
 
 You'll get the most out of this if you already have a **computer science background** — you understand how applications are built, what an HTTP request is, and can read code. Without that, you can still watch for the big picture, but many explanations assume those fundamentals.
 
@@ -87,7 +87,7 @@ It is written for:
 
 ---
 
-## The Big Ideas (Defined Up Front)
+## What do the big terms actually mean?
 
 The rest of this series uses a handful of terms constantly. Here's what each one actually means, so nothing later is fuzzy.
 
@@ -107,7 +107,7 @@ The rest of this series uses a handful of terms constantly. Here's what each one
 
 ---
 
-## Why Security Shifts Left
+## Why does security shift left?
 
 "Shift left" is the single economic argument that justifies this whole field, so it's worth seeing *why*. A flaw's cost to fix grows the later you catch it, because later fixes mean rework, re-testing, redeployment — and, at the far end, incident response and breach cost.
 
@@ -139,7 +139,7 @@ Everything in this series — threat modeling, secure design, pipeline checks �
 
 ---
 
-## The Roadmap: What This Series Covers
+## What does this series cover? (The roadmap)
 
 Here's the full map of the subject and the order we'll tackle it in. Each block is a mini-discipline that builds on the previous one.
 
@@ -157,7 +157,7 @@ We **start with threat modeling on purpose**: once you can look at an applicatio
 
 ---
 
-## Security Across the SDLC
+## How does security fit across the SDLC?
 
 The single most important picture in this whole field: security is **not** a phase at the end. It's an activity in *every* phase.
 
@@ -178,7 +178,7 @@ Notice the loop: software never "finishes," so neither does security. Every new 
 
 ---
 
-## The DevSecOps Pipeline (Where Each Tool Runs)
+## Where does each tool run in the pipeline?
 
 When we automate the lifecycle, security tools slot into specific stages of CI/CD. This is what "DevSecOps" looks like in practice:
 
@@ -232,7 +232,7 @@ A developer who pushes a hardcoded AWS key, a `log4j` version with a known CVE, 
 
 ---
 
-## The Culture: CALMS and the Three Ways
+## What culture does DevSecOps need? CALMS and the Three Ways
 
 DevSecOps is as much culture as tooling — the pipeline only works if the team is set up to use it. Two models capture the mindset.
 
@@ -256,7 +256,7 @@ Put simply: security that blocks delivery gets bypassed; security built *into* f
 
 ---
 
-## The AppSec Tool Landscape
+## What tools make up the AppSec landscape?
 
 People throw around tool names like **SAST and DAST, and so on.** Those are categories, each answering a different question. Here's the full map — keep it as a reference; later parts go deep on each.
 
@@ -284,7 +284,7 @@ _OWASP ZAP (a DAST tool) intercepting traffic and listing alerts by severity. Sc
 
 ---
 
-## The Frameworks That Underpin the Field
+## Which frameworks underpin the field?
 
 AppSec isn't improvised — it stands on well-known, free standards. You'll meet these repeatedly:
 
@@ -315,7 +315,33 @@ Read it in order — each part assumes the one before. Where a concept has an au
 > **Authorization first.** Everything here is for software you own or are explicitly authorized to work on. Building and testing security controls on your own applications and labs is the whole point; probing systems you don't own is not.
 {: .prompt-warning }
 
-Next up, **Part 2: Threat Modeling** — we take a real application apart, map how it works, and find its threats by design using STRIDE, before writing a line of code.
+---
+
+## Frequently Asked Questions
+
+**What's the difference between AppSec and penetration testing?**  
+A pentester asks "can I break into this app?" and tests a finished system from the outside, delivering a point-in-time report. An AppSec engineer asks "why was this class of bug possible, and how do we make it impossible by design?" and works across the whole lifecycle — requirements, design, code and pipeline. Pentesting tells you where you're bleeding today; AppSec stops the bleeding at the source.
+
+**Do I need a programming background to follow this series?**  
+It helps a lot. You'll get the most out of it if you understand how applications are built, what an HTTP request is, and can read code. If you're missing that, it's fixable — some time with a language you like, basic web fundamentals, and the [OWASP WSTG series](/posts/owasp-wstg-part-1-introduction-and-methodology/) will get you ready.
+
+**What does "shift left" mean, and why does it matter?**  
+"Left" is earlier in the timeline — design and code review rather than production. It matters because the cost to fix a flaw climbs steeply the later you catch it: roughly 1× in design versus 100×+ after a breach. Everything in this series is a way of pushing detection toward the cheap, early end.
+
+**SAST, DAST, IAST, SCA — which one do I actually need?**  
+All of them, layered. SCA + SAST + secret scanning catch most issues cheaply at build time; DAST and IAST validate the running app; monitoring and RASP cover what slips through to production. No single tool "does security" — each family answers a different question at a different stage.
+
+**Is DevSecOps just tooling, or is it culture too?**  
+Both, and the culture comes first. The pipeline only works if the team shares ownership of security (the CALMS pillars) and treats a failing security check as useful feedback rather than a blocker. Security that blocks delivery gets bypassed; security built into fast delivery gets used.
+
+---
+
+## Related
+
+- **[Part 2: Threat Modeling](/posts/appsec-devsecops-part-2-threat-modeling/)** — the next part: taking a real application apart and finding its threats by design with STRIDE.
+- **[Part 4: DevSecOps and the CI/CD Pipeline](/posts/appsec-devsecops-part-4-devsecops-cicd/)** — a deeper look at the pipeline and the OWASP Top 10 CI/CD security risks.
+- **[OWASP WSTG series](/posts/owasp-wstg-part-1-introduction-and-methodology/)** — the testing-focused companion series for the web-fundamentals prerequisite.
+- **[OWASP SAMM](https://owaspsamm.org/)** — the maturity model for measuring and growing an AppSec program.
 
 ---
 
@@ -342,3 +368,7 @@ Next up, **Part 2: Threat Modeling** — we take a real application apart, map h
 
 > **Image credits:** the OWASP ZAP screenshot is from the [OWASP ZAP website](https://github.com/zaproxy/zaproxy-website) (MIT licence).
 {: .prompt-info }
+
+---
+
+Next up, **[Part 2: Threat Modeling](/posts/appsec-devsecops-part-2-threat-modeling/)** — we take a real application apart, map how it works, and find its threats by design using STRIDE, before writing a line of code.

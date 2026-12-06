@@ -62,3 +62,9 @@
   desc: "Thinking like an AppSec engineer and architect: threat modeling, secure SDLC, CI/CD security, DevOps principles, and the SAST/DAST/SCA tool landscape — building security in instead of bolting it on."
   category: "application-security"
   unit: "Parts"
+
+"Application Security & SecOps":
+  title: "Application Security & SecOps (Cyber3rb)"
+  desc: "A full write-up of the Cyber3rb Application Security & SecOps course: backend architecture, threat modeling, secure development, pentesting, DevSecOps pipelines, monitoring and automated threat protection — module by module, with sources and diagrams."
+  category: "application-security"
+  unit: "Modules"

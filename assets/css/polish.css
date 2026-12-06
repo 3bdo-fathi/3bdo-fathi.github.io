@@ -1,0 +1,333 @@
+/* ============================================================
+   polish.css — cohesive light-touch refinements across the site.
+   Loaded LAST so it layers over tactical-core / editorial / magazine.
+   Four areas: section headers, cards & lists, post reading, colour.
+   Uses existing theme vars (--tac-green is the blue accent #2f55f4,
+   --tac-accent-warn is the amber #ffb020) so it adapts in light mode.
+   ============================================================ */
+
+/* ── 1. Section headers (home + lists): a small accent bar ───── */
+.mg-section-title {
+  position: relative;
+  padding-left: 0.95rem;
+}
+.mg-section-title::before {
+  content: "" !important;
+  position: absolute;
+  left: 0;
+  top: 0.14em;
+  bottom: 0.14em;
+  width: 4px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--tac-green), var(--tac-accent-warn));
+}
+.mg-section-head { border-bottom-color: color-mix(in srgb, var(--tac-green) 14%, var(--tac-border)); }
+
+/* ── 2. Cards & lists: a calm accent glow on hover ───────────── */
+.lp-topic,
+.mg-series {
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.lp-topic:hover {
+  border-color: var(--tac-green);
+  box-shadow: 0 14px 34px -16px var(--tac-green-glow),
+              inset 0 0 0 1px color-mix(in srgb, var(--tac-green) 35%, transparent);
+}
+/* a thin accent line that wipes in along the top of a topic card */
+.lp-topic::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  height: 2px;
+  width: 0;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(90deg, var(--tac-green), var(--tac-accent-warn));
+  transition: width 0.28s ease;
+  z-index: 2;
+}
+.lp-topic:hover::before { width: 100%; }
+.mg-series:hover {
+  border-color: var(--tac-green);
+  box-shadow: 0 16px 38px -18px var(--tac-green-glow);
+}
+
+/* ── 3. Post reading: subtle heading markers & nicer dividers ── */
+#article-prose-content h2 {
+  position: relative;
+  padding-left: 0.9rem !important;
+}
+#article-prose-content h2::before {
+  content: "" !important;
+  position: absolute;
+  left: 0;
+  top: 0.18em;
+  bottom: 0.18em;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--tac-green), var(--tac-accent-warn));
+}
+/* RTL headings: accent on the right instead */
+#article-prose-content h2.is-ar {
+  padding-left: 0 !important;
+  padding-right: 0.9rem !important;
+}
+#article-prose-content h2.is-ar::before { left: auto; right: 0; }
+
+/* horizontal rules become a soft centred gradient divider */
+#article-prose-content hr,
+.content hr {
+  border: 0 !important;
+  height: 1px !important;
+  background: linear-gradient(90deg,
+      transparent,
+      color-mix(in srgb, var(--tac-green) 45%, transparent) 20%,
+      color-mix(in srgb, var(--tac-accent-warn) 35%, transparent) 50%,
+      color-mix(in srgb, var(--tac-green) 45%, transparent) 80%,
+      transparent) !important;
+  margin: 2.6rem auto !important;
+  opacity: 0.8;
+}
+
+/* ── 4. Colour touches: refined inline links in prose ────────── */
+#article-prose-content p a,
+#article-prose-content li a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--tac-green) 40%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.18s ease, color 0.18s ease;
+}
+#article-prose-content p a:hover,
+#article-prose-content li a:hover {
+  text-decoration-color: var(--tac-green);
+}
+
+/* hero eyebrow dot: a gentle accent ring so it reads as a status pip */
+.lp-dot { box-shadow: 0 0 0 3px color-mix(in srgb, var(--tac-green) 18%, transparent); }
+
+/* reduced-motion: drop the wipes and lifts */
+@media (prefers-reduced-motion: reduce) {
+  .lp-topic, .mg-series, .lp-topic::before { transition: none; }
+  .lp-topic:hover::before { width: 0; }
+}
+
+/* ============================================================
+   5. Post page — declutter (keep the two side columns).
+   Remove the floating reader bar (desktop only, where the side
+   TOC already exists), the scroll-triggered top bar, and the
+   view/visit counters; keep "X min read". Give the body a touch
+   more breathing room.
+   ============================================================ */
+
+/* Floating reader toolbar: hidden on desktop (the side TOC covers it);
+   kept below 1120px, where its Contents button is the only TOC access. */
+@media (min-width: 1120px) {
+  .ed-reader { display: none !important; }
+}
+
+/* The scroll-triggered top TOC bar duplicates the side TOC — drop it. */
+#toc-bar { display: none !important; }
+
+/* Keep the reading time; drop the views and visits counters. */
+.post-stat-views,
+.post-stat-visits { display: none !important; }
+
+/* A little more breathing room in the article body. */
+#article-prose-content p { margin-bottom: 1.15rem; }
+#article-prose-content > .prompt-info,
+#article-prose-content > .prompt-tip,
+#article-prose-content > .prompt-warning,
+#article-prose-content > .prompt-danger,
+#article-prose-content blockquote { margin-top: 1.9rem; margin-bottom: 1.9rem; }
+#article-prose-content figure,
+#article-prose-content > p > img { margin-top: 1.6rem; margin-bottom: 1.6rem; }
+
+/* ============================================================
+   6. Left rail (TOC + series/parts nav) — see docs.css.
+   The article now fills the full width to the right of the rail, so the
+   old "collapse the panel to widen the article" toggle is retired. The
+   button is hidden; if an old localStorage preference persists, we simply
+   hide the parts list inside the rail (TOC and the full article remain).
+   ============================================================ */
+
+.series-nav-toggle { display: none !important; }
+
+html[data-series-nav="off"] .docs-rail .docs-nav { display: none !important; }
+
+
+/* ============================================================
+   7. MODERN & CLEAN redesign.
+   A calm, product-style look: soft near-black / warm-white
+   surfaces, a single indigo accent, rounded cards with soft
+   shadows, Inter display type. Works in light + dark (toggle).
+   Palette overrides here (polish loads last) win over the base.
+   ============================================================ */
+
+/* ── Palette: dark (default) ────────────────────────────── */
+:root,
+html[data-mode="dark"],
+html[data-bs-theme="dark"] {
+  --tac-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --tac-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --tac-bg: #0f1117;
+  --tac-surface: #161922;
+  --tac-elevated: #1c202b;
+  --tac-border: #262b36;
+  --tac-border-strong: #343a47;
+  --tac-border-glow: #e9eaef;
+  --tac-text: #e9eaef;
+  --tac-muted: #9aa0ad;
+  --tac-faint: #6a7180;
+  --tac-green: #eceef2;              /* monochrome accent = near-white */
+  --tac-green-glow: rgba(255, 255, 255, 0.10);
+  --tac-green-dim: #1f242e;
+  --btn-fg: #0f1117;                 /* dark text on light button */
+  --r-card: 16px;
+  --shadow-card: 0 14px 34px -18px rgba(0, 0, 0, 0.65);
+  --shadow-card-hover: 0 22px 48px -18px rgba(0, 0, 0, 0.78);
+}
+
+/* ── Palette: light ─────────────────────────────────────── */
+html[data-mode="light"],
+html[data-bs-theme="light"] {
+  --tac-bg: #fbfbfd;
+  --tac-surface: #ffffff;
+  --tac-elevated: #f4f5f8;
+  --tac-border: #e8eaef;
+  --tac-border-strong: #d8dbe3;
+  --tac-border-glow: #16181d;
+  --tac-text: #16181d;
+  --tac-muted: #5a6071;
+  --tac-faint: #878d9b;
+  --tac-green: #16181d;              /* monochrome accent = near-black */
+  --tac-green-glow: rgba(20, 24, 40, 0.10);
+  --tac-green-dim: #f1f2f5;
+  --btn-fg: #ffffff;                 /* white text on black button */
+  --shadow-card: 0 10px 28px -16px rgba(20, 24, 40, 0.16);
+  --shadow-card-hover: 0 18px 40px -16px rgba(20, 24, 40, 0.22);
+}
+
+/* ── Section headings: clean, solid accent bar ──────────── */
+.mg-section-title {
+  font-family: var(--tac-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+}
+.mg-section-title::before {
+  background: var(--tac-green) !important;
+  width: 4px !important;
+  border-radius: 4px !important;
+}
+
+/* ── Hero: clean, calm, single soft accent glow ─────────── */
+.lp-hero { position: relative; isolation: isolate; }
+.lp-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -20%;
+  left: -8%;
+  width: 58%;
+  height: 130%;
+  background: radial-gradient(45% 48% at 35% 38%, var(--tac-green-glow), transparent 72%);
+  filter: blur(26px);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.lp-hero-text, .lp-feature { position: relative; z-index: 1; }
+.lp-title {
+  font-family: var(--tac-display) !important;
+  font-size: clamp(2.5rem, 5.4vw, 4.1rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+  color: var(--tac-text) !important;
+}
+.lp-title em { color: var(--tac-green) !important; font-style: normal; font-weight: 800 !important; -webkit-text-fill-color: currentColor; background: none; }
+.lp-eyebrow { color: var(--tac-green); font-weight: 600; -webkit-text-fill-color: currentColor; background: none; }
+.lp-dot { background: var(--tac-green) !important; box-shadow: 0 0 0 3px var(--tac-green-glow) !important; }
+.lp-stats dd { color: var(--tac-text) !important; font-weight: 800; -webkit-text-fill-color: currentColor; background: none; }
+
+/* ── Buttons: solid accent, rounded, soft shadow ────────── */
+.ed-btn { border-radius: 12px !important; font-weight: 600 !important; }
+.ed-btn-primary,
+.ed-btn.ed-btn-primary,
+.mg-more .ed-btn-primary {
+  background: var(--tac-green) !important;
+  border-color: transparent !important;
+  color: var(--btn-fg) !important;
+  box-shadow: 0 8px 22px -12px var(--tac-green-glow);
+  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.ed-btn-primary:hover,
+.ed-btn.ed-btn-primary:hover,
+.mg-more .ed-btn-primary:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px -12px var(--tac-green-glow);
+  color: var(--btn-fg) !important;
+}
+
+/* ── Grid cards → clean padded panels ───────────────────── */
+.mg-card {
+  background: var(--tac-surface);
+  border: 1px solid var(--tac-border);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.mg-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--tac-green) 55%, var(--tac-border));
+  box-shadow: var(--shadow-card-hover);
+}
+.mg-card .mg-card-cover,
+.mg-card .mg-card-cover img { border-radius: 0 !important; }
+.mg-card .mg-card-body { padding: 1.05rem 1.15rem 1.25rem; }
+.mg-card-title { font-family: var(--tac-display) !important; }
+.mg-kicker { color: var(--tac-green); font-weight: 600; -webkit-text-fill-color: currentColor; background: none; }
+
+/* ── Feature card / series / topics / CTAs: clean + soft ── */
+.lp-feature-cap, .mg-series-title, .lp-topic-name, .ed-cta-title {
+  font-family: var(--tac-display) !important;
+}
+.lp-feature-frame { border-radius: var(--r-card); box-shadow: var(--shadow-card); }
+.lp-feature:hover .lp-feature-frame {
+  border-color: color-mix(in srgb, var(--tac-green) 55%, var(--tac-border)) !important;
+  box-shadow: var(--shadow-card-hover) !important;
+}
+.lp-feature-pip { background: var(--tac-green) !important; box-shadow: 0 0 0 3px var(--tac-green-glow) !important; }
+.lp-feature-go, .mg-series-go, .ed-series-go, .mg-section-link { color: var(--tac-green); }
+
+.mg-series, .lp-topic, .ed-cta {
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+}
+.mg-series:hover, .lp-topic:hover, .ed-cta:hover {
+  border-color: color-mix(in srgb, var(--tac-green) 55%, var(--tac-border)) !important;
+  box-shadow: var(--shadow-card-hover) !important;
+  transform: translateY(-3px);
+}
+.lp-topic::before { background: var(--tac-green) !important; }
+.lp-topic-count { color: var(--tac-green) !important; -webkit-text-fill-color: currentColor; background: none; }
+.ed-cta-eyebrow { color: var(--tac-green); -webkit-text-fill-color: currentColor; background: none; }
+
+/* author card → round + soft shadow */
+.lp-author { border-radius: var(--r-card); box-shadow: var(--shadow-card); }
+
+/* ── Keep imagery monochrome (covers carry a baked-in accent) ── */
+.lp-feature-img,
+.mg-card-cover img,
+.mg-series-cover img,
+.lp-topic img {
+  filter: grayscale(1);
+  transition: filter 0.25s ease, transform 0.4s ease, opacity 0.25s ease;
+}
+.mg-card:hover .mg-card-cover img,
+.lp-feature:hover .lp-feature-img,
+.mg-series:hover .mg-series-cover img { filter: grayscale(1) brightness(1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-card:hover, .mg-series:hover, .lp-topic:hover, .ed-cta:hover,
+  .lp-feature:hover .lp-feature-frame, .ed-btn-primary:hover { transform: none; }
+}

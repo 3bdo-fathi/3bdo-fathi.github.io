@@ -33,6 +33,7 @@ ACCENTS = {
     "Social Engineering: The Art of Human Hacking": "#c084fc",
     "OWASP Web Security Testing Guide": "#fb923c",
     "Application Security & DevSecOps": "#818cf8",
+    "Application Security & SecOps": "#bef264",
 }
 CATEGORY_ACCENTS = {"Threat Intelligence": "#f87171", "Application Security": "#38bdf8", "Scripts": "#a3e635"}
 

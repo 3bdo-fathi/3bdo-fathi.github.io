@@ -373,38 +373,62 @@
 .lp-stats dd { margin: 0; font-size: 1.65rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: var(--tac-text); }
 .lp-stats dt { font-size: 0.78rem; font-weight: 500; color: var(--tac-faint); }
 
-/* Cover stack */
-.lp-stack { position: relative; aspect-ratio: 5 / 4; min-height: 260px; }
-.lp-stack-card {
-  position: absolute;
-  width: 84%;
-  aspect-ratio: 16 / 9;
-  border-radius: 14px;
+/* Featured latest card — the full cover banner in a frame, with a small
+   caption below it (no overlay, since the cover carries its own title). */
+.lp-feature { display: block; text-decoration: none; }
+.lp-feature-frame {
+  display: block;
+  aspect-ratio: 1200 / 630;
+  border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--tac-border-strong);
   background: var(--tac-elevated);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-  transition: transform 0.35s ease;
+  box-shadow: 0 22px 50px -18px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
-html[data-mode="light"] .lp-stack-card { box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14); }
-.lp-stack-card img { width: 100%; height: 100%; object-fit: cover; display: block; margin: 0 !important; }
-.lp-stack-1 { left: 0; bottom: 4%; z-index: 3; transform: rotate(-2.5deg); }
-.lp-stack-2 { right: 0; top: 18%; z-index: 2; transform: rotate(3deg); opacity: 0.9; }
-.lp-stack-3 { left: 10%; top: 0; z-index: 1; transform: rotate(-6deg) scale(0.92); opacity: 0.65; }
-.lp-stack:hover .lp-stack-1 { transform: rotate(-1deg) translateY(-6px); }
-.lp-stack-label {
-  position: absolute;
-  left: 0.75rem;
-  bottom: 0.75rem;
-  padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.65);
-  color: #fff;
+html[data-mode="light"] .lp-feature-frame { box-shadow: 0 20px 44px -20px rgba(15, 23, 42, 0.28); }
+.lp-feature:hover .lp-feature-frame {
+  transform: translateY(-4px);
+  border-color: var(--tac-green);
+  box-shadow: 0 28px 60px -18px var(--tac-green-glow);
+}
+.lp-feature-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  margin: 0 !important;
+}
+.lp-feature-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.85rem;
+  font-size: 0.82rem;
+}
+.lp-feature-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-family: var(--tac-mono);
-  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  color: var(--tac-muted);
 }
+.lp-feature-pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tac-green);
+  box-shadow: 0 0 0 3px var(--tac-green-glow);
+}
+.lp-feature-go {
+  font-weight: 600;
+  color: var(--tac-green);
+  transition: transform 0.2s ease;
+}
+.lp-feature:hover .lp-feature-go { transform: translateX(3px); }
 
 /* ── Topic tiles ──────────────────────────────────────────────────────── */
 .lp-topics {
@@ -434,9 +458,10 @@ html[data-mode="light"] .lp-stack-card { box-shadow: 0 16px 36px rgba(15, 23, 42
   object-fit: cover;
   object-position: right center;
   margin: 0 !important;
-  opacity: 0.9;
-  transition: transform 0.4s ease;
+  opacity: 0.4;
+  transition: transform 0.4s ease, opacity 0.2s ease;
 }
+.lp-topic:hover img { opacity: 0.55; }
 /* keep the text side readable over the artwork */
 .lp-topic::after {
   content: "";
@@ -484,11 +509,11 @@ html[data-mode="light"] .lp-stack-card { box-shadow: 0 16px 36px rgba(15, 23, 42
 /* ── Responsive ──────────────────────────────────────────────────────── */
 @media (max-width: 991px) {
   .lp-hero { grid-template-columns: minmax(0, 1fr); }
-  .lp-stack { max-width: 520px; width: 100%; justify-self: center; }
+  .lp-feature { max-width: 560px; width: 100%; justify-self: center; }
 }
 @media (max-width: 575px) {
   .lp-hero { border-radius: 18px; }
-  .lp-stack { min-height: 210px; }
+  .lp-feature { aspect-ratio: 16 / 10; }
   .lp-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
   .lp-stats dd { font-size: 1.3rem; }
   .lp-stats dt { font-size: 0.7rem; }
@@ -502,10 +527,10 @@ html[data-mode="light"] .lp-stack-card { box-shadow: 0 16px 36px rgba(15, 23, 42
   .lp-search .ed-kbd { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lp-stack-card, .lp-topic, .lp-topic img { transition: none; }
-  .lp-stack:hover .lp-stack-1, .lp-topic:hover { transform: none; }
+  .lp-feature, .lp-feature-img, .lp-topic, .lp-topic img { transition: none; }
+  .lp-feature:hover, .lp-feature:hover .lp-feature-img, .lp-topic:hover { transform: none; }
   .lp-topic:hover img { transform: none; }
-  .lp-stack-1 { transform: rotate(-2.5deg); }
+  .lp-feature:hover .lp-feature-go { opacity: 1; transform: none; }
 }
 
 /* ── Series section merged into the Writeups (archives) page ── */

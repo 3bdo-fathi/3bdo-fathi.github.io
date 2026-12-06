@@ -1,17 +1,19 @@
 <!-- Font families come from --tac-font / --tac-font-ar / --tac-mono (tactical-core.css). Atkinson is loaded only for the reader's "easy reading" option. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
   /* ==========================================================================
      Typography system (families from --tac-font / --tac-font-ar / --tac-mono)
      Maximized optical legibility, zero eye fatigue, high accessibility
+     Display headings use Space Grotesk (--tac-display) for a bolder presence.
      ========================================================================== */
   :root {
     --font-family-sans-serif: var(--tac-font);
     --font-family-monospace: var(--tac-mono), SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    --font-family-heading: var(--tac-font);
+    --tac-display: "Inter", "Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-family-heading: var(--tac-display);
   }
 
   /* Global Body Base */
@@ -29,7 +31,7 @@
   .dynamic-title,
   .card-title,
   .modal-title {
-    font-family: var(--tac-font) !important;
+    font-family: var(--tac-display) !important;
     letter-spacing: -0.015em !important;
   }
 

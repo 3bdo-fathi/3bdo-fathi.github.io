@@ -24,11 +24,24 @@ tail_includes:
     </div>
   {% endif %}
 
+  {%- comment -%} Apply the saved series-panel state before the grid paints (no flash). {%- endcomment -%}
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('series-nav') === 'off') {
+          document.documentElement.setAttribute('data-series-nav', 'off');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <div class="article-editorial-grid docs-layout">
-    <aside class="docs-nav" id="docs-nav" aria-label="{% if page.series %}Series parts{% else %}More writeups{% endif %}">
-      {% include docs-sidebar.html %}
-    </aside>
     <div class="article-main-col">
+    <button type="button" class="series-nav-toggle" id="series-nav-toggle" aria-controls="docs-nav" aria-expanded="true" title="Show or hide the series panel">
+      <svg class="snt-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+      <span class="snt-label snt-label-hide">Hide panel</span>
+      <span class="snt-label snt-label-show">Show panel</span>
+    </button>
     <header class="ed-post-head">
       {% if page.series %}
         {% assign _series_meta = site.data.series[page.series] %}
@@ -103,15 +116,20 @@ tail_includes:
         {% include series-nav-bottom.html %}
       </div>
     </div>
+    <div class="docs-rail">
     <aside class="toc-sticky-sidebar" id="toc-sticky-sidebar" aria-label="Table of Contents">
       <div class="toc-head">
-        <span class="toc-title">On this page</span>
+        <span class="toc-title"><svg class="toc-title-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="9" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="9" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1.1"/><circle cx="4" cy="12" r="1.1"/><circle cx="4" cy="18" r="1.1"/></svg>Table of Contents</span>
         <span class="toc-progress-label" id="toc-progress-label">0% read</span>
         <span class="toc-progress" aria-hidden="true"><span id="toc-progress-bar"></span></span>
       </div>
       <ul class="toc-nav-list" id="dynamic-toc-list"></ul>
       <a href="#" class="toc-top-link" id="toc-top-link">Back to top &uarr;</a>
     </aside>
+    <aside class="docs-nav" id="docs-nav" aria-label="{% if page.series %}Series parts{% else %}More writeups{% endif %}">
+      {% include docs-sidebar.html %}
+    </aside>
+    </div>
   </div>
 
   {% include copy-answer.html %}
@@ -624,14 +642,40 @@ tail_includes:
           });
         }
 
+        // 3. Series panel show/hide toggle (desktop ≥1280px). Collapsing the
+        // left series column lets the article widen into the freed space.
+        function initSeriesToggle() {
+          const btn = document.getElementById('series-nav-toggle');
+          if (!btn) return;
+          function sync() {
+            const off = document.documentElement.getAttribute('data-series-nav') === 'off';
+            btn.setAttribute('aria-expanded', String(!off));
+          }
+          btn.addEventListener('click', function () {
+            const off = document.documentElement.getAttribute('data-series-nav') === 'off';
+            if (off) {
+              document.documentElement.removeAttribute('data-series-nav');
+              try { localStorage.removeItem('series-nav'); } catch (e) {}
+            } else {
+              document.documentElement.setAttribute('data-series-nav', 'off');
+              try { localStorage.setItem('series-nav', 'off'); } catch (e) {}
+            }
+            sync();
+            window.dispatchEvent(new Event('resize'));   // let the TOC spy re-measure
+          });
+          sync();
+        }
+
         if (document.readyState === 'loading') {
           document.addEventListener('DOMContentLoaded', function() {
             initTOC();
             initTerminalWindows();
+            initSeriesToggle();
           });
         } else {
           initTOC();
           initTerminalWindows();
+          initSeriesToggle();
         }
       })();
     </script>

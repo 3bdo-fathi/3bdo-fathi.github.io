@@ -15,13 +15,13 @@
   --tac-faint: #6b7280;
   --tac-green: var(--tac-green);
   --tac-green-glow: color-mix(in srgb, var(--tac-green) 18%, transparent);
-  --tac-green-dim: #13281c;
-  --tac-accent-warn: #fbbf24;
+  --tac-green-dim: #0e1a3d;
+  --tac-accent-warn: #ffb020;
   --tac-danger: #f87171;
-  /* Type: Inter (Latin) + JetBrains Mono (code) + IBM Plex Sans Arabic (RTL). Change fonts here. */
+  /* Type: Readex Pro (Latin+Arabic) + JetBrains Mono (code) + IBM Plex Sans Arabic (RTL). Change fonts here. */
   --tac-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --tac-font: "Inter", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --tac-font-ar: "IBM Plex Sans Arabic", "Inter", "Segoe UI", Tahoma, sans-serif;
+  --tac-font: "Readex Pro", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --tac-font-ar: "Readex Pro", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
   --tac-container: 1240px;
 
   /* Global Chirpy Theme Variables Mapped to Obsidian Emerald */
@@ -67,8 +67,8 @@ html[data-bs-theme="light"] {
   --tac-faint: #64748b;
   --tac-green: var(--tac-green);
   --tac-green-glow: color-mix(in srgb, var(--tac-green) 12%, transparent);
-  --tac-green-dim: #ecfdf5;
-  --tac-accent-warn: #d97706;
+  --tac-green-dim: #eaf0ff;
+  --tac-accent-warn: #a35a00;
   --tac-danger: #dc2626;
 
   --main-bg: var(--tac-bg) !important;

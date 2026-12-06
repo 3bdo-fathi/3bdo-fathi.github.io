@@ -14,9 +14,6 @@ toc: true
 
 Part 2 built the *concepts* of threat modeling and modeled a bookstore in Threat Canvas. This part is the **hands-on counterpart**: we go deeper on **STRIDE from the attacker's point of view** — each letter as a category of real attacks — and then build a complete model of a **multi-tier, internet-facing application** in **OWASP Threat Dragon**, the free tool many practitioners prefer. Same discipline, a second tool, and a more realistic architecture with a DMZ.
 
-> **About this series:** this is my complete, self-contained study guide to **Application Security & DevSecOps** — written to teach the *subject*, not to transcribe a video. It grows from the Arabic *"AppSec & DevOps بالعربي"* course by **Mohamed Talaat** (AppSec Academy), re-explained in English, corrected where the captions slipped, and expanded with diagrams, worked code and authoritative sources (OWASP, NIST, Microsoft) so each part stands on its own as a reference.
-{: .prompt-info }
-
 ---
 
 ## Key Takeaways
@@ -29,7 +26,7 @@ Part 2 built the *concepts* of threat modeling and modeled a bookstore in Threat
 
 ---
 
-## STRIDE From the Attacker's Side
+## What does STRIDE look like from the attacker's side?
 
 In Part 2 we mapped each STRIDE letter to the **security property** it violates. Here's the complementary view — each letter as a **category of attack**, with the paths an attacker actually takes. Carrying both views in your head is what makes threat selection fast.
 
@@ -98,7 +95,7 @@ And, always, the server re-checks **authorization**: can *this* user move money 
 
 ---
 
-## What Is Threat Dragon
+## What is Threat Dragon?
 
 **[OWASP Threat Dragon](https://owasp.org/www-project-threat-dragon/)** is a free, open-source threat-modeling tool that implements **STRIDE**. The workflow is the same loop as any model: drop the DFD components, define trust boundaries and flows, identify threats per asset, attach mitigations — then export.
 
@@ -382,7 +379,33 @@ Because it's JSON in Git, the model is **diffable and reviewable** in pull reque
 - Commit the resulting **JSON** to a Git repo and change one component — see how the diff reads.
 - Compare the experience to **[Threat Canvas](https://threatcanvas.owasp.org/)** from Part 2 and keep whichever fits your workflow.
 
-Next up, **Part 4: Secure SDLC** — turning the threats you've now found (across two tools) into security requirements and controls woven through the whole development lifecycle.
+---
+
+## Frequently Asked Questions
+
+**Threat Dragon or Threat Canvas — which should I use?**  
+Both implement STRIDE and do the same job; the value is in the thinking, not the tool. Threat Dragon wins if you want the model as a **JSON file in Git** (threat-model-as-code), runs in the browser with a local session and no account, and is fully open-source. Threat Canvas (used in Part 2) is a fine alternative — pick one and learn it well.
+
+**Why does the web server carry the most threats?**  
+Because attack surface concentrates where trust boundaries meet the internet. The internet-reachable components — the edge web server and the user↔web flow — attract nearly every STRIDE category, which is exactly why the heaviest controls (WAF, TLS, rate limiting, hardening) live at the edge.
+
+**What is a DMZ and why put the web server in one?**  
+A DMZ is a segmented network zone between the internet and your internal tiers. Users never touch the app server or database directly — they hit a web server/reverse proxy in the DMZ, which proxies requests inward. That tiering is what *contains* a breach: if the edge is compromised, segmentation and least-privilege credentials stop the attacker pivoting to the data.
+
+**How does reading STRIDE "from the attacker's side" help?**  
+Part 2 mapped each letter to the security property it violates (the defensive view); this part maps each letter to the attacks an attacker actually runs. Carrying both views makes threat selection faster — the property view checks your coverage, the attacker view helps you find threats intuition would miss.
+
+**What makes threat-model-as-code worth it?**  
+Because the model is JSON text in the repo, it's diffable and reviewable in pull requests. When the architecture changes, the threat model changes in the same commit and reviewers see exactly what moved — so the model stays alive instead of rotting as a one-off PDF.
+
+---
+
+## Related
+
+- **[Part 2: Threat Modeling with STRIDE and Threat Canvas](/posts/appsec-devsecops-part-2-threat-modeling/)** — the concepts and the four questions behind this hands-on build.
+- **[Part 4: DevSecOps and the CI/CD Pipeline](/posts/appsec-devsecops-part-4-devsecops-cicd/)** — the next part: weaving security through the pipeline that ships the code.
+- **[Part 11: Secure Design Principles](/posts/appsec-devsecops-part-11-secure-design-principles/)** — defense in depth and least privilege, the principles behind the DMZ tiering modeled here.
+- **[OWASP Threat Dragon](https://owasp.org/www-project-threat-dragon/)** — the tool itself, free and open-source.
 
 ---
 
@@ -399,3 +422,7 @@ Next up, **Part 4: Secure SDLC** — turning the threats you've now found (acros
 
 > **Image credits:** the Threat Dragon screenshots are from the [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon) project documentation, used under the **Apache-2.0** licence.
 {: .prompt-info }
+
+---
+
+Next up, **[Part 4: DevSecOps, CI/CD and the Top 10 CI/CD Security Risks](/posts/appsec-devsecops-part-4-devsecops-cicd/)** — taking the threats you've now found and weaving security through the pipeline that actually ships the code, with the OWASP CI/CD risk list and the CrowdStrike and SolarWinds incidents.
