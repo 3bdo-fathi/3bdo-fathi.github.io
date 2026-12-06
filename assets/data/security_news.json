@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-06 14:55 UTC",
+  "last_updated": "2026-12-06 23:46 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,66 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers",
+      "link": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Zero-Day / Exploit",
+      "desc": "An open-source honeypot called ArtexPot turns the tables on the ARTEX AI pentesting framework by exploiting a flaw in the platform to \"hack back\" and compromise the attacker's environment...",
+      "date": "Dec 06, 2026",
+      "iso_date": "2026-12-06T16:27:55-05:00",
+      "timestamp": 1796592475
+    },
+    {
+      "title": "Liberty Mutual investigates data breach after hackers email customers",
+      "link": "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Liberty Mutual is investigating a data breach involving a third-party vendor after a new data extortion group known as Redwire began emailing customers, claiming to have stolen and leaked...",
+      "date": "Dec 06, 2026",
+      "iso_date": "2026-12-06T16:01:30-05:00",
+      "timestamp": 1796590890
+    },
+    {
+      "title": "Principal Financial Group hit by cyberattack, takes systems offline",
+      "link": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Principal Financial Group suffered a security breach that prompted the company to take all its systems offline, causing service disruptions for customers over the past several days. [...]",
+      "date": "Dec 06, 2026",
+      "iso_date": "2026-12-06T13:36:49-05:00",
+      "timestamp": 1796582209
+    },
+    {
+      "title": "FBI urges automated defenses against AI-powered cyberattacks",
+      "link": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "AI Security",
+      "desc": "The FBI is warning that hackers are using artificial intelligence to automate cyberattacks against government agencies and private sector organizations worldwide, urging defenders to auto...",
+      "date": "Dec 06, 2026",
+      "iso_date": "2026-12-06T12:23:14-05:00",
+      "timestamp": 1796577794
+    },
+    {
+      "title": "Monash IVF data breach exposes fertility, patient data",
+      "link": "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Australian healthcare company Monash IVF Group said hackers breached its network and stole health and fertility treatment information about some of its patients. [...]",
+      "date": "Dec 06, 2026",
+      "iso_date": "2026-12-06T10:13:25-05:00",
+      "timestamp": 1796570005
+    },
     {
       "title": "Mixpanel discloses new security breach impacting customers",
       "link": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
@@ -85,18 +145,6 @@
       "timestamp": 1796483115
     },
     {
-      "title": "CTM360: Fake Google Play and App Store pages push casino scams",
-      "link": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Cyber Intelligence",
-      "desc": "[...]",
-      "date": "Dec 05, 2026",
-      "iso_date": "2026-12-05T09:10:19-05:00",
-      "timestamp": 1796479819
-    },
-    {
       "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
       "link": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
       "source": "The Hacker News",
@@ -157,18 +205,6 @@
       "timestamp": 1796449869
     },
     {
-      "title": "G.SKILL website hacked to distribute malware in software downloads",
-      "link": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Malware",
-      "desc": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on W...",
-      "date": "Dec 04, 2026",
-      "iso_date": "2026-12-04T16:56:42-05:00",
-      "timestamp": 1796421402
-    },
-    {
       "title": "American Bar Association: ‘AI-powered malicious activity’ has kept website down for 10 days",
       "link": "https://therecord.media/american-bar-extended-website-outage-ai-attacks",
       "source": "The Record",
@@ -193,18 +229,6 @@
       "timestamp": 1796416765
     },
     {
-      "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
-      "link": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents. [...]",
-      "date": "Dec 04, 2026",
-      "iso_date": "2026-12-04T14:18:19-05:00",
-      "timestamp": 1796411899
-    },
-    {
       "title": "How Frontier Models Change Everything & Nothing About Cybersecurity",
       "link": "https://www.darkreading.com/cyber-risk/how-frontier-models-change-everything-nothing-about-cybersecurity",
       "source": "Dark Reading",
@@ -227,18 +251,6 @@
       "date": "Dec 04, 2026",
       "iso_date": "2026-12-04T18:15:04+00:00",
       "timestamp": 1796408104
-    },
-    {
-      "title": "Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings",
-      "link": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Cyber Intelligence",
-      "desc": "Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition ...",
-      "date": "Dec 04, 2026",
-      "iso_date": "2026-12-04T13:09:49-05:00",
-      "timestamp": 1796407789
     },
     {
       "title": "DOJ issues guidance on corporate use of AI, saying it will not be a ‘general regulator’ of deployment",
@@ -299,18 +311,6 @@
       "date": "Dec 04, 2026",
       "iso_date": "2026-12-04T15:13:53+00:00",
       "timestamp": 1796397233
-    },
-    {
-      "title": "Vibe hacking: AI lowers the bar for tinkerers and attackers",
-      "link": "https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "AI Security",
-      "desc": "AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the techn...",
-      "date": "Dec 04, 2026",
-      "iso_date": "2026-12-04T10:00:10-05:00",
-      "timestamp": 1796396410
     },
     {
       "title": "Texas investigating cyberattack on state environmental agency",
