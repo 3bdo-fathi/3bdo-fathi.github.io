@@ -1,13 +1,30 @@
 {
   "catalog_version": "2026.12.06",
   "total_catalog_count": 24,
-  "last_updated": "2026-12-06 04:59 UTC",
+  "last_updated": "2026-12-06 14:55 UTC",
   "sources": [
     "CISA KEV (Actively Exploited)",
     "GitHub Advisory Database (GHSA Criticals)",
     "NIST NVD"
   ],
   "advisories": [
+    {
+      "id": "CVE-2026-145755",
+      "source": "GitHub GHSA",
+      "source_code": "GHSA",
+      "vendor": "OpenSource",
+      "product": "Package",
+      "name": "The OpenSAML C++ library before 3.3.2, as used by the Shibboleth Service Provider (e.g., before 3...",
+      "desc": "The OpenSAML C++ library before 3.3.2, as used by the Shibboleth Service Provider (e.g., before 3...",
+      "date": "Dec 06, 2026",
+      "raw_date": "2026-12-06",
+      "tag": "Critical RCE",
+      "severity": "HIGH",
+      "score": "CVSS 9.8",
+      "trend": "▲ SURGE",
+      "trend_class": "trend-warning",
+      "link": "https://github.com/advisories/GHSA-w8pm-5f44-vc43"
+    },
     {
       "id": "CVE-2026-145672",
       "source": "GitHub GHSA",
@@ -194,23 +211,6 @@
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
       "link": "https://github.com/advisories/GHSA-pc84-j5jw-7r6q"
-    },
-    {
-      "id": "CVE-2026-141056",
-      "source": "GitHub GHSA",
-      "source_code": "GHSA",
-      "vendor": "OpenSource",
-      "product": "Package",
-      "name": "Deserialization of Untrusted Data vulnerability in ExpressTech Quiz And Survey Master quiz-master...",
-      "desc": "Deserialization of Untrusted Data vulnerability in ExpressTech Quiz And Survey Master quiz-master...",
-      "date": "Dec 05, 2026",
-      "raw_date": "2026-12-05",
-      "tag": "Critical RCE",
-      "severity": "HIGH",
-      "score": "CVSS 9.8",
-      "trend": "▲ SURGE",
-      "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-f93p-6g93-2q27"
     },
     {
       "id": "CVE-2026-139934",
