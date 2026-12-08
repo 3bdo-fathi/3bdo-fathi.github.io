@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-07 17:57 UTC",
+  "last_updated": "2026-12-08 05:58 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,126 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "AARP takes systems offline over AI-related security concerns",
+      "link": "https://www.bleepingcomputer.com/news/security/aarp-takes-systems-offline-over-ai-related-security-concerns/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "AI Security",
+      "desc": "AARP has taken some of its online systems offline to strengthen security safeguards amid what it describes as rapid changes in artificial intelligence, disrupting access to member account...",
+      "date": "Dec 07, 2026",
+      "iso_date": "2026-12-07T20:25:53-05:00",
+      "timestamp": 1796693153
+    },
+    {
+      "title": "CISA Adds Critical Azure API Flaw to KEV Catalog",
+      "link": "https://www.darkreading.com/vulnerabilities-threats/cisa-adds-critical-azure-api-flaw-kev-catalog",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Microsoft already had issued a platform-side fix for the vulnerability in November, but key details remain unavailable.",
+      "date": "Dec 07, 2026",
+      "iso_date": "2026-12-07T22:53:21+00:00",
+      "timestamp": 1796684001
+    },
+    {
+      "title": "Hackers flood GitHub with fake Windows apps to spread infostealers",
+      "link": "https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Malware",
+      "desc": "Threat actors are flooding GitHub with hundreds of fake repositories impersonating popular Windows applications to distribute information-stealing malware in ClickFix attacks. [...]",
+      "date": "Dec 07, 2026",
+      "iso_date": "2026-12-07T17:32:02-05:00",
+      "timestamp": 1796682722
+    },
+    {
+      "title": "Hackers exploit NVIDIA driver flaws in NHN Cloud hypervisor breach",
+      "link": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Cloud computing company NHN Cloud has confirmed that hackers compromised its infrastructure by exploiting vulnerabilities in NVIDIA GPU drivers. [...]",
+      "date": "Dec 07, 2026",
+      "iso_date": "2026-12-07T17:15:18-05:00",
+      "timestamp": 1796681718
+    },
+    {
+      "title": "FBI: Artex Won't Wait for Human-Speed Containment Measures",
+      "link": "https://www.darkreading.com/identity-access-management-security/fbi-artex-human-speed-containment-measures",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "AI Security",
+      "desc": "A new FBI advisory on Artex abuse argues automated credential revocation and system isolation may be the only way to keep pace with machine-speed attacks.",
+      "date": "Dec 07, 2026",
+      "iso_date": "2026-12-07T21:35:47+00:00",
+      "timestamp": 1796679347
+    },
+    {
+      "title": "Under pressure from Australia, Meta says it has removed 1.5 million under-16 accounts",
+      "link": "https://therecord.media/australia-under-16-social-media-ban-meta",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "AI Security",
+      "desc": "A year into Australia's trailblazing ban of social media usage by children under 16, Meta says it's blocked more than a million accounts.",
+      "date": "Dec 07, 2026",
+      "iso_date": "2026-12-07T20:44:00+00:00",
+      "timestamp": 1796676240
+    },
+    {
+      "title": "LG Energy Solution cyberattack disrupts global production",
+      "link": "https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Cyber Intelligence",
+      "desc": "LG Energy Solution Co. suspended production at all its global facilities as a precaution after detecting a cyberattack over the weekend. [...]",
+      "date": "Dec 07, 2026",
+      "iso_date": "2026-12-07T15:30:40-05:00",
+      "timestamp": 1796675440
+    },
+    {
+      "title": "HashiCorp GitHub breach exposes keys used to publish software",
+      "link": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Hackers compromised two HashiCorp bot accounts to run credential-stealing workflows across 12 repositories, including Vault and major Terraform providers, likely stealing release-signing ...",
+      "date": "Dec 07, 2026",
+      "iso_date": "2026-12-07T13:25:28-05:00",
+      "timestamp": 1796667928
+    },
+    {
+      "title": "Access Reviews Are Compliance Theater; Here's What Actually Reduces Risk",
+      "link": "https://www.darkreading.com/cybersecurity-operations/access-reviews-are-compliance-theater-what-reduces-risk",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "Cyber Intelligence",
+      "desc": "Most of today's access reviews focus on compliance rather than effectiveness. This is what you should do instead.",
+      "date": "Dec 07, 2026",
+      "iso_date": "2026-12-07T18:20:28+00:00",
+      "timestamp": 1796667628
+    },
+    {
+      "title": "AI-Assisted Hacker Breaches Apereo CAS Servers, Steals About 9,000 MFA Secrets",
+      "link": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Data Breach",
+      "desc": "An unknown threat actor has been observed leveraging a large language model (LLM)-assisted workflow to target three different entities, with each attack \"faster and more technically compl...",
+      "date": "Dec 07, 2026",
+      "iso_date": "2026-12-07T23:20:04+05:30",
+      "timestamp": 1796665804
+    },
     {
       "title": "UN Refugee Agency says 660,000 impacted by data breach",
       "link": "https://therecord.media/unhcr-says-660000-impacted-data-breach-refugees",
@@ -193,6 +313,18 @@
       "timestamp": 1796644838
     },
     {
+      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+      "link": "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "source": "CISA Alerts",
+      "source_code": "CISA",
+      "badge_class": "src-cisa",
+      "tag": "Zero-Day / Exploit",
+      "desc": "CISA has added one new vulnerability to its&nbsp;Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-145693 Microsoft Exchange Server Imprope...",
+      "date": "Dec 07, 2026",
+      "iso_date": "2026-12-07T12:00:00+00:00",
+      "timestamp": 1796644800
+    },
+    {
       "title": "Poland’s PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware",
       "link": "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html",
       "source": "The Hacker News",
@@ -203,18 +335,6 @@
       "date": "Dec 07, 2026",
       "iso_date": "2026-12-07T17:09:40+05:30",
       "timestamp": 1796643580
-    },
-    {
-      "title": "NRG Energy discloses data breach exposing customer information",
-      "link": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Data Breach",
-      "desc": "Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers. [...]",
-      "date": "Dec 07, 2026",
-      "iso_date": "2026-12-07T06:18:27-05:00",
-      "timestamp": 1796642307
     },
     {
       "title": "CISA Adds Exploited Azure API Management Vulnerability to KEV",
@@ -241,30 +361,6 @@
       "timestamp": 1796640587
     },
     {
-      "title": "CISA warns of actively exploited Microsoft Azure vulnerability",
-      "link": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies to mitigate a Microsoft Azure API Management (APIM) flaw (tracked as CVE-2026-139934) that has b...",
-      "date": "Dec 07, 2026",
-      "iso_date": "2026-12-07T04:34:17-05:00",
-      "timestamp": 1796636057
-    },
-    {
-      "title": "Microsoft warns of Exchange Server zero-day exploited in attacks",
-      "link": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users. [...]",
-      "date": "Dec 07, 2026",
-      "iso_date": "2026-12-07T03:30:41-05:00",
-      "timestamp": 1796632241
-    },
-    {
       "title": "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor",
       "link": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
       "source": "The Hacker News",
@@ -275,102 +371,6 @@
       "date": "Dec 07, 2026",
       "iso_date": "2026-12-07T13:58:10+05:30",
       "timestamp": 1796632090
-    },
-    {
-      "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
-      "link": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Attackers are exploiting a previously unknown vulnerability in Outlook Web Access, the webmail interface of on-premises Microsoft Exchange Server, Microsoft said on Sunday. A specially cr...",
-      "date": "Dec 07, 2026",
-      "iso_date": "2026-12-07T11:46:21+05:30",
-      "timestamp": 1796624181
-    },
-    {
-      "title": "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned",
-      "link": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Apache has disclosed details of a critical unpatched flaw in Submarine, an end-to-end machine learning platform, that could be exploited to sidestep API access restrictions. The vulnerabi...",
-      "date": "Dec 07, 2026",
-      "iso_date": "2026-12-07T11:12:14+05:30",
-      "timestamp": 1796622134
-    },
-    {
-      "title": "ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers",
-      "link": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "An open-source honeypot called ArtexPot turns the tables on the ARTEX AI pentesting framework by exploiting a flaw in the platform to \"hack back\" and compromise the attacker's environment...",
-      "date": "Dec 06, 2026",
-      "iso_date": "2026-12-06T16:27:55-05:00",
-      "timestamp": 1796592475
-    },
-    {
-      "title": "Liberty Mutual investigates data breach after hackers email customers",
-      "link": "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Data Breach",
-      "desc": "Liberty Mutual is investigating a data breach involving a third-party vendor after a new data extortion group known as Redwire began emailing customers, claiming to have stolen and leaked...",
-      "date": "Dec 06, 2026",
-      "iso_date": "2026-12-06T16:01:30-05:00",
-      "timestamp": 1796590890
-    },
-    {
-      "title": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing",
-      "link": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent m...",
-      "date": "Dec 05, 2026",
-      "iso_date": "2026-12-05T23:42:30+05:30",
-      "timestamp": 1796494350
-    },
-    {
-      "title": "American Bar Association: ‘AI-powered malicious activity’ has kept website down for 10 days",
-      "link": "https://therecord.media/american-bar-extended-website-outage-ai-attacks",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "AI Security",
-      "desc": "The ABA said its website has been subject to 'a high volume of AI-powered malicious activity\" since November 24, and has no time frame for restoration.",
-      "date": "Dec 04, 2026",
-      "iso_date": "2026-12-04T21:00:00+00:00",
-      "timestamp": 1796418000
-    },
-    {
-      "title": "Millions of PLCs at Risk From 40 New CODESYS Bugs",
-      "link": "https://www.darkreading.com/ics-ot-security/millions-plcs-risk-40-codesys-bugs",
-      "source": "Dark Reading",
-      "source_code": "DarkReading",
-      "badge_class": "src-darkreading",
-      "tag": "Cyber Intelligence",
-      "desc": "Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution.",
-      "date": "Dec 04, 2026",
-      "iso_date": "2026-12-04T20:39:25+00:00",
-      "timestamp": 1796416765
-    },
-    {
-      "title": "How Frontier Models Change Everything & Nothing About Cybersecurity",
-      "link": "https://www.darkreading.com/cyber-risk/how-frontier-models-change-everything-nothing-about-cybersecurity",
-      "source": "Dark Reading",
-      "source_code": "DarkReading",
-      "badge_class": "src-darkreading",
-      "tag": "Cyber Intelligence",
-      "desc": "Exploring the paradoxes of how artificial intelligence advancement will change the face of cybersecurity. Amid all the changes, the fundamentals still stay the same.",
-      "date": "Dec 04, 2026",
-      "iso_date": "2026-12-04T18:59:17+00:00",
-      "timestamp": 1796410757
     }
   ]
 }
