@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-12 04:52 UTC",
+  "last_updated": "2026-12-12 21:20 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,102 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "EVE Online data breach exposes players' real-world identities",
+      "link": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-worl...",
+      "date": "Dec 12, 2026",
+      "iso_date": "2026-12-12T12:50:56-05:00",
+      "timestamp": 1797097856
+    },
+    {
+      "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+      "link": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Zero-Day / Exploit",
+      "desc": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if suc...",
+      "date": "Dec 12, 2026",
+      "iso_date": "2026-12-12T10:16:54-05:00",
+      "timestamp": 1797088614
+    },
+    {
+      "title": "Mobile Apps Are on the Front Line of Financial Cybercrime",
+      "link": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "AI Security",
+      "desc": "AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial ...",
+      "date": "Dec 12, 2026",
+      "iso_date": "2026-12-12T09:10:19-05:00",
+      "timestamp": 1797084619
+    },
+    {
+      "title": "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps",
+      "link": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Zero-Day / Exploit",
+      "desc": "A flaw in Ledger devices can allow an attacker to derive a private key once that key has signed enough transactions, the hardware wallet maker said yesterday. It affects Taproot accounts ...",
+      "date": "Dec 12, 2026",
+      "iso_date": "2026-12-12T17:18:35+05:30",
+      "timestamp": 1797076115
+    },
+    {
+      "title": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline",
+      "link": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Data Breach",
+      "desc": "A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraf...",
+      "date": "Dec 12, 2026",
+      "iso_date": "2026-12-12T16:23:27+05:30",
+      "timestamp": 1797072807
+    },
+    {
+      "title": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access",
+      "link": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microso...",
+      "date": "Dec 12, 2026",
+      "iso_date": "2026-12-12T15:40:06+05:30",
+      "timestamp": 1797070206
+    },
+    {
+      "title": "AI-Assisted Hunting Pushes GitHub Bug Bounty Payouts Near $1 Million",
+      "link": "https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/",
+      "source": "SecurityWeek",
+      "source_code": "SecurityWeek",
+      "badge_class": "src-secweek",
+      "tag": "AI Security",
+      "desc": "The code-hosting platform has paid over $967,000 in bug bounty rewards since the beginning of the year. The post AI-Assisted Hunting Pushes GitHub Bug Bounty Payouts Near $1 Million appea...",
+      "date": "Dec 12, 2026",
+      "iso_date": "2026-12-12T10:06:50+00:00",
+      "timestamp": 1797070010
+    },
+    {
+      "title": "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory",
+      "link": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory o...",
+      "date": "Dec 12, 2026",
+      "iso_date": "2026-12-12T15:14:28+05:30",
+      "timestamp": 1797068668
+    },
     {
       "title": "CISA failed to test cyber tools deployed to nearly 100 federal agencies, DHS watchdog says",
       "link": "https://therecord.media/cisa-failed-to-test-cyber-tools-deployed-to-100-federal-agencies",
@@ -157,18 +253,6 @@
       "timestamp": 1797010258
     },
     {
-      "title": "Police seize Chaos ransomware sites, confirm link to BlackSuit",
-      "link": "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Ransomware",
-      "desc": "In a joint press release on December 8, the Oldenburg Public Prosecutor's Office and the Lower Saxony State Criminal Police Office (LKA) said investigators had continued monitoring the ra...",
-      "date": "Dec 11, 2026",
-      "iso_date": "2026-12-11T12:09:20-05:00",
-      "timestamp": 1797008960
-    },
-    {
       "title": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
       "link": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
       "source": "The Hacker News",
@@ -203,18 +287,6 @@
       "date": "Dec 11, 2026",
       "iso_date": "2026-12-11T15:25:18+00:00",
       "timestamp": 1797002718
-    },
-    {
-      "title": "Telecom is a Production System: Closing the Enterprise Security Blind Spot",
-      "link": "https://www.bleepingcomputer.com/news/security/telecom-is-a-production-system-closing-the-enterprise-security-blind-spot/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Cloud Security",
-      "desc": "Enterprises invest heavily in securing endpoints, cloud infrastructure, and identity systems, yet mobile networks remain a significant security blind spot. Learn why businesses need to tr...",
-      "date": "Dec 11, 2026",
-      "iso_date": "2026-12-11T10:01:11-05:00",
-      "timestamp": 1797001271
     },
     {
       "title": "Your Board Knows the Cybersecurity Budget. Does It Know the Recovery Time?",
@@ -299,78 +371,6 @@
       "date": "Dec 11, 2026",
       "iso_date": "2026-12-11T12:15:28+00:00",
       "timestamp": 1796991328
-    },
-    {
-      "title": "GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories",
-      "link": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Data Breach",
-      "desc": "The May supply chain attack on GitHub exposed information that some of its enterprise customers had supplied to the company. The theft is now put at about 4,300 internal repositories, aro...",
-      "date": "Dec 11, 2026",
-      "iso_date": "2026-12-11T17:30:03+05:30",
-      "timestamp": 1796990403
-    },
-    {
-      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
-      "link": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
-      "source": "CISA Alerts",
-      "source_code": "CISA",
-      "badge_class": "src-cisa",
-      "tag": "Zero-Day / Exploit",
-      "desc": "CISA has added one new vulnerability to its&nbsp;Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097&nbsp;Vite Improper Encoding or Es...",
-      "date": "Dec 11, 2026",
-      "iso_date": "2026-12-11T12:00:00+00:00",
-      "timestamp": 1796990400
-    },
-    {
-      "title": "Avant Data Breach Impacts Close to 11 Million People",
-      "link": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "Data Breach",
-      "desc": "With nearly 11 million people affected, the incident ranks among the largest data breaches disclosed in 2026. The post Avant Data Breach Impacts Close to 11 Million People appeared first ...",
-      "date": "Dec 11, 2026",
-      "iso_date": "2026-12-11T11:54:55+00:00",
-      "timestamp": 1796990095
-    },
-    {
-      "title": "GitHub says hackers breached 4,300 internal repos in May incident",
-      "link": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Data Breach",
-      "desc": "In an update published Thursday, GitHub said that attackers breached approximately 4,300 internal repositories in a May 2026 incident. [...]",
-      "date": "Dec 11, 2026",
-      "iso_date": "2026-12-11T05:58:58-05:00",
-      "timestamp": 1796986738
-    },
-    {
-      "title": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit",
-      "link": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months befo...",
-      "date": "Dec 11, 2026",
-      "iso_date": "2026-12-11T14:49:37+05:30",
-      "timestamp": 1796980777
-    },
-    {
-      "title": "GitLab Quietly Shipped Hidden Instructions for AI Agents, Pointing Them to a File It Controls",
-      "link": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "AI Security",
-      "desc": "GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in t...",
-      "date": "Dec 11, 2026",
-      "iso_date": "2026-12-11T13:43:21+05:30",
-      "timestamp": 1796976801
     }
   ]
 }
