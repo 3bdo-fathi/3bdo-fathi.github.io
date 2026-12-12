@@ -63,6 +63,12 @@
   category: "application-security"
   unit: "Parts"
 
+"Bug Bounty Bootcamp":
+  title: "Bug Bounty Bootcamp"
+  desc: "A chapter-by-chapter study guide built from Vickie Li's Bug Bounty Bootcamp: choosing programs and writing reports, how the web works, a Burp-driven lab, reconnaissance, the full catalogue of web vulnerabilities (XSS, CSRF, IDOR, SQLi, SSRF, XXE, SSTI, deserialization, logic and access-control bugs, RCE, SSO and more), and expert techniques — code review, mobile, APIs and fuzzing — expanded with extra sources, diagrams and hands-on practice."
+  category: "web-security"
+  unit: "Parts"
+
 "Application Security & SecOps":
   title: "Application Security & SecOps (Cyber3rb)"
   desc: "A full write-up of the Cyber3rb Application Security & SecOps course: backend architecture, threat modeling, secure development, pentesting, DevSecOps pipelines, monitoring and automated threat protection — module by module, with sources and diagrams."
