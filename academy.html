@@ -1,0 +1,252 @@
+---
+layout: default
+permalink: /academy/
+title: Academy
+---
+
+<script>
+  document.documentElement.setAttribute('data-baseurl', {{ site.baseurl | default: '' | jsonify }});
+</script>
+
+<div class="ac-wrap">
+  <header class="ac-hero">
+    <h1>0x3bdo Academy</h1>
+    <p>Read a course end to end, track your progress, and earn a verifiable certificate of completion.</p>
+  </header>
+
+  <div id="ac-root">
+    <div class="ac-spin">Loading…</div>
+  </div>
+</div>
+
+<script type="module">
+import {
+  FIREBASE_READY, BRAND, watchAuth, logout,
+  loginEmail, registerEmail, resetPassword, loginGoogle, loginGithub,
+  loadCourses, getCourse, getProgress, issueCertificate, syncLocalToCloud, fmtDate
+} from "{{ '/assets/js/academy/academy.js' | relative_url }}";
+import { renderCertificate, downloadPNG, downloadPDF }
+  from "{{ '/assets/js/academy/certificate.js' | relative_url }}";
+
+const BASE = document.documentElement.getAttribute("data-baseurl") || "";
+const root = document.getElementById("ac-root");
+const qs = new URLSearchParams(location.search);
+const h = (s) => (s == null ? "" : String(s)).replace(/[&<>"]/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+let user = null;
+
+/* ---------- not configured yet ---------- */
+function setupNotice() {
+  root.innerHTML = `
+    <div class="ac-panel ac-notice">
+      <strong>Academy sign-in isn't switched on yet.</strong>
+      <p style="margin:.6rem 0 0">You can still read courses and your reading progress is saved on this
+      device. Accounts &amp; certificates turn on once Firebase is configured —
+      see <a href="${BASE}/academy/SETUP.md">the setup guide</a>.</p>
+    </div>
+    <div id="ac-courses-anon"></div>`;
+  renderCourses(document.getElementById("ac-courses-anon"));
+}
+
+/* ---------- auth panel ---------- */
+function authPanel() {
+  root.innerHTML = `
+    <div class="ac-panel">
+      <h2 id="ac-auth-title">Sign in to track progress &amp; earn certificates</h2>
+      <div class="ac-oauth">
+        <button class="ac-btn" id="ac-google">Continue with Google</button>
+        <button class="ac-btn" id="ac-github">Continue with GitHub</button>
+      </div>
+      <p class="ac-switch" style="margin:1rem 0 .5rem">or use email</p>
+      <form class="ac-auth" id="ac-form">
+        <input type="text" id="ac-name" placeholder="Your name (for the certificate)" autocomplete="name" hidden>
+        <input type="email" id="ac-email" placeholder="Email" autocomplete="email" required>
+        <input type="password" id="ac-pw" placeholder="Password (min 6 chars)" autocomplete="current-password" minlength="6" required>
+        <button class="ac-btn ac-btn--primary" type="submit" id="ac-submit">Sign in</button>
+        <p class="ac-error" id="ac-err"></p>
+      </form>
+      <p class="ac-switch">
+        <span id="ac-switch-text">New here?</span>
+        <button type="button" id="ac-switch">Create an account</button>
+        · <button type="button" id="ac-reset">Forgot password?</button>
+      </p>
+    </div>
+    <div id="ac-courses-anon"></div>`;
+
+  renderCourses(document.getElementById("ac-courses-anon"));
+
+  let mode = "login";
+  const err = document.getElementById("ac-err");
+  const nameEl = document.getElementById("ac-name");
+  const submit = document.getElementById("ac-submit");
+  const title = document.getElementById("ac-auth-title");
+
+  const setMode = (m) => {
+    mode = m;
+    nameEl.hidden = m !== "register";
+    submit.textContent = m === "register" ? "Create account" : "Sign in";
+    document.getElementById("ac-switch-text").textContent =
+      m === "register" ? "Already have an account?" : "New here?";
+    document.getElementById("ac-switch").textContent =
+      m === "register" ? "Sign in instead" : "Create an account";
+    title.textContent = m === "register"
+      ? "Create your Academy account" : "Sign in to track progress & earn certificates";
+    err.textContent = "";
+  };
+
+  document.getElementById("ac-switch").onclick = () =>
+    setMode(mode === "login" ? "register" : "login");
+
+  document.getElementById("ac-form").onsubmit = async (e) => {
+    e.preventDefault();
+    err.textContent = ""; submit.disabled = true;
+    try {
+      const email = document.getElementById("ac-email").value.trim();
+      const pw = document.getElementById("ac-pw").value;
+      if (mode === "register") await registerEmail(email, pw, nameEl.value.trim());
+      else await loginEmail(email, pw);
+    } catch (ex) { err.textContent = friendly(ex); }
+    finally { submit.disabled = false; }
+  };
+
+  document.getElementById("ac-reset").onclick = async () => {
+    const email = document.getElementById("ac-email").value.trim();
+    if (!email) { err.textContent = "Enter your email first, then tap reset."; return; }
+    try { await resetPassword(email); err.textContent = "Reset link sent — check your inbox."; }
+    catch (ex) { err.textContent = friendly(ex); }
+  };
+
+  document.getElementById("ac-google").onclick = () => loginGoogle().catch((ex) => err.textContent = friendly(ex));
+  document.getElementById("ac-github").onclick = () => loginGithub().catch((ex) => err.textContent = friendly(ex));
+}
+
+function friendly(ex) {
+  const c = (ex && ex.code) || "";
+  if (c.includes("email-already-in-use")) return "That email already has an account — sign in instead.";
+  if (c.includes("invalid-credential") || c.includes("wrong-password")) return "Wrong email or password.";
+  if (c.includes("user-not-found")) return "No account with that email — create one.";
+  if (c.includes("weak-password")) return "Password needs at least 6 characters.";
+  if (c.includes("popup-closed")) return "Sign-in window closed before finishing.";
+  if (c.includes("account-exists-with-different-credential")) return "This email is linked to a different sign-in method.";
+  return (ex && ex.message) || "Something went wrong — try again.";
+}
+
+/* ---------- signed-in dashboard ---------- */
+async function dashboard() {
+  root.innerHTML = `
+    <div class="ac-panel">
+      <div class="ac-userbar">
+        <span class="ac-who">${h(user.displayName || "Learner")}<small>${h(user.email || "")}</small></span>
+        <button class="ac-btn" id="ac-logout" style="margin-left:auto">Sign out</button>
+      </div>
+    </div>
+    <div class="ac-panel">
+      <h2>Your courses</h2>
+      <div id="ac-courses"></div>
+    </div>`;
+  document.getElementById("ac-logout").onclick = () => logout();
+  await renderCourses(document.getElementById("ac-courses"));
+
+  const courseId = qs.get("course");
+  if (courseId) openCourse(courseId);
+}
+
+/* ---------- course grid ---------- */
+async function renderCourses(mountEl) {
+  const courses = await loadCourses();
+  const cards = [];
+  for (const c of courses) {
+    let pct = 0;
+    try { pct = (await getProgress(c.id, user)).percent || Math.round(((await getProgress(c.id, user)).parts?.length || 0) / c.total * 100); }
+    catch (e) { pct = 0; }
+    const done = pct === 100;
+    cards.push(`
+      <a class="ac-course ${done ? "is-complete" : ""}" href="${BASE}/academy/?course=${encodeURIComponent(c.id)}">
+        <span class="ac-course__cat">${h(c.category || "Course")}</span>
+        <span class="ac-course__title">${h(c.title)}</span>
+        <div class="ac-course__bar"><i style="width:${pct}%"></i></div>
+        <span class="ac-course__meta"><span>${pct}% complete</span><span>${c.total} ${h(c.unit || "parts")}</span></span>
+        ${done ? '<span class="ac-course__cat" style="color:var(--ac-gold)">🎓 Certificate ready</span>' : ''}
+      </a>`);
+  }
+  mountEl.innerHTML = `<div class="ac-courses">${cards.join("")}</div>`;
+}
+
+/* ---------- a single course: progress + certificate ---------- */
+async function openCourse(courseId) {
+  const course = await getCourse(courseId);
+  if (!course) return;
+  const prog = await getProgress(courseId, user);
+  const pct = prog.percent || Math.round(((prog.parts?.length || 0) / course.total) * 100);
+
+  // Scroll a detail panel into view above the grid.
+  let panel = document.getElementById("ac-course-detail");
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "ac-course-detail";
+    panel.className = "ac-panel";
+    root.insertBefore(panel, root.firstChild.nextSibling);
+  }
+
+  if (!user) {
+    panel.innerHTML = `
+      <h2>${h(course.title)}</h2>
+      <p class="ac-muted">You've completed ${pct}% on this device. Sign in above to save your progress
+      and unlock your certificate once you hit 100%.</p>`;
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+
+  if (pct < 100) {
+    const left = course.total - (prog.parts?.length || 0);
+    panel.innerHTML = `
+      <h2>${h(course.title)}</h2>
+      <div class="ac-course__bar" style="margin:.8rem 0"><i style="width:${pct}%"></i></div>
+      <p class="ac-muted">${pct}% complete — ${left} ${left === 1 ? "part" : "parts"} to go.
+      Finish every part (use the “Mark complete” button at the end of each post) to earn your certificate.</p>
+      <p><a class="ac-link" href="${course.parts[0].url}">Go to part 1 →</a></p>`;
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+
+  // 100% — issue / fetch the certificate
+  panel.innerHTML = `<h2>${h(course.title)} — complete 🎉</h2><div class="ac-spin">Preparing your certificate…</div>`;
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  try {
+    const cert = await issueCertificate(courseId, user);
+    panel.innerHTML = `
+      <h2 class="ac-center">Certificate of Completion</h2>
+      <div class="ac-cert-box"><div id="ac-cert"></div></div>
+      <div class="ac-cert-actions">
+        <button class="ac-btn ac-btn--gold" id="ac-dl-pdf">Download PDF</button>
+        <button class="ac-btn" id="ac-dl-png">Download PNG</button>
+        <a class="ac-btn" href="${BASE}/academy/verify/?id=${encodeURIComponent(cert.id)}">Verify page</a>
+      </div>
+      <p class="ac-center ac-muted" style="margin-top:.8rem">Certificate ID
+        <code>${h(cert.id)}</code> · issued ${h(fmtDate(cert.issuedAt))}</p>`;
+    renderCertificate(document.getElementById("ac-cert"), cert, { baseurl: BASE });
+    document.getElementById("ac-dl-pdf").onclick = (e) => { e.target.disabled = true; downloadPDF(cert, { baseurl: BASE }).finally(() => e.target.disabled = false); };
+    document.getElementById("ac-dl-png").onclick = () => downloadPNG(cert, { baseurl: BASE });
+  } catch (ex) {
+    panel.innerHTML = `<h2>${h(course.title)}</h2>
+      <p class="ac-error">Couldn't issue the certificate: ${h(friendly(ex))}</p>`;
+  }
+}
+
+/* ---------- boot ---------- */
+if (!FIREBASE_READY) {
+  setupNotice();
+} else {
+  watchAuth(async (u) => {
+    const wasAnon = !user;
+    user = u;
+    if (u) {
+      if (wasAnon) { try { await syncLocalToCloud(u); } catch (e) {} }
+      await dashboard();
+    } else {
+      authPanel();
+    }
+  });
+}
+</script>

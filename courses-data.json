@@ -1,0 +1,37 @@
+---
+layout: null
+permalink: /assets/data/courses.json
+---
+{%- comment -%}
+  Auto-generated course manifest for the Academy.
+  Groups every post by its `series` and lists the ordered parts.
+  Stays in sync with _posts automatically — no manual editing.
+{%- endcomment -%}
+{%- assign groups = site.posts | group_by: "series" -%}
+{
+  "generated": "{{ site.time | date_to_xmlschema }}",
+  "courses": [
+  {%- assign first = true -%}
+  {%- for g in groups -%}
+    {%- if g.name and g.name != "" -%}
+      {%- unless first %},{% endunless -%}{%- assign first = false -%}
+      {%- assign meta = site.data.series[g.name] -%}
+      {%- assign items = g.items | sort: "date" -%}
+    {
+      "id": {{ g.name | slugify | jsonify }},
+      "series": {{ g.name | jsonify }},
+      "title": {{ meta.title | default: g.name | jsonify }},
+      "category": {{ meta.category | default: "" | jsonify }},
+      "unit": {{ meta.unit | default: "Parts" | jsonify }},
+      "total": {{ items | size }},
+      "parts": [
+        {%- for p in items -%}
+        {%- unless forloop.first %},{% endunless -%}
+        {"n": {{ forloop.index }}, "title": {{ p.title | jsonify }}, "url": {{ p.url | relative_url | jsonify }}, "date": "{{ p.date | date: '%Y-%m-%d' }}"}
+        {%- endfor -%}
+      ]
+    }
+    {%- endif -%}
+  {%- endfor -%}
+  ]
+}

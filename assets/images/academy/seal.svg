@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="0x3bdo Security Academy seal">
+  <defs>
+    <linearGradient id="sealGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d4af37"/>
+      <stop offset="0.5" stop-color="#f7e7a8"/>
+      <stop offset="1" stop-color="#c9971f"/>
+    </linearGradient>
+    <path id="sealTop" d="M100,100 m-72,0 a72,72 0 1,1 144,0" fill="none"/>
+    <path id="sealBot" d="M100,100 m72,0 a72,72 0 1,1 -144,0" fill="none"/>
+  </defs>
+
+  <!-- rings -->
+  <circle cx="100" cy="100" r="95" fill="none" stroke="url(#sealGold)" stroke-width="3"/>
+  <circle cx="100" cy="100" r="84" fill="none" stroke="url(#sealGold)" stroke-width="1.5"/>
+  <circle cx="100" cy="100" r="58" fill="#0b1020" stroke="url(#sealGold)" stroke-width="2"/>
+
+  <!-- circular text -->
+  <g fill="url(#sealGold)" font-family="'Courier New', monospace" font-size="13" letter-spacing="3" font-weight="700">
+    <text><textPath href="#sealTop" startOffset="50%" text-anchor="middle">0x3bdo SECURITY</textPath></text>
+    <text><textPath href="#sealBot" startOffset="50%" text-anchor="middle">· ACADEMY · VERIFIED ·</textPath></text>
+  </g>
+
+  <!-- notches around the ring -->
+  <g stroke="url(#sealGold)" stroke-width="2">
+    <line x1="100" y1="6" x2="100" y2="16"/>
+    <line x1="100" y1="184" x2="100" y2="194"/>
+    <line x1="6" y1="100" x2="16" y2="100"/>
+    <line x1="184" y1="100" x2="194" y2="100"/>
+  </g>
+
+  <!-- monogram -->
+  <text x="100" y="94" text-anchor="middle" fill="url(#sealGold)"
+        font-family="'Courier New', monospace" font-size="34" font-weight="700">0x3b</text>
+  <text x="100" y="120" text-anchor="middle" fill="#9fb0d8"
+        font-family="'Courier New', monospace" font-size="11" letter-spacing="2">COMPLETION</text>
+
+  <!-- laurels -->
+  <g stroke="url(#sealGold)" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M70,138 q-10,-10 -8,-26 M74,142 q-8,-6 -8,-18 M78,146 q-6,-4 -7,-13"/>
+    <path d="M130,138 q10,-10 8,-26 M126,142 q8,-6 8,-18 M122,146 q6,-4 7,-13"/>
+  </g>
+</svg>

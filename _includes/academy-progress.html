@@ -1,0 +1,17 @@
+{%- comment -%}
+  Academy reading-progress widget.
+  Rendered at the foot of any post that belongs to a multi-part `series`.
+  The actual UI (progress bar, "mark complete", certificate link) is built by
+  /assets/js/academy/ui-progress.js, which reads the course manifest at
+  /assets/data/courses.json and matches this page by URL.
+{%- endcomment -%}
+{%- if page.series and page.series != "" -%}
+  <script>
+    document.documentElement.setAttribute('data-baseurl', {{ site.baseurl | default: '' | jsonify }});
+  </script>
+  <section id="academy-progress"
+           class="academy-progress"
+           data-course="{{ page.series | slugify }}"
+           hidden></section>
+  <script type="module" src="{{ '/assets/js/academy/ui-progress.js' | relative_url }}"></script>
+{%- endif -%}

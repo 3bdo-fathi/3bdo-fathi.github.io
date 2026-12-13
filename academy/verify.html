@@ -1,0 +1,81 @@
+---
+layout: default
+permalink: /academy/verify/
+title: Verify a certificate
+---
+
+<script>
+  document.documentElement.setAttribute('data-baseurl', {{ site.baseurl | default: '' | jsonify }});
+</script>
+
+<div class="ac-wrap">
+  <header class="ac-hero">
+    <h1>Verify a certificate</h1>
+    <p>Enter a certificate ID to confirm it was issued by the 0x3bdo Academy.</p>
+  </header>
+
+  <form class="ac-verify-form" id="vf">
+    <input type="text" id="vid" placeholder="0X3-XXXX-XXXX" autocomplete="off" spellcheck="false" required>
+    <button class="ac-btn ac-btn--primary" type="submit">Verify</button>
+  </form>
+
+  <div id="vout"></div>
+</div>
+
+<script type="module">
+import { FIREBASE_READY, verifyCertificate, fmtDate }
+  from "{{ '/assets/js/academy/academy.js' | relative_url }}";
+import { renderCertificate } from "{{ '/assets/js/academy/certificate.js' | relative_url }}";
+
+const BASE = document.documentElement.getAttribute("data-baseurl") || "";
+const out = document.getElementById("vout");
+const h = (s) => (s == null ? "" : String(s)).replace(/[&<>"]/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function run(id) {
+  if (!id) return;
+  if (!FIREBASE_READY) {
+    out.innerHTML = `<div class="ac-panel ac-notice">Verification isn't switched on yet — Firebase must be configured first.</div>`;
+    return;
+  }
+  out.innerHTML = `<div class="ac-spin">Checking ${h(id)}…</div>`;
+  let cert = null;
+  try { cert = await verifyCertificate(id); }
+  catch (e) { out.innerHTML = `<div class="ac-panel"><span class="ac-badge ac-badge--no">Error</span><p class="ac-muted" style="margin-top:.8rem">Couldn't reach the verification service. Try again.</p></div>`; return; }
+
+  if (!cert) {
+    out.innerHTML = `
+      <div class="ac-panel ac-center">
+        <span class="ac-badge ac-badge--no">✕ Not found</span>
+        <p class="ac-muted" style="margin-top:.9rem">No certificate matches
+        <code>${h(id)}</code>. Check the ID and try again.</p>
+      </div>`;
+    return;
+  }
+
+  out.innerHTML = `
+    <div class="ac-panel ac-center">
+      <span class="ac-badge ac-badge--ok">✓ Valid certificate</span>
+      <ul class="ac-kv" style="text-align:left;max-width:520px;margin:1.1rem auto 0">
+        <li><b>Recipient</b><span>${h(cert.name)}</span></li>
+        <li><b>Course</b><span>${h(cert.courseTitle)}</span></li>
+        <li><b>Parts completed</b><span>${h(cert.parts)}</span></li>
+        <li><b>Issued by</b><span>${h(cert.issuer)}</span></li>
+        <li><b>Date issued</b><span>${h(fmtDate(cert.issuedAt))}</span></li>
+        <li><b>Certificate ID</b><span><code>${h(cert.id)}</code></span></li>
+      </ul>
+    </div>
+    <div class="ac-panel"><div class="ac-cert-box"><div id="vcert"></div></div></div>`;
+  renderCertificate(document.getElementById("vcert"), cert, { baseurl: BASE });
+}
+
+document.getElementById("vf").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const id = document.getElementById("vid").value.trim().toUpperCase();
+  history.replaceState(null, "", `${location.pathname}?id=${encodeURIComponent(id)}`);
+  run(id);
+});
+
+const pre = new URLSearchParams(location.search).get("id");
+if (pre) { document.getElementById("vid").value = pre.toUpperCase(); run(pre.trim().toUpperCase()); }
+</script>
