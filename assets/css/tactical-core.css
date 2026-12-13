@@ -655,38 +655,36 @@ blockquote,
   line-height: 1.75 !important;
 }
 
-/* Prompt callouts: type colour + a gutter for the icon so it never covers text */
+/* Prompt callouts: no box — a clean accent rule on the left, an icon gutter,
+   transparent background, easy on the eye. */
 blockquote[class^="prompt-"] {
   position: relative !important;
-  padding: 1.1rem 1.4rem 1.1rem 3.2rem !important;
+  padding: 0.1rem 0 0.1rem 2.5rem !important;
+  margin: 1.9rem 0 !important;
   font-style: normal !important;
   color: var(--tac-text) !important;
-  border: 1px solid color-mix(in srgb, var(--cb-accent) 32%, var(--tac-border)) !important;
-  border-left: 3px solid var(--cb-accent, var(--tac-muted)) !important;
-  border-radius: 12px !important;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14) !important;
-  background:
-    linear-gradient(90deg,
-      color-mix(in srgb, var(--cb-accent) 12%, transparent),
-      transparent 42%),
-    var(--cb-tint, var(--tac-surface)) !important;
+  border: 0 !important;
+  border-left: 2px solid color-mix(in srgb, var(--cb-accent) 55%, transparent) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
 }
 /* make the lead-in label pick up the accent colour */
 blockquote[class^="prompt-"] > p:first-child > strong:first-child {
   color: var(--cb-accent) !important;
 }
-blockquote.prompt-info    { --cb-accent: var(--cb-info);   --cb-tint: rgba(88, 166, 255, 0.07); }
-blockquote.prompt-tip     { --cb-accent: var(--cb-tip);    --cb-tint: rgba(0, 186, 124, 0.08); }
-blockquote.prompt-warning { --cb-accent: var(--cb-warn);   --cb-tint: rgba(224, 161, 6, 0.08); }
-blockquote.prompt-danger  { --cb-accent: var(--cb-danger); --cb-tint: rgba(244, 33, 46, 0.08); }
+blockquote.prompt-info    { --cb-accent: var(--cb-info);   }
+blockquote.prompt-tip     { --cb-accent: var(--cb-tip);    }
+blockquote.prompt-warning { --cb-accent: var(--cb-warn);   }
+blockquote.prompt-danger  { --cb-accent: var(--cb-danger); }
 blockquote[class^="prompt-"]::before {
   position: absolute !important;
-  left: 0.95rem !important;
-  top: 1.05rem !important;
+  left: 0.55rem !important;
+  top: 0.12rem !important;
   width: 1.3rem !important;
   margin: 0 !important;
-  font-size: 1.05rem !important;
-  line-height: 1.6 !important;
+  font-size: 1rem !important;
+  line-height: 1.75 !important;
   text-align: center !important;
   color: var(--cb-accent) !important;
 }
@@ -696,8 +694,8 @@ blockquote[class^="prompt-"] > p,
 blockquote[class^="prompt-"] > :last-child,
 #article-prose-content blockquote[class^="prompt-"] > p:last-child { margin-bottom: 0 !important; }
 @media (max-width: 576px) {
-  blockquote[class^="prompt-"] { padding-left: 2.7rem !important; }
-  blockquote[class^="prompt-"]::before { left: 0.75rem !important; }
+  blockquote[class^="prompt-"] { padding-left: 2.3rem !important; }
+  blockquote[class^="prompt-"]::before { left: 0.4rem !important; }
 }
 
 /* Inline Code Badges */
