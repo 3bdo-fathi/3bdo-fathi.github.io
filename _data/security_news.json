@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-12 21:20 UTC",
+  "last_updated": "2026-12-13 10:56 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,18 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200",
+      "link": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Cyber Espionage",
+      "desc": "A China-nexus threat actor has been observed leveraging lures related to the August 2026 Nepal-Tibet floods to target&nbsp; Tibetan organizations with an aim to deliver the Sliver implant...",
+      "date": "Dec 13, 2026",
+      "iso_date": "2026-12-13T11:44:43+05:30",
+      "timestamp": 1797142483
+    },
     {
       "title": "EVE Online data breach exposes players' real-world identities",
       "link": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
@@ -359,18 +371,6 @@
       "date": "Dec 11, 2026",
       "iso_date": "2026-12-11T18:10:00+05:30",
       "timestamp": 1796992800
-    },
-    {
-      "title": "Authorities Dismantle Chaos Ransomware Infrastructure",
-      "link": "https://www.securityweek.com/authorities-dismantle-chaos-ransomware-infrastructure/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "Ransomware",
-      "desc": "Investigators seized the group’s Tor-based domains, and four suspected group members were arrested in Ukraine. The post Authorities Dismantle Chaos Ransomware Infrastructure appeared firs...",
-      "date": "Dec 11, 2026",
-      "iso_date": "2026-12-11T12:15:28+00:00",
-      "timestamp": 1796991328
     }
   ]
 }
