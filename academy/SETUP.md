@@ -198,11 +198,42 @@ Commit and push. GitHub Pages rebuilds and the Academy is fully live:
 
 ## Backups & upkeep
 
-- Everything lives in **`/opt/pocketbase/pb_data`** (SQLite). Back it up:
-  `pocketbase` has Settings → **Backups** (scheduled, downloadable), or just
-  copy that folder. Automate an off-server copy (e.g. nightly `rsync`/`rclone`).
-- Update PocketBase by replacing the binary and `systemctl restart pocketbase`.
-- Caddy renews TLS automatically.
+Everything lives in **`/opt/pocketbase/pb_data`** (SQLite + uploaded files).
+Pick **one** of these:
+
+**Easiest — PocketBase's built-in backups (no scripts):**
+Admin dashboard → **Settings → Backups** → turn on a schedule (e.g. daily).
+You can download any snapshot with one click, and optionally point it at S3 /
+Cloudflare R2 for off-site copies. For most people this is enough.
+
+**Or — the included daily script (`server/backup.sh`):**
+Makes a consistent snapshot, keeps the newest 14, and can push off-site.
+
+```bash
+# one-time: install a daily cron job at 03:30
+sudo bash server/backup.sh --install-cron
+
+# run one now to test
+sudo bash server/backup.sh
+```
+
+Off-site copy (recommended — a backup that lives only on the same server isn't
+really a backup). Set up [rclone](https://rclone.org) once to a cheap bucket
+(Cloudflare R2, Backblaze B2, S3…):
+
+```bash
+curl https://rclone.org/install.sh | sudo bash
+rclone config                      # create a remote, e.g. named "r2"
+# then re-install the cron with the remote so every nightly run uploads too:
+sudo RCLONE_REMOTE="r2:academy-backups" bash server/backup.sh --install-cron
+```
+
+Snapshots land in `/opt/pocketbase/backups/` and (if set) your rclone remote.
+Restore = stop PocketBase, unpack a snapshot's `pb_data` back into place, start.
+
+**Other upkeep**
+- Update PocketBase: replace the binary, then `systemctl restart pocketbase`.
+- Caddy renews TLS automatically — nothing to do.
 
 ## Scope note
 

@@ -11,6 +11,7 @@ runs on your own VPS and handles accounts, reading progress and certificates.
 | `install.sh`         | One-shot installer: PocketBase + Caddy + systemd.  |
 | `pocketbase.service` | systemd unit (PocketBase on `127.0.0.1:8090`).     |
 | `Caddyfile`          | Reverse proxy + automatic HTTPS for the API domain.|
+| `backup.sh`          | Daily pb_data snapshot (+ rotation, optional rclone).|
 
 ## Quick start
 
