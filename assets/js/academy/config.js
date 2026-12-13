@@ -13,8 +13,8 @@ export const BRAND = {
   site: "0x3bdo Security",
   domain: "3bdo-fathi.github.io",
   issuer: "0x3bdo Security Academy",
-  signatory: "0x3bdo",
-  signatoryTitle: "Author — 0x3bdo Security"
+  signatory: "Abdulrahman M. Fathi",
+  signatoryTitle: "Founder — 0x3bdo Security"
 };
 
 // Quiz behaviour.
