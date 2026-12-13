@@ -17,6 +17,19 @@ if [[ -z "$API_DOMAIN" ]]; then
   exit 1
 fi
 
+# DNS preflight: Caddy can't get a TLS cert until api.<domain> points here.
+resolved="$(getent hosts "$API_DOMAIN" | awk '{print $1}' | head -n1 || true)"
+myip="$(curl -4 -s https://api.ipify.org || true)"
+if [[ -z "$resolved" ]]; then
+  echo "!! Warning: $API_DOMAIN does not resolve yet. Add an A record -> this server's IP"
+  echo "   and wait for it to propagate, or HTTPS issuance will fail."
+  read -r -p "   Continue anyway? [y/N] " go; [[ "$go" =~ ^[Yy]$ ]] || exit 1
+elif [[ -n "$myip" && "$resolved" != "$myip" ]]; then
+  echo "!! Warning: $API_DOMAIN -> $resolved, but this server looks like $myip."
+  echo "   If that's wrong, Caddy won't be able to issue a certificate."
+  read -r -p "   Continue anyway? [y/N] " go; [[ "$go" =~ ^[Yy]$ ]] || exit 1
+fi
+
 arch="$(uname -m)"
 case "$arch" in
   x86_64)  PB_ARCH="amd64" ;;

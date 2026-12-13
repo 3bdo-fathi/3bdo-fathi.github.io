@@ -7,6 +7,7 @@ runs on your own VPS and handles accounts, reading progress and certificates.
 
 | File                 | Purpose                                            |
 |----------------------|----------------------------------------------------|
+| `firewall.sh`        | ufw: allow SSH + 80 + 443, deny the rest.          |
 | `install.sh`         | One-shot installer: PocketBase + Caddy + systemd.  |
 | `pocketbase.service` | systemd unit (PocketBase on `127.0.0.1:8090`).     |
 | `Caddyfile`          | Reverse proxy + automatic HTTPS for the API domain.|
@@ -15,8 +16,12 @@ runs on your own VPS and handles accounts, reading progress and certificates.
 
 ```bash
 # on a fresh Ubuntu/Debian VPS, as root:
-sudo API_DOMAIN=api.your-domain.com bash install.sh
+sudo bash firewall.sh                                   # SSH + 80 + 443
+sudo API_DOMAIN=api.your-domain.com bash install.sh     # PocketBase + Caddy + HTTPS
 ```
+
+(Point an `A` record for `api.your-domain.com` at the server first — see
+[`/academy/SETUP.md`](../academy/SETUP.md) §1.)
 
 Then open `https://api.your-domain.com/_/`, create the admin account, and set
 up the collections + OAuth providers.

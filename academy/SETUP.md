@@ -25,10 +25,43 @@ certificate yet.
 ## 1. Get a server + a domain
 
 - A small **VPS** is plenty (1 vCPU / 1 GB RAM — Hetzner, DigitalOcean, Vultr…).
-  PocketBase + Caddy use very little.
-- Pick a subdomain for the API, e.g. **`api.your-domain.com`**, and create a
-  DNS **A record** pointing it at the server's IP. (If you don't have a custom
-  domain yet, buy one — HTTPS and clean URLs need it.)
+  PocketBase + Caddy use very little. Use **Ubuntu 22.04/24.04 LTS**.
+- Pick a subdomain for the API, e.g. **`api.your-domain.com`**.
+
+### DNS records
+
+In your domain registrar / DNS provider, add this record (replace
+`SERVER_IP` with your VPS's public IPv4):
+
+| Type | Name / Host | Value        | TTL  | Proxy        |
+|------|-------------|--------------|------|--------------|
+| A    | `api`       | `SERVER_IP`  | Auto | **DNS only** |
+
+- "Name" is just the subdomain label `api` (some panels want the full
+  `api.your-domain.com`).
+- If you have IPv6, add an **AAAA** record for `api` → your IPv6 too.
+- **Cloudflare users:** set the record to **DNS only** (grey cloud), *not*
+  proxied — Caddy needs to obtain its own TLS certificate over ports 80/443.
+  You can switch the orange cloud back on later if you want Cloudflare in front.
+
+Verify it has propagated before installing (run from your laptop):
+
+```bash
+dig +short api.your-domain.com     # should print your SERVER_IP
+```
+
+## 1b. Lock down the firewall
+
+On the server, allow only SSH + web, and enable the firewall:
+
+```bash
+sudo bash server/firewall.sh
+# non-standard SSH port? -> sudo SSH_PORT=2222 bash server/firewall.sh
+```
+
+Keep your current SSH session open and test a fresh login in another terminal
+before closing it. (PocketBase's port 8090 is **not** opened — it stays on
+localhost behind Caddy.)
 
 ## 2. Install PocketBase (one command)
 
