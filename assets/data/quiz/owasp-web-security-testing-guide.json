@@ -1,0 +1,85 @@
+{
+  "course": "owasp-web-security-testing-guide",
+  "perAttempt": 3,
+  "passScore": 0.6,
+  "parts": {
+    "1": [
+      { "q": "What does the OWASP WSTG provide?", "choices": ["A firewall product", "A structured methodology and test cases for web application security testing", "A password cracker", "A CVE database"], "answer": 1, "explain": "WSTG is OWASP's Web Security Testing Guide — a testing framework." },
+      { "q": "In black-box testing the tester:", "choices": ["Has full source code access", "Has no prior internal knowledge and tests from the outside", "Only reviews code", "Only reads documentation"], "answer": 1, "explain": "Black-box = external perspective without internals." },
+      { "q": "Why follow a testing methodology instead of ad-hoc testing?", "choices": ["It is faster to skip steps", "It gives consistent, repeatable, and comprehensive coverage", "It avoids reporting", "It removes the need for tools"], "answer": 1, "explain": "A method ensures nothing important is missed." },
+      { "q": "Security testing is most effective when:", "choices": ["Done only at the very end", "Integrated throughout the SDLC", "Replaced by a firewall", "Done once a year only"], "answer": 1, "explain": "Shift-left: test early and continuously." }
+    ],
+    "2": [
+      { "q": "Passive information gathering means:", "choices": ["Attacking the server directly", "Collecting data without directly interacting with the target", "Brute forcing logins", "Uploading shells"], "answer": 1, "explain": "Passive recon avoids touching the target (OSINT, CT logs)." },
+      { "q": "A robots.txt file can unintentionally:", "choices": ["Block all attacks", "Reveal paths the owner wanted hidden from crawlers", "Encrypt the site", "Patch vulnerabilities"], "answer": 1, "explain": "Disallowed paths hint at sensitive locations." },
+      { "q": "Which header commonly discloses the web server software?", "choices": ["Server", "Content-Length", "Accept", "Host"], "answer": 0, "explain": "The Server header often leaks product/version." },
+      { "q": "Search-engine discovery (Google dorking) is used to:", "choices": ["Find indexed sensitive files and info about the target", "Run SQL injection", "Bypass TLS", "Decode JWTs"], "answer": 0, "explain": "Operators surface exposed data from search indexes." }
+    ],
+    "3": [
+      { "q": "Leaving directory listing enabled can:", "choices": ["Speed up the site", "Expose files and structure not meant to be browsed", "Encrypt responses", "Stop XSS"], "answer": 1, "explain": "Listing reveals files an attacker can then fetch." },
+      { "q": "Default credentials on an admin panel are dangerous because:", "choices": ["They are encrypted", "They are publicly known and allow easy takeover", "They expire instantly", "They block brute force"], "answer": 1, "explain": "Known defaults = trivial unauthorized access." },
+      { "q": "Which HTTP method, if wrongly enabled, may allow uploading files to the server?", "choices": ["GET", "PUT", "HEAD", "OPTIONS"], "answer": 1, "explain": "PUT can write files if misconfigured." },
+      { "q": "An exposed .git/ directory in production can:", "choices": ["Improve SEO", "Let attackers reconstruct source code and find secrets", "Encrypt traffic", "Prevent CSRF"], "answer": 1, "explain": "The repo can be downloaded and source recovered." }
+    ],
+    "4": [
+      { "q": "Username enumeration is possible when the app:", "choices": ["Returns identical responses for valid and invalid users", "Returns different responses revealing which usernames exist", "Uses HTTPS", "Hashes passwords"], "answer": 1, "explain": "Different error/timing lets you enumerate valid accounts." },
+      { "q": "Weak account-provisioning might let an attacker:", "choices": ["Register privileged roles they shouldn't have", "Only read public pages", "Change the server time", "Disable TLS"], "answer": 0, "explain": "Flawed registration can grant unintended roles." },
+      { "q": "Testing identity management includes checking:", "choices": ["Role definitions and whether users can obtain extra privileges", "Only the homepage", "DNS records", "Image sizes"], "answer": 0, "explain": "Roles and provisioning are core identity tests." },
+      { "q": "Predictable or guessable usernames are a risk because they:", "choices": ["Aid credential stuffing and targeted attacks", "Encrypt sessions", "Prevent phishing", "Speed logins"], "answer": 0, "explain": "Known usernames narrow brute-force/targeting." }
+    ],
+    "5": [
+      { "q": "Credentials should always be transmitted:", "choices": ["Over plain HTTP", "Over an encrypted channel (HTTPS)", "In the URL query string", "In a cookie only"], "answer": 1, "explain": "TLS protects credentials in transit." },
+      { "q": "A missing account-lockout / rate limit on login enables:", "choices": ["Password brute-force attacks", "Faster page loads", "Better caching", "Stronger TLS"], "answer": 0, "explain": "No throttling lets attackers guess passwords freely." },
+      { "q": "A weak 'remember me' implementation might:", "choices": ["Store a predictable or non-expiring token enabling hijack", "Encrypt the session perfectly", "Prevent CSRF", "Disable cookies"], "answer": 0, "explain": "Poor persistent tokens can be stolen or forged." },
+      { "q": "Which is a strong authentication practice?", "choices": ["Allowing unlimited guesses", "Enforcing MFA and a sound password policy", "Storing passwords in plaintext", "Using default passwords"], "answer": 1, "explain": "MFA plus good policy resists credential attacks." }
+    ],
+    "6": [
+      { "q": "Vertical privilege escalation is when a user:", "choices": ["Accesses another user's data at the same level", "Gains higher-privilege (e.g. admin) functions", "Logs out", "Changes their avatar"], "answer": 1, "explain": "Vertical = moving up to higher privileges." },
+      { "q": "Horizontal privilege escalation is when a user:", "choices": ["Becomes an administrator", "Accesses another user's data at the same privilege level", "Resets the server", "Clears cookies"], "answer": 1, "explain": "Horizontal = same level, different user's data (IDOR)." },
+      { "q": "Bypassing an authorization schema often uses:", "choices": ["Forced browsing to restricted URLs/functions", "Changing fonts", "Resizing the window", "Clearing cache"], "answer": 0, "explain": "Request restricted endpoints directly." },
+      { "q": "Authorization must be enforced:", "choices": ["Only in the UI", "Server-side on every sensitive request", "Only in JavaScript", "Only in the CDN"], "answer": 1, "explain": "Never rely on the client to enforce access." }
+    ],
+    "7": [
+      { "q": "Session fixation occurs when:", "choices": ["The session ID is regenerated at login", "The app keeps the same session ID before and after authentication", "Cookies are HttpOnly", "TLS is used"], "answer": 1, "explain": "Not rotating the ID at login lets an attacker fix it." },
+      { "q": "Which cookie attribute stops JavaScript from reading the cookie?", "choices": ["Secure", "HttpOnly", "Path", "Domain"], "answer": 1, "explain": "HttpOnly blocks document.cookie access." },
+      { "q": "After logout, a secure app should:", "choices": ["Keep the session valid for convenience", "Invalidate the session server-side", "Only clear the URL", "Reload the page"], "answer": 1, "explain": "Logout must destroy the server session." },
+      { "q": "Predictable session tokens are dangerous because:", "choices": ["They can be guessed/forged to hijack sessions", "They load faster", "They are encrypted", "They prevent CSRF"], "answer": 0, "explain": "Tokens must be long and random." }
+    ],
+    "8": [
+      { "q": "XSS and SQL injection are fundamentally failures of:", "choices": ["Proper input validation / output encoding", "DNS", "TLS", "Caching"], "answer": 0, "explain": "Untrusted input reaching a sensitive context." },
+      { "q": "Input validation is most trustworthy when performed:", "choices": ["Only in the browser", "On the server", "In the CDN", "In DNS"], "answer": 1, "explain": "Client checks can be bypassed; validate server-side." },
+      { "q": "Which approach is generally more secure for validation?", "choices": ["Allowlist (accept only known-good)", "Denylist (block known-bad)", "No validation", "Validate only length"], "answer": 0, "explain": "Allowlisting is harder to bypass than blocklisting." },
+      { "q": "The best defense against SQL injection is:", "choices": ["Parameterized queries", "A longer password", "Disabling cookies", "Gzip"], "answer": 0, "explain": "Bound parameters stop data being parsed as SQL." }
+    ],
+    "9": [
+      { "q": "Verbose error messages are a problem because they:", "choices": ["Leak stack traces, paths, and tech details to attackers", "Speed up the app", "Encrypt data", "Block XSS"], "answer": 0, "explain": "Errors can disclose sensitive internals." },
+      { "q": "A secure app should return to users:", "choices": ["Full stack traces", "Generic error messages while logging details server-side", "The database password", "Source code"], "answer": 1, "explain": "Keep detail in server logs, not responses." },
+      { "q": "A detailed database error in a response may indicate:", "choices": ["A possible SQL injection point", "Good security", "A CDN cache hit", "A TLS upgrade"], "answer": 0, "explain": "DB errors often accompany injection flaws." },
+      { "q": "Improper error handling can lead to:", "choices": ["Information disclosure and logic bypass", "Faster DNS", "Better caching", "Stronger TLS"], "answer": 0, "explain": "Errors may reveal info or fail open." }
+    ],
+    "10": [
+      { "q": "Weak cryptography includes:", "choices": ["Using outdated ciphers/protocols or weak hashes like MD5", "Using TLS 1.3", "Using AES-256", "Using bcrypt"], "answer": 0, "explain": "Obsolete algorithms are the classic weakness." },
+      { "q": "Sensitive data sent over plain HTTP is vulnerable to:", "choices": ["Interception / man-in-the-middle", "Faster delivery", "Better SEO", "CSRF only"], "answer": 0, "explain": "Unencrypted transit can be sniffed." },
+      { "q": "Storing passwords should use:", "choices": ["Plaintext", "MD5", "A slow salted hash like bcrypt/argon2", "Base64"], "answer": 2, "explain": "Slow, salted hashing resists cracking." },
+      { "q": "A padding oracle attack targets:", "choices": ["Weaknesses in how encrypted data padding errors are revealed", "DNS", "HTTP methods", "Cookies size"], "answer": 0, "explain": "It decrypts ciphertext via padding-error feedback." }
+    ],
+    "11": [
+      { "q": "Business logic flaws are hard to find with scanners because they:", "choices": ["Depend on the application's intended workflow and rules", "Need TLS", "Are always encrypted", "Are random"], "answer": 0, "explain": "Tools don't understand business intent." },
+      { "q": "An example of a business-logic abuse is:", "choices": ["Applying a coupon many times or buying negative quantities", "A 404 page", "A redirect", "A slow image"], "answer": 0, "explain": "Breaking workflow assumptions for gain." },
+      { "q": "Testing business logic requires:", "choices": ["Understanding the feature's intended flow and trying to subvert it", "Only running a scanner", "Only checking TLS", "Only reading robots.txt"], "answer": 0, "explain": "Manual, context-aware testing is needed." },
+      { "q": "A logic flaw can let an attacker:", "choices": ["Bypass steps like payment or approval", "Improve caching", "Strengthen TLS", "Resolve DNS"], "answer": 0, "explain": "Skipping required steps is a common impact." }
+    ],
+    "12": [
+      { "q": "DOM-based XSS is a client-side issue where:", "choices": ["JavaScript writes untrusted data into the DOM unsafely", "The server reflects input", "The database errors", "TLS fails"], "answer": 0, "explain": "The vulnerable sink is in browser JS." },
+      { "q": "A missing origin check on a postMessage handler can allow:", "choices": ["Malicious pages to send data your code trusts", "Faster messaging", "Better TLS", "DNS caching"], "answer": 0, "explain": "Always verify event.origin for postMessage." },
+      { "q": "Clickjacking is a client-side attack mitigated by:", "choices": ["frame-ancestors CSP / X-Frame-Options", "A longer password", "Gzip", "DNS"], "answer": 0, "explain": "Anti-framing headers stop UI redressing." },
+      { "q": "Storing sensitive data in localStorage is risky because:", "choices": ["It is readable by any JavaScript on the origin (e.g. via XSS)", "It is encrypted", "It expires instantly", "It is server-side"], "answer": 0, "explain": "XSS can read localStorage; avoid secrets there." }
+    ],
+    "13": [
+      { "q": "Leaving GraphQL introspection enabled in production can:", "choices": ["Reveal the entire schema and operations to attackers", "Encrypt queries", "Block XSS", "Speed resolvers"], "answer": 0, "explain": "Introspection maps the whole API for attackers." },
+      { "q": "GraphQL authorization should be enforced:", "choices": ["Per field/resolver on the server", "Only in the client query", "Only via TLS", "Only in DNS"], "answer": 0, "explain": "Each resolver must check access, not just the gateway." },
+      { "q": "Query batching / deeply nested queries can enable:", "choices": ["Denial-of-service / resource exhaustion", "Better caching", "Stronger TLS", "Safer cookies"], "answer": 0, "explain": "Expensive nested queries can overload the server." },
+      { "q": "IDOR in a GraphQL API typically appears as:", "choices": ["Accessing another user's node/object by changing an id", "A TLS error", "A DNS failure", "Inline CSS"], "answer": 0, "explain": "Object-level authorization gaps (BOLA) via node ids." }
+    ]
+  }
+}
