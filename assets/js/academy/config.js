@@ -24,10 +24,3 @@ export const CERT_TITLES = {
   "ecpptv3-certified-professional-penetration-tester": "Penetration Testing Fundamentals",
   "htb-labs": "Hands-on Offensive Security Labs"
 };
-
-// Quiz behaviour.
-export const QUIZ = {
-  perAttempt: 3,     // questions shown each attempt (picked at random from the
-                     // part's pool, so it varies from person to person / retry)
-  passScore: 0.7     // fraction correct needed to pass a part's quiz (0–1)
-};

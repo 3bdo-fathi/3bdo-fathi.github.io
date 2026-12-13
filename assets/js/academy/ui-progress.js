@@ -1,13 +1,12 @@
 // ===========================================================================
-// 0x3bdo Academy — per-post widget (reading progress + end-of-part quiz)
-// A part counts as complete when its short quiz is passed. Parts that don't
-// have a quiz bank yet fall back to an honour "mark as read" button, so every
-// course still works and can reach a certificate.
+// 0x3bdo Academy — per-post reading widget.
+// A part counts as complete when the reader has read it through and marks it
+// done. The "mark complete" button unlocks once the reader reaches the end of
+// the article, so completion reflects actual reading. No quizzes.
 // ===========================================================================
 import {
   base, getCourse, getProgress, markComplete, unmark, isComplete
 } from "./academy.js";
-import { hasQuiz, renderQuiz } from "./quiz.js";
 
 const BASE = base();
 function el(tag, cls, html) {
@@ -32,14 +31,19 @@ async function boot() {
   if (!part) return;
 
   mount.hidden = false;
-  const quiz = await hasQuiz(seriesId, part);
+
+  // The reader has to reach the widget (it sits at the foot of the article)
+  // before completing. Once seen, stay unlocked for this page view.
+  let reachedEnd = isComplete(seriesId, part, course.total);
 
   const render = () => {
     const { parts, percent } = getProgress(seriesId, course.total);
     const done = isComplete(seriesId, part, course.total);
+    const left = course.total - parts.length;
 
     mount.innerHTML = "";
-    const card = el("div", "ac-prog");
+    const card = el("div", "ac-prog" + (done ? " is-done" : ""));
+
     card.appendChild(el("div", "ac-prog__head",
       `<span class="ac-prog__eyebrow">${course.category || "Course"}</span>
        <strong>${course.title}</strong>
@@ -49,8 +53,9 @@ async function boot() {
     bar.appendChild(el("i", null, "")).style.width = percent + "%";
     card.appendChild(bar);
 
+    const row = el("div", "ac-prog__row");
+
     if (done) {
-      const row = el("div", "ac-prog__row");
       row.appendChild(el("span", "ac-prog__done", "✓ Part completed"));
       const undo = el("button", "ac-link", "undo");
       undo.addEventListener("click", () => { unmark(seriesId, part, course.total); render(); });
@@ -59,36 +64,47 @@ async function boot() {
         row.appendChild(el("a", "ac-btn ac-btn--gold",
           "🎓 Get your certificate")).href = `${BASE}/academy/?course=${seriesId}`;
       } else {
+        const next = (course.parts || []).find((p) => p.n === part + 1);
+        if (next) {
+          row.appendChild(el("a", "ac-btn ac-btn--primary", "Next part →")).href = next.url;
+        }
         row.appendChild(el("a", "ac-link",
-          "Course progress →")).href = `${BASE}/academy/?course=${seriesId}`;
+          "All parts →")).href = `${BASE}/academy/?course=${seriesId}`;
       }
-      card.appendChild(row);
-    } else if (quiz) {
-      // Must pass the quiz to complete this part.
-      const qmount = el("div", "ac-quiz-mount");
-      card.appendChild(el("p", "ac-prog__note",
-        "Pass this quick check to mark the part complete. Questions are drawn at random, so each attempt is different."));
-      card.appendChild(qmount);
-      renderQuiz(qmount, quiz, {
-        onPass: () => { markComplete(seriesId, part, course.total); render(); }
-      });
     } else {
-      // No quiz for this part yet — honour "mark as read".
-      const row = el("div", "ac-prog__row");
-      const btn = el("button", "ac-btn ac-btn--primary", "Mark this part as read");
+      const btn = el("button", "ac-btn ac-btn--primary ac-prog__complete",
+        reachedEnd ? "✓ Mark this part as complete" : "Read to the end to complete");
+      btn.disabled = !reachedEnd;
       btn.addEventListener("click", () => { markComplete(seriesId, part, course.total); render(); });
       row.appendChild(btn);
       row.appendChild(el("a", "ac-link",
-        "Course progress →")).href = `${BASE}/academy/?course=${seriesId}`;
-      card.appendChild(row);
+        "All parts →")).href = `${BASE}/academy/?course=${seriesId}`;
     }
+    card.appendChild(row);
 
-    card.appendChild(el("p", "ac-prog__note",
-      "Progress is saved on this device. Finish every part to earn your certificate."));
+    const tail = done
+      ? (percent === 100
+          ? "Every part is done — your certificate is ready."
+          : `Nice work. ${left} part${left === 1 ? "" : "s"} to go for the certificate.`)
+      : "Progress is saved on this device. Finish every part to earn your certificate.";
+    card.appendChild(el("p", "ac-prog__note", tail));
+
     mount.appendChild(card);
   };
 
   render();
+
+  // Unlock the complete button when the reader reaches the widget.
+  if (!reachedEnd && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        reachedEnd = true;
+        io.disconnect();
+        if (!isComplete(seriesId, part, course.total)) render();
+      }
+    }, { rootMargin: "0px 0px -20% 0px" });
+    io.observe(mount);
+  }
 }
 
 if (document.readyState !== "loading") boot();
