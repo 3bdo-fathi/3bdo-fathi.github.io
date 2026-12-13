@@ -21,7 +21,7 @@ title: Academy
 
 <script type="module">
 import {
-  FIREBASE_READY, BRAND, watchAuth, logout,
+  READY, BRAND, watchAuth, logout, userName, userEmail,
   loginEmail, registerEmail, resetPassword, loginGoogle, loginGithub,
   loadCourses, getCourse, getProgress, issueCertificate, syncLocalToCloud, fmtDate
 } from "{{ '/assets/js/academy/academy.js' | relative_url }}";
@@ -42,7 +42,7 @@ function setupNotice() {
     <div class="ac-panel ac-notice">
       <strong>Academy sign-in isn't switched on yet.</strong>
       <p style="margin:.6rem 0 0">You can still read courses and your reading progress is saved on this
-      device. Accounts &amp; certificates turn on once Firebase is configured —
+      device. Accounts &amp; certificates turn on once the Academy API is configured —
       see <a href="${BASE}/academy/SETUP.md">the setup guide</a>.</p>
     </div>
     <div id="ac-courses-anon"></div>`;
@@ -137,7 +137,7 @@ async function dashboard() {
   root.innerHTML = `
     <div class="ac-panel">
       <div class="ac-userbar">
-        <span class="ac-who">${h(user.displayName || "Learner")}<small>${h(user.email || "")}</small></span>
+        <span class="ac-who">${h(userName(user))}<small>${h(userEmail(user))}</small></span>
         <button class="ac-btn" id="ac-logout" style="margin-left:auto">Sign out</button>
       </div>
     </div>
@@ -235,7 +235,7 @@ async function openCourse(courseId) {
 }
 
 /* ---------- boot ---------- */
-if (!FIREBASE_READY) {
+if (!READY) {
   setupNotice();
 } else {
   watchAuth(async (u) => {

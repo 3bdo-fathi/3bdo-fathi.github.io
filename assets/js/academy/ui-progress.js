@@ -5,7 +5,7 @@
 // straight to the certificate on the Academy page.
 // ===========================================================================
 import {
-  FIREBASE_READY, watchAuth, getCourse, getProgress,
+  READY, watchAuth, getCourse, getProgress,
   markPart, unmarkPart, syncLocalToCloud
 } from "./academy.js";
 
@@ -77,7 +77,7 @@ async function boot() {
 
     const note = user
       ? `Signed in — progress is saved to your account.`
-      : (FIREBASE_READY
+      : (READY
           ? `Progress is saved on this device. <a href="${BASE}/academy/">Sign in</a> to save it to your account and earn a certificate.`
           : `Progress is saved on this device.`);
     card.appendChild(el("p", "ac-prog__note", note));
@@ -85,7 +85,7 @@ async function boot() {
     mount.appendChild(card);
   };
 
-  if (FIREBASE_READY) {
+  if (READY) {
     watchAuth(async (u) => {
       const wasAnon = !user;
       user = u;

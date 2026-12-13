@@ -1,137 +1,179 @@
 # 0x3bdo Academy — Setup Guide
 
-The Academy front-end is 100% static (it ships with the blog on GitHub Pages).
-Accounts, synced progress and certificates are powered by **Firebase**
-(Auth + Firestore). Firebase has a generous free tier that is more than enough
-for a blog.
+**Architecture:** the blog stays static on GitHub Pages (fast, free, on a CDN).
+Only the **back-end** — accounts, reading progress, certificates — runs on your
+own server, powered by [PocketBase](https://pocketbase.io) (a single Go binary
+with built-in auth + database + admin UI).
 
-You only need to do this **once**. Until it's done, the blog still works:
-readers can track progress on their own device (saved in the browser), they
-just can't sign in or download a certificate.
+```
+Reader's browser (static JS on GitHub Pages)          Your VPS
+┌──────────────────────────────────────────┐          ┌─────────────────────────┐
+│ ui-progress.js  (widget in every post)     │          │ Caddy  (HTTPS, :443)     │
+│ academy.html    (dashboard + login)        │──HTTPS──▶ │   └─▶ PocketBase (:8090) │
+│ certificate.js  (PDF/PNG export)           │   API     │        pb_data (SQLite)  │
+│ verify.html     (public verification)      │          │   users / progress /     │
+└──────────────────────────────────────────┘          │   certificates           │
+                                                        └─────────────────────────┘
+```
+
+Until the server is up, the blog still works: readers track progress on their
+own device (stored in the browser); they just can't sign in or get a
+certificate yet.
 
 ---
 
-## 1. Create the Firebase project
+## 1. Get a server + a domain
 
-1. Go to <https://console.firebase.google.com> and **Add project**
-   (name it e.g. `0x3bdo-academy`). Google Analytics is optional.
-2. Inside the project, click the **Web** icon (`</>`) to **Add a web app**.
-   Give it a nickname; you do **not** need Firebase Hosting.
-3. Firebase shows you a `firebaseConfig` object. Copy those values.
+- A small **VPS** is plenty (1 vCPU / 1 GB RAM — Hetzner, DigitalOcean, Vultr…).
+  PocketBase + Caddy use very little.
+- Pick a subdomain for the API, e.g. **`api.your-domain.com`**, and create a
+  DNS **A record** pointing it at the server's IP. (If you don't have a custom
+  domain yet, buy one — HTTPS and clean URLs need it.)
 
-## 2. Paste the config into the blog
+## 2. Install PocketBase (one command)
 
-Edit **`assets/js/academy/firebase-config.js`** and fill in the values:
+Copy the `server/` folder to the VPS, then:
 
-```js
-export const firebaseConfig = {
-  apiKey: "AIza……",
-  authDomain: "0x3bdo-academy.firebaseapp.com",
-  projectId: "0x3bdo-academy",
-  storageBucket: "0x3bdo-academy.appspot.com",
-  messagingSenderId: "0000000000",
-  appId: "1:0000000000:web:abcdef……"
-};
+```bash
+sudo API_DOMAIN=api.your-domain.com bash server/install.sh
 ```
 
-> These values are **public by design** — Firebase web config is not a secret.
-> Your data is protected by the Firestore rules in step 5, not by hiding this.
-> Never put an admin / service-account key here.
+This installs Caddy, downloads PocketBase, runs it as a `systemd` service on
+`127.0.0.1:8090`, and puts Caddy in front with **automatic HTTPS**. When it
+finishes you'll have `https://api.your-domain.com` live.
 
-While you're in that file, set your name under the seal:
+> Prefer Docker or a different web server? PocketBase is just one binary —
+> `pocketbase serve`. The only requirements are HTTPS and that the URL is
+> reachable from the browser.
+
+## 3. Create the admin account
+
+Open **`https://api.your-domain.com/_/`** and create the superuser (admin)
+account. This is the PocketBase dashboard where you manage everything.
+
+## 4. Create the two collections
+
+PocketBase already has a built-in **`users`** auth collection — leave it as is
+(it stores name, email, and OAuth identities). Add these two:
+
+### `progress`  (type: **Base**)
+
+| Field        | Type     | Notes                              |
+|--------------|----------|------------------------------------|
+| `user`       | Relation | → `users`, single, **required**, cascade-delete |
+| `courseId`   | Text     | required                           |
+| `parts`      | JSON     | array of completed part numbers    |
+| `total`      | Number   |                                    |
+| `completed`  | Number   |                                    |
+| `percent`    | Number   | 0–100                              |
+| `completedAt`| Text     | ISO date or empty                  |
+
+**API rules** (click the lock on each and paste):
+
+- List / View / Create / Update:
+  ```
+  @request.auth.id != "" && user = @request.auth.id
+  ```
+- Delete: leave **locked** (admin only).
+- For Create specifically, make sure the record's `user` is the caller:
+  ```
+  @request.auth.id != "" && @request.data.user = @request.auth.id
+  ```
+
+### `certificates`  (type: **Base**)
+
+| Field         | Type     | Notes                               |
+|---------------|----------|-------------------------------------|
+| `certId`      | Text     | **required**, **Unique** (turn on)  |
+| `user`        | Relation | → `users`, single, required         |
+| `name`        | Text     | recipient name                      |
+| `courseId`    | Text     | required                            |
+| `courseTitle` | Text     |                                     |
+| `parts`       | Number   |                                     |
+| `issuer`      | Text     |                                     |
+| `site`        | Text     |                                     |
+
+**API rules:**
+
+- **List / View → public** (unlock and leave the box **empty** = anyone can
+  read, so the verify page works for everyone).
+- **Create** (owner, and only once they've truly finished the course — this is
+  checked against the `progress` collection server-side):
+  ```
+  @request.auth.id != "" &&
+  @request.data.user = @request.auth.id &&
+  @collection.progress:p.user ?= @request.auth.id &&
+  @collection.progress:p.courseId ?= @request.data.courseId &&
+  @collection.progress:p.percent ?= 100
+  ```
+- **Update / Delete → locked** (admin only) so certificates are tamper-proof.
+
+> The `:p` alias ties all three `progress` conditions to the *same* record, so
+> this means: "a certificate can only be created by its owner, and only if that
+> same user has a progress row for this course at 100%." A reader can't forge one.
+
+## 5. Turn on sign-in methods
+
+PocketBase dashboard → **Settings → Auth providers**:
+
+- **Email/Password** — on by default.
+- **Google** — paste a Google OAuth **Client ID + secret**. In Google Cloud
+  Console the **Authorized redirect URI** is:
+  `https://api.your-domain.com/api/oauth2-redirect`
+- **GitHub** — create a GitHub OAuth App; its **Authorization callback URL** is
+  the same: `https://api.your-domain.com/api/oauth2-redirect`.
+
+(Optional) Settings → **Mail** — add SMTP so verification / password-reset
+emails actually send. Without it those emails are skipped but login still works.
+
+## 6. Point the blog at the API
+
+Edit **`assets/js/academy/config.js`**:
+
+```js
+export const API_URL = "https://api.your-domain.com"; // no trailing slash
+```
+
+While there, set your signature under the seal:
 
 ```js
 export const BRAND = {
   …,
-  signatory: "0x3bdo",                     // ← your name as it should sign the cert
+  signatory: "0x3bdo",
   signatoryTitle: "Author — 0x3bdo Security"
 };
 ```
 
-## 3. Turn on the sign-in methods
+Commit and push. GitHub Pages rebuilds and the Academy is fully live:
 
-Firebase Console → **Build → Authentication → Get started → Sign-in method**,
-then enable:
-
-- **Email/Password**
-- **Google** (one click)
-- **GitHub** — you'll need an OAuth app:
-  1. GitHub → *Settings → Developer settings → OAuth Apps → New OAuth App*.
-  2. **Authorization callback URL** = the one Firebase shows on the GitHub
-     provider screen (looks like
-     `https://0x3bdo-academy.firebaseapp.com/__/auth/handler`).
-  3. Copy the GitHub **Client ID** and **Client secret** back into Firebase.
-
-## 4. Authorize your domain
-
-Authentication → **Settings → Authorized domains → Add domain**:
-
-```
-3bdo-fathi.github.io
-```
-
-(Keep `localhost` too if you test locally.)
-
-## 5. Create Firestore and deploy the rules
-
-1. Build → **Firestore Database → Create database → Production mode**.
-   Pick a region close to you (e.g. `eur3` / `europe-west`).
-2. Deploy the security rules from **`firestore.rules`** (in the repo root).
-
-   **Easiest (console):** Firestore → **Rules** tab → paste the full contents
-   of `firestore.rules` → **Publish**.
-
-   **Or with the CLI:**
-   ```bash
-   npm i -g firebase-tools
-   firebase login
-   firebase use 0x3bdo-academy
-   firebase deploy --only firestore:rules
-   ```
-
-These rules guarantee:
-- each user only sees their own profile & progress;
-- a certificate can be created **only** by its owner and **only** after that
-  user's progress for the course hits **100%** (checked server-side);
-- certificates are publicly readable (for the verify page) but can never be
-  edited or deleted.
-
-## 6. Commit & deploy
-
-Commit the edited `firebase-config.js` and push. GitHub Pages rebuilds, and the
-Academy is live:
-
-- Dashboard & sign-in: `/academy/`
+- Dashboard / sign-in: `/academy/`
 - Verify a certificate: `/academy/verify/?id=0X3-XXXX-XXXX`
-- Every multi-part course post shows a progress widget at the bottom.
+- Every multi-part course post shows the progress widget at the bottom.
 
 ---
 
 ## How it fits together
 
-```
-Reader's browser (static JS)         Firebase
-┌───────────────────────────┐        ┌──────────────────────────────┐
-│ ui-progress.js  (in posts) │──auth──▶│ Authentication (Email/Google/│
-│ academy.html    (dashboard)│         │                 GitHub)      │
-│ certificate.js  (PDF/PNG)  │──data──▶│ Firestore                    │
-│ verify.html     (public)   │         │  users/{uid}/progress/{course}│
-└───────────────────────────┘         │  certificates/{certId} (public)│
-                                       └──────────────────────────────┘
-```
-
 - **Course list** is generated automatically from your posts into
-  `/assets/data/courses.json` (grouped by the `series:` front-matter field) —
-  no manual editing, new posts appear on their own.
+  `/assets/data/courses.json` (grouped by the `series:` front-matter field).
+  New posts join their course on their own — nothing to edit by hand.
 - **Progress** is honour-based: the reader marks each part complete. Signed-in
-  progress is stored per user in Firestore; signed-out progress lives in the
-  browser and is merged into the account on first sign-in.
+  progress lives in PocketBase per user; signed-out progress lives in the
+  browser and merges into the account on first sign-in.
 - **Certificates** carry a unique ID, the blog name, your seal and signature,
-  and are verifiable by anyone at `/academy/verify/`.
+  and anyone can confirm them at `/academy/verify/`.
 
-## Notes on scope
+## Backups & upkeep
+
+- Everything lives in **`/opt/pocketbase/pb_data`** (SQLite). Back it up:
+  `pocketbase` has Settings → **Backups** (scheduled, downloadable), or just
+  copy that folder. Automate an off-server copy (e.g. nightly `rsync`/`rclone`).
+- Update PocketBase by replacing the binary and `systemctl restart pocketbase`.
+- Caddy renews TLS automatically.
+
+## Scope note
 
 These are **non-accredited, educational** completion certificates for this
 blog's own courses — a record that someone read the material here. They are
 intentionally *not* modelled on, and must not be confused with, any real-world
-certification (vendor or commercial). That's by design.
+(vendor or commercial) certification. That's by design.

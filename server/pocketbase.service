@@ -1,0 +1,24 @@
+[Unit]
+Description=0x3bdo Academy — PocketBase
+After=network.target
+
+[Service]
+Type=simple
+User=__PB_USER__
+Group=__PB_USER__
+LimitNOFILE=4096
+Restart=always
+RestartSec=5s
+WorkingDirectory=__PB_DIR__
+# Listen only on localhost; Caddy terminates TLS and reverse-proxies to it.
+ExecStart=__PB_DIR__/pocketbase serve --http=127.0.0.1:8090 --dir=__PB_DIR__/pb_data
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=__PB_DIR__
+
+[Install]
+WantedBy=multi-user.target

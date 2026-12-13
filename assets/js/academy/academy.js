@@ -1,30 +1,15 @@
 // ===========================================================================
 // 0x3bdo Academy — core module (auth + progress + certificates)
-// Static front-end (GitHub Pages) talking to Firebase Auth + Firestore.
-// Firebase modular SDK is loaded from the CDN (ESM), so there is no build step.
+// Static front-end (GitHub Pages) talking to a self-hosted PocketBase back-end.
+// The PocketBase JS SDK is loaded from the CDN (ESM), so there is no build step.
 // ===========================================================================
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {
-  getAuth, onAuthStateChanged, signOut,
-  signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification,
-  signInWithPopup, GoogleAuthProvider, GithubAuthProvider, updateProfile,
-  sendPasswordResetEmail
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {
-  getFirestore, doc, getDoc, setDoc, updateDoc, collection,
-  serverTimestamp, runTransaction
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { firebaseConfig, FIREBASE_READY, BRAND } from "./firebase-config.js";
+import PocketBase from "https://cdn.jsdelivr.net/npm/pocketbase@0.22.0/dist/pocketbase.es.mjs";
+import { API_URL, READY, BRAND } from "./config.js";
 
-export { BRAND, FIREBASE_READY };
+export { BRAND, READY };
 
-let app, auth, db;
-if (FIREBASE_READY) {
-  app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-  db = getFirestore(app);
-}
-export { auth, db };
+export const pb = READY ? new PocketBase(API_URL) : null;
+const is404 = (e) => e && (e.status === 404 || e.status === 0);
 
 // --- Course manifest (generated from _posts) -------------------------------
 let _courses = null;
@@ -42,51 +27,45 @@ export async function getCourse(id) {
 }
 
 // --- Auth helpers ----------------------------------------------------------
+// Fires cb(user|null) immediately and on every auth change.
 export function watchAuth(cb) {
-  if (!FIREBASE_READY) { cb(null); return () => {}; }
-  return onAuthStateChanged(auth, cb);
+  if (!READY) { cb(null); return () => {}; }
+  return pb.authStore.onChange(() => cb(pb.authStore.model || null), true);
 }
-export const logout = () => signOut(auth);
+export function currentUser() { return (pb && pb.authStore.model) || null; }
+export function logout() { if (pb) pb.authStore.clear(); }
 
 export async function loginEmail(email, pw) {
-  return signInWithEmailAndPassword(auth, email, pw);
+  return pb.collection("users").authWithPassword(email.trim(), pw);
 }
 export async function registerEmail(email, pw, name) {
-  const cred = await createUserWithEmailAndPassword(auth, email, pw);
-  if (name) await updateProfile(cred.user, { displayName: name });
-  await sendEmailVerification(cred.user);
-  await ensureUserDoc(cred.user);
-  return cred;
+  await pb.collection("users").create({
+    email: email.trim(), password: pw, passwordConfirm: pw, name: name || "",
+    emailVisibility: false
+  });
+  const auth = await pb.collection("users").authWithPassword(email.trim(), pw);
+  try { await pb.collection("users").requestVerification(email.trim()); } catch (e) {}
+  return auth;
 }
-export const resetPassword = (email) => sendPasswordResetEmail(auth, email);
+export const resetPassword = (email) =>
+  pb.collection("users").requestPasswordReset(email.trim());
 
 export async function loginGoogle() {
-  const cred = await signInWithPopup(auth, new GoogleAuthProvider());
-  await ensureUserDoc(cred.user);
-  return cred;
+  return pb.collection("users").authWithOAuth2({ provider: "google" });
 }
 export async function loginGithub() {
-  const cred = await signInWithPopup(auth, new GithubAuthProvider());
-  await ensureUserDoc(cred.user);
-  return cred;
+  return pb.collection("users").authWithOAuth2({ provider: "github" });
 }
 
-async function ensureUserDoc(user) {
-  const ref = doc(db, "users", user.uid);
-  const snap = await getDoc(ref);
-  if (!snap.exists()) {
-    await setDoc(ref, {
-      name: user.displayName || "",
-      email: user.email || "",
-      createdAt: serverTimestamp()
-    });
-  }
-  return ref;
+// Normalise a user model to a stable shape for the UI.
+export function userName(u) {
+  return (u && (u.name || u.username)) || "Learner";
 }
+export function userEmail(u) { return (u && u.email) || ""; }
 
 // --- Progress --------------------------------------------------------------
 // Logged-out visitors get localStorage progress (per-device); logged-in users
-// get it synced to Firestore so it follows them and can mint a certificate.
+// get it synced to PocketBase so it follows them and can mint a certificate.
 const lsKey = (courseId) => `academy:progress:${courseId}`;
 
 export function localProgress(courseId) {
@@ -97,64 +76,64 @@ function saveLocal(courseId, parts) {
   localStorage.setItem(lsKey(courseId), JSON.stringify({ parts }));
 }
 
+// Fetch the single progress record for (user, course), or null.
+async function fetchRecord(courseId, uid) {
+  try {
+    return await pb.collection("progress").getFirstListItem(
+      `user="${uid}" && courseId="${courseId}"`);
+  } catch (e) { if (is404(e)) return null; throw e; }
+}
+
 export async function getProgress(courseId, user) {
-  if (user && FIREBASE_READY) {
-    const ref = doc(db, "users", user.uid, "progress", courseId);
-    const snap = await getDoc(ref);
-    return snap.exists() ? snap.data() : { parts: [], percent: 0 };
+  if (user && READY) {
+    const rec = await fetchRecord(courseId, user.id);
+    if (!rec) return { parts: [], percent: 0 };
+    return { parts: rec.parts || [], total: rec.total, completed: rec.completed, percent: rec.percent };
   }
   return localProgress(courseId);
 }
 
-// Mark one part complete. `n` is the 1-based part number. Returns new percent.
+async function writeProgress(courseId, uid, arr, total) {
+  const percent = Math.round((arr.length / total) * 100);
+  const data = {
+    user: uid, courseId, parts: arr, total,
+    completed: arr.length, percent,
+    completedAt: percent === 100 ? new Date().toISOString() : ""
+  };
+  const rec = await fetchRecord(courseId, uid);
+  if (rec) await pb.collection("progress").update(rec.id, data);
+  else await pb.collection("progress").create(data);
+  return percent;
+}
+
 export async function markPart(courseId, n, total, user) {
   const parts = new Set((await getProgress(courseId, user)).parts || []);
   parts.add(n);
   const arr = [...parts].sort((a, b) => a - b);
-  const percent = Math.round((arr.length / total) * 100);
-  if (user && FIREBASE_READY) {
-    const ref = doc(db, "users", user.uid, "progress", courseId);
-    await setDoc(ref, {
-      parts: arr, total, completed: arr.length, percent,
-      updatedAt: serverTimestamp(),
-      completedAt: percent === 100 ? serverTimestamp() : null
-    }, { merge: true });
-  } else {
-    saveLocal(courseId, arr);
-  }
-  return percent;
+  if (user && READY) return writeProgress(courseId, user.id, arr, total);
+  saveLocal(courseId, arr);
+  return Math.round((arr.length / total) * 100);
 }
 
 export async function unmarkPart(courseId, n, total, user) {
   const parts = new Set((await getProgress(courseId, user)).parts || []);
   parts.delete(n);
   const arr = [...parts].sort((a, b) => a - b);
-  const percent = Math.round((arr.length / total) * 100);
-  if (user && FIREBASE_READY) {
-    const ref = doc(db, "users", user.uid, "progress", courseId);
-    await setDoc(ref, { parts: arr, total, completed: arr.length, percent, updatedAt: serverTimestamp(), completedAt: null }, { merge: true });
-  } else {
-    saveLocal(courseId, arr);
-  }
-  return percent;
+  if (user && READY) return writeProgress(courseId, user.id, arr, total);
+  saveLocal(courseId, arr);
+  return Math.round((arr.length / total) * 100);
 }
 
 // When a user signs in, lift any local progress into their account (union).
 export async function syncLocalToCloud(user) {
-  if (!user || !FIREBASE_READY) return;
+  if (!user || !READY) return;
   const courses = await loadCourses();
   for (const c of courses) {
     const local = localProgress(c.id).parts || [];
     if (!local.length) continue;
-    const cloud = await getProgress(c.id, user);
-    const union = [...new Set([...(cloud.parts || []), ...local])].sort((a, b) => a - b);
-    const percent = Math.round((union.length / c.total) * 100);
-    const ref = doc(db, "users", user.uid, "progress", c.id);
-    await setDoc(ref, {
-      parts: union, total: c.total, completed: union.length, percent,
-      updatedAt: serverTimestamp(),
-      completedAt: percent === 100 ? serverTimestamp() : null
-    }, { merge: true });
+    const cloud = (await getProgress(c.id, user)).parts || [];
+    const union = [...new Set([...cloud, ...local])].sort((a, b) => a - b);
+    await writeProgress(c.id, user.id, union, c.total);
     localStorage.removeItem(lsKey(c.id));
   }
 }
@@ -168,55 +147,61 @@ function newCertId() {
   return `0X3-${rnd(4)}-${rnd(4)}`;
 }
 
+function shapeCert(rec) {
+  return {
+    id: rec.certId,
+    name: rec.name,
+    courseId: rec.courseId,
+    courseTitle: rec.courseTitle,
+    parts: rec.parts,
+    issuer: rec.issuer,
+    site: rec.site,
+    issuedAt: rec.created
+  };
+}
+
 // Issue (or fetch existing) certificate for a completed course.
-// Firestore rules enforce that progress.percent == 100 before a doc is created,
-// and that the caller owns the certificate — the client can't forge it.
+// The PocketBase API rule enforces that the caller owns the record AND that
+// their progress for the course is at 100% — the client can't forge it.
 export async function issueCertificate(courseId, user) {
-  if (!user || !FIREBASE_READY) throw new Error("login-required");
-  // One certificate per user+course: deterministic lookup doc.
-  const lookupRef = doc(db, "users", user.uid, "certs", courseId);
-  const existing = await getDoc(lookupRef);
-  if (existing.exists()) {
-    const certRef = doc(db, "certificates", existing.data().certId);
-    const certSnap = await getDoc(certRef);
-    if (certSnap.exists()) return { id: existing.data().certId, ...certSnap.data() };
-  }
+  if (!user || !READY) throw new Error("login-required");
+
+  // One certificate per user+course.
+  try {
+    const existing = await pb.collection("certificates").getFirstListItem(
+      `user="${user.id}" && courseId="${courseId}"`);
+    return shapeCert(existing);
+  } catch (e) { if (!is404(e)) throw e; }
 
   const course = await getCourse(courseId);
   const progress = await getProgress(courseId, user);
   if (!progress || progress.percent !== 100) throw new Error("not-complete");
 
-  // Create the public certificate doc + the user's private lookup atomically.
-  const certId = newCertId();
-  const certRef = doc(db, "certificates", certId);
-  await runTransaction(db, async (tx) => {
-    const c = await tx.get(certRef);
-    if (c.exists()) throw new Error("id-collision"); // astronomically unlikely
-    const payload = {
-      uid: user.uid,
-      name: user.displayName || (await getDoc(doc(db, "users", user.uid))).data()?.name || "Learner",
-      courseId,
-      courseTitle: course ? course.title : courseId,
-      parts: course ? course.total : (progress.total || 0),
-      issuer: BRAND.issuer,
-      site: BRAND.site,
-      issuedAt: serverTimestamp()
-    };
-    tx.set(certRef, payload);
-    tx.set(lookupRef, { certId, issuedAt: serverTimestamp() });
+  const rec = await pb.collection("certificates").create({
+    certId: newCertId(),
+    user: user.id,
+    name: userName(user),
+    courseId,
+    courseTitle: course ? course.title : courseId,
+    parts: course ? course.total : (progress.total || 0),
+    issuer: BRAND.issuer,
+    site: BRAND.site
   });
-  const saved = await getDoc(certRef);
-  return { id: certId, ...saved.data() };
+  return shapeCert(rec);
 }
 
-// Public verification — no auth required (rules allow read on certificates).
+// Public verification — no auth required (list/view rules are public).
 export async function verifyCertificate(certId) {
-  if (!FIREBASE_READY) throw new Error("not-configured");
-  const snap = await getDoc(doc(db, "certificates", certId.trim().toUpperCase()));
-  return snap.exists() ? { id: snap.id, ...snap.data() } : null;
+  if (!READY) throw new Error("not-configured");
+  try {
+    const rec = await pb.collection("certificates").getFirstListItem(
+      `certId="${certId.trim().toUpperCase()}"`);
+    return shapeCert(rec);
+  } catch (e) { if (is404(e)) return null; throw e; }
 }
 
 export function fmtDate(ts) {
-  const d = ts?.toDate ? ts.toDate() : (ts ? new Date(ts) : new Date());
+  const d = ts ? new Date(ts) : new Date();
+  if (isNaN(d)) return "";
   return d.toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" });
 }

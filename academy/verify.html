@@ -23,7 +23,7 @@ title: Verify a certificate
 </div>
 
 <script type="module">
-import { FIREBASE_READY, verifyCertificate, fmtDate }
+import { READY, verifyCertificate, fmtDate }
   from "{{ '/assets/js/academy/academy.js' | relative_url }}";
 import { renderCertificate } from "{{ '/assets/js/academy/certificate.js' | relative_url }}";
 
@@ -34,8 +34,8 @@ const h = (s) => (s == null ? "" : String(s)).replace(/[&<>"]/g, (c) =>
 
 async function run(id) {
   if (!id) return;
-  if (!FIREBASE_READY) {
-    out.innerHTML = `<div class="ac-panel ac-notice">Verification isn't switched on yet — Firebase must be configured first.</div>`;
+  if (!READY) {
+    out.innerHTML = `<div class="ac-panel ac-notice">Verification isn't switched on yet — the Academy API must be configured first.</div>`;
     return;
   }
   out.innerHTML = `<div class="ac-spin">Checking ${h(id)}…</div>`;
