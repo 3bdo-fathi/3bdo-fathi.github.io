@@ -13,17 +13,17 @@
 .docs-nav { display: none; }
 
 @media (min-width: 1120px) {
-  /* Two columns: the left rail, and the article filling ALL remaining width. */
+  /* Two columns: the article filling ALL remaining width, and the right rail. */
   .article-editorial-grid.docs-layout {
-    grid-template-columns: 15.5rem minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr) 15.5rem !important;
     gap: 3rem !important;
     align-items: start;
   }
   article[data-toc] { max-width: var(--tac-container) !important; }
-  .article-editorial-grid.docs-layout .docs-rail { grid-column: 1; grid-row: 1; }
-  .article-editorial-grid.docs-layout .article-main-col { grid-column: 2; grid-row: 1; }
+  .article-editorial-grid.docs-layout .article-main-col { grid-column: 1; grid-row: 1; }
+  .article-editorial-grid.docs-layout .docs-rail { grid-column: 2; grid-row: 1; }
 
-  /* The rail is the single sticky, scrollable left column:
+  /* The rail is the single sticky, scrollable right column:
      Table of Contents on top, the series/parts list below it. */
   .docs-rail {
     position: sticky;
@@ -152,7 +152,7 @@ html[data-read-focus="1"] .article-editorial-grid.docs-layout {
    little more room and let the article keep taking the rest. */
 @media (min-width: 1500px) {
   .article-editorial-grid.docs-layout {
-    grid-template-columns: 17rem minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr) 17rem !important;
     gap: 4rem !important;
   }
 }

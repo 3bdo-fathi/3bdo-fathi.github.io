@@ -638,7 +638,7 @@ article {
 
 /* Callouts & Alerts — type-coloured, refined (no accent-blue dependency) */
 :root {
-  --cb-info:   #8b98a5;   /* calm slate */
+  --cb-info:   #58a6ff;   /* info blue */
   --cb-tip:    #00ba7c;   /* green */
   --cb-warn:   #e0a106;   /* amber */
   --cb-danger: #f4212e;   /* red */
@@ -658,15 +658,27 @@ blockquote,
 /* Prompt callouts: type colour + a gutter for the icon so it never covers text */
 blockquote[class^="prompt-"] {
   position: relative !important;
-  padding: 1.05rem 1.35rem 1.05rem 3.1rem !important;
+  padding: 1.1rem 1.4rem 1.1rem 3.2rem !important;
   font-style: normal !important;
   color: var(--tac-text) !important;
-  background: var(--cb-tint, var(--tac-surface)) !important;
+  border: 1px solid color-mix(in srgb, var(--cb-accent) 32%, var(--tac-border)) !important;
+  border-left: 3px solid var(--cb-accent, var(--tac-muted)) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14) !important;
+  background:
+    linear-gradient(90deg,
+      color-mix(in srgb, var(--cb-accent) 12%, transparent),
+      transparent 42%),
+    var(--cb-tint, var(--tac-surface)) !important;
 }
-blockquote.prompt-info    { --cb-accent: var(--cb-info);   --cb-tint: rgba(139, 152, 165, 0.06); }
-blockquote.prompt-tip     { --cb-accent: var(--cb-tip);    --cb-tint: rgba(0, 186, 124, 0.07); }
-blockquote.prompt-warning { --cb-accent: var(--cb-warn);   --cb-tint: rgba(224, 161, 6, 0.07); }
-blockquote.prompt-danger  { --cb-accent: var(--cb-danger); --cb-tint: rgba(244, 33, 46, 0.07); }
+/* make the lead-in label pick up the accent colour */
+blockquote[class^="prompt-"] > p:first-child > strong:first-child {
+  color: var(--cb-accent) !important;
+}
+blockquote.prompt-info    { --cb-accent: var(--cb-info);   --cb-tint: rgba(88, 166, 255, 0.07); }
+blockquote.prompt-tip     { --cb-accent: var(--cb-tip);    --cb-tint: rgba(0, 186, 124, 0.08); }
+blockquote.prompt-warning { --cb-accent: var(--cb-warn);   --cb-tint: rgba(224, 161, 6, 0.08); }
+blockquote.prompt-danger  { --cb-accent: var(--cb-danger); --cb-tint: rgba(244, 33, 46, 0.08); }
 blockquote[class^="prompt-"]::before {
   position: absolute !important;
   left: 0.95rem !important;

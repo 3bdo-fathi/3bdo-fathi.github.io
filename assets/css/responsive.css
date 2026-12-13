@@ -115,15 +115,18 @@ html body .table-wrapper table:not(.rouge-table) {
 html body .ed-table table:not(.rouge-table) th,
 html body .table-wrapper table:not(.rouge-table) th {
   font-family: var(--tac-font) !important;
-  font-size: 0.82rem !important;
-  font-weight: 600 !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-  color: var(--tac-text) !important;
-  background: var(--tac-elevated) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: color-mix(in srgb, var(--tac-green) 60%, var(--tac-text)) !important;
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--tac-green) 9%, var(--tac-elevated)),
+      var(--tac-elevated)) !important;
   padding: 0.8rem 1.1rem !important;
   border: 0 !important;
-  border-bottom: 1px solid var(--tac-border) !important;
+  border-bottom: 2px solid color-mix(in srgb, var(--tac-green) 45%, var(--tac-border-strong)) !important;
   white-space: nowrap !important;
 }
 html body .ed-table table:not(.rouge-table) th code,
@@ -145,7 +148,16 @@ html body .ed-table table:not(.rouge-table) tbody tr:nth-child(even) td,
 html body .table-wrapper table:not(.rouge-table) tbody tr:nth-child(even) td { background: transparent !important; }
 html body .ed-table table:not(.rouge-table) tbody tr:hover td,
 html body .table-wrapper table:not(.rouge-table) tbody tr:hover td { background: color-mix(in srgb, var(--tac-elevated) 60%, transparent) !important; }
-html body .ed-table table:not(.rouge-table) td:first-child { color: var(--tac-text) !important; }
+html body .ed-table table:not(.rouge-table) td:first-child,
+html body .table-wrapper table:not(.rouge-table) td:first-child {
+  color: var(--tac-heading, var(--tac-text)) !important;
+  font-weight: 600 !important;
+  background: color-mix(in srgb, var(--tac-elevated) 40%, transparent) !important;
+}
+html body .ed-table table:not(.rouge-table) tbody tr:hover td:first-child,
+html body .table-wrapper table:not(.rouge-table) tbody tr:hover td:first-child {
+  background: color-mix(in srgb, var(--tac-elevated) 75%, transparent) !important;
+}
 
 /* Phones: each row becomes a small card of "Column: value" lines,
    so nothing is squeezed or needs sideways scrolling. */
