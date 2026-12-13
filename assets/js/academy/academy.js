@@ -1,22 +1,19 @@
 // ===========================================================================
-// 0x3bdo Academy — core module (auth + progress + certificates)
-// Static front-end (GitHub Pages) talking to a self-hosted PocketBase back-end.
-// The PocketBase JS SDK is loaded from the CDN (ESM), so there is no build step.
+// 0x3bdo Academy — core module (fully static)
+// Course manifest + localStorage progress + client-side certificate tokens.
+// No back-end, no login: everything happens in the reader's browser.
 // ===========================================================================
-import PocketBase from "https://cdn.jsdelivr.net/npm/pocketbase@0.22.0/dist/pocketbase.es.mjs";
-import { API_URL, READY, BRAND } from "./config.js";
+import { BRAND, QUIZ } from "./config.js";
 
-export { BRAND, READY };
-
-export const pb = READY ? new PocketBase(API_URL) : null;
-const is404 = (e) => e && (e.status === 404 || e.status === 0);
+export { BRAND, QUIZ };
+export const base = () =>
+  document.documentElement.getAttribute("data-baseurl") || "";
 
 // --- Course manifest (generated from _posts) -------------------------------
 let _courses = null;
 export async function loadCourses() {
   if (_courses) return _courses;
-  const base = document.documentElement.getAttribute("data-baseurl") || "";
-  const res = await fetch(`${base}/assets/data/courses.json`, { cache: "no-cache" });
+  const res = await fetch(`${base()}/assets/data/courses.json`, { cache: "no-cache" });
   const data = await res.json();
   _courses = data.courses || [];
   return _courses;
@@ -26,182 +23,133 @@ export async function getCourse(id) {
   return list.find((c) => c.id === id) || null;
 }
 
-// --- Auth helpers ----------------------------------------------------------
-// Fires cb(user|null) immediately and on every auth change.
-export function watchAuth(cb) {
-  if (!READY) { cb(null); return () => {}; }
-  return pb.authStore.onChange(() => cb(pb.authStore.model || null), true);
-}
-export function currentUser() { return (pb && pb.authStore.model) || null; }
-export function logout() { if (pb) pb.authStore.clear(); }
+// --- Progress (localStorage, per device) -----------------------------------
+const pKey = (courseId) => `academy:progress:${courseId}`;
 
-export async function loginEmail(email, pw) {
-  return pb.collection("users").authWithPassword(email.trim(), pw);
+export function getProgress(courseId, total) {
+  let parts = [];
+  try { parts = (JSON.parse(localStorage.getItem(pKey(courseId))) || {}).parts || []; }
+  catch { parts = []; }
+  const percent = total ? Math.round((parts.length / total) * 100) : 0;
+  return { parts, percent };
 }
-export async function registerEmail(email, pw, name) {
-  await pb.collection("users").create({
-    email: email.trim(), password: pw, passwordConfirm: pw, name: name || "",
-    emailVisibility: false
-  });
-  const auth = await pb.collection("users").authWithPassword(email.trim(), pw);
-  try { await pb.collection("users").requestVerification(email.trim()); } catch (e) {}
-  return auth;
+function setParts(courseId, parts) {
+  localStorage.setItem(pKey(courseId), JSON.stringify({ parts }));
 }
-export const resetPassword = (email) =>
-  pb.collection("users").requestPasswordReset(email.trim());
-
-export async function loginGoogle() {
-  return pb.collection("users").authWithOAuth2({ provider: "google" });
-}
-export async function loginGithub() {
-  return pb.collection("users").authWithOAuth2({ provider: "github" });
-}
-
-// Normalise a user model to a stable shape for the UI.
-export function userName(u) {
-  return (u && (u.name || u.username)) || "Learner";
-}
-export function userEmail(u) { return (u && u.email) || ""; }
-
-// --- Progress --------------------------------------------------------------
-// Logged-out visitors get localStorage progress (per-device); logged-in users
-// get it synced to PocketBase so it follows them and can mint a certificate.
-const lsKey = (courseId) => `academy:progress:${courseId}`;
-
-export function localProgress(courseId) {
-  try { return JSON.parse(localStorage.getItem(lsKey(courseId))) || { parts: [] }; }
-  catch { return { parts: [] }; }
-}
-function saveLocal(courseId, parts) {
-  localStorage.setItem(lsKey(courseId), JSON.stringify({ parts }));
-}
-
-// Fetch the single progress record for (user, course), or null.
-async function fetchRecord(courseId, uid) {
-  try {
-    return await pb.collection("progress").getFirstListItem(
-      `user="${uid}" && courseId="${courseId}"`);
-  } catch (e) { if (is404(e)) return null; throw e; }
-}
-
-export async function getProgress(courseId, user) {
-  if (user && READY) {
-    const rec = await fetchRecord(courseId, user.id);
-    if (!rec) return { parts: [], percent: 0 };
-    return { parts: rec.parts || [], total: rec.total, completed: rec.completed, percent: rec.percent };
-  }
-  return localProgress(courseId);
-}
-
-async function writeProgress(courseId, uid, arr, total) {
-  const percent = Math.round((arr.length / total) * 100);
-  const data = {
-    user: uid, courseId, parts: arr, total,
-    completed: arr.length, percent,
-    completedAt: percent === 100 ? new Date().toISOString() : ""
-  };
-  const rec = await fetchRecord(courseId, uid);
-  if (rec) await pb.collection("progress").update(rec.id, data);
-  else await pb.collection("progress").create(data);
-  return percent;
-}
-
-export async function markPart(courseId, n, total, user) {
-  const parts = new Set((await getProgress(courseId, user)).parts || []);
-  parts.add(n);
-  const arr = [...parts].sort((a, b) => a - b);
-  if (user && READY) return writeProgress(courseId, user.id, arr, total);
-  saveLocal(courseId, arr);
+export function markComplete(courseId, n, total) {
+  const s = new Set(getProgress(courseId, total).parts);
+  s.add(n);
+  const arr = [...s].sort((a, b) => a - b);
+  setParts(courseId, arr);
   return Math.round((arr.length / total) * 100);
 }
-
-export async function unmarkPart(courseId, n, total, user) {
-  const parts = new Set((await getProgress(courseId, user)).parts || []);
-  parts.delete(n);
-  const arr = [...parts].sort((a, b) => a - b);
-  if (user && READY) return writeProgress(courseId, user.id, arr, total);
-  saveLocal(courseId, arr);
+export function unmark(courseId, n, total) {
+  const s = new Set(getProgress(courseId, total).parts);
+  s.delete(n);
+  const arr = [...s].sort((a, b) => a - b);
+  setParts(courseId, arr);
   return Math.round((arr.length / total) * 100);
 }
-
-// When a user signs in, lift any local progress into their account (union).
-export async function syncLocalToCloud(user) {
-  if (!user || !READY) return;
-  const courses = await loadCourses();
-  for (const c of courses) {
-    const local = localProgress(c.id).parts || [];
-    if (!local.length) continue;
-    const cloud = (await getProgress(c.id, user)).parts || [];
-    const union = [...new Set([...cloud, ...local])].sort((a, b) => a - b);
-    await writeProgress(c.id, user.id, union, c.total);
-    localStorage.removeItem(lsKey(c.id));
-  }
+export function isComplete(courseId, n, total) {
+  return getProgress(courseId, total).parts.includes(n);
 }
 
-// --- Certificates ----------------------------------------------------------
-// A short, human-friendly, collision-resistant ID, e.g. 0X3-7F4K-9Q2M.
-function newCertId() {
-  const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no ambiguous chars
+// --- Certificate tokens (self-contained, checksummed) ----------------------
+// A certificate is a compact, URL-safe token that embeds its own data plus a
+// checksum. The verify page decodes it offline — no server needed. It is not
+// cryptographically unforgeable (this is an honour-based badge), but it detects
+// typos/tampering and lets anyone read a certificate's details from its code.
+
+function crc32(str) {
+  let c, crc = 0xFFFFFFFF;
+  for (let i = 0; i < str.length; i++) {
+    c = (crc ^ str.charCodeAt(i)) & 0xFF;
+    for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1;
+    crc = (crc >>> 8) ^ c;
+  }
+  return ((crc ^ 0xFFFFFFFF) >>> 0).toString(36);
+}
+function b64urlEncode(str) {
+  return btoa(unescape(encodeURIComponent(str)))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function b64urlDecode(b64) {
+  b64 = b64.replace(/-/g, "+").replace(/_/g, "/");
+  return decodeURIComponent(escape(atob(b64)));
+}
+function shortId() {
+  const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const rnd = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)))
     .map((b) => a[b % a.length]).join("");
   return `0X3-${rnd(4)}-${rnd(4)}`;
 }
 
-function shapeCert(rec) {
+function payloadToCert(p, token) {
   return {
-    id: rec.certId,
-    name: rec.name,
-    courseId: rec.courseId,
-    courseTitle: rec.courseTitle,
-    parts: rec.parts,
-    issuer: rec.issuer,
-    site: rec.site,
-    issuedAt: rec.created
+    id: p.id,
+    name: p.n,
+    courseId: p.ci,
+    courseTitle: p.ct,
+    parts: p.p,
+    issuer: BRAND.issuer,
+    site: BRAND.site,
+    issuedAt: p.d,
+    token
   };
 }
 
-// Issue (or fetch existing) certificate for a completed course.
-// The PocketBase API rule enforces that the caller owns the record AND that
-// their progress for the course is at 100% — the client can't forge it.
-export async function issueCertificate(courseId, user) {
-  if (!user || !READY) throw new Error("login-required");
+export function makeCertToken({ name, courseId, courseTitle, parts }) {
+  const p = {
+    v: 1, id: shortId(), n: (name || "Learner").trim().slice(0, 80),
+    ci: courseId, ct: courseTitle, p: parts,
+    d: new Date().toISOString().slice(0, 10)
+  };
+  const body = b64urlEncode(JSON.stringify(p));
+  const token = `${body}.${crc32(body)}`;
+  return { token, payload: p };
+}
 
-  // One certificate per user+course.
+export function parseCertToken(token) {
+  if (!token || token.indexOf(".") < 0) return null;
+  const [body, crc] = token.split(".");
+  if (crc32(body) !== crc) return null;        // typo or tampering
   try {
-    const existing = await pb.collection("certificates").getFirstListItem(
-      `user="${user.id}" && courseId="${courseId}"`);
-    return shapeCert(existing);
-  } catch (e) { if (!is404(e)) throw e; }
+    const p = JSON.parse(b64urlDecode(body));
+    if (!p || p.v !== 1) return null;
+    return payloadToCert(p, token);
+  } catch { return null; }
+}
+
+const cKey = (courseId) => `academy:cert:${courseId}`;
+
+export function getSavedCert(courseId) {
+  const tok = localStorage.getItem(cKey(courseId));
+  return tok ? parseCertToken(tok) : null;
+}
+
+// Issue (or return the saved) certificate for a completed course.
+export async function issueCertificate(courseId, name) {
+  const existing = getSavedCert(courseId);
+  if (existing && (!name || name.trim() === existing.name)) return existing;
 
   const course = await getCourse(courseId);
-  const progress = await getProgress(courseId, user);
-  if (!progress || progress.percent !== 100) throw new Error("not-complete");
+  const total = course ? course.total : 0;
+  const { percent } = getProgress(courseId, total);
+  if (percent !== 100) throw new Error("not-complete");
 
-  const rec = await pb.collection("certificates").create({
-    certId: newCertId(),
-    user: user.id,
-    name: userName(user),
-    courseId,
+  const { token } = makeCertToken({
+    name, courseId,
     courseTitle: course ? course.title : courseId,
-    parts: course ? course.total : (progress.total || 0),
-    issuer: BRAND.issuer,
-    site: BRAND.site
+    parts: total
   });
-  return shapeCert(rec);
+  localStorage.setItem(cKey(courseId), token);
+  return parseCertToken(token);
 }
 
-// Public verification — no auth required (list/view rules are public).
-export async function verifyCertificate(certId) {
-  if (!READY) throw new Error("not-configured");
-  try {
-    const rec = await pb.collection("certificates").getFirstListItem(
-      `certId="${certId.trim().toUpperCase()}"`);
-    return shapeCert(rec);
-  } catch (e) { if (is404(e)) return null; throw e; }
-}
+export const verifyCertificate = (token) => parseCertToken(token);
 
 export function fmtDate(ts) {
   const d = ts ? new Date(ts) : new Date();
-  if (isNaN(d)) return "";
+  if (isNaN(d)) return String(ts || "");
   return d.toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" });
 }

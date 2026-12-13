@@ -21,7 +21,7 @@ export function certificateSVG(cert, opts = {}) {
   const parts = cert.parts || 0;
   const date = fmtDate(cert.issuedAt);
   const id = esc(cert.id || "");
-  const verifyUrl = `${BRAND.domain}${base}/academy/verify/?id=${id}`;
+  const verifyUrl = `${BRAND.domain}${base}/academy/verify/`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      viewBox="0 0 1600 1130" width="1600" height="1130" font-family="Georgia, 'Times New Roman', serif">

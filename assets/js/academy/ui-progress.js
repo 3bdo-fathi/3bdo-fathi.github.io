@@ -1,16 +1,15 @@
 // ===========================================================================
-// 0x3bdo Academy — per-post progress widget
-// Dropped at the end of every series post. Lets the reader mark the part they
-// just finished, shows a live course progress bar, and — at 100% — links
-// straight to the certificate on the Academy page.
+// 0x3bdo Academy — per-post widget (reading progress + end-of-part quiz)
+// A part counts as complete when its short quiz is passed. Parts that don't
+// have a quiz bank yet fall back to an honour "mark as read" button, so every
+// course still works and can reach a certificate.
 // ===========================================================================
 import {
-  READY, watchAuth, getCourse, getProgress,
-  markPart, unmarkPart, syncLocalToCloud
+  base, getCourse, getProgress, markComplete, unmark, isComplete
 } from "./academy.js";
+import { hasQuiz, renderQuiz } from "./quiz.js";
 
-const BASE = document.documentElement.getAttribute("data-baseurl") || "";
-
+const BASE = base();
 function el(tag, cls, html) {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -21,80 +20,75 @@ function el(tag, cls, html) {
 async function boot() {
   const mount = document.getElementById("academy-progress");
   if (!mount) return;
-  const seriesId = mount.getAttribute("data-course");   // slugified series id
+  const seriesId = mount.getAttribute("data-course");
   if (!seriesId) return;
 
   const course = await getCourse(seriesId);
-  if (!course) return; // post not part of a known multi-part course
+  if (!course) return;
 
-  // Find which part this page is by matching the current path to the manifest.
   const here = location.pathname.replace(/\/+$/, "");
-  const match = (course.parts || []).find(
-    (p) => p.url.replace(/\/+$/, "") === here);
+  const match = (course.parts || []).find((p) => p.url.replace(/\/+$/, "") === here);
   const part = match ? match.n : null;
   if (!part) return;
 
   mount.hidden = false;
-  let user = null;
+  const quiz = await hasQuiz(seriesId, part);
 
-  const render = async () => {
-    const prog = await getProgress(seriesId, user);
-    const done = new Set(prog.parts || []);
-    const isDone = done.has(part);
-    const pct = Math.round((done.size / course.total) * 100);
+  const render = () => {
+    const { parts, percent } = getProgress(seriesId, course.total);
+    const done = isComplete(seriesId, part, course.total);
 
     mount.innerHTML = "";
     const card = el("div", "ac-prog");
-
     card.appendChild(el("div", "ac-prog__head",
       `<span class="ac-prog__eyebrow">${course.category || "Course"}</span>
        <strong>${course.title}</strong>
-       <span class="ac-prog__count">${done.size} / ${course.total} parts</span>`));
+       <span class="ac-prog__count">${parts.length} / ${course.total} parts</span>`));
 
     const bar = el("div", "ac-prog__bar");
-    bar.appendChild(el("i", null, "")).style.width = pct + "%";
+    bar.appendChild(el("i", null, "")).style.width = percent + "%";
     card.appendChild(bar);
 
-    const row = el("div", "ac-prog__row");
-    const btn = el("button", "ac-btn " + (isDone ? "ac-btn--done" : "ac-btn--primary"),
-      isDone ? "✓ Part completed — click to undo" : "Mark this part as complete");
-    btn.addEventListener("click", async () => {
-      btn.disabled = true;
-      if (isDone) await unmarkPart(seriesId, part, course.total, user);
-      else await markPart(seriesId, part, course.total, user);
-      await render();
-    });
-    row.appendChild(btn);
-
-    if (pct === 100) {
-      row.appendChild(el("a", "ac-btn ac-btn--gold",
-        "🎓 Get your certificate")).href = `${BASE}/academy/?course=${seriesId}`;
+    if (done) {
+      const row = el("div", "ac-prog__row");
+      row.appendChild(el("span", "ac-prog__done", "✓ Part completed"));
+      const undo = el("button", "ac-link", "undo");
+      undo.addEventListener("click", () => { unmark(seriesId, part, course.total); render(); });
+      row.appendChild(undo);
+      if (percent === 100) {
+        row.appendChild(el("a", "ac-btn ac-btn--gold",
+          "🎓 Get your certificate")).href = `${BASE}/academy/?course=${seriesId}`;
+      } else {
+        row.appendChild(el("a", "ac-link",
+          "Course progress →")).href = `${BASE}/academy/?course=${seriesId}`;
+      }
+      card.appendChild(row);
+    } else if (quiz) {
+      // Must pass the quiz to complete this part.
+      const qmount = el("div", "ac-quiz-mount");
+      card.appendChild(el("p", "ac-prog__note",
+        "Pass this quick check to mark the part complete. Questions are drawn at random, so each attempt is different."));
+      card.appendChild(qmount);
+      renderQuiz(qmount, quiz, {
+        onPass: () => { markComplete(seriesId, part, course.total); render(); }
+      });
     } else {
+      // No quiz for this part yet — honour "mark as read".
+      const row = el("div", "ac-prog__row");
+      const btn = el("button", "ac-btn ac-btn--primary", "Mark this part as read");
+      btn.addEventListener("click", () => { markComplete(seriesId, part, course.total); render(); });
+      row.appendChild(btn);
       row.appendChild(el("a", "ac-link",
-        "View course progress →")).href = `${BASE}/academy/?course=${seriesId}`;
+        "Course progress →")).href = `${BASE}/academy/?course=${seriesId}`;
+      card.appendChild(row);
     }
-    card.appendChild(row);
 
-    const note = user
-      ? `Signed in — progress is saved to your account.`
-      : (READY
-          ? `Progress is saved on this device. <a href="${BASE}/academy/">Sign in</a> to save it to your account and earn a certificate.`
-          : `Progress is saved on this device.`);
-    card.appendChild(el("p", "ac-prog__note", note));
-
+    card.appendChild(el("p", "ac-prog__note",
+      "Progress is saved on this device. Finish every part to earn your certificate."));
     mount.appendChild(card);
   };
 
-  if (READY) {
-    watchAuth(async (u) => {
-      const wasAnon = !user;
-      user = u;
-      if (u && wasAnon) { try { await syncLocalToCloud(u); } catch (e) {} }
-      await render();
-    });
-  } else {
-    await render();
-  }
+  render();
 }
 
 if (document.readyState !== "loading") boot();

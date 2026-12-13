@@ -219,7 +219,6 @@ exclude:
   - "*.gemspec"
   - docs
   - tools
-  - server
   - README.md
   - LICENSE
   - purgecss.js

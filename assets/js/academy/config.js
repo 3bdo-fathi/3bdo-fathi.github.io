@@ -1,30 +1,25 @@
 // ---------------------------------------------------------------------------
-// 0x3bdo Academy — front-end config
+// 0x3bdo Academy — config (fully static, no back-end)
 //
-// The Academy back-end is a self-hosted PocketBase instance (Auth + DB) running
-// on your own server. The blog itself stays static on GitHub Pages; only this
-// URL points the browser at your API.
-//
-// HOW TO FILL:
-//   1. Stand up PocketBase on your server (see /academy/SETUP.md + /server/).
-//   2. Put its public HTTPS URL below, e.g. "https://api.your-domain.com".
-//      No trailing slash.
-//   3. In the PocketBase admin, add this blog's origin to the allowed origins
-//      and configure the Google/GitHub OAuth providers.
+// Everything runs in the reader's browser:
+//   * reading + quiz progress is saved in localStorage (per device),
+//   * certificates are generated client-side and carry a self-contained,
+//     checksummed verification code that the /academy/verify/ page can decode
+//     offline. This is an honour-based educational badge, by design.
 // ---------------------------------------------------------------------------
-
-export const API_URL = ""; // e.g. "https://api.3bdo-fathi.com"
-
-// True once the API URL is set — the UI shows a friendly "setup needed"
-// message instead of failing when this is empty.
-export const READY = !!API_URL;
 
 // Branding shown on certificates and the verify page.
 export const BRAND = {
   site: "0x3bdo Security",
   domain: "3bdo-fathi.github.io",
   issuer: "0x3bdo Security Academy",
-  // Your name/title as they should appear under the seal on the certificate.
   signatory: "0x3bdo",
   signatoryTitle: "Author — 0x3bdo Security"
+};
+
+// Quiz behaviour.
+export const QUIZ = {
+  perAttempt: 3,     // questions shown each attempt (picked at random from the
+                     // part's pool, so it varies from person to person / retry)
+  passScore: 0.7     // fraction correct needed to pass a part's quiz (0–1)
 };
