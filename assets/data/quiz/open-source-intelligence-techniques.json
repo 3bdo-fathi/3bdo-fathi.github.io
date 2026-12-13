@@ -1,0 +1,127 @@
+{
+  "course": "open-source-intelligence-techniques",
+  "perAttempt": 3,
+  "passScore": 0.6,
+  "parts": {
+    "1": [
+      { "q": "Why prepare a dedicated machine for OSINT work?", "choices": ["To isolate investigations and protect your own identity/data", "To game faster", "To save electricity", "It isn't needed"], "answer": 0, "explain": "Separation protects both you and the investigation." },
+      { "q": "Operational security in OSINT means:", "choices": ["Not revealing your identity or tipping off the target", "Posting your findings publicly", "Logging in with personal accounts", "Ignoring privacy"], "answer": 0, "explain": "Avoid attribution and contamination." },
+      { "q": "A sock-puppet (research) account is used to:", "choices": ["Investigate without exposing your real identity", "Attack targets", "Store passwords", "Host a website"], "answer": 0, "explain": "A separate persona preserves OPSEC." }
+    ],
+    "2": [
+      { "q": "A big advantage of a Linux investigation VM is:", "choices": ["Isolation and easy snapshots/reverts", "Better gaming", "More RAM for free", "Faster DNS"], "answer": 0, "explain": "Snapshots let you reset to a clean state." },
+      { "q": "Running tools in a VM helps by:", "choices": ["Containing risk and keeping your host clean", "Slowing everything", "Removing privacy", "Breaking tools"], "answer": 0, "explain": "The VM is a disposable sandbox." },
+      { "q": "A snapshot before an investigation lets you:", "choices": ["Revert to a known-clean state afterward", "Encrypt the internet", "Speed the CPU", "Resolve DNS"], "answer": 0, "explain": "Reverting removes residue between cases." }
+    ],
+    "3": [
+      { "q": "Search operators (site:, filetype:, intitle:) help you:", "choices": ["Narrow results to specific sites, file types, or titles", "Encrypt queries", "Hide results", "Block ads"], "answer": 0, "explain": "Operators sharpen discovery." },
+      { "q": "Using multiple search engines is useful because:", "choices": ["Each indexes and ranks differently, surfacing different results", "They are identical", "Only one works", "It wastes time"], "answer": 0, "explain": "Coverage varies by engine." },
+      { "q": "filetype:pdf would help you find:", "choices": ["Indexed PDF documents", "Only images", "DNS records", "Open ports"], "answer": 0, "explain": "It filters results to PDFs." }
+    ],
+    "4": [
+      { "q": "Facebook OSINT often focuses on:", "choices": ["Profiles, friends, photos, and public posts", "Kernel modules", "DNS zones", "TLS ciphers"], "answer": 0, "explain": "Social graph and content are the data." },
+      { "q": "Even with privacy settings, useful data can leak via:", "choices": ["Friends' posts, tags, comments and public interactions", "The CPU", "The router firmware", "DNS TTL"], "answer": 0, "explain": "Others' content exposes the target." },
+      { "q": "A key OSINT habit on social platforms is to:", "choices": ["Preserve evidence (screenshots/archives) as data changes/disappears", "Ignore it", "Edit the posts", "Delete findings"], "answer": 0, "explain": "Capture before it's removed." }
+    ],
+    "5": [
+      { "q": "Twitter/X advanced search lets you filter by:", "choices": ["Date range, account, keywords and location", "CPU usage", "DNS TTL", "Battery level"], "answer": 0, "explain": "Granular filters find specific posts." },
+      { "q": "Post metadata (time, client, sometimes geo) can reveal:", "choices": ["Patterns of activity and possibly location", "The kernel version", "The TLS cipher", "The MAC address"], "answer": 0, "explain": "Metadata enriches a profile." },
+      { "q": "Deleted tweets may still be found via:", "choices": ["Archives/caches (e.g. Wayback Machine)", "DNS", "The router", "The BIOS"], "answer": 0, "explain": "Archives preserve removed content." }
+    ],
+    "6": [
+      { "q": "LinkedIn is especially useful for:", "choices": ["Mapping an organization's employees, roles and tech", "Cracking passwords", "Scanning ports", "Resolving DNS"], "answer": 0, "explain": "Great for org/people recon." },
+      { "q": "Instagram/other platforms can reveal:", "choices": ["Locations, relationships and routines via photos/tags", "Kernel internals", "TLS keys", "Open ports"], "answer": 0, "explain": "Visual content leaks context." },
+      { "q": "Correlating the same person across platforms uses:", "choices": ["Shared usernames, photos, and bio details", "DNS records", "CPU registers", "Firewall logs"], "answer": 0, "explain": "Cross-platform links build a full picture." }
+    ],
+    "7": [
+      { "q": "Online communities (forums, Reddit) are valuable because:", "choices": ["People reveal interests, opinions and identifiers over time", "They store passwords", "They host DNS", "They are encrypted"], "answer": 0, "explain": "Long post histories are rich sources." },
+      { "q": "A reused username across forums helps you:", "choices": ["Link accounts to the same person", "Decrypt TLS", "Scan Wi-Fi", "Patch servers"], "answer": 0, "explain": "Identifiers tie identities together." },
+      { "q": "Post history analysis can reveal:", "choices": ["Timezone, language, and personal details", "The kernel", "DNS TTL", "The MAC"], "answer": 0, "explain": "Patterns leak personal context." }
+    ],
+    "8": [
+      { "q": "An email address can be checked against:", "choices": ["Known data-breach datasets (e.g. HIBP)", "The CPU cache", "DNS TTL only", "The GPU"], "answer": 0, "explain": "Breach lookups reveal exposure." },
+      { "q": "Email permutation tools help you:", "choices": ["Guess likely addresses from a name and domain", "Encrypt mail", "Scan ports", "Crack WPA"], "answer": 0, "explain": "They generate plausible address formats." },
+      { "q": "An email often links to:", "choices": ["Associated accounts, usernames and breaches", "The kernel", "DNS zones only", "The BIOS"], "answer": 0, "explain": "Emails pivot to many other data points." }
+    ],
+    "9": [
+      { "q": "Username-search tools (e.g. Sherlock) check:", "choices": ["Whether a username exists across many sites", "DNS records", "Open ports", "TLS ciphers"], "answer": 0, "explain": "They enumerate accounts by handle." },
+      { "q": "Finding the same username on many sites suggests:", "choices": ["They may belong to the same person", "Nothing at all", "A kernel bug", "A DNS issue"], "answer": 0, "explain": "A strong pivot for correlation." },
+      { "q": "Username OSINT is powerful because people tend to:", "choices": ["Reuse handles across platforms", "Pick a unique name everywhere", "Avoid accounts", "Use random strings"], "answer": 0, "explain": "Reuse links identities together." }
+    ],
+    "10": [
+      { "q": "People-search engines aggregate:", "choices": ["Names, addresses, relatives and contact data from many sources", "Only DNS", "Only open ports", "Only TLS certs"], "answer": 0, "explain": "They consolidate public records." },
+      { "q": "Results from aggregators should be:", "choices": ["Corroborated across sources, as they can be stale/wrong", "Trusted blindly", "Ignored always", "Encrypted"], "answer": 0, "explain": "Verify before relying on them." },
+      { "q": "Aggregators are useful for:", "choices": ["Pivoting to relatives, past addresses and phone numbers", "Cracking hashes", "Port scanning", "Writing drivers"], "answer": 0, "explain": "They expand the identity graph." }
+    ],
+    "11": [
+      { "q": "A phone-number lookup can reveal:", "choices": ["Carrier, line type, and sometimes the owner/region", "The kernel version", "The TLS cipher", "Open ports"], "answer": 0, "explain": "Number intelligence adds context." },
+      { "q": "Caller-ID / reverse-lookup services help:", "choices": ["Identify who a number may belong to", "Encrypt calls", "Scan Wi-Fi", "Patch servers"], "answer": 0, "explain": "They map numbers to identities." },
+      { "q": "A phone number can pivot to:", "choices": ["Linked accounts, messaging apps and breach data", "The GPU", "DNS TTL", "The BIOS"], "answer": 0, "explain": "Numbers tie into many services." }
+    ],
+    "12": [
+      { "q": "GEOINT from online maps involves:", "choices": ["Using imagery/landmarks to pinpoint a location", "Cracking WPA", "Fuzzing APIs", "Reading DNS"], "answer": 0, "explain": "Visual clues geolocate a place." },
+      { "q": "Street View and satellite imagery help verify:", "choices": ["Whether a photo matches a claimed location", "The kernel", "TLS keys", "Open ports"], "answer": 0, "explain": "Cross-check imagery to confirm places." },
+      { "q": "Chaining visible clues (signs, architecture, sun position) is called:", "choices": ["Geolocation/chronolocation analysis", "Port scanning", "Password spraying", "DNS poisoning"], "answer": 0, "explain": "Clues narrow place and time." }
+    ],
+    "13": [
+      { "q": "Document metadata (EXIF, author, software) can expose:", "choices": ["The creator, GPS coordinates, device and timestamps", "The TLS cipher", "Open ports", "The kernel"], "answer": 0, "explain": "Metadata leaks sensitive context." },
+      { "q": "A photo's EXIF may contain:", "choices": ["GPS location and camera/device details", "The DNS zone", "The MAC address", "The BIOS version"], "answer": 0, "explain": "Geo-tags reveal where it was taken." },
+      { "q": "Before publishing, people should strip metadata because:", "choices": ["It can unintentionally reveal location/identity", "It speeds loading", "It encrypts files", "It improves quality"], "answer": 0, "explain": "Metadata is a privacy leak." }
+    ],
+    "14": [
+      { "q": "Reverse image search is used to:", "choices": ["Find where else an image appears and its origin", "Encrypt images", "Resize images", "Resolve DNS"], "answer": 0, "explain": "It traces an image across the web." },
+      { "q": "Reverse image search helps detect:", "choices": ["Fake profiles reusing stolen photos", "Open ports", "Kernel bugs", "TLS downgrade"], "answer": 0, "explain": "Reused images expose impersonation." },
+      { "q": "Using multiple engines (Google, Yandex, Bing) for images is wise because:", "choices": ["Each finds different matches, especially Yandex for faces", "They are identical", "Only one works", "It's pointless"], "answer": 0, "explain": "Coverage differs by engine." }
+    ],
+    "15": [
+      { "q": "Video forensics in OSINT can involve:", "choices": ["Extracting frames to geolocate or verify authenticity", "Encrypting the video", "Compressing it", "Resolving DNS"], "answer": 0, "explain": "Frame analysis yields clues." },
+      { "q": "Keyframe extraction helps because:", "choices": ["Individual frames can be reverse-image-searched or geolocated", "It deletes the video", "It speeds DNS", "It encrypts it"], "answer": 0, "explain": "Frames become searchable images." },
+      { "q": "Analyzing a video's audio/background can reveal:", "choices": ["Location or timing clues", "The kernel", "TLS keys", "Open ports"], "answer": 0, "explain": "Ambient cues add context." }
+    ],
+    "16": [
+      { "q": "A WHOIS lookup can reveal:", "choices": ["Domain registration details (registrar, dates, sometimes registrant)", "The kernel", "Open ports only", "TLS ciphers"], "answer": 0, "explain": "WHOIS gives registration metadata." },
+      { "q": "Subdomain enumeration helps map:", "choices": ["An organization's broader web footprint", "The CPU", "DNS TTL only", "The BIOS"], "answer": 0, "explain": "Subdomains expand the attack/recon surface." },
+      { "q": "Certificate Transparency logs are useful for:", "choices": ["Discovering subdomains via issued certificates", "Cracking passwords", "Scanning Wi-Fi", "Encrypting DNS"], "answer": 0, "explain": "CT logs list certs (and thus hostnames)." }
+    ],
+    "17": [
+      { "q": "An IP address can be enriched with:", "choices": ["Geolocation, ASN/owner, and open services", "The author's name", "EXIF data", "A phone number"], "answer": 0, "explain": "IP intelligence maps the network." },
+      { "q": "Shodan is used to:", "choices": ["Find internet-exposed devices/services and their banners", "Edit photos", "Crack hashes", "Write reports"], "answer": 0, "explain": "It indexes exposed hosts/services." },
+      { "q": "An ASN lookup tells you:", "choices": ["Which organization/network an IP range belongs to", "The kernel version", "The EXIF data", "The TLS cipher"], "answer": 0, "explain": "ASNs map IPs to owners." }
+    ],
+    "18": [
+      { "q": "Government/corporate records can provide:", "choices": ["Company officers, filings, and ownership details", "Open ports", "TLS keys", "Kernel internals"], "answer": 0, "explain": "Public registries reveal entities/people." },
+      { "q": "Business registries are useful to:", "choices": ["Link people to companies and addresses", "Crack WPA", "Scan ports", "Resolve DNS"], "answer": 0, "explain": "They connect entities and individuals." },
+      { "q": "Public records should be used:", "choices": ["Legally and ethically, respecting jurisdiction", "However you like", "To harass people", "To impersonate officials"], "answer": 0, "explain": "Stay within legal/ethical bounds." }
+    ],
+    "19": [
+      { "q": "Writing custom Python tools for OSINT helps you:", "choices": ["Automate collection and query APIs at scale", "Encrypt the internet", "Replace the OS", "Resolve DNS manually"], "answer": 0, "explain": "Scripts scale repetitive gathering." },
+      { "q": "Querying a service's API is often better than scraping because:", "choices": ["It's structured, reliable and (when allowed) terms-compliant", "It's always illegal", "It's slower", "It never works"], "answer": 0, "explain": "APIs give clean, structured data." },
+      { "q": "Rate limiting and API keys matter because:", "choices": ["Respecting limits avoids blocks and stays within terms", "They slow you for no reason", "They encrypt data", "They are optional always"], "answer": 0, "explain": "Work within provider limits." }
+    ],
+    "20": [
+      { "q": "API sniffing on a mobile/web app can reveal:", "choices": ["Hidden endpoints and data the UI doesn't show", "The kernel", "EXIF data", "A phone's IMEI only"], "answer": 0, "explain": "Intercepting traffic exposes backend APIs." },
+      { "q": "A proxy like Burp/mitmproxy is used to:", "choices": ["Intercept and inspect an app's API requests", "Edit photos", "Crack hashes", "Compile code"], "answer": 0, "explain": "Proxies reveal the app's API calls." },
+      { "q": "Undocumented endpoints found this way may expose:", "choices": ["Additional data or weaker access controls", "Faster DNS", "Better graphics", "More battery"], "answer": 0, "explain": "Hidden APIs can leak data." }
+    ],
+    "21": [
+      { "q": "Running Android apps in an emulator for OSINT lets you:", "choices": ["Use mobile-only apps and intercept their traffic safely", "Speed your PC", "Encrypt DNS", "Crack WPA"], "answer": 0, "explain": "Emulation accesses mobile data sources." },
+      { "q": "An emulator is preferable to a personal phone because it:", "choices": ["Isolates the activity and protects your identity", "Has a better camera", "Is faster at games", "Needs no setup"], "answer": 0, "explain": "Isolation preserves OPSEC." },
+      { "q": "With an emulator + proxy you can:", "choices": ["Observe the APIs mobile apps use to fetch data", "Resolve DNS manually", "Edit the kernel", "Crack hashes"], "answer": 0, "explain": "See mobile-app backend calls." }
+    ],
+    "22": [
+      { "q": "Recon-ng is:", "choices": ["A modular reconnaissance framework for automating OSINT", "A password cracker", "A web server", "A disassembler"], "answer": 0, "explain": "It organizes recon via modules and a workspace." },
+      { "q": "Recon-ng organizes work using:", "choices": ["Workspaces, modules and a local results database", "Only a single command", "DNS only", "Spreadsheets only"], "answer": 0, "explain": "It stores results and runs modules." },
+      { "q": "A benefit of a framework like Recon-ng is:", "choices": ["Repeatable, automated collection and reporting", "Slower manual work", "No data storage", "Breaking tools"], "answer": 0, "explain": "Automation and structure save time." }
+    ],
+    "23": [
+      { "q": "SIGINT/RF OSINT uses an SDR to:", "choices": ["Receive and analyze radio signals", "Edit photos", "Crack hashes", "Resolve DNS"], "answer": 0, "explain": "Software-defined radio captures RF." },
+      { "q": "An example of accessible RF data is:", "choices": ["ADS-B aircraft broadcasts or AIS ship signals", "TLS keys", "Kernel memory", "EXIF data"], "answer": 0, "explain": "Many signals are openly broadcast." },
+      { "q": "RF interception must always respect:", "choices": ["Local laws on what may be received/decoded", "Nothing", "Only your preference", "The GPU"], "answer": 0, "explain": "Legality varies by jurisdiction." }
+    ],
+    "24": [
+      { "q": "A sound OSINT workflow emphasizes:", "choices": ["Documenting sources and preserving evidence as you go", "Guessing without notes", "Deleting findings", "Skipping verification"], "answer": 0, "explain": "Traceable, verifiable work is essential." },
+      { "q": "Corroboration means:", "choices": ["Confirming a finding with independent sources", "Trusting one source", "Ignoring contradictions", "Encrypting notes"], "answer": 0, "explain": "Multiple sources reduce error." },
+      { "q": "A good investigative report should be:", "choices": ["Clear, sourced, and reproducible", "Vague and unsourced", "Based on one screenshot", "Never shared"], "answer": 0, "explain": "Findings must be defensible." }
+    ]
+  }
+}

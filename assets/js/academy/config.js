@@ -17,6 +17,14 @@ export const BRAND = {
   signatoryTitle: "Founder — 0x3bdo Security"
 };
 
+// Clean certificate titles for courses whose series name shouldn't appear on a
+// certificate (e.g. the name of a real-world credential). The blog series keeps
+// its own name; only the certificate uses the override below. Keyed by course id.
+export const CERT_TITLES = {
+  "ecpptv3-certified-professional-penetration-tester": "Penetration Testing Fundamentals",
+  "htb-labs": "Hands-on Offensive Security Labs"
+};
+
 // Quiz behaviour.
 export const QUIZ = {
   perAttempt: 3,     // questions shown each attempt (picked at random from the

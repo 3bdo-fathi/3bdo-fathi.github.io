@@ -3,9 +3,15 @@
 // Course manifest + localStorage progress + client-side certificate tokens.
 // No back-end, no login: everything happens in the reader's browser.
 // ===========================================================================
-import { BRAND, QUIZ } from "./config.js";
+import { BRAND, QUIZ, CERT_TITLES } from "./config.js";
 
 export { BRAND, QUIZ };
+
+// The title to print on a certificate for a course (clean override, else the
+// course's own title).
+export function certTitleFor(courseId, courseTitle) {
+  return (CERT_TITLES && CERT_TITLES[courseId]) || courseTitle || courseId;
+}
 export const base = () =>
   document.documentElement.getAttribute("data-baseurl") || "";
 
@@ -139,7 +145,7 @@ export async function issueCertificate(courseId, name) {
 
   const { token } = makeCertToken({
     name, courseId,
-    courseTitle: course ? course.title : courseId,
+    courseTitle: certTitleFor(courseId, course ? course.title : courseId),
     parts: total
   });
   localStorage.setItem(cKey(courseId), token);

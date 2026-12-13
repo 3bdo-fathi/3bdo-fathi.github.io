@@ -1,0 +1,22 @@
+{
+  "course": "mobile-penetration-testing-guide",
+  "perAttempt": 3,
+  "passScore": 0.6,
+  "parts": {
+    "1": [
+      { "q": "A mobile pentest lab typically needs:", "choices": ["An emulator/rooted device plus an intercepting proxy", "Only a web browser", "A printer", "No tools"], "answer": 0, "explain": "You need to run and intercept the app." },
+      { "q": "Intercepting an app's HTTPS traffic usually requires:", "choices": ["Installing a proxy CA and handling certificate pinning", "Turning off the phone", "A faster CPU", "Nothing"], "answer": 0, "explain": "Trust the proxy cert; defeat pinning if present." },
+      { "q": "A methodology matters because it:", "choices": ["Ensures consistent coverage of storage, network, IPC and more", "Speeds the GPU", "Picks colors", "Resolves DNS"], "answer": 0, "explain": "Structured testing covers the whole surface." }
+    ],
+    "2": [
+      { "q": "Decompiling an APK lets you:", "choices": ["Read the app's code/resources to find flaws and secrets", "Encrypt the app", "Speed it up", "Resolve DNS"], "answer": 0, "explain": "Static analysis reveals logic and keys." },
+      { "q": "Smali is:", "choices": ["A human-readable representation of Dalvik bytecode you can patch", "A web framework", "A DNS record", "A TLS cipher"], "answer": 0, "explain": "Editing smali lets you modify app behavior." },
+      { "q": "Analyzing the native (.so) layer matters because:", "choices": ["Logic/secrets may be hidden in native libraries", "It renders the UI", "It handles DNS", "It stores wallpapers"], "answer": 0, "explain": "Native code can hold protections and secrets." }
+    ],
+    "3": [
+      { "q": "An exported Android component is risky because:", "choices": ["Other apps can invoke it, possibly without authorization", "It loads faster", "It uses less battery", "It encrypts data"], "answer": 0, "explain": "Exported components widen attack surface." },
+      { "q": "Deep links can be abused to:", "choices": ["Trigger sensitive in-app actions with attacker-controlled data", "Speed boot", "Encrypt storage", "Resolve DNS"], "answer": 0, "explain": "Unvalidated deep links can be hijacked." },
+      { "q": "Android IPC (Intents) should be secured by:", "choices": ["Validating input and restricting component exposure/permissions", "Trusting all intents", "Exporting everything", "Disabling permissions"], "answer": 0, "explain": "Validate and minimize exposure." }
+    ]
+  }
+}

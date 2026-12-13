@@ -1,0 +1,52 @@
+{
+  "course": "social-engineering-the-art-of-human-hacking",
+  "perAttempt": 3,
+  "passScore": 0.6,
+  "parts": {
+    "1": [
+      { "q": "Social engineering is best described as:", "choices": ["Manipulating people into actions or revealing information", "Cracking encryption", "Scanning ports", "Writing firmware"], "answer": 0, "explain": "It targets the human element." },
+      { "q": "Why is the human often the weakest link?", "choices": ["People can be influenced in ways technical controls can't prevent", "Humans have firewalls", "People never err", "Machines are weaker"], "answer": 0, "explain": "Psychology bypasses tech defenses." },
+      { "q": "A social engineering engagement should always be:", "choices": ["Authorized and scoped", "Done without permission", "Aimed at real victims", "Kept secret from the client"], "answer": 0, "explain": "Ethics and authorization are mandatory." }
+    ],
+    "2": [
+      { "q": "Information gathering (OSINT) in social engineering is used to:", "choices": ["Build a credible profile of the target for later pretexts", "Encrypt data", "Scan Wi-Fi", "Patch servers"], "answer": 0, "explain": "Recon powers believable attacks." },
+      { "q": "A rich source of target info is:", "choices": ["Public social media and company websites", "The kernel", "DNS TTLs only", "CPU registers"], "answer": 0, "explain": "People overshare publicly." },
+      { "q": "More accurate target information generally leads to:", "choices": ["More convincing and successful pretexts", "Weaker attacks", "No effect", "Automatic failure"], "answer": 0, "explain": "Detail boosts credibility." }
+    ],
+    "3": [
+      { "q": "Elicitation is:", "choices": ["Subtly drawing out information through normal-seeming conversation", "Brute forcing logins", "Port scanning", "Decrypting TLS"], "answer": 0, "explain": "It extracts info without raising suspicion." },
+      { "q": "An effective elicitation tactic is:", "choices": ["Appealing to someone's desire to be helpful or appear knowledgeable", "Threatening them", "Hacking their router", "Sending malware"], "answer": 0, "explain": "People volunteer info when it feels natural." },
+      { "q": "Elicitation works best when the target:", "choices": ["Doesn't realize information is being gathered", "Is on alert", "Refuses to talk", "Logs everything"], "answer": 0, "explain": "Subtlety is the point." }
+    ],
+    "4": [
+      { "q": "Pretexting is:", "choices": ["Inventing a believable scenario/identity to engage the target", "Cracking hashes", "Fuzzing APIs", "Scanning ports"], "answer": 0, "explain": "A crafted backstory enables the ask." },
+      { "q": "A strong pretext is:", "choices": ["Plausible, researched, and consistent", "Random and contradictory", "Obviously fake", "Irrelevant"], "answer": 0, "explain": "Consistency sustains the deception." },
+      { "q": "Impersonating IT support is an example of:", "choices": ["A pretext leveraging authority and helpfulness", "A buffer overflow", "A DNS attack", "A WEP crack"], "answer": 0, "explain": "Authority pretexts are common." }
+    ],
+    "5": [
+      { "q": "Cialdini-style 'authority' influences people because they:", "choices": ["Tend to comply with perceived authority figures", "Ignore authority", "Always verify", "Distrust everyone"], "answer": 0, "explain": "Authority is a powerful lever." },
+      { "q": "'Scarcity' increases compliance by:", "choices": ["Creating urgency ('limited time/only a few left')", "Removing deadlines", "Adding options", "Lowering pressure"], "answer": 0, "explain": "Urgency short-circuits scrutiny." },
+      { "q": "Understanding cognitive biases helps the social engineer:", "choices": ["Predict and nudge target behavior", "Break AES", "Scan ports", "Write drivers"], "answer": 0, "explain": "Biases are the manipulation levers." }
+    ],
+    "6": [
+      { "q": "'Reciprocity' as an influence principle means people:", "choices": ["Feel obliged to return a favor", "Never cooperate", "Always refuse gifts", "Distrust kindness"], "answer": 0, "explain": "A small favor earns compliance later." },
+      { "q": "'Social proof' persuades by showing:", "choices": ["That others are already doing it", "A legal threat", "A password", "A port scan"], "answer": 0, "explain": "People follow the crowd." },
+      { "q": "'Commitment and consistency' works because people:", "choices": ["Want to act consistently with earlier small commitments", "Forget everything", "Resist all requests", "Change randomly"], "answer": 0, "explain": "Small yeses lead to bigger ones." }
+    ],
+    "7": [
+      { "q": "A common tool of the social engineer is:", "choices": ["A pretext phone call or phishing email", "A soldering iron", "A disassembler only", "A kernel debugger"], "answer": 0, "explain": "Phone/email are primary delivery tools." },
+      { "q": "Caller ID spoofing helps an attacker by:", "choices": ["Making a call appear to come from a trusted number", "Encrypting the call", "Blocking the call", "Scanning Wi-Fi"], "answer": 0, "explain": "Spoofed numbers boost credibility." },
+      { "q": "Physical tools like a cloned badge support:", "choices": ["Tailgating/impersonation for physical access", "DNS poisoning", "WEP cracking", "SQL injection"], "answer": 0, "explain": "Props enable on-site pretexts." }
+    ],
+    "8": [
+      { "q": "Studying real-world case studies helps a tester:", "choices": ["Learn which tactics work and how attacks unfold", "Break TLS", "Scan ports faster", "Write firmware"], "answer": 0, "explain": "Cases teach practical patterns." },
+      { "q": "Many real breaches begin with:", "choices": ["A successful phishing or pretext, not a zero-day", "A quantum computer", "A WEP crack", "A kernel exploit"], "answer": 0, "explain": "The human vector is the common entry." },
+      { "q": "A lesson from case studies is that defenders should:", "choices": ["Train people and build verification habits", "Ignore users", "Only buy hardware", "Disable logging"], "answer": 0, "explain": "Awareness reduces success rates." }
+    ],
+    "9": [
+      { "q": "The best defense against social engineering is:", "choices": ["Security awareness training and verification procedures", "A faster CPU", "More bandwidth", "A bigger monitor"], "answer": 0, "explain": "People-centric controls counter people attacks." },
+      { "q": "A good anti-pretext habit is to:", "choices": ["Verify identity through an independent, trusted channel", "Comply immediately", "Share secrets freely", "Ignore policy"], "answer": 0, "explain": "Call back on a known number before acting." },
+      { "q": "Reporting suspected social engineering is important because it:", "choices": ["Lets the organization respond and warn others", "Slows the network", "Wastes time", "Helps attackers"], "answer": 0, "explain": "Early reporting limits damage." }
+    ]
+  }
+}

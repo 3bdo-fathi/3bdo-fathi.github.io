@@ -1,0 +1,72 @@
+{
+  "course": "android-security-internals",
+  "perAttempt": 3,
+  "passScore": 0.6,
+  "parts": {
+    "1": [
+      { "q": "Android's security model isolates apps primarily using:", "choices": ["A unique Linux UID per app (application sandbox)", "One shared user for all apps", "No isolation", "Only antivirus"], "answer": 0, "explain": "Each app runs as its own UID, sandboxed by the kernel." },
+      { "q": "By default, one app cannot access another app's private data because:", "choices": ["Linux kernel permissions enforce the sandbox", "Apps trust each other", "Android has no files", "DNS blocks it"], "answer": 0, "explain": "The kernel enforces per-UID isolation." },
+      { "q": "App sandboxing is enforced at the:", "choices": ["Kernel level", "Browser level", "DNS level", "CDN level"], "answer": 0, "explain": "The Linux kernel underpins the sandbox." }
+    ],
+    "2": [
+      { "q": "Android permissions exist to:", "choices": ["Gate access to sensitive resources (camera, contacts, location)", "Speed the UI", "Encrypt DNS", "Compress apps"], "answer": 0, "explain": "Permissions mediate protected capabilities." },
+      { "q": "A 'dangerous' permission (e.g. location) requires:", "choices": ["Explicit user grant at runtime", "Nothing", "Root", "A reboot"], "answer": 0, "explain": "Runtime permissions prompt the user." },
+      { "q": "Custom permissions let an app:", "choices": ["Protect its own components/APIs from other apps", "Bypass the sandbox", "Disable the kernel", "Resolve DNS"], "answer": 0, "explain": "Apps can define and enforce their own permissions." }
+    ],
+    "3": [
+      { "q": "The Android PackageManager is responsible for:", "choices": ["Installing, verifying and managing app packages (APKs)", "Rendering web pages", "DNS resolution", "Wi-Fi scanning"], "answer": 0, "explain": "It handles package lifecycle and signatures." },
+      { "q": "APK signature verification ensures:", "choices": ["The app hasn't been tampered with and comes from the same signer", "Faster installs", "Smaller size", "Better graphics"], "answer": 0, "explain": "Signatures provide integrity and update continuity." },
+      { "q": "Two apps can share a UID only if they:", "choices": ["Are signed by the same key and request it", "Are from different developers", "Have no permissions", "Are system apps only"], "answer": 0, "explain": "sharedUserId requires identical signing keys." }
+    ],
+    "4": [
+      { "q": "Android multi-user support isolates:", "choices": ["Each user's apps and data from other users on the device", "Only the wallpaper", "Nothing", "Only DNS"], "answer": 0, "explain": "Users get separate app/data spaces." },
+      { "q": "A work profile is used to:", "choices": ["Separate managed (enterprise) apps/data from personal ones", "Speed boot", "Disable the kernel", "Crack passwords"], "answer": 0, "explain": "Work profiles isolate corporate data." },
+      { "q": "User isolation is enforced by:", "choices": ["Per-user storage and UID ranges", "A single shared folder", "DNS", "The browser"], "answer": 0, "explain": "Each user gets isolated storage/UIDs." }
+    ],
+    "5": [
+      { "q": "A cryptographic provider on Android supplies:", "choices": ["Algorithms/keys via APIs like the Android Keystore", "Web pages", "DNS records", "Wi-Fi drivers"], "answer": 0, "explain": "Providers back the crypto APIs." },
+      { "q": "The Android Keystore protects keys by:", "choices": ["Storing/using keys so they can't be easily extracted (often hardware-backed)", "Printing them to logs", "Emailing them", "Base64 encoding"], "answer": 0, "explain": "Keys stay in secure storage/hardware." },
+      { "q": "Hardware-backed keys add security because they:", "choices": ["Keep key material in a secure element/TEE, resistant to extraction", "Load faster", "Use less RAM", "Improve graphics"], "answer": 0, "explain": "TEE/secure element isolates key material." }
+    ],
+    "6": [
+      { "q": "Android validates HTTPS server identity using:", "choices": ["The system trust store / PKI certificate chain", "DNS only", "The app icon", "Wi-Fi SSID"], "answer": 0, "explain": "Certificates are validated against trusted CAs." },
+      { "q": "A Network Security Config lets an app:", "choices": ["Declare trust anchors and pinning per domain", "Disable the kernel", "Crack WPA", "Speed DNS"], "answer": 0, "explain": "It customizes TLS trust declaratively." },
+      { "q": "Certificate pinning helps prevent:", "choices": ["Man-in-the-middle via rogue/compromised CAs", "Slow loads", "Large APKs", "Battery drain"], "answer": 0, "explain": "Pinning trusts only specific certificates." }
+    ],
+    "7": [
+      { "q": "Android credential storage (e.g. KeyChain/Keystore) is used to:", "choices": ["Securely store keys and credentials for apps", "Store wallpapers", "Cache web pages", "Hold DNS records"], "answer": 0, "explain": "It safeguards secrets on-device." },
+      { "q": "Storing secrets in SharedPreferences as plaintext is:", "choices": ["Insecure — readable if the device/app is compromised", "Recommended", "Encrypted by default", "Impossible"], "answer": 0, "explain": "Use Keystore-backed encryption instead." },
+      { "q": "A good practice for app secrets is to:", "choices": ["Use hardware-backed Keystore and avoid hardcoding", "Hardcode them in the APK", "Log them", "Email them"], "answer": 0, "explain": "Keep secrets out of code and in secure storage." }
+    ],
+    "8": [
+      { "q": "The AccountManager framework manages:", "choices": ["Online account credentials and auth tokens for apps", "Wi-Fi passwords only", "DNS", "The kernel"], "answer": 0, "explain": "It centralizes account/token handling." },
+      { "q": "Auth tokens are preferable to storing passwords because they:", "choices": ["Can be scoped and revoked without exposing the password", "Are faster to type", "Never expire", "Are plaintext"], "answer": 0, "explain": "Tokens limit exposure and can be revoked." },
+      { "q": "An authenticator plugin provides:", "choices": ["Account-type-specific login and token logic", "A web server", "DNS resolution", "A fuzzer"], "answer": 0, "explain": "Each account type supplies its authenticator." }
+    ],
+    "9": [
+      { "q": "Android enterprise (Device Admin / Device Owner) enables:", "choices": ["Policy enforcement like encryption, passcode and remote wipe", "Faster games", "DNS caching", "Better camera"], "answer": 0, "explain": "MDM policies manage corporate devices." },
+      { "q": "A managed device can be configured to:", "choices": ["Enforce security policies and restrict features", "Ignore all policy", "Disable the kernel", "Crack WPA"], "answer": 0, "explain": "Admins apply restrictions/policies." },
+      { "q": "Remote wipe is valuable because it:", "choices": ["Protects data if a device is lost or stolen", "Speeds boot", "Saves battery", "Improves DNS"], "answer": 0, "explain": "It removes data from a missing device." }
+    ],
+    "10": [
+      { "q": "Full-disk / file-based encryption protects data by:", "choices": ["Encrypting data at rest so it's unreadable without the key", "Compressing files", "Speeding the UI", "Blocking DNS"], "answer": 0, "explain": "At-rest encryption guards a lost device." },
+      { "q": "Verified Boot ensures:", "choices": ["The OS hasn't been tampered with before it runs", "Faster boot only", "More storage", "Better graphics"], "answer": 0, "explain": "It checks integrity of the boot chain." },
+      { "q": "A device passcode/biometric gate helps by:", "choices": ["Protecting access and often the encryption keys", "Speeding apps", "Saving data", "Improving DNS"], "answer": 0, "explain": "Screen lock ties into key protection." }
+    ],
+    "11": [
+      { "q": "A Secure Element (SE) is used to:", "choices": ["Store sensitive data/keys in tamper-resistant hardware (e.g. for payments)", "Render UI", "Resolve DNS", "Scan Wi-Fi"], "answer": 0, "explain": "SE isolates high-value secrets." },
+      { "q": "NFC on Android is commonly used for:", "choices": ["Short-range tap interactions like payments and tags", "Long-range Wi-Fi", "DNS", "Disk encryption"], "answer": 0, "explain": "NFC enables close-proximity exchange." },
+      { "q": "Host Card Emulation (HCE) lets the phone:", "choices": ["Emulate a contactless card without a physical SE", "Replace the kernel", "Crack WPA", "Speed DNS"], "answer": 0, "explain": "HCE handles card emulation in software." }
+    ],
+    "12": [
+      { "q": "SELinux in Android enforces:", "choices": ["Mandatory Access Control (MAC) policies on processes/files", "Only app UI themes", "DNS rules", "Wi-Fi channels"], "answer": 0, "explain": "SELinux confines even privileged processes." },
+      { "q": "MAC differs from traditional DAC because:", "choices": ["Policy is centrally enforced and not left to the resource owner", "It has no rules", "Users set everything", "It's optional"], "answer": 0, "explain": "MAC limits damage from compromised components." },
+      { "q": "An SELinux domain is used to:", "choices": ["Confine a process to only its allowed actions", "Speed boot", "Encrypt DNS", "Render HTML"], "answer": 0, "explain": "Domains scope what a process may do." }
+    ],
+    "13": [
+      { "q": "OTA system updates improve security by:", "choices": ["Delivering patches for known vulnerabilities", "Adding wallpapers", "Speeding DNS", "Reducing RAM"], "answer": 0, "explain": "Timely updates close security holes." },
+      { "q": "Rooting a device weakens security because it:", "choices": ["Breaks the sandbox/verified-boot guarantees and expands attack surface", "Improves encryption", "Speeds updates", "Hardens the kernel"], "answer": 0, "explain": "Root removes key protections." },
+      { "q": "Signed updates ensure:", "choices": ["Only authentic, untampered firmware is installed", "Faster downloads", "Smaller size", "Better camera"], "answer": 0, "explain": "Signature checks protect the update channel." }
+    ]
+  }
+}
