@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-13 10:56 UTC",
+  "last_updated": "2026-12-14 02:58 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,18 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2",
+      "link": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Cloud Security",
+      "desc": "Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites. [...]",
+      "date": "Dec 13, 2026",
+      "iso_date": "2026-12-13T10:26:13-05:00",
+      "timestamp": 1797175573
+    },
     {
       "title": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200",
       "link": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
@@ -223,7 +235,7 @@
       "source_code": "DarkReading",
       "badge_class": "src-darkreading",
       "tag": "Zero-Day / Exploit",
-      "desc": "Last week, GitHub closed one oft-exploited loophole in the workflow for public software repositories, but many still remain, say experts.",
+      "desc": "GitHub closes one oft-exploited loophole in the workflow for public software repositories, but many still remain, experts say.",
       "date": "Dec 11, 2026",
       "iso_date": "2026-12-11T18:24:17+00:00",
       "timestamp": 1797013457
@@ -251,18 +263,6 @@
       "date": "Dec 11, 2026",
       "iso_date": "2026-12-11T12:48:35-05:00",
       "timestamp": 1797011315
-    },
-    {
-      "title": "FL Studio tells users 'please update' to fix code execution flaw",
-      "link": "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Image-Line is emailing FL Studio users to install an 'important' security update fixing a code execution flaw in every version from FruityLoops 2.7 through 2026.1. Opening a crafted .flp ...",
-      "date": "Dec 11, 2026",
-      "iso_date": "2026-12-11T12:30:58-05:00",
-      "timestamp": 1797010258
     },
     {
       "title": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
