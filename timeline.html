@@ -34,7 +34,7 @@ title: Timeline
                 {% assign s_meta = site.data.series[post.series] %}
                 <li class="tl-item">
                   <span class="tl-dot" aria-hidden="true"></span>
-                  <time class="tl-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d %b' }}</time>
+                  <time class="tl-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d %b %Y' }}</time>
                   <span class="tl-body">
                     <a class="tl-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
                     {% if post.series %}
@@ -92,10 +92,11 @@ title: Timeline
   }
   .tl-item:hover .tl-dot { background: var(--tac-green, #34d399); }
   .tl-date {
-    flex: none; width: 3.6rem;
+    flex: none; width: 6rem;
     font-family: var(--tac-mono, "JetBrains Mono", monospace);
     font-size: 0.78rem; color: var(--tac-muted); white-space: nowrap;
   }
+  @media (max-width: 560px) { .tl-date { width: 5.4rem; font-size: 0.72rem; } }
   .tl-body { flex: 1 1 auto; min-width: 0; }
   .tl-link {
     font-size: 0.98rem; line-height: 1.45; color: var(--tac-text);
