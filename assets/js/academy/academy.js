@@ -97,6 +97,8 @@ function payloadToCert(p, token) {
     courseId: p.ci,
     courseTitle: p.ct,
     parts: p.p,
+    category: p.cat || "",
+    unit: p.u || "",
     issuer: BRAND.issuer,
     site: BRAND.site,
     issuedAt: p.d,
@@ -104,10 +106,11 @@ function payloadToCert(p, token) {
   };
 }
 
-export function makeCertToken({ name, courseId, courseTitle, parts }) {
+export function makeCertToken({ name, courseId, courseTitle, parts, category, unit }) {
   const p = {
     v: 1, id: shortId(), n: (name || "Learner").trim().slice(0, 80),
     ci: courseId, ct: courseTitle, p: parts,
+    cat: category || "", u: unit || "",
     d: new Date().toISOString().slice(0, 10)
   };
   const body = b64urlEncode(JSON.stringify(p));
@@ -146,7 +149,9 @@ export async function issueCertificate(courseId, name) {
   const { token } = makeCertToken({
     name, courseId,
     courseTitle: certTitleFor(courseId, course ? course.title : courseId),
-    parts: total
+    parts: total,
+    category: course ? course.category : "",
+    unit: course ? course.unit : ""
   });
   localStorage.setItem(cKey(courseId), token);
   return parseCertToken(token);

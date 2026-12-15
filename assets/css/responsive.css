@@ -101,9 +101,12 @@ html body .table-wrapper {
   border: 1px solid var(--tac-border) !important;
   border-radius: 14px !important;
   background: var(--tac-surface) !important;
+  overflow-x: auto !important;
 }
 html body .ed-table table:not(.rouge-table),
 html body .table-wrapper table:not(.rouge-table) {
+  display: table !important;
+  width: 100% !important;
   margin: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -112,6 +115,9 @@ html body .table-wrapper table:not(.rouge-table) {
   box-shadow: none !important;
   background: transparent !important;
 }
+/* Key-value tables: keep the label column tight so the value fills the row. */
+html body .ed-table table.is-headless td:first-child,
+html body .table-wrapper table.is-headless td:first-child { width: 1%; white-space: nowrap; }
 html body .ed-table table:not(.rouge-table) th,
 html body .table-wrapper table:not(.rouge-table) th {
   font-family: inherit !important;

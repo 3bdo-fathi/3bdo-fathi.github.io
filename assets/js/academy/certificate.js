@@ -13,6 +13,26 @@ function esc(s) {
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+// The unit word for a course ("challenges", "parts", "modules", "lessons"…),
+// singular when there is only one.
+function unitWordFor(cert) {
+  const lc = (cert.unit || "parts").toString().toLowerCase();
+  const n = cert.parts || 0;
+  return n === 1 ? lc.replace(/s$/, "") : lc;
+}
+
+// A short, warm closing line tailored to the kind of course.
+function congratsFor(cat) {
+  const c = (cat || "").toLowerCase();
+  if (c.indexOf("mobile") >= 0) return "Congratulations — wishing you success and safe hacking in mobile security.";
+  if (c.indexOf("application") >= 0 || c.indexOf("web") >= 0) return "Congratulations — wishing you continued success in application security.";
+  if (c.indexOf("hack-the-box") >= 0 || c.indexOf("penetration") >= 0) return "Congratulations — keep rooting boxes. Wishing you continued success.";
+  if (c.indexOf("threat") >= 0) return "Congratulations — stay sharp out there. Wishing you continued success.";
+  if (c.indexOf("osint") >= 0) return "Congratulations — keep digging. Wishing you continued success.";
+  if (c.indexOf("reverse") >= 0) return "Congratulations — keep breaking things down. Wishing you continued success.";
+  return "Congratulations — we wish you continued success on your learning journey.";
+}
+
 // --- Per-course theme -------------------------------------------------------
 const PALETTES = [
   { bg1: "#0b1020", bg2: "#0e1428", a1: "#d4af37", a2: "#f7e7a8", line: "#26304f", sub: "#9fb0d8", net: "#cfe0ff" },
@@ -97,6 +117,8 @@ export function certificateSVG(cert, opts = {}) {
   const name = esc(cert.name || "Learner");
   const course = esc(cert.courseTitle || cert.courseId || "");
   const parts = cert.parts || 0;
+  const unitWord = unitWordFor(cert);
+  const congrats = congratsFor(cert.category);
   const date = esc(fmtDate(cert.issuedAt));
   const id = esc(cert.id || "");
   const verifyUrl = `${BRAND.domain}${opts.baseurl || ""}/academy/verify/`;
@@ -131,15 +153,16 @@ export function certificateSVG(cert, opts = {}) {
 
   <!-- recipient -->
   <text x="${LX}" y="604" fill="${t.sub}" font-size="18" font-family="'Courier New',monospace" letter-spacing="4">AWARDED TO</text>
-  <text x="${LX}" y="664" fill="#ffffff" font-size="54" font-weight="700">${name}</text>
-  <text x="${LX}" y="724" fill="${t.sub}" font-size="22">who has read and completed every part of this self-paced course.</text>
+  <text x="${LX}" y="660" fill="#ffffff" font-size="54" font-weight="700">${name}</text>
+  <text x="${LX}" y="712" fill="${t.sub}" font-size="22">who has successfully completed all ${parts} ${unitWord} of this self-paced course.</text>
+  <text x="${LX}" y="752" fill="${t.a2}" font-size="21" font-weight="600">${esc(congrats)}</text>
 
   <!-- meta row -->
   <g font-family="'Courier New',monospace">
     <text x="${LX}" y="812" fill="${t.sub}" font-size="16" letter-spacing="3">DATE EARNED</text>
     <text x="${LX}" y="848" fill="#ffffff" font-size="26" font-family="'Helvetica Neue',Arial,sans-serif" font-weight="600">${date}</text>
-    <text x="${LX + 300}" y="812" fill="${t.sub}" font-size="16" letter-spacing="3">PARTS COMPLETED</text>
-    <text x="${LX + 300}" y="848" fill="#ffffff" font-size="26" font-family="'Helvetica Neue',Arial,sans-serif" font-weight="600">${parts} ${parts === 1 ? "part" : "parts"}</text>
+    <text x="${LX + 300}" y="812" fill="${t.sub}" font-size="16" letter-spacing="3">COMPLETED</text>
+    <text x="${LX + 300}" y="848" fill="#ffffff" font-size="26" font-family="'Helvetica Neue',Arial,sans-serif" font-weight="600">${parts} ${unitWord}</text>
     <text x="${LX + 580}" y="812" fill="${t.sub}" font-size="16" letter-spacing="3">PROGRAM TYPE</text>
     <text x="${LX + 580}" y="848" fill="#ffffff" font-size="26" font-family="'Helvetica Neue',Arial,sans-serif" font-weight="600">Non-accredited</text>
   </g>
