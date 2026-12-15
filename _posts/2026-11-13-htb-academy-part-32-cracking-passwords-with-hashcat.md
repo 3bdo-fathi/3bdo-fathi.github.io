@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/cracking-passwords-with-hashcat-cover.png
   alt: "HTB Labs: Part 32 - Cracking Passwords with Hashcat - Full Solutions"
 series: "HTB Labs"
+part: 32
 toc: true
 schema:
   type: Article

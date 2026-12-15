@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/owasp-wstg/part-12-cover.png
   alt: "OWASP WSTG Part 12 - Client-side Testing"
 series: "OWASP Web Security Testing Guide"
+part: 12
 toc: true
 ---
 

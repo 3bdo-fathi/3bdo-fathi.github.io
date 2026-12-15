@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-5-cover.png
   alt: "Bug Bounty Bootcamp Part 5 - Web Hacking Reconnaissance"
 series: "Bug Bounty Bootcamp"
+part: 5
 toc: true
 ---
 

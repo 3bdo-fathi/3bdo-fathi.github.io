@@ -10,6 +10,7 @@ image:
   path: /assets/images/posts/osint/chapter-12-cover.png
   alt: "OSINT Techniques Chapter 12 Summary - Online Maps & GEOINT"
 series: "Open Source Intelligence Techniques"
+part: 12
 toc: true
 schema:
   type: Article

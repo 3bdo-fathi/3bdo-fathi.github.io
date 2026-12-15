@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/ecppt/part-7-cover.png
   alt: "eCPPT Masterclass Part 7 - Command and Control (C2): Architecture, Frameworks & Infrastructure"
 series: "eCPPTv3 Certified Professional Penetration Tester"
+part: 7
 toc: true
 schema:
   type: Article

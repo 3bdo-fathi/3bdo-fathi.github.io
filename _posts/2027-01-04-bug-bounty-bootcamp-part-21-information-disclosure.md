@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-21-cover.png
   alt: "Bug Bounty Bootcamp Part 21 - Information Disclosure"
 series: "Bug Bounty Bootcamp"
+part: 21
 toc: true
 ---
 

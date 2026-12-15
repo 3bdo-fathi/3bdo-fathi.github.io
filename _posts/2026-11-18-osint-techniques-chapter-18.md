@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-18-cover.png
   alt: "OSINT Techniques Chapter 18 Summary - Government & Corporate Records"
 series: "Open Source Intelligence Techniques"
+part: 18
 toc: true
 schema:
   type: Article

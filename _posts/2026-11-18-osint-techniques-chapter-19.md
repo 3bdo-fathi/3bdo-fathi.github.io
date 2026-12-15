@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-19-cover.png
   alt: "OSINT Techniques Chapter 19 Summary - Custom Python Tools"
 series: "Open Source Intelligence Techniques"
+part: 19
 toc: true
 schema:
   type: Article

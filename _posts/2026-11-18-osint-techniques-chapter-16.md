@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-16-cover.png
   alt: "OSINT Techniques Chapter 16 Summary - Domain Names & DNS"
 series: "Open Source Intelligence Techniques"
+part: 16
 toc: true
 schema:
   type: Article

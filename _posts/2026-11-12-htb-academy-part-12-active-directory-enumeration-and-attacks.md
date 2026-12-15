@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/active-directory-enumeration-and-attacks-cover.png
   alt: "HTB Labs: Part 12 - Active Directory Enumeration & Attacks - Full Solutions"
 series: "HTB Labs"
+part: 12
 toc: true
 schema:
   type: Article

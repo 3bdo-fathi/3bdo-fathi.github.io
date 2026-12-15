@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/owasp-wstg/part-10-cover.png
   alt: "OWASP WSTG Part 10 - Weak Cryptography"
 series: "OWASP Web Security Testing Guide"
+part: 10
 toc: true
 ---
 

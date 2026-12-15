@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/appsec-devsecops/part-4-cover.png
   alt: "Application Security & DevSecOps Part 4 - DevSecOps, CI/CD and the Top 10 CI/CD Security Risks"
 series: "Application Security & DevSecOps"
+part: 4
 toc: true
 ---
 

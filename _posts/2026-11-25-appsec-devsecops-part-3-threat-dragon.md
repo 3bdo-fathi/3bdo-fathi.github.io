@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/appsec-devsecops/part-3-cover.png
   alt: "Application Security & DevSecOps Part 3 - Hands-On Threat Modeling with Threat Dragon"
 series: "Application Security & DevSecOps"
+part: 3
 toc: true
 ---
 

@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/sql-injection-fundamentals-cover.png
   alt: "HTB Labs: Part 17 - SQL Injection Fundamentals - Full Solutions"
 series: "HTB Labs"
+part: 17
 toc: true
 schema:
   type: Article

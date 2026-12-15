@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/pivoting-tunneling-and-port-forwarding-cover.png
   alt: "HTB Labs: Part 22 - Pivoting, Tunneling, and Port Forwarding - Full Solutions"
 series: "HTB Labs"
+part: 22
 toc: true
 schema:
   type: Article

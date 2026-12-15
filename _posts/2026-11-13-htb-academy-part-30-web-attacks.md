@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/web-attacks-cover.png
   alt: "HTB Labs: Part 30 - Web Attacks - Full Solutions"
 series: "HTB Labs"
+part: 30
 toc: true
 schema:
   type: Article

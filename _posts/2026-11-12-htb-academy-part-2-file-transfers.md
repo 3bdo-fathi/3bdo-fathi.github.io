@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/file-transfers-cover.png
   alt: "HTB Labs: Part 2 - File Transfers - Full Solutions"
 series: "HTB Labs"
+part: 2
 toc: true
 schema:
   type: Article

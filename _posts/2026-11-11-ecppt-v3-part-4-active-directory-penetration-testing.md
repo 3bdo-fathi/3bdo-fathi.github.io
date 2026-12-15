@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/ecppt/part-4-cover.png
   alt: "eCPPT Masterclass Part 4 - Active Directory Pentesting: Kerberos, Domain Attacks & Persistence"
 series: "eCPPTv3 Certified Professional Penetration Tester"
+part: 4
 toc: true
 schema:
   type: Article

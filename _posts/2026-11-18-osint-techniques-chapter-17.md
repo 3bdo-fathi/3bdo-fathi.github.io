@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-17-cover.png
   alt: "OSINT Techniques Chapter 17 Summary - IP Addresses & Networks"
 series: "Open Source Intelligence Techniques"
+part: 17
 toc: true
 schema:
   type: Article

@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/owasp-wstg/part-1-cover.png
   alt: "OWASP WSTG Part 1 - Introduction & Testing Methodology"
 series: "OWASP Web Security Testing Guide"
+part: 1
 toc: true
 ---
 

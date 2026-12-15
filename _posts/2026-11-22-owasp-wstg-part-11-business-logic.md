@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/owasp-wstg/part-11-cover.png
   alt: "OWASP WSTG Part 11 - Business Logic"
 series: "OWASP Web Security Testing Guide"
+part: 11
 toc: true
 ---
 

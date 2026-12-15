@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/owasp-wstg/part-4-cover.png
   alt: "OWASP WSTG Part 4 - Identity Management"
 series: "OWASP Web Security Testing Guide"
+part: 4
 toc: true
 ---
 

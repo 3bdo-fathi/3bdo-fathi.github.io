@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/information-gathering-web-edition-cover.png
   alt: "HTB Labs: Part 3 - Information Gathering (Web Edition) - Full Solutions"
 series: "HTB Labs"
+part: 3
 toc: true
 schema:
   type: Article

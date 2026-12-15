@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/attacking-wifi-protected-setup-wps-cover.png
   alt: "HTB Labs: Part 37 - Attacking Wi-Fi Protected Setup (WPS) - Full Solutions"
 series: "HTB Labs"
+part: 37
 toc: true
 schema:
   type: Article

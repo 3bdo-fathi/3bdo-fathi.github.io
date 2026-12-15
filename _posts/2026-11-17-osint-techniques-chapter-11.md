@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-11-cover.png
   alt: "OSINT Techniques Chapter 11 Summary - Telephone Numbers"
 series: "Open Source Intelligence Techniques"
+part: 11
 toc: true
 schema:
   type: Article

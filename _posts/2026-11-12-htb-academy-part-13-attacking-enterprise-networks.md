@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/attacking-enterprise-networks-cover.png
   alt: "HTB Labs: Part 13 - Attacking Enterprise Networks - Full Solutions"
 series: "HTB Labs"
+part: 13
 toc: true
 schema:
   type: Article

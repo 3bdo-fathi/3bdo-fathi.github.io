@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-17-cover.png
   alt: "Bug Bounty Bootcamp Part 17 - Application Logic Errors and Broken Access Control"
 series: "Bug Bounty Bootcamp"
+part: 17
 toc: true
 ---
 

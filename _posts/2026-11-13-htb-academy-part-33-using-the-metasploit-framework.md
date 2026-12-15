@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/using-the-metasploit-framework-cover.png
   alt: "HTB Labs: Part 33 - Using the Metasploit Framework - Full Solutions"
 series: "HTB Labs"
+part: 33
 toc: true
 schema:
   type: Article

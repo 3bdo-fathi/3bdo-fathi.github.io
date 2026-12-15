@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-20-cover.png
   alt: "Bug Bounty Bootcamp Part 20 - Single-Sign-On Security"
 series: "Bug Bounty Bootcamp"
+part: 20
 toc: true
 ---
 

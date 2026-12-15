@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/owasp-wstg/part-7-cover.png
   alt: "OWASP WSTG Part 7 - Session Management"
 series: "OWASP Web Security Testing Guide"
+part: 7
 toc: true
 ---
 

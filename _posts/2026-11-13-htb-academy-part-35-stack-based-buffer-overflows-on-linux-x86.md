@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/stack-based-buffer-overflows-on-linux-x86-cover.png
   alt: "HTB Labs: Part 35 - Stack-Based Buffer Overflows on Linux x86 - Full Solutions"
 series: "HTB Labs"
+part: 35
 toc: true
 schema:
   type: Article

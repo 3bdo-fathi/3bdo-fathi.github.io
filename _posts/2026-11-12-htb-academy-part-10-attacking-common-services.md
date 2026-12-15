@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/attacking-common-services-cover.png
   alt: "HTB Labs: Part 10 - Attacking Common Services - Full Solutions"
 series: "HTB Labs"
+part: 10
 toc: true
 schema:
   type: Article

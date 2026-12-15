@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-1-cover.png
   alt: "OSINT Techniques Chapter 1 Summary - Prepare Your Computer"
 series: "Open Source Intelligence Techniques"
+part: 1
 toc: true
 schema:
   type: Article

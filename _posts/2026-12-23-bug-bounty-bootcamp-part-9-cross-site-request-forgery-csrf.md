@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-9-cover.png
   alt: "Bug Bounty Bootcamp Part 9 - Cross-Site Request Forgery (CSRF)"
 series: "Bug Bounty Bootcamp"
+part: 9
 toc: true
 ---
 

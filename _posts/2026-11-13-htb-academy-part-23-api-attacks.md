@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/api-attacks-cover.png
   alt: "HTB Labs: Part 23 - API Attacks - Full Solutions"
 series: "HTB Labs"
+part: 23
 toc: true
 schema:
   type: Article

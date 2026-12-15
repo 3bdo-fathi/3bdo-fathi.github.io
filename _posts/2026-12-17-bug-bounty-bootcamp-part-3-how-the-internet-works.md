@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-3-cover.png
   alt: "Bug Bounty Bootcamp Part 3 - How the Internet Works for Hackers"
 series: "Bug Bounty Bootcamp"
+part: 3
 toc: true
 ---
 

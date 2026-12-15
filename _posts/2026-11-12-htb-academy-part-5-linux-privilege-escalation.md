@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/linux-privilege-escalation-cover.png
   alt: "HTB Labs: Part 5 - Linux Privilege Escalation - Full Solutions"
 series: "HTB Labs"
+part: 5
 toc: true
 schema:
   type: Article

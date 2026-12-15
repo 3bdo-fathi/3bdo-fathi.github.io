@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/owasp-wstg/part-13-cover.png
   alt: "OWASP WSTG Part 13 - API Testing"
 series: "OWASP Web Security Testing Guide"
+part: 13
 toc: true
 ---
 

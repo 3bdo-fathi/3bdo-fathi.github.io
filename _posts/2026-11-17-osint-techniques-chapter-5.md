@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-5-cover.png
   alt: "OSINT Techniques Chapter 5 Summary - Twitter / X OSINT"
 series: "Open Source Intelligence Techniques"
+part: 5
 toc: true
 schema:
   type: Article

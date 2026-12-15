@@ -10,6 +10,7 @@ image:
   path: /assets/images/posts/android-security/chapter-5-cover.png
   alt: "Android Security Internals Chapter 5 Cover"
 series: "Android Security Internals"
+part: 5
 toc: true
 schema:
   type: Article

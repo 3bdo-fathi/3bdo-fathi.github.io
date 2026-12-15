@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-13-cover.png
   alt: "Bug Bounty Bootcamp Part 13 - Server-Side Request Forgery (SSRF)"
 series: "Bug Bounty Bootcamp"
+part: 13
 toc: true
 ---
 

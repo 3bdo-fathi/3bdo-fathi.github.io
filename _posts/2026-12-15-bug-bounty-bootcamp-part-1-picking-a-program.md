@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-1-cover.png
   alt: "Bug Bounty Bootcamp Part 1 - Picking a Bug Bounty Program"
 series: "Bug Bounty Bootcamp"
+part: 1
 toc: true
 ---
 

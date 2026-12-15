@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-16-cover.png
   alt: "Bug Bounty Bootcamp Part 16 - Template Injection"
 series: "Bug Bounty Bootcamp"
+part: 16
 toc: true
 ---
 

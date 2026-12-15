@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/web-service-and-api-attacks-cover.png
   alt: "HTB Labs: Part 39 - Web Service & API Attacks - Full Solutions"
 series: "HTB Labs"
+part: 39
 toc: true
 schema:
   type: Article

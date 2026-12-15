@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/appsec-devsecops/part-2-cover.png
   alt: "Application Security & DevSecOps Part 2 - Threat Modeling with STRIDE and Threat Canvas"
 series: "Application Security & DevSecOps"
+part: 2
 toc: true
 ---
 

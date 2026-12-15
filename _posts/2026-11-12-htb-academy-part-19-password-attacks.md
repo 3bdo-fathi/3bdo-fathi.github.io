@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/password-attacks-cover.png
   alt: "HTB Labs: Part 19 - Password Attacks - Full Solutions"
 series: "HTB Labs"
+part: 19
 toc: true
 schema:
   type: Article

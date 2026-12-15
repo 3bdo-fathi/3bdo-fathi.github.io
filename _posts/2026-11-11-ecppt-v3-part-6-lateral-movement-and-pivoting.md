@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/ecppt/part-6-cover.png
   alt: "eCPPT Masterclass Part 6 - Lateral Movement, Pivoting & Network Port Forwarding"
 series: "eCPPTv3 Certified Professional Penetration Tester"
+part: 6
 toc: true
 schema:
   type: Article

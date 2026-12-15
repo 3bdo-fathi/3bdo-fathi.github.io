@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/getting-started-cover.png
   alt: "HTB Labs: Part 1 - Getting Started - Full Solutions"
 series: "HTB Labs"
+part: 1
 toc: true
 schema:
   type: Article

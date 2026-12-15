@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/using-crackmapexec-cover.png
   alt: "HTB Labs: Part 34 - Using CrackMapExec - Full Solutions"
 series: "HTB Labs"
+part: 34
 toc: true
 schema:
   type: Article

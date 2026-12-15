@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-7-cover.png
   alt: "OSINT Techniques Chapter 7 Summary - Online Communities"
 series: "Open Source Intelligence Techniques"
+part: 7
 toc: true
 schema:
   type: Article

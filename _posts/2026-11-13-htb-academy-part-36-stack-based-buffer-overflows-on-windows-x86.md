@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/stack-based-buffer-overflows-on-windows-x86-cover.png
   alt: "HTB Labs: Part 36 - Stack-Based Buffer Overflows on Windows x86 - Full Solutions"
 series: "HTB Labs"
+part: 36
 toc: true
 schema:
   type: Article

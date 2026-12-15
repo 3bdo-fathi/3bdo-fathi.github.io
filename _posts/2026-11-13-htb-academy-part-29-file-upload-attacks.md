@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/file-upload-attacks-cover.png
   alt: "HTB Labs: Part 29 - File Upload Attacks - Full Solutions"
 series: "HTB Labs"
+part: 29
 toc: true
 schema:
   type: Article

@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/owasp-wstg/part-2-cover.png
   alt: "OWASP WSTG Part 2 - Information Gathering"
 series: "OWASP Web Security Testing Guide"
+part: 2
 toc: true
 ---
 

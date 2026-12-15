@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/appsec-secops/module-1-cover.png
   alt: "Application Security & SecOps Module 1 - Introduction to Application Security Engineering"
 series: "Application Security & SecOps"
+part: 1
 toc: true
 ---
 

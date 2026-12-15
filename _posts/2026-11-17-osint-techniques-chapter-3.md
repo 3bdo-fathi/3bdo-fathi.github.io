@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-3-cover.png
   alt: "OSINT Techniques Chapter 3 Summary - Search Engines"
 series: "Open Source Intelligence Techniques"
+part: 3
 toc: true
 schema:
   type: Article

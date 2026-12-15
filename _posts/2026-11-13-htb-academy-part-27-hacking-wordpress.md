@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/hacking-wordpress-cover.png
   alt: "HTB Labs: Part 27 - Hacking WordPress - Full Solutions"
 series: "HTB Labs"
+part: 27
 toc: true
 schema:
   type: Article

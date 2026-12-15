@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/windows-privilege-escalation-cover.png
   alt: "HTB Labs: Part 21 - Windows Privilege Escalation - Full Solutions"
 series: "HTB Labs"
+part: 21
 toc: true
 schema:
   type: Article

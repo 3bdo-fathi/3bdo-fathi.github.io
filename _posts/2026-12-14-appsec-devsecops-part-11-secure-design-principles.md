@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/appsec-devsecops/part-11-cover.png
   alt: "Application Security & DevSecOps Part 11 - Secure Design Principles: Least Privilege, Defense in Depth and Fail-Safe Defaults"
 series: "Application Security & DevSecOps"
+part: 11
 toc: true
 ---
 

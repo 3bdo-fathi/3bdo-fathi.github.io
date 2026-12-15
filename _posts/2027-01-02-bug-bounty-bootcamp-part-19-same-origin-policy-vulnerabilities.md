@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-19-cover.png
   alt: "Bug Bounty Bootcamp Part 19 - Same-Origin Policy Vulnerabilities"
 series: "Bug Bounty Bootcamp"
+part: 19
 toc: true
 ---
 

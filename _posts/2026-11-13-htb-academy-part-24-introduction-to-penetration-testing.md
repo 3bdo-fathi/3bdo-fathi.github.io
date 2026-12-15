@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/introduction-to-penetration-testing-cover.png
   alt: "HTB Labs: Part 24 - Introduction to Penetration Testing - Full Solutions"
 series: "HTB Labs"
+part: 24
 toc: true
 schema:
   type: Article

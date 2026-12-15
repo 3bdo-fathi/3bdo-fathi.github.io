@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-8-cover.png
   alt: "OSINT Techniques Chapter 8 Summary - Email Addresses"
 series: "Open Source Intelligence Techniques"
+part: 8
 toc: true
 schema:
   type: Article

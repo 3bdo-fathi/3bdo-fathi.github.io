@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-7-cover.png
   alt: "Bug Bounty Bootcamp Part 7 - Open Redirects"
 series: "Bug Bounty Bootcamp"
+part: 7
 toc: true
 ---
 

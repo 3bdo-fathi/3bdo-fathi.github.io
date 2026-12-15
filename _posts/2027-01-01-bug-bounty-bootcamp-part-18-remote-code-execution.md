@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-18-cover.png
   alt: "Bug Bounty Bootcamp Part 18 - Remote Code Execution"
 series: "Bug Bounty Bootcamp"
+part: 18
 toc: true
 ---
 

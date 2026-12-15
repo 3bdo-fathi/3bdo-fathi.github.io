@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/attacking-common-applications-cover.png
   alt: "HTB Labs: Part 11 - Attacking Common Applications - Full Solutions"
 series: "HTB Labs"
+part: 11
 toc: true
 schema:
   type: Article

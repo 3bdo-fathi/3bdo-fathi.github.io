@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/attacking-web-applications-with-ffuf-cover.png
   alt: "HTB Labs: Part 26 - Attacking Web Applications with Ffuf - Full Solutions"
 series: "HTB Labs"
+part: 26
 toc: true
 schema:
   type: Article

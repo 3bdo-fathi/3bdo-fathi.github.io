@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-4-cover.png
   alt: "OSINT Techniques Chapter 4 Summary - Facebook OSINT"
 series: "Open Source Intelligence Techniques"
+part: 4
 toc: true
 schema:
   type: Article

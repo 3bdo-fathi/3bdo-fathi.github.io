@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-23-cover.png
   alt: "Bug Bounty Bootcamp Part 23 - Hacking Android Apps"
 series: "Bug Bounty Bootcamp"
+part: 23
 toc: true
 ---
 

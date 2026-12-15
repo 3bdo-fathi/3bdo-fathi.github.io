@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/broken-authentication-cover.png
   alt: "HTB Labs: Part 7 - Broken Authentication - Full Solutions"
 series: "HTB Labs"
+part: 7
 toc: true
 schema:
   type: Article

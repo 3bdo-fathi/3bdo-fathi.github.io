@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/web-fuzzing-cover.png
   alt: "HTB Labs: Part 38 - Web Fuzzing - Full Solutions"
 series: "HTB Labs"
+part: 38
 toc: true
 schema:
   type: Article

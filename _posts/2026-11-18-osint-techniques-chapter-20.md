@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-20-cover.png
   alt: "OSINT Techniques Chapter 20 Summary - API Sniffing & Web Exploitation"
 series: "Open Source Intelligence Techniques"
+part: 20
 toc: true
 schema:
   type: Article

@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/session-security-cover.png
   alt: "HTB Labs: Part 31 - Session Security - Full Solutions"
 series: "HTB Labs"
+part: 31
 toc: true
 schema:
   type: Article

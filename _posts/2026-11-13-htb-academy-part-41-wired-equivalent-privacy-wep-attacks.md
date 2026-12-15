@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/wired-equivalent-privacy-wep-attacks-cover.png
   alt: "HTB Labs: Part 41 - Wired Equivalent Privacy (WEP) Attacks - Full Solutions"
 series: "HTB Labs"
+part: 41
 toc: true
 schema:
   type: Article

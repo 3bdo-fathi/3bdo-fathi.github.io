@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/social-engineering/chapter-3-cover.png
   alt: Social Engineering The Art of Human Hacking - Chapter 3 Summary
 series: "Social Engineering: The Art of Human Hacking"
+part: 3
 toc: true
 schema:
   type: Article

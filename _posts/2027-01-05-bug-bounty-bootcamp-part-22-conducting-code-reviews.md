@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-22-cover.png
   alt: "Bug Bounty Bootcamp Part 22 - Conducting Code Reviews"
 series: "Bug Bounty Bootcamp"
+part: 22
 toc: true
 ---
 

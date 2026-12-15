@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/appsec-devsecops/part-9-cover.png
   alt: "Application Security & DevSecOps Part 9 - Secure SDLC: Building Security Into Every Phase"
 series: "Application Security & DevSecOps"
+part: 9
 toc: true
 ---
 

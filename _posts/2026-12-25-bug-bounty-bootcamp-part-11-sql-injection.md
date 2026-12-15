@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-11-cover.png
   alt: "Bug Bounty Bootcamp Part 11 - SQL Injection"
 series: "Bug Bounty Bootcamp"
+part: 11
 toc: true
 ---
 

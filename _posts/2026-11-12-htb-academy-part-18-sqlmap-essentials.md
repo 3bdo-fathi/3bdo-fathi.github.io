@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/sqlmap-essentials-cover.png
   alt: "HTB Labs: Part 18 - SQLMap Essentials - Full Solutions"
 series: "HTB Labs"
+part: 18
 toc: true
 schema:
   type: Article

@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/server-side-attacks-cover.png
   alt: "HTB Labs: Part 20 - Server-side Attacks - Full Solutions"
 series: "HTB Labs"
+part: 20
 toc: true
 schema:
   type: Article

@@ -10,6 +10,7 @@ image:
   path: /assets/images/posts/osint/chapter-15-cover.png
   alt: "OSINT Techniques Chapter 15 Summary - Video Analysis & Forensics"
 series: "Open Source Intelligence Techniques"
+part: 15
 toc: true
 schema:
   type: Article

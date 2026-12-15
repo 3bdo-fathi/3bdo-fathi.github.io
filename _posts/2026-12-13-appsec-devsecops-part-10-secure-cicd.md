@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/appsec-devsecops/part-10-cover.png
   alt: "Application Security & DevSecOps Part 10 - Secure CI/CD: Hardening the Pipeline, SCM and Dependencies"
 series: "Application Security & DevSecOps"
+part: 10
 toc: true
 ---
 

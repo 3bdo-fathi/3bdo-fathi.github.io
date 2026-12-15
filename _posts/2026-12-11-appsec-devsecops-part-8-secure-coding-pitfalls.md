@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/appsec-devsecops/part-8-cover.png
   alt: "Application Security & DevSecOps Part 8 - Secure Coding: Five Mistakes a Developer Must Not Make"
 series: "Application Security & DevSecOps"
+part: 8
 toc: true
 ---
 

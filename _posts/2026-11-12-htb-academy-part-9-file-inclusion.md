@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/file-inclusion-cover.png
   alt: "HTB Labs: Part 9 - File Inclusion - Full Solutions"
 series: "HTB Labs"
+part: 9
 toc: true
 schema:
   type: Article

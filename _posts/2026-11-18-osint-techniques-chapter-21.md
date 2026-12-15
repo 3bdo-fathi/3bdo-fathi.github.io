@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-21-cover.png
   alt: "OSINT Techniques Chapter 21 Summary - Android Emulation for OSINT"
 series: "Open Source Intelligence Techniques"
+part: 21
 toc: true
 schema:
   type: Article

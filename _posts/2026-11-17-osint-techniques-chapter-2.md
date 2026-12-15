@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-2-cover.png
   alt: "OSINT Techniques Chapter 2 Summary - Linux Investigation VMs"
 series: "Open Source Intelligence Techniques"
+part: 2
 toc: true
 schema:
   type: Article

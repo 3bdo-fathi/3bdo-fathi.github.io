@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-24-cover.png
   alt: "OSINT Techniques Chapter 24 Summary - OSINT Workflow & Investigative Reporting"
 series: "Open Source Intelligence Techniques"
+part: 24
 toc: true
 schema:
   type: Article

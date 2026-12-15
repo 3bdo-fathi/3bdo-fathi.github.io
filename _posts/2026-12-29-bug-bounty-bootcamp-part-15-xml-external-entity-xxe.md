@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-15-cover.png
   alt: "Bug Bounty Bootcamp Part 15 - XML External Entity (XXE)"
 series: "Bug Bounty Bootcamp"
+part: 15
 toc: true
 ---
 

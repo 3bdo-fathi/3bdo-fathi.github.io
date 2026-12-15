@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/wifi-penetration-testing-basics-cover.png
   alt: "HTB Labs: Part 40 - Wi-Fi Penetration Testing Basics - Full Solutions"
 series: "HTB Labs"
+part: 40
 toc: true
 schema:
   type: Article

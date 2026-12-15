@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/appsec-devsecops/part-1-cover.png
   alt: "Application Security & DevSecOps Part 1 - Introduction & Roadmap"
 series: "Application Security & DevSecOps"
+part: 1
 toc: true
 ---
 

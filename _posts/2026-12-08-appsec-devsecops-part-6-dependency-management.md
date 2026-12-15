@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/appsec-devsecops/part-6-cover.png
   alt: "Application Security & DevSecOps Part 6 - Dependency Management and Supply-Chain Risk"
 series: "Application Security & DevSecOps"
+part: 6
 toc: true
 ---
 

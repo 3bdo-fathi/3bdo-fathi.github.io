@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-6-cover.png
   alt: "OSINT Techniques Chapter 6 Summary - Instagram, LinkedIn & Others"
 series: "Open Source Intelligence Techniques"
+part: 6
 toc: true
 schema:
   type: Article

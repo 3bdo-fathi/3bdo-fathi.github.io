@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-8-cover.png
   alt: "Bug Bounty Bootcamp Part 8 - Clickjacking"
 series: "Bug Bounty Bootcamp"
+part: 8
 toc: true
 ---
 

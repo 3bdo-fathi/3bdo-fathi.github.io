@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-12-cover.png
   alt: "Bug Bounty Bootcamp Part 12 - Race Conditions"
 series: "Bug Bounty Bootcamp"
+part: 12
 toc: true
 ---
 

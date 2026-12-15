@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-10-cover.png
   alt: "OSINT Techniques Chapter 10 Summary - People Search Engines"
 series: "Open Source Intelligence Techniques"
+part: 10
 toc: true
 schema:
   type: Article

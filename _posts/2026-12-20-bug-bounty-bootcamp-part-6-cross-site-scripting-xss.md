@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-6-cover.png
   alt: "Bug Bounty Bootcamp Part 6 - Cross-Site Scripting (XSS)"
 series: "Bug Bounty Bootcamp"
+part: 6
 toc: true
 ---
 

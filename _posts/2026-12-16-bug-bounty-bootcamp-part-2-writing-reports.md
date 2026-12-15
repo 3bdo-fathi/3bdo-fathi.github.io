@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-2-cover.png
   alt: "Bug Bounty Bootcamp Part 2 - Writing Reports That Get Paid"
 series: "Bug Bounty Bootcamp"
+part: 2
 toc: true
 ---
 

@@ -11,6 +11,10 @@ lang: en
 # Change to your timezone › https://zones.arilyn.cc
 timezone: Africa/Cairo
 
+# Academy feature switch — set to true to re-enable the Academy (nav link +
+# per-post reading-progress/certificate widget). Paused for now.
+academy_enabled: false
+
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
 # ↓ --------------------------
 

@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-9-cover.png
   alt: "OSINT Techniques Chapter 9 Summary - Usernames"
 series: "Open Source Intelligence Techniques"
+part: 9
 toc: true
 schema:
   type: Article

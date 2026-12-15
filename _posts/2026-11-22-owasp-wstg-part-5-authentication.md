@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/owasp-wstg/part-5-cover.png
   alt: "OWASP WSTG Part 5 - Authentication"
 series: "OWASP Web Security Testing Guide"
+part: 5
 toc: true
 ---
 

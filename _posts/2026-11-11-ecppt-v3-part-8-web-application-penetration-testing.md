@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/ecppt/part-8-cover.png
   alt: "eCPPT Masterclass Part 8 - Web Application Pentesting: OWASP WSTG & Critical Flaws"
 series: "eCPPTv3 Certified Professional Penetration Tester"
+part: 8
 toc: true
 schema:
   type: Article

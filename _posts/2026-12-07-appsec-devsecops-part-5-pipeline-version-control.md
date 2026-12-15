@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/appsec-devsecops/part-5-cover.png
   alt: "Application Security & DevSecOps Part 5 - The DevOps Pipeline, Version Control and Secret Scanning"
 series: "Application Security & DevSecOps"
+part: 5
 toc: true
 ---
 

@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-14-cover.png
   alt: "Bug Bounty Bootcamp Part 14 - Insecure Deserialization"
 series: "Bug Bounty Bootcamp"
+part: 14
 toc: true
 ---
 

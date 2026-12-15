@@ -10,6 +10,7 @@ image:
   path: /assets/images/posts/osint/chapter-23-cover.png
   alt: "OSINT Techniques Chapter 23 Summary - Radio Frequency & SIGINT"
 series: "Open Source Intelligence Techniques"
+part: 23
 toc: true
 schema:
   type: Article

@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/owasp-wstg/part-3-cover.png
   alt: "OWASP WSTG Part 3 - Configuration and Deployment Management"
 series: "OWASP Web Security Testing Guide"
+part: 3
 toc: true
 ---
 

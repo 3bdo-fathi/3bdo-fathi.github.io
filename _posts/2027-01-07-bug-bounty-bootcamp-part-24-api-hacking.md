@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-24-cover.png
   alt: "Bug Bounty Bootcamp Part 24 - API Hacking"
 series: "Bug Bounty Bootcamp"
+part: 24
 toc: true
 ---
 

@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/appsec-devsecops/part-7-cover.png
   alt: "Application Security & DevSecOps Part 7 - Testing, Security Testing and the SAST/DAST/IAST/RASP Landscape"
 series: "Application Security & DevSecOps"
+part: 7
 toc: true
 ---
 

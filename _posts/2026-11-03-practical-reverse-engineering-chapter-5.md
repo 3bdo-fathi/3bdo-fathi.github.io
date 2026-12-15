@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/reverse-engineering/chapter-5-cover.png
   alt: "Practical Reverse Engineering Chapter 5 Cover"
 series: "Practical Reverse Engineering"
+part: 5
 toc: true
 schema:
   type: Article

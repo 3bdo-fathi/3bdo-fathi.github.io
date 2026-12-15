@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-14-cover.png
   alt: "OSINT Techniques Chapter 14 Summary - Photographs & Reverse Image Search"
 series: "Open Source Intelligence Techniques"
+part: 14
 toc: true
 schema:
   type: Article

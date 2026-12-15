@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/command-injections-cover.png
   alt: "HTB Labs: Part 8 - Command Injections - Full Solutions"
 series: "HTB Labs"
+part: 8
 toc: true
 schema:
   type: Article

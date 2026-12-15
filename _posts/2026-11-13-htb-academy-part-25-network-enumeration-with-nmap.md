@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/network-enumeration-with-nmap-cover.png
   alt: "HTB Labs: Part 25 - Network Enumeration with Nmap - Full Solutions"
 series: "HTB Labs"
+part: 25
 toc: true
 schema:
   type: Article

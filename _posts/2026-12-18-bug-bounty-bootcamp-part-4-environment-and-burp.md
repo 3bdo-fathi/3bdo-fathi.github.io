@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-4-cover.png
   alt: "Bug Bounty Bootcamp Part 4 - Environment Setup and Traffic Interception with Burp"
 series: "Bug Bounty Bootcamp"
+part: 4
 toc: true
 ---
 

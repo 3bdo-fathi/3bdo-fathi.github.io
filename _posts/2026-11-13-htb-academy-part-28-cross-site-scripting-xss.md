@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/cross-site-scripting-xss-cover.png
   alt: "HTB Labs: Part 28 - Cross-Site Scripting (XSS) - Full Solutions"
 series: "HTB Labs"
+part: 28
 toc: true
 schema:
   type: Article

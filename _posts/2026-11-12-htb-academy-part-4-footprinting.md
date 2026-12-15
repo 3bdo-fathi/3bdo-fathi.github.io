@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/footprinting-cover.png
   alt: "HTB Labs: Part 4 - Footprinting - Full Solutions"
 series: "HTB Labs"
+part: 4
 toc: true
 schema:
   type: Article

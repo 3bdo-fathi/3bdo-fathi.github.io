@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-22-cover.png
   alt: "OSINT Techniques Chapter 22 Summary - Recon-ng"
 series: "Open Source Intelligence Techniques"
+part: 22
 toc: true
 schema:
   type: Article

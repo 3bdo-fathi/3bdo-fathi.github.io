@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/osint/chapter-13-cover.png
   alt: "OSINT Techniques Chapter 13 Summary - Documents & Metadata"
 series: "Open Source Intelligence Techniques"
+part: 13
 toc: true
 schema:
   type: Article

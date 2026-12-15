@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/ecppt/part-3-cover.png
   alt: "eCPPT Masterclass Part 3 - Network Penetration Testing: Discovery, Enumeration & Network Attacks"
 series: "eCPPTv3 Certified Professional Penetration Tester"
+part: 3
 toc: true
 schema:
   type: Article

@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/bug-bounty-bootcamp/part-10-cover.png
   alt: "Bug Bounty Bootcamp Part 10 - Insecure Direct Object References (IDOR)"
 series: "Bug Bounty Bootcamp"
+part: 10
 toc: true
 ---
 

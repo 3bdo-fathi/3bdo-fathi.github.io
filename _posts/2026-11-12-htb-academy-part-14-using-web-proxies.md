@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/using-web-proxies-cover.png
   alt: "HTB Labs: Part 14 - Using Web Proxies - Full Solutions"
 series: "HTB Labs"
+part: 14
 toc: true
 schema:
   type: Article

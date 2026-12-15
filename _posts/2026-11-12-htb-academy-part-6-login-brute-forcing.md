@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/login-brute-forcing-cover.png
   alt: "HTB Labs: Part 6 - Login Brute Forcing - Full Solutions"
 series: "HTB Labs"
+part: 6
 toc: true
 schema:
   type: Article

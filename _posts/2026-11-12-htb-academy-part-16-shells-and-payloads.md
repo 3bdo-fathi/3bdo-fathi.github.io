@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/htb-academy/shells-and-payloads-cover.png
   alt: "HTB Labs: Part 16 - Shells & Payloads - Full Solutions"
 series: "HTB Labs"
+part: 16
 toc: true
 schema:
   type: Article

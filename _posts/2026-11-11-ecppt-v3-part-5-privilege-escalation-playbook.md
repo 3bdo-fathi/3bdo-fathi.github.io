@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/ecppt/part-5-cover.png
   alt: "eCPPT Masterclass Part 5 - Windows & Linux Privilege Escalation Playbook"
 series: "eCPPTv3 Certified Professional Penetration Tester"
+part: 5
 toc: true
 schema:
   type: Article

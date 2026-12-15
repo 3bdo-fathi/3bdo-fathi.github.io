@@ -8,6 +8,7 @@ image:
   path: /assets/images/posts/ecppt/part-9-cover.png
   alt: "eCPPT Masterclass Part 9 - Client-Side Attacks: Weaponization & Phishing Delivery"
 series: "eCPPTv3 Certified Professional Penetration Tester"
+part: 9
 toc: true
 schema:
   type: Article

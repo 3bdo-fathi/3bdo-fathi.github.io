@@ -113,7 +113,7 @@ tail_includes:
         {% include series-nav.html %}
         {{ content }}
         {% include flags-summary.html %}
-        {% include academy-progress.html %}
+        {% if site.academy_enabled %}{% include academy-progress.html %}{% endif %}
         {% include series-nav-bottom.html %}
       </div>
     </div>

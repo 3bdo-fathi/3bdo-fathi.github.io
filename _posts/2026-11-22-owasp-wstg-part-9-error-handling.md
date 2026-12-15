@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/owasp-wstg/part-9-cover.png
   alt: "OWASP WSTG Part 9 - Error Handling"
 series: "OWASP Web Security Testing Guide"
+part: 9
 toc: true
 ---
 

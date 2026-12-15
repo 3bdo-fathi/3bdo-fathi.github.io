@@ -9,6 +9,7 @@ image:
   path: /assets/images/posts/owasp-wstg/part-8-cover.png
   alt: "OWASP WSTG Part 8 - Input Validation"
 series: "OWASP Web Security Testing Guide"
+part: 8
 toc: true
 ---
 
