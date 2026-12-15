@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 22 - Recon-ng"
-date: 2026-11-18 18:00:00 +0300
+date: 2026-08-09 18:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, recon-ng, automation, frameworks, databases, cli, red-team, modules, reporting, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 22 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing the Recon-ng v5 framework architecture, database workspace schemas, module chaining, and automated intelligence dossier generation."

@@ -2,7 +2,7 @@
 math: true
 mermaid: true
 title: "OSINT Techniques: Chapter 23 - Radio Frequency & SIGINT"
-date: 2026-11-18 19:00:00 +0300
+date: 2026-08-11 19:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, sigint, radio-frequency, rtl-sdr, sdr, ads-b, dump1090, ais, maritime, aviation, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 23 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing Software Defined Radio (SDR) hardware, Mode-S ADS-B aircraft transponder decoding, and maritime VHF AIS vessel tracking."

@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OWASP WSTG: Part 1 - Introduction & Testing Methodology"
-date: 2026-11-22 08:00:00 +0200
+date: 2026-08-15 08:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [owasp, wstg, web-security, penetration-testing, methodology, appsec, security-testing]
 description: "What the OWASP Web Security Testing Guide v4.2 is, how its 12 test categories and ~100 tests are organised, the testing principles and techniques behind it, how to set up a lab and how to report findings."

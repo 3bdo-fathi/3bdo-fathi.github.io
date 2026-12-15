@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Application Security & DevSecOps: Part 1 - Introduction & Roadmap"
-date: 2026-11-25 08:00:00 +0200
+date: 2026-09-10 08:00:00 +0200
 categories: [Cyber Security, Application Security]
 tags: [appsec, devsecops, sdlc, threat-modeling, ci-cd, devops, application-security, secure-sdlc, shift-left]
 description: "What Application Security and DevSecOps really are, how an AppSec engineer and architect think differently from a penetration tester, the full roadmap of this series, and the tool landscape (SAST, DAST, IAST, SCA) — with diagrams and authoritative sources."

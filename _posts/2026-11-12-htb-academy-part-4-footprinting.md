@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 4 - Footprinting - Full Solutions"
-date: 2026-11-12 04:00:00 +0200
+date: 2026-05-05 04:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, footprinting, cpts, service-enumeration, smbclient, snmpwalk, rpcclient, nfs-enumeration, flags]
 description: "Deep-dive into service footprinting and daemon enumeration: FTP, SMB, NFS, DNS, SMTP, IMAP/POP3, SNMP, MySQL, MSSQL, Oracle TNS, IPMI, and complete step-by-step solutions for every lab question."

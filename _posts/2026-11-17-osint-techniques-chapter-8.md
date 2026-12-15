@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 8 - Email Addresses"
-date: 2026-11-17 16:00:00 +0300
+date: 2026-07-18 16:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, email, smtp, gravatar, holehe, breach-data, dehashed, password-intelligence, python, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 8 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing direct SMTP mailbox verification, Gravatar MD5 hashing, Holehe registration enumeration, and breach database intelligence."

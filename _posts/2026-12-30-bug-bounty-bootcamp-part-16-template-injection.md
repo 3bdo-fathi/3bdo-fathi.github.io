@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 16 - Template Injection"
-date: 2026-12-30 09:00:00 +0200
+date: 2026-11-27 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, ssti, template-injection, jinja2, rce, web-security, vickie-li]
 description: "When input reaches the template engine. A study guide built from Chapter 16 of Vickie Li's Bug Bounty Bootcamp: what server-side template injection (SSTI) is, how it differs from XSS, detecting it with polyglot probes, identifying the engine, escalating from expression evaluation to remote code execution (Jinja2, Twig, Freemarker, Velocity), sandbox escapes, and the fix — don't let user input into templates. Expanded with diagrams and hands-on practice."

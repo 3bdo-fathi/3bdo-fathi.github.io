@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OWASP WSTG: Part 12 - Client-side Testing"
-date: 2026-11-22 19:00:00 +0200
+date: 2026-08-21 19:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [owasp, wstg, web-security, dom-xss, cors, clickjacking, postmessage, websockets, open-redirect, client-side]
 description: "WSTG v4.2 section 4.11 explained: DOM XSS, JavaScript and HTML injection, client-side URL redirect, CSS injection, resource manipulation, CORS, cross-site flashing, clickjacking, WebSockets, web messaging, browser storage and cross-site script inclusion."

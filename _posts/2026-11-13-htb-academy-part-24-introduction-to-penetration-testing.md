@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 24 - Introduction to Penetration Testing - Full Solutions"
-date: 2026-11-13 04:00:00 +0200
+date: 2026-05-23 04:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, intro-to-pentesting, cpts, methodology, ptes, legal-standards, ethics, flags]
 description: "Core professional penetration testing fundamentals: testing methodologies (PTES, OSSTMM, NIST), rules of engagement (RoE), legal frameworks, vulnerability scoring, and comprehensive lab solutions."

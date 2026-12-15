@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Application Security & DevSecOps: Part 11 - Secure Design Principles: Least Privilege, Defense in Depth and Fail-Safe Defaults"
-date: 2026-12-14 09:00:00 +0200
+date: 2026-10-26 09:00:00 +0200
 categories: [Cyber Security, Application Security]
 tags: [appsec, devsecops, secure-design, design-principles, least-privilege, separation-of-duties, defense-in-depth, fail-safe-defaults, open-design, saltzer-schroeder, application-security]
 description: "Five timeless secure-design principles that make a system safe by construction — not bolted on afterwards: least privilege (grant only what a user or service needs), separation of duties (maker/checker, no single all-powerful role), defense in depth (layered controls so one bypass isn't game over), fail-safe defaults (deny by default on any error or unknown state), and open design (never rely on the secrecy of your design). Each shown as a vulnerable snippet and its fix, rooted in the classic Saltzer and Schroeder principles."

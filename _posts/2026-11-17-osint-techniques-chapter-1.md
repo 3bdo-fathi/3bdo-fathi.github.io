@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 1 - Prepare Your Computer"
-date: 2026-11-17 09:00:00 +0300
+date: 2026-06-28 09:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, opsec, browser-hardening, privacy, sock-puppet, digital-investigation, michael-bazzell, vpn, tor, webrtc, ufw]
 description: "An exhaustive breakdown of Chapter 1 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing workstation hygiene, browser hardening, anti-fingerprinting, and robust sock puppet construction."

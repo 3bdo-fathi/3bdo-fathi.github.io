@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 10 - People Search Engines"
-date: 2026-11-17 18:00:00 +0300
+date: 2026-06-30 18:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, people-search, data-brokers, public-records, voter-rolls, property-deeds, opt-out, privacy, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 10 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing consumer data brokers, public record aggregators, voter database mining, and privacy removal protocols."

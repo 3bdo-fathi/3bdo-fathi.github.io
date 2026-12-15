@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OWASP WSTG: Part 9 - Error Handling"
-date: 2026-11-22 16:00:00 +0200
+date: 2026-09-08 16:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [owasp, wstg, web-security, error-handling, stack-traces, information-disclosure]
 description: "WSTG v4.2 section 4.8 explained: improper error handling and stack traces, how error messages leak internal detail, how to trigger them, and how to fix them."

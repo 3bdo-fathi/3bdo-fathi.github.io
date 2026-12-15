@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 11 - Telephone Numbers"
-date: 2026-11-17 19:00:00 +0300
+date: 2026-07-02 19:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, phone-numbers, telecom, hlr-lookups, carrier-identification, voip, truecaller, phoneinfoga, python, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 11 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing E.164 telecom standards, HLR carrier routing, VoIP detection, Truecaller reverse queries, and PhoneInfoga automation."

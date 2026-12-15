@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 6 - Instagram, LinkedIn & Others"
-date: 2026-11-17 14:00:00 +0300
+date: 2026-07-14 14:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, linkedin, instagram, social-media, corporate-recon, scrapers, toutatis, opsec, org-charts, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 6 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing LinkedIn corporate reconnaissance, org-chart mapping, Instagram media exfiltration, and cross-platform profile correlation."

@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OWASP WSTG: Part 11 - Business Logic"
-date: 2026-11-22 18:00:00 +0200
+date: 2026-08-19 18:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [owasp, wstg, web-security, business-logic, file-upload, workflow-bypass, race-condition, request-forging]
 description: "WSTG v4.2 section 4.10 explained: business-logic data validation, forging requests, integrity checks, process timing, function-use limits, workflow circumvention, misuse defenses and upload of unexpected or malicious files, with test ideas and fixes."

@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OWASP WSTG: Part 6 - Authorization"
-date: 2026-11-22 13:00:00 +0200
+date: 2026-09-02 13:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [owasp, wstg, web-security, authorization, idor, privilege-escalation, path-traversal, access-control, bola]
 description: "WSTG v4.2 section 4.5 explained: directory traversal and file include, bypassing authorization schema, privilege escalation and insecure direct object references (IDOR), with test steps and fixes."

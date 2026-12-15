@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Application Security & DevSecOps: Part 6 - Dependency Management and Supply-Chain Risk"
-date: 2026-12-08 09:00:00 +0200
+date: 2026-10-02 09:00:00 +0200
 categories: [Cyber Security, Application Security]
 tags: [appsec, devsecops, dependency-management, supply-chain, sca, sbom, log4shell, dependency-confusion, cve, tryhackme, application-security]
 description: "Roughly 80% of the code you ship you didn't write. This part covers dependency managers, internal vs external dependencies and their very different risk profiles, the core concerns (dependency confusion, tracking, the real difficulty of patching transitive dependencies), the Log4Shell supply-chain catastrophe in depth, and how SCA, SBOMs and lockfiles defend you — with the TryHackMe Intro to Pipeline Automation room."

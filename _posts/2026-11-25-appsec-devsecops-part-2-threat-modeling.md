@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Application Security & DevSecOps: Part 2 - Threat Modeling with STRIDE and Threat Canvas"
-date: 2026-11-25 09:00:00 +0200
+date: 2026-09-12 09:00:00 +0200
 categories: [Cyber Security, Application Security]
 tags: [appsec, devsecops, threat-modeling, stride, dfd, owasp, threat-canvas, secure-design, application-security]
 description: "What threat modeling is and why it belongs in the design phase: the four questions, attack-surface mapping, data flow diagrams, trust boundaries, the STRIDE/PASTA/OCTAVE/VAST frameworks, and a full worked model of a bookstore app in OWASP Threat Canvas with STRIDE mapping and mitigations."

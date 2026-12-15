@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 24 - OSINT Workflow & Investigative Reporting"
-date: 2026-11-18 20:00:00 +0300
+date: 2026-08-13 20:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, intelligence-cycle, reporting, chain-of-custody, evidence-preservation, warc, sha256, cognitive-bias, ethics, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 24 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing the structured intelligence cycle, forensic evidence preservation, cognitive bias mitigation, and executive intelligence reporting."

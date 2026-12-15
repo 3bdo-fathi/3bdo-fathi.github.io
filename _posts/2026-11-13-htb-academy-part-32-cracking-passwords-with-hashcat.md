@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 32 - Cracking Passwords with Hashcat - Full Solutions"
-date: 2026-11-13 12:00:00 +0200
+date: 2026-06-08 12:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, hashcat, cpts, password-cracking, gpu-cracking, rule-based-attacks, mask-attacks, flags]
 description: "High-performance GPU password cracking with Hashcat: hash identification, attack modes (straight, combination, mask, hybrid), rule-based cracking (OneRule, d3ad0ne), and lab solutions."

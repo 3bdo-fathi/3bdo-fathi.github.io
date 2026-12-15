@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Android Security Internals: Chapter 3 - Package Management"
-date: 2026-11-01 11:00:00 +0300
+date: 2026-02-14 11:00:00 +0300
 categories: [Cyber Security, Android Security]
 tags: [android, mobile-security, internals, apk, dex, code-signing, packagemanager, fakeid, janus, mastg, android-security, cyber-security]
 description: "An in-depth technical breakdown of Chapter 3 of Nikolay Elenkov's 'Android Security Internals', exploring APK zip file anatomy, DEX bytecode structure, APK signing schemes (v1, v2, v3, v4), FakeID (CVE-2014-4451), and Janus (CVE-2017-13156)."

@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 12 - Race Conditions"
-date: 2026-12-26 09:00:00 +0200
+date: 2026-11-19 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, race-condition, toctou, concurrency, business-logic, web-security, vickie-li]
 description: "Doing a once-only action more than once. A study guide built from Chapter 12 of Vickie Li's Bug Bounty Bootcamp: what race conditions and TOCTOU bugs are, how to spot limit-check and balance-update endpoints, how to exploit them with parallel requests (including single-packet timing), how to measure and confirm the effect, real impacts like double-spend and coupon stacking, and the fixes — locking, atomic operations and idempotency. Expanded with diagrams and hands-on practice."

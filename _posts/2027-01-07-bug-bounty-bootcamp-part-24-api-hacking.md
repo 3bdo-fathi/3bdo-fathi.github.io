@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 24 - API Hacking"
-date: 2027-01-07 09:00:00 +0200
+date: 2026-12-13 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, api-security, rest, graphql, bola, owasp-api-top-10, vickie-li]
 description: "Testing the layer behind every app. A study guide built from Chapter 24 of Vickie Li's Bug Bounty Bootcamp: what APIs are, REST vs GraphQL, discovering endpoints and documentation, API authentication (keys, JWT, OAuth), the OWASP API Top 10 with BOLA/BFLA at the center, GraphQL-specific attacks (introspection, batching, nested queries), mass assignment and excessive data exposure, and the defenses. Expanded with diagrams, extra sources and hands-on practice."

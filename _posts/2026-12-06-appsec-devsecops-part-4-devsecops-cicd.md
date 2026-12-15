@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Application Security & DevSecOps: Part 4 - DevSecOps, CI/CD and the Top 10 CI/CD Security Risks"
-date: 2026-12-06 09:00:00 +0200
+date: 2026-09-24 09:00:00 +0200
 categories: [Cyber Security, Application Security]
 tags: [appsec, devsecops, ci-cd, shift-left, sast, dast, sca, iast, sbom, supply-chain, owasp, pipeline-security]
 description: "What DevSecOps actually is and why DevOps alone broke security, the speed-security-quality balance, the key principles (security by design, automation, shift-left), the tool landscape (SAST/DAST/SCA/IAST/IaC/container/mobile), what CI/CD and a DevSecOps pipeline really mean, and a deep walk through the OWASP Top 10 CI/CD Security Risks — grounded in the CrowdStrike and SolarWinds incidents."

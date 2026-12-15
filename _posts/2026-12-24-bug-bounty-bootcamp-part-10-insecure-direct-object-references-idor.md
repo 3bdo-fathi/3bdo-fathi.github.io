@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 10 - Insecure Direct Object References (IDOR)"
-date: 2026-12-24 09:00:00 +0200
+date: 2026-11-15 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, idor, broken-access-control, bola, api-security, web-security, vickie-li]
 description: "The access-control bug that reads anyone's data. A study guide built from Chapter 10 of Vickie Li's Bug Bounty Bootcamp: what IDOR is, how to find it by tampering with object IDs, testing reads and writes, defeating unpredictable IDs, hunting IDOR in APIs and across HTTP methods, escalating to mass data exposure, and the fix — enforce object-level authorization server-side. Expanded with diagrams, extra sources and hands-on practice."

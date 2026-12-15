@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Application Security & DevSecOps: Part 5 - The DevOps Pipeline, Version Control and Secret Scanning"
-date: 2026-12-07 09:00:00 +0200
+date: 2026-09-28 09:00:00 +0200
 categories: [Cyber Security, Application Security]
 tags: [appsec, devsecops, pipeline, version-control, git, github, gitlab, secret-scanning, gitleaks, tryhackme, application-security]
 description: "What a DevOps pipeline and automation really are, why a team needs source-code storage and version control, Git vs SVN (distributed vs centralized), GitHub vs GitLab, the security questions you must ask about a repository, and why deleting a secret in a new commit does NOT remove it from history — with Gitleaks, history rewriting, and the TryHackMe Intro to Pipeline Automation room."

@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 31 - Session Security - Full Solutions"
-date: 2026-11-13 11:00:00 +0200
+date: 2026-06-06 11:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, session-security, cpts, session-fixation, cookie-flags, csrf, session-hijacking, flags]
 description: "Exploiting session state and management: session fixation, predictable session IDs, cross-site request forgery (CSRF), cookie flag security (Secure, HttpOnly, SameSite), and all flags."

@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 3 - Search Engines"
-date: 2026-11-17 11:00:00 +0300
+date: 2026-07-08 11:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, search-engines, google-dorks, dorking, yandex, bing, duckduckgo, wayback-machine, cdx-api, shodan, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 3 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing search engine indexing architectures, advanced Google dorking syntax, alternative engines, and automated Wayback CDX historical mining."

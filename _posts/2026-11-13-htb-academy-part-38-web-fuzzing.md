@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 38 - Web Fuzzing - Full Solutions"
-date: 2026-11-13 18:00:00 +0200
+date: 2026-06-20 18:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, web-fuzzing, cpts, wfuzz, seclists, directory-fuzzing, parameter-fuzzing, flags]
 description: "Web application fuzzing fundamentals: Wfuzz and SecLists directory discovery, recursive wordlist fuzzing, HTTP response code filtering, parameter fuzzing, and complete lab solutions."

@@ -2,7 +2,7 @@
 math: true
 mermaid: true
 title: "OSINT Techniques: Chapter 15 - Video Analysis & Forensics"
-date: 2026-11-18 11:00:00 +0300
+date: 2026-07-26 11:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, video, forensics, ffmpeg, yt-dlp, enf-analysis, chronolocation, keyframes, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 15 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing video container forensics, FFmpeg keyframe extraction, yt-dlp metadata mining, and Electrical Network Frequency (ENF) chronolocation."

@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 16 - Domain Names & DNS"
-date: 2026-11-18 12:00:00 +0300
+date: 2026-07-28 12:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, dns, whois, subdomains, amass, subfinder, crt-sh, certificate-transparency, red-team, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 16 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing domain reconnaissance, historical WHOIS mining, Certificate Transparency log extraction, and advanced subdomain discovery pipelines."

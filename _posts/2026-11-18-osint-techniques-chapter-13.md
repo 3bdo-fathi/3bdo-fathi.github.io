@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 13 - Documents & Metadata"
-date: 2026-11-18 09:00:00 +0300
+date: 2026-07-22 09:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, metadata, exiftool, foca, pdf-analysis, pdfid, ooxml, forensics, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 13 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing document metadata, ExifTool forensics, PDF object stream carving, and recovering flawed black-box redactions."

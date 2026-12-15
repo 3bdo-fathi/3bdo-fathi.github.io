@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Application Security & DevSecOps: Part 7 - Testing, Security Testing and the SAST/DAST/IAST/RASP Landscape"
-date: 2026-12-09 09:00:00 +0200
+date: 2026-10-06 09:00:00 +0200
 categories: [Cyber Security, Application Security]
 tags: [appsec, devsecops, testing, sast, dast, iast, rasp, security-gate, business-logic, tryhackme, application-security]
 description: "The difference between QA testing (unit, integration, regression) and security testing; how SAST reads source-to-sink in your code, how DAST attacks the running app, and where IAST and RASP fit; why automated tools save time but never replace a pentester on business logic and access control; and the real challenges of wiring these tools into the pipeline — scan time, gate placement and the speed-vs-security balance — plus how the four layer across the SDLC and the controls they don't cover: SCA, secrets, IaC, API authorization (BOLA) and ASPM."

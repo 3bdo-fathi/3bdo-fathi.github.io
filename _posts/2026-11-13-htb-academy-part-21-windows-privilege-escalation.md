@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 21 - Windows Privilege Escalation - Full Solutions"
-date: 2026-11-13 01:00:00 +0200
+date: 2026-05-17 01:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, windows-privesc, token-impersonation, potato-attacks, uac-bypass, unquoted-service-paths, dll-hijacking, flags]
 description: "The comprehensive field engineering guide for Windows privilege escalation: SeImpersonate token abuse (PrintSpoofer, GodPotato), unquoted service paths, weak service DACLs, silent UAC bypasses, DLL hijacking, AlwaysInstallElevated MSI abuse, and all flags."

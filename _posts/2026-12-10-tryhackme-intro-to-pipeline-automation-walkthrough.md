@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "TryHackMe Walkthrough: Intro to Pipeline Automation (DevSecOps)"
-date: 2026-12-10 09:00:00 +0200
+date: 2026-10-10 09:00:00 +0200
 categories: [Cyber Security, Application Security]
 tags: [tryhackme, devsecops, pipeline, ci-cd, version-control, dependency-management, sast, dast, environments, walkthrough, application-security]
 description: "A complete, task-by-task walkthrough of the TryHackMe 'Intro to Pipeline Automation' room (DevSecOps path): DevOps pipelines, source code and version control with GittyLeaks, dependency management, automated testing (SAST/DAST), continuous integration and delivery, environments, and the final pipeline-builder challenge — every question answered, with the concepts explained."

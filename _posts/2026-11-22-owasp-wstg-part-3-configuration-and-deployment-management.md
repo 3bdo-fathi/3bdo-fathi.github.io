@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OWASP WSTG: Part 3 - Configuration and Deployment Management"
-date: 2026-11-22 10:00:00 +0200
+date: 2026-08-27 10:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [owasp, wstg, web-security, misconfiguration, http-methods, hsts, subdomain-takeover, s3, backup-files]
 description: "WSTG v4.2 section 4.2 explained: infrastructure and platform configuration, sensitive file extensions, backup and unreferenced files, admin interfaces, HTTP methods, HSTS, cross-domain policies, file permissions, subdomain takeover and cloud storage."

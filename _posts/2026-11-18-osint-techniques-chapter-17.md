@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 17 - IP Addresses & Networks"
-date: 2026-11-18 13:00:00 +0300
+date: 2026-07-30 13:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, ip-addresses, networks, bgp, asn, shodan, censys, jarm, ja3, threat-intel, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 17 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing IP address reconnaissance, BGP routing tables, ASN allocations, Shodan banner queries, and cryptographic JARM fingerprinting."

@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 7 - Broken Authentication - Full Solutions"
-date: 2026-11-12 07:00:00 +0200
+date: 2026-05-11 07:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, broken-authentication, cpts, jwt-attacks, session-hijacking, 2fa-bypass, cookie-tampering, web-security, flags]
 description: "Exploiting authentication and session mechanisms: cookie manipulation, session hijacking, JWT vulnerabilities (none algorithm, secret cracking, key confusion), 2FA/MFA bypasses, password reset poisoning, and Skills Assessment solutions."

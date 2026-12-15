@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 22 - Conducting Code Reviews"
-date: 2027-01-05 09:00:00 +0200
+date: 2026-12-09 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, code-review, source-code-audit, sast, grep, web-security, vickie-li]
 description: "Finding bugs in the source itself. A study guide built from Chapter 22 of Vickie Li's Bug Bounty Bootcamp: why white-box review finds what black-box misses, getting source (open source, leaks, client bundles), a sources-to-sinks methodology, dangerous-function grep patterns by language, reviewing auth and access control, using SAST tools, and turning a source finding into a proven bug. Expanded with diagrams, extra sources and hands-on practice."

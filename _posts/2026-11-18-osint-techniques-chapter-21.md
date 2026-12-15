@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 21 - Android Emulation for OSINT"
-date: 2026-11-18 17:00:00 +0300
+date: 2026-08-07 17:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, android, mobile-security, emulation, genymotion, waydroid, frida, burp-suite, ssl-pinning, apk-reversing, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 21 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing Android virtual machine emulation, Burp Suite TLS interception, system certificate store injection, and Frida SSL pinning bypasses."

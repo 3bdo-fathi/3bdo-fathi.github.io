@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 20 - Single-Sign-On Security"
-date: 2027-01-03 09:00:00 +0200
+date: 2026-12-05 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, sso, oauth, saml, jwt, account-takeover, web-security, vickie-li]
 description: "Breaking delegated login. A study guide built from Chapter 20 of Vickie Li's Bug Bounty Bootcamp: how SSO works, OAuth 2.0 flows and their bugs (redirect_uri abuse, missing state/CSRF, token/code leakage, pre-account-takeover via email), SAML flaws (signature stripping, XML signature wrapping, XXE), JWT weaknesses (alg:none, key confusion), and the defenses. Expanded with diagrams, extra sources and hands-on practice."

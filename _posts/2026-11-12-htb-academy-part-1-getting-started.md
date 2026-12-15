@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 1 - Getting Started - Full Solutions"
-date: 2026-11-12 01:00:00 +0200
+date: 2026-04-07 01:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, getting-started, cpts, penetration-testing, nmap, nibbles, metasploit, privilege-escalation, flags, walkthrough]
 description: "An exhaustive walkthrough of the Hack The Box Academy Getting Started module: penetration testing fundamentals, Nmap reconnaissance, web application exploitation (Nibbles RCE), Metasploit basics, Linux/Windows privilege escalation, and full lab flags."

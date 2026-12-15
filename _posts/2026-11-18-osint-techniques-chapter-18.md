@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 18 - Government & Corporate Records"
-date: 2026-11-18 14:00:00 +0300
+date: 2026-08-01 14:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, corporate-records, opencorporates, sec-edgar, importyeti, pacer, supply-chain, compliance, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 18 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing corporate entity registries, SEC EDGAR filings, international maritime bills of lading, and court docket mining."

@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Application Security & DevSecOps: Part 8 - Secure Coding: Five Mistakes a Developer Must Not Make"
-date: 2026-12-11 09:00:00 +0200
+date: 2026-10-14 09:00:00 +0200
 categories: [Cyber Security, Application Security]
 tags: [appsec, devsecops, secure-coding, input-validation, sql-injection, idor, broken-access-control, secret-management, error-handling, security-misconfiguration, owasp-top-10, application-security]
 description: "The five secure-coding mistakes a developer must not make, each as a vulnerable snippet and a real fix: missing input validation (and why front-end checks are never enough), the authentication-vs-authorization gap that produces IDOR, hardcoded secrets and how secret managers plus key rotation stop account takeover, verbose error handling that leaks your stack to attackers, and insecure defaults like admin/admin — mapped to the OWASP Top 10 so you know exactly which risk each one is."

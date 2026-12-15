@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 17 - SQL Injection Fundamentals - Full Solutions"
-date: 2026-11-12 17:00:00 +0200
+date: 2026-04-23 17:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, sql-injection, sqli, union-based-sqli, error-based-sqli, blind-sqli, database-dumping, flags]
 description: "In-depth breakdown of SQL Injection mechanics: UNION-based injection, determining column counts, database schema mapping, reading arbitrary files via LOAD_FILE(), writing web shells with INTO OUTFILE, and full lab flags."

@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 9 - Cross-Site Request Forgery (CSRF)"
-date: 2026-12-23 09:00:00 +0200
+date: 2026-11-13 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, csrf, samesite, csrf-token, web-security, account-takeover, vickie-li]
 description: "Making a victim's browser act against them. A study guide built from Chapter 9 of Vickie Li's Bug Bounty Bootcamp: what CSRF is and why cookies make it possible, how to find and build a PoC for GET and POST requests, how to bypass weak token and SameSite defenses, how to escalate to account takeover, and the defenses — anti-CSRF tokens, SameSite cookies and origin checks. Expanded with diagrams, extra sources and hands-on practice."

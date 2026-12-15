@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Building an Advanced Reconnaissance & DNS Enumeration Framework"
-date: 2026-05-20 12:06:00 +0300
+date: 2026-01-09 12:06:00 +0300
 categories: [Scripts, Bash]
 tags: [reconnaissance, dns, pentesting, automation, dns-enumeration, subdomain-takeover, osint, network-security, bug-bounty, cyber-security]
 description: "A Bash-based reconnaissance framework automating DNS enumeration, subdomain discovery, HTTP probing, WAF detection, and vulnerability scanning for penetration testers."

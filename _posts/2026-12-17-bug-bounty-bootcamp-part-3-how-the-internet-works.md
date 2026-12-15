@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 3 - How the Internet Works (for Hackers)"
-date: 2026-12-17 09:00:00 +0200
+date: 2026-11-01 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, http, dns, cookies, sessions, jwt, same-origin-policy, web-security, vickie-li]
 description: "You can't break what you don't understand. A study guide built from Chapter 3 of Vickie Li's Bug Bounty Bootcamp: the client-server model, DNS and ports, the anatomy of HTTP requests and responses (and what status codes tell a hacker), content encoding (base64, hex, URL), session cookies versus token-based auth, JSON Web Tokens and the classic ways they're forged (alg:none, HMAC/RSA key confusion, weak-key brute force), and the Same-Origin Policy that holds the web together — expanded with diagrams, extra sources and hands-on practice."

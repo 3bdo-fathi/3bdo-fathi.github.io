@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 28 - Cross-Site Scripting (XSS) - Full Solutions"
-date: 2026-11-13 08:00:00 +0200
+date: 2026-05-31 08:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, xss, cpts, stored-xss, reflected-xss, dom-xss, session-hijacking, web-security, flags]
 description: "Comprehensive Cross-Site Scripting exploitation: Stored, Reflected, and DOM-based XSS, session hijacking, credential harvesting with Netcat, context-aware payload crafting, and all lab flags."

@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "The Deep Infrastructure Architecture of Cloudflare"
-date: 2026-06-02 12:00:00 +0300
+date: 2026-01-13 12:00:00 +0300
 categories: [Cyber Security, Network Security]
 tags: [cloudflare, networking, ddos, infrastructure, ddos-protection, waf, cdn, reverse-proxy, web-security, anycast-routing, cyber-security]
 description: "A deep technical breakdown of Cloudflare's infrastructure: BGP Anycast routing, Unimog load balancing, XDP/eBPF packet processing, the Rust proxy stack (Pingora & FL2), Keyless SSL, and origin hardening strategies."

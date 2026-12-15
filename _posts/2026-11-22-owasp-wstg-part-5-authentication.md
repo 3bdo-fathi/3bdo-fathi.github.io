@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OWASP WSTG: Part 5 - Authentication"
-date: 2026-11-22 12:00:00 +0200
+date: 2026-08-31 12:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [owasp, wstg, web-security, authentication, brute-force, password-reset, default-credentials, mfa, lockout]
 description: "WSTG v4.2 section 4.4 explained: credentials over encrypted channels, default credentials, lockout, authentication bypass, remember-me, browser cache, password policy, security questions, password reset and alternative channels, with commands and fixes."

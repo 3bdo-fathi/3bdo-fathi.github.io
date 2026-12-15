@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Application Security & DevSecOps: Part 10 - Secure CI/CD: Hardening the Pipeline, SCM and Dependencies"
-date: 2026-12-13 09:00:00 +0200
+date: 2026-10-22 09:00:00 +0200
 categories: [Cyber Security, Application Security]
 tags: [appsec, devsecops, ci-cd, pipeline-security, scm, protected-branches, signed-commits, dependency-management, dependency-confusion, typosquatting, supply-chain, application-security]
 description: "The second half of the secure-delivery journey: securing the CI/CD pipeline itself. Why automating build-and-deploy expands your attack surface and forces high-privilege identities into the loop; then the three components that need hardening most — source code management (protected branches, mandatory review, signed commits, MFA), the pipeline and execution environment (isolated nodes, encrypted and IP-restricted communication, IaC/SAST/DAST scanning, logging), and dependency management (the supply-chain attacks: dependency confusion, typosquatting and maintainer account takeover) — with the fixes for each."

@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Application Security & DevSecOps: Part 3 - Hands-On Threat Modeling with Threat Dragon"
-date: 2026-11-25 10:00:00 +0200
+date: 2026-09-14 10:00:00 +0200
 categories: [Cyber Security, Application Security]
 tags: [appsec, devsecops, threat-modeling, stride, threat-dragon, dfd, dmz, owasp, application-security]
 description: "STRIDE from the attacker's side, letter by letter, then a full hands-on model of a multi-tier internet-facing app in OWASP Threat Dragon: a DMZ data flow diagram, trust boundaries, per-STRIDE threats with mitigations and priority, threat-model-as-code in JSON, and defence in depth."

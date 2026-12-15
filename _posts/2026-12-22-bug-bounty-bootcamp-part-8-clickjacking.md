@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 8 - Clickjacking"
-date: 2026-12-22 09:00:00 +0200
+date: 2026-11-11 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, clickjacking, ui-redressing, x-frame-options, csp, web-security, vickie-li]
 description: "Tricking users into clicking what they can't see. A study guide built from Chapter 8 of Vickie Li's Bug Bounty Bootcamp: what clickjacking (UI redressing) is, how invisible iframes and opacity overlays work, how to find and prove a framed state-changing action, variants like drag-and-drop and keystroke theft, why SameSite cookies and framebusting defeat many PoCs, and the defenses — X-Frame-Options and CSP frame-ancestors. Expanded with diagrams and hands-on practice."

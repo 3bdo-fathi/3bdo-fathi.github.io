@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 34 - Using CrackMapExec - Full Solutions"
-date: 2026-11-13 14:00:00 +0200
+date: 2026-06-12 14:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, crackmapexec, cpts, active-directory, smb-enumeration, password-spraying, lsass-dumping, flags]
 description: "Enterprise post-exploitation with CrackMapExec: multi-protocol credential validation (SMB, WinRM, WMI, MSSQL, LDAP), password spraying, dumping LSASS/SAM/LSA secrets, share scraping, and 70+ lab flags."

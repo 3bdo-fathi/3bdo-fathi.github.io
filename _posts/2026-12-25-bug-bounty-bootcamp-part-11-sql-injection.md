@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 11 - SQL Injection"
-date: 2026-12-25 09:00:00 +0200
+date: 2026-11-17 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, sql-injection, sqli, database, sqlmap, web-security, vickie-li]
 description: "Turning input into database commands. A study guide built from Chapter 11 of Vickie Li's Bug Bounty Bootcamp: what SQL injection is, in-band (error and UNION), blind (boolean and time-based), and out-of-band techniques, how to find and confirm it, extract data, escalate impact, bypass filters and WAFs, use sqlmap responsibly, and the only real fix — parameterized queries. Expanded with diagrams, extra sources and hands-on practice."

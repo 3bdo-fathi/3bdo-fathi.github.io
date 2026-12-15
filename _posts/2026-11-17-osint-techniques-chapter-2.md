@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 2 - Linux Investigation VMs"
-date: 2026-11-17 10:00:00 +0300
+date: 2026-07-06 10:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, linux, virtual-machines, virtualbox, kvm, csi-linux, trace-labs, opsec, bash, python, tools, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 2 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing hypervisor architecture, Buscador successors, snapshot management, and automated Linux investigative toolchains."

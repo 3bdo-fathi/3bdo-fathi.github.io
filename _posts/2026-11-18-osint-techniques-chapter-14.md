@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 14 - Photographs & Reverse Image Search"
-date: 2026-11-18 10:00:00 +0300
+date: 2026-07-24 10:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, images, reverse-image-search, yandex, pimeyes, facecheck, exif, forensics, ela, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 14 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing image forensic metadata, reverse search engine algorithms, facial recognition capabilities, and Error Level Analysis."

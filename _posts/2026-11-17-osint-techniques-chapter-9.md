@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 9 - Usernames"
-date: 2026-11-17 17:00:00 +0300
+date: 2026-07-20 17:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, usernames, sherlock, maigret, whatsmyname, pseudonyms, identity-clustering, python, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 9 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing username enumeration mechanics, Sherlock and Maigret architectures, false positive elimination, and automated cross-platform identity clustering."

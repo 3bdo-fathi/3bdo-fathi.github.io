@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 18 - Remote Code Execution"
-date: 2027-01-01 09:00:00 +0200
+date: 2026-12-01 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, rce, command-injection, file-upload, web-security, vickie-li]
 description: "The most severe outcome, and the roads to it. A study guide built from Chapter 18 of Vickie Li's Bug Bounty Bootcamp: what remote code execution is, direct command injection, and the indirect paths — file upload to web shell, path traversal + LFI, insecure deserialization, SSTI, SQLi, and known-CVE exploitation. How to find, confirm safely (out-of-band), and escalate, plus the layered defenses. Expanded with diagrams and hands-on practice."

@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 1 - Picking a Bug Bounty Program"
-date: 2026-12-15 09:00:00 +0200
+date: 2026-10-28 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, hackerone, bugcrowd, vdp, program-scope, reconnaissance, web-security, appsec, vickie-li]
 description: "The first decision in bug bounty hunting isn't which payload to fire — it's which program to attack. A study guide built from Chapter 1 of Vickie Li's Bug Bounty Bootcamp: the asset types you can hack (web, mobile, API, source, IoT), platforms versus self-hosted programs, how to read scope / payout / response-time metrics, public versus private programs and how to earn invites, and a concrete beginner strategy for picking a program you can actually succeed in — expanded with extra sources, diagrams and hands-on practice."

@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 2 - Sustaining Your Success: Reports, Relationships and Bug Slumps"
-date: 2026-12-16 09:00:00 +0200
+date: 2026-10-30 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, report-writing, vulnerability-report, triage, cvss, disclosure, web-security, vickie-li]
 description: "Finding the bug is only half the job — getting it fixed and paid is the other half. A study guide built from Chapter 2 of Vickie Li's Bug Bounty Bootcamp: the eight parts of a report that gets triaged (title, summary, severity, repro steps, PoC, impact, mitigation, validation), the report states you'll see (need-more-info, informative, duplicate, N/A, triaged, resolved), how to handle conflict professionally, why your reports get dismissed, and how to climb out of a bug slump — expanded with CVSS, templates, diagrams and hands-on practice."

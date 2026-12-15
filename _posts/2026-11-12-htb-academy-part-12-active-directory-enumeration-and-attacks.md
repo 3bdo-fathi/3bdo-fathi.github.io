@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 12 - Active Directory Enumeration & Attacks - Full Solutions"
-date: 2026-11-12 12:00:00 +0200
+date: 2026-04-13 12:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, active-directory, cpts, bloodhound, kerberoasting, asrep-roasting, dcsync, powerview, pass-the-hash, flags]
 description: "Mastering Active Directory domain dominance: BloodHound / SharpHound attack path modeling, PowerView enumeration, LLMNR/NBT-NS Responder poisoning, Kerberoasting, AS-REP Roasting, ACL/ACE abuse (GenericAll, WriteDacl), DCSync, Pass-the-Hash, and all lab flags."

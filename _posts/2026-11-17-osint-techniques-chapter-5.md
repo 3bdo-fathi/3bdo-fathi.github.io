@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 5 - Twitter / X OSINT"
-date: 2026-11-17 13:00:00 +0300
+date: 2026-07-12 13:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, twitter, x, social-media, geocode, snscrape, temporal-search, metadata, investigative-tradecraft, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 5 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing Twitter/X advanced query syntax, geospatial coordinate bounding, client source analysis, and automated temporal timeline extraction."

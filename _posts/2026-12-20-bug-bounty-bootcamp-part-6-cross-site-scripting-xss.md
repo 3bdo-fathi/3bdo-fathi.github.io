@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 6 - Cross-Site Scripting (XSS)"
-date: 2026-12-20 09:00:00 +0200
+date: 2026-11-07 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, xss, cross-site-scripting, web-security, csp, dom-xss, vickie-li]
 description: "Running your JavaScript in someone else's browser. A study guide built from Chapter 6 of Vickie Li's Bug Bounty Bootcamp: what XSS is and why it matters, the three types — reflected, stored and DOM-based — how to find and confirm injection points, escalate impact to account takeover, bypass filters and WAFs, and the defenses (output encoding, CSP) that actually stop it. Expanded with diagrams, extra sources and hands-on practice."

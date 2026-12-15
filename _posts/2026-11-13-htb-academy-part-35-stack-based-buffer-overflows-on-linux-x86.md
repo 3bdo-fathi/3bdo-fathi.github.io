@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 35 - Stack-Based Buffer Overflows on Linux x86 - Full Solutions"
-date: 2026-11-13 15:00:00 +0200
+date: 2026-06-14 15:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, buffer-overflow, cpts, linux-x86, gdb, eip-control, shellcode, pwn, flags]
 description: "Linux x86 exploit development fundamentals: memory layout, stack mechanics, controlling EIP with cyclic patterns, bad character analysis, finding JMP ESP pointers, and shellcode execution under GDB."

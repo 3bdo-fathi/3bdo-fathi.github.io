@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OWASP WSTG: Part 4 - Identity Management"
-date: 2026-11-22 11:00:00 +0200
+date: 2026-08-29 11:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [owasp, wstg, web-security, identity-management, user-enumeration, rbac, registration, provisioning]
 description: "WSTG v4.2 section 4.3 explained: role definitions, user registration, account provisioning, account enumeration and guessable usernames, and weak username policies, with test steps and fixes."

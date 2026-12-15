@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 9 - File Inclusion - Full Solutions"
-date: 2026-11-12 09:00:00 +0200
+date: 2026-05-15 09:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, file-inclusion, cpts, lfi, rfi, php-wrappers, log-poisoning, session-poisoning, flags]
 description: "Exploiting Local and Remote File Inclusion: directory traversal filter evasion, PHP wrappers (filter, input, data), Remote File Inclusion (RFI) to reverse shell, log poisoning (Apache & SSH), PHP session poisoning, and full module flags."

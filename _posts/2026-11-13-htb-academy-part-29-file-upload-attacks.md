@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 29 - File Upload Attacks - Full Solutions"
-date: 2026-11-13 09:00:00 +0200
+date: 2026-06-02 09:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, file-upload, cpts, web-shells, magic-bytes, polyglot, rce, flags]
 description: "Exploiting file upload mechanisms: client-side validation bypasses, black/whitelist evasion (double extensions, casing, special chars), Content-Type manipulation, magic bytes spoofing, polyglots, and lab flags."

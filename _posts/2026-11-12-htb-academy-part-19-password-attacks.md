@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 19 - Password Attacks - Full Solutions"
-date: 2026-11-12 19:00:00 +0200
+date: 2026-04-27 19:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, password-attacks, credential-dumping, mimikatz, hashcat, john-the-ripper, lsass, sam-database, flags]
 description: "Exhaustive field manual on password attacks and credential extraction: Windows SAM and LSASS memory dumping, Linux shadow file cracking, rule-based Hashcat attacks, John the Ripper, mutation rules, and all lab flags."

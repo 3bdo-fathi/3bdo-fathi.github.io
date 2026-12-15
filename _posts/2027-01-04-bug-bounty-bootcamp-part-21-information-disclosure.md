@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 21 - Information Disclosure"
-date: 2027-01-04 09:00:00 +0200
+date: 2026-12-07 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, information-disclosure, secrets, git-exposure, recon, web-security, vickie-li]
 description: "The leaks that arm every other attack. A study guide built from Chapter 21 of Vickie Li's Bug Bounty Bootcamp: what information disclosure is, where it hides — error messages and stack traces, debug endpoints, source and version-control exposure, backup and config files, secrets in JavaScript and repos, metadata and headers — how to find it, how to judge and escalate impact, and how to prevent it. Expanded with diagrams, extra sources and hands-on practice."

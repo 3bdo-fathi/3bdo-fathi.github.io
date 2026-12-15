@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OWASP WSTG: Part 13 - API Testing (GraphQL)"
-date: 2026-11-22 20:00:00 +0200
+date: 2026-08-23 20:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [owasp, wstg, web-security, api-security, graphql, introspection, bola, batching-attacks]
 description: "WSTG v4.2 section 4.12 explained: testing GraphQL APIs, including introspection, authorization (BOLA/BFLA), injection, denial-of-service and batching attacks, with queries and fixes, plus how the broader API Security Top 10 fits."

@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 19 - Same-Origin Policy Vulnerabilities"
-date: 2027-01-02 09:00:00 +0200
+date: 2026-12-03 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, same-origin-policy, cors, postmessage, web-security, sop, vickie-li]
 description: "When the browser's wall between sites cracks. A study guide built from Chapter 19 of Vickie Li's Bug Bounty Bootcamp: what the Same-Origin Policy is and why it matters, how it's relaxed (CORS, document.domain, postMessage, JSONP, WebSockets), how each relaxation goes wrong — origin-reflection CORS, null-origin trust, missing postMessage origin checks — how to find and prove credentialed cross-origin reads, and how to fix them. Expanded with diagrams and hands-on practice."

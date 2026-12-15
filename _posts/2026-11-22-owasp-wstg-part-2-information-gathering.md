@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OWASP WSTG: Part 2 - Information Gathering"
-date: 2026-11-22 09:00:00 +0200
+date: 2026-08-25 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [owasp, wstg, web-security, reconnaissance, fingerprinting, google-dorking, attack-surface, enumeration]
 description: "WSTG v4.2 section 4.1 explained: search engine reconnaissance, web server and framework fingerprinting, metafiles, virtual hosts, page content leaks, entry points and mapping the application, with commands and fixes for each test."

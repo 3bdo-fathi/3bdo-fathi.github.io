@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 41 - Wired Equivalent Privacy (WEP) Attacks - Full Solutions"
-date: 2026-11-13 21:00:00 +0200
+date: 2026-06-26 21:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, wep-cracking, cpts, aircrack-ng, rc4-flaws, arp-replay, chopchop-attack, iv-injection, flags]
 description: "Legacy wireless cryptanalysis and WEP exploitation: RC4 cipher flaws, IV collision attacks, ARP request replay injection, Chopchop attack, fragmentation attack, and instantaneous WEP key recovery."

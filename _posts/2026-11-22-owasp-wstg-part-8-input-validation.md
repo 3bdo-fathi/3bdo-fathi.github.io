@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OWASP WSTG: Part 8 - Input Validation"
-date: 2026-11-22 15:00:00 +0200
+date: 2026-09-06 15:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [owasp, wstg, web-security, xss, sql-injection, ssrf, ssti, command-injection, host-header, input-validation]
 description: "WSTG v4.2 section 4.7 explained: the 19 input-validation tests, from reflected and stored XSS, HTTP parameter pollution and SQL/NoSQL/LDAP/XML injection to SSTI, SSRF, command injection, host-header injection and HTTP smuggling, with payloads and fixes."

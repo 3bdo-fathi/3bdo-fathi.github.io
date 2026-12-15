@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 14 - Insecure Deserialization"
-date: 2026-12-28 09:00:00 +0200
+date: 2026-11-23 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, insecure-deserialization, gadget-chains, rce, java, php, web-security, vickie-li]
 description: "When rebuilding an object runs your code. A study guide built from Chapter 14 of Vickie Li's Bug Bounty Bootcamp: what serialization and deserialization are, why deserializing untrusted data is dangerous, recognizing serialized formats, gadget chains in Java/PHP/Python/.NET/Ruby, finding and exploiting the bug (ysoserial, phpggc), impact from object injection to RCE, and the fix — never deserialize untrusted input. Expanded with diagrams and hands-on practice."

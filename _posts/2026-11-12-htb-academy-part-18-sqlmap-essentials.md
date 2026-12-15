@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 18 - SQLMap Essentials - Full Solutions"
-date: 2026-11-12 18:00:00 +0200
+date: 2026-04-25 18:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, sqlmap, automated-sqli, database-exploitation, os-shell, tamper-scripts, web-attacks, flags]
 description: "Mastering automated SQL injection with SQLMap: target specification, crawling, prefix/suffix tuning, tamper scripts for WAF bypass, extracting password hashes, and gaining interactive OS command shells (--os-shell)."

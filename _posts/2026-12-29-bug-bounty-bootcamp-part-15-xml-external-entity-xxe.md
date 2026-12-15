@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 15 - XML External Entity (XXE)"
-date: 2026-12-29 09:00:00 +0200
+date: 2026-11-25 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, xxe, xml, file-disclosure, ssrf, web-security, vickie-li]
 description: "Making an XML parser read files and reach internal services. A study guide built from Chapter 15 of Vickie Li's Bug Bounty Bootcamp: what XML entities and DTDs are, how XXE lets you read local files and perform SSRF, in-band vs blind (out-of-band) exfiltration, finding XXE in file uploads and APIs (SVG, DOCX, SAML), escalating impact, and the fix — disable external entities and DTDs. Expanded with diagrams and hands-on practice."

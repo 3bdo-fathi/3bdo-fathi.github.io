@@ -1,0 +1,115 @@
+---
+layout: default
+permalink: /timeline/
+title: Timeline
+---
+
+{% assign tl_posts = site.posts | where_exp: 'item', 'item.hidden != true' %}
+{% assign tl_years = tl_posts | group_by_exp: 'p', 'p.date | date: "%Y"' %}
+
+<div class="ed-page tl-page">
+  <header class="ed-page-head">
+    <span class="ed-eyebrow">Archive</span>
+    <h1 class="ed-page-title">Timeline</h1>
+    <p class="ed-page-lede">
+      Every writeup in order, newest first — {{ tl_posts.size }} posts across {{ tl_years.size }} {% if tl_years.size == 1 %}year{% else %}years{% endif %}.
+      Prefer cards and filters? Browse the <a href="{{ '/archives/' | relative_url }}">Writeups</a> page.
+    </p>
+  </header>
+
+  <div class="tl-wrap">
+    {% for year in tl_years %}
+      {% assign months = year.items | group_by_exp: 'p', 'p.date | date: "%B"' %}
+      <section class="tl-year" aria-label="{{ year.name }}">
+        <div class="tl-year-head">
+          <h2 class="tl-year-num">{{ year.name }}</h2>
+          <span class="tl-year-count">{{ year.items.size }} post{% if year.items.size != 1 %}s{% endif %}</span>
+        </div>
+
+        {% for month in months %}
+          <div class="tl-month">
+            <h3 class="tl-month-name">{{ month.name }}</h3>
+            <ul class="tl-list">
+              {% for post in month.items %}
+                {% assign s_meta = site.data.series[post.series] %}
+                <li class="tl-item">
+                  <span class="tl-dot" aria-hidden="true"></span>
+                  <time class="tl-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d %b' }}</time>
+                  <span class="tl-body">
+                    <a class="tl-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                    {% if post.series %}
+                      <span class="tl-series">{{ s_meta.title | default: post.series }}</span>
+                    {% endif %}
+                  </span>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </section>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .tl-wrap { max-width: 820px; }
+  .tl-year { margin: 2.6rem 0 0; }
+  .tl-year:first-child { margin-top: 1.4rem; }
+  .tl-year-head {
+    display: flex; align-items: baseline; gap: 0.9rem;
+    padding-bottom: 0.6rem; margin-bottom: 0.6rem;
+    border-bottom: 1px solid var(--tac-border);
+  }
+  .tl-year-num {
+    font-family: var(--tac-mono, "JetBrains Mono", monospace);
+    font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em;
+    color: var(--tac-text); margin: 0;
+  }
+  .tl-year-count { font-size: 0.82rem; color: var(--tac-muted); }
+
+  .tl-month { margin: 1.3rem 0 1.6rem; }
+  .tl-month-name {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--tac-muted);
+    margin: 0 0 0.6rem; padding-left: 0.1rem;
+  }
+
+  .tl-list {
+    list-style: none; margin: 0; padding: 0;
+    border-left: 2px solid var(--tac-border);
+  }
+  .tl-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.42rem 0 0.42rem 1.15rem;
+    position: relative;
+  }
+  .tl-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--tac-border-strong);
+    position: absolute; left: -4.5px; top: 0.85rem; flex: none;
+  }
+  .tl-item:hover .tl-dot { background: var(--tac-green, #34d399); }
+  .tl-date {
+    flex: none; width: 3.6rem;
+    font-family: var(--tac-mono, "JetBrains Mono", monospace);
+    font-size: 0.78rem; color: var(--tac-muted); white-space: nowrap;
+  }
+  .tl-body { flex: 1 1 auto; min-width: 0; }
+  .tl-link {
+    font-size: 0.98rem; line-height: 1.45; color: var(--tac-text);
+    text-decoration: none; font-weight: 500;
+  }
+  .tl-link:hover { color: var(--tac-green, #34d399); }
+  .tl-series {
+    display: inline-block; margin-left: 0.5rem;
+    font-size: 0.68rem; letter-spacing: 0.04em; color: var(--tac-muted);
+    border: 1px solid var(--tac-border); border-radius: 999px;
+    padding: 0.05rem 0.5rem; vertical-align: middle; white-space: nowrap;
+  }
+
+  @media (max-width: 560px) {
+    .tl-series { display: none; }
+  }
+</style>

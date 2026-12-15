@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 17 - Application Logic Errors and Broken Access Control"
-date: 2026-12-31 09:00:00 +0200
+date: 2026-11-29 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, business-logic, broken-access-control, privilege-escalation, web-security, vickie-li]
 description: "The bugs no scanner finds. A study guide built from Chapter 17 of Vickie Li's Bug Bounty Bootcamp: what application logic errors and broken access control are, why automation misses them, mapping intended workflows and roles, hunting price/quantity tampering, step-skipping, horizontal and vertical privilege escalation, forced browsing and parameter-based access, escalating impact, and the fixes — enforce state and authorization server-side. Expanded with diagrams and hands-on practice."

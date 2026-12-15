@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 5 - Web Hacking Reconnaissance"
-date: 2026-12-19 09:00:00 +0200
+date: 2026-11-05 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, reconnaissance, recon, subdomain-enumeration, osint, web-security, amass, nuclei, vickie-li]
 description: "You can't hack what you can't see. A study guide built from Chapter 5 of Vickie Li's Bug Bounty Bootcamp: mapping an organization's full attack surface — enumerating subdomains and IP ranges, discovering services and technologies, finding hidden directories and parameters, mining historical URLs and JavaScript, and turning raw recon into a prioritized target list. Expanded with diagrams, extra sources and a repeatable recon workflow."

@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 23 - Hacking Android Apps"
-date: 2027-01-06 09:00:00 +0200
+date: 2026-12-11 09:00:00 +0200
 categories: [Cyber Security, Mobile Security]
 tags: [bug-bounty, bug-bounty-bootcamp, android, mobile-security, apk, frida, reverse-engineering, vickie-li]
 description: "The mobile app is attack surface too. A study guide built from Chapter 23 of Vickie Li's Bug Bounty Bootcamp: the Android app model, setting up a lab (emulator, tools), getting and decompiling APKs, static analysis for secrets and endpoints, the Manifest and exported components, intercepting traffic past certificate pinning, dynamic analysis with Frida, and the common Android bug classes. Expanded with diagrams, extra sources and hands-on practice."

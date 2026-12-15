@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OWASP WSTG: Part 7 - Session Management"
-date: 2026-11-22 14:00:00 +0200
+date: 2026-09-04 14:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [owasp, wstg, web-security, session-management, cookies, csrf, session-fixation, session-hijacking, samesite]
 description: "WSTG v4.2 section 4.6 explained: session schema and token randomness, cookie attributes, session fixation, exposed session variables, CSRF, logout, session timeout, session puzzling and session hijacking, with tests and fixes."

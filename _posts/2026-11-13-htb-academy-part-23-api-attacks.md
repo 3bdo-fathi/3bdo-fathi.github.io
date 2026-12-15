@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 23 - API Attacks - Full Solutions"
-date: 2026-11-13 03:00:00 +0200
+date: 2026-05-21 03:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, api-attacks, rest-api, graphql, soap, idor, mass-assignment, token-tampering, flags]
 description: "Penetration testing web services and APIs: REST API reconnaissance, GraphQL schema introspection and batching attacks, SOAP XML injection, Insecure Direct Object References (IDOR), mass assignment privilege escalation, and full lab flags."

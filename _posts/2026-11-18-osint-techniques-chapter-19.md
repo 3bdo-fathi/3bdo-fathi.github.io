@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 19 - Custom Python Tools"
-date: 2026-11-18 15:00:00 +0300
+date: 2026-08-03 15:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, python, scripting, asyncio, aiohttp, scrapers, socks5, tor, proxies, automation, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 19 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing custom Python tool authoring, asynchronous scraping architectures, rate-limit jitter, SOCKS5 proxy rotation, and structured Maltego exporting."

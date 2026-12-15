@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 20 - API Sniffing & Web Exploitation"
-date: 2026-11-18 16:00:00 +0300
+date: 2026-08-05 16:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, apis, reverse-engineering, devtools, graphql, rest, curl, jq, json, web-exploitation, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 20 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing browser DevTools network sniffing, undocumented backend API discovery, GraphQL introspection, and automated curl/jq pipelines."

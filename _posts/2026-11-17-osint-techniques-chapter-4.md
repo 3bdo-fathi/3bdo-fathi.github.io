@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 4 - Facebook OSINT"
-date: 2026-11-17 12:00:00 +0300
+date: 2026-07-10 12:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, facebook, social-media, graph-search, uids, mbasic, scraping, python, graphql, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 4 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing Facebook Graph architecture, numeric UID extraction, mobile endpoint exploitation, and interaction network mapping."

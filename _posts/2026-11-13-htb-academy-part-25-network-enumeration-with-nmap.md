@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 25 - Network Enumeration with Nmap - Full Solutions"
-date: 2026-11-13 05:00:00 +0200
+date: 2026-05-25 05:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, nmap, cpts, network-enumeration, nse-scripts, port-scanning, firewall-evasion, flags]
 description: "Mastering network reconnaissance with Nmap: TCP SYN/Connect scans, UDP enumeration, version detection, NSE scripting engine categories, firewall/IDS evasion techniques, and all lab flags."

@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 6 - Login Brute Forcing - Full Solutions"
-date: 2026-11-12 06:00:00 +0200
+date: 2026-05-09 06:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, login-brute-forcing, cpts, hydra, cewl, burp-intruder, password-cracking, http-post-brute-force, flags]
 description: "Definitive guide to authentication fuzzing and password brute forcing: Hydra service attacks (SSH, FTP, RDP), HTTP GET/POST form brute-forcing, custom dictionary generation with CeWL, Crunch masks, Burp Suite Intruder, and full lab flags."

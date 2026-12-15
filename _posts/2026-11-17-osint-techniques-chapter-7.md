@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OSINT Techniques: Chapter 7 - Online Communities"
-date: 2026-11-17 15:00:00 +0300
+date: 2026-07-16 15:00:00 +0300
 categories: [Cyber Security, OSINT]
 tags: [osint, online-communities, reddit, discord, telegram, pushshift, dark-web, forums, python, telethon, michael-bazzell]
 description: "An exhaustive breakdown of Chapter 7 of Michael Bazzell's 'Open Source Intelligence Techniques', analyzing Reddit historical APIs, Discord bot telemetry, Telegram channel scraping, and dark web forum monitoring."

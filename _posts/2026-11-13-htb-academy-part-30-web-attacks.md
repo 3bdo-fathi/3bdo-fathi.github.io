@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 30 - Web Attacks - Full Solutions"
-date: 2026-11-13 10:00:00 +0200
+date: 2026-06-04 10:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, web-attacks, cpts, http-verb-tampering, idor, broken-access-control, flags]
 description: "Practical web exploitation: HTTP Verb Tampering (bypassing auth filters via HEAD/PUT/OPTIONS), Insecure Direct Object References (IDOR), mass parameter manipulation, and complete lab solutions."

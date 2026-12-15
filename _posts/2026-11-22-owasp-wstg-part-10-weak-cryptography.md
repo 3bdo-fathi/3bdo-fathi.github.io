@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "OWASP WSTG: Part 10 - Weak Cryptography"
-date: 2026-11-22 17:00:00 +0200
+date: 2026-08-17 17:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [owasp, wstg, web-security, cryptography, tls, padding-oracle, weak-encryption, hashing]
 description: "WSTG v4.2 section 4.9 explained: weak transport layer security (TLS), padding oracle attacks, sensitive information over unencrypted channels, and weak encryption or hashing, with test commands and fixes."

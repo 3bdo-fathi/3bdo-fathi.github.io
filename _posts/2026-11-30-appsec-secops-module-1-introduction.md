@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Application Security & SecOps: Module 1 - Introduction to Application Security Engineering"
-date: 2026-11-30 09:00:00 +0200
+date: 2026-09-16 09:00:00 +0200
 categories: [Cyber Security, Application Security]
 tags: [appsec, secops, application-security, sdlc, ssdlc, devsecops, sast, dast, sca, threat-modeling]
 description: "Module 1 of the Cyber3rb Application Security & SecOps course: what AppSec actually is, how an AppSec engineer differs from a pentester, the Waterfall/Agile/DevOps methodologies, the SDLC, and how it becomes a Secure SDLC (SSDLC) with a security control in every phase."

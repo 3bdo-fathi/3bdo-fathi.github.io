@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 4 - Environment Setup and Traffic Interception with Burp"
-date: 2026-12-18 09:00:00 +0200
+date: 2026-11-03 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, burp-suite, proxy, kali-linux, web-security, tooling, note-taking, vickie-li]
 description: "A hunter is only as good as their lab. A study guide built from Chapter 4 of Vickie Li's Bug Bounty Bootcamp: choosing an operating system, how a web proxy intercepts traffic, installing and configuring Burp Suite with Firefox (including the CA certificate so you can read HTTPS), and the core Burp modules every hunter lives in — Proxy, Intruder, Repeater, Decoder and Comparer — plus a note-taking system that turns scattered findings into reportable bugs. Expanded with diagrams, extra sources and hands-on practice."

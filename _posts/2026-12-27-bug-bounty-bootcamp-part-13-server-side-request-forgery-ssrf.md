@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 13 - Server-Side Request Forgery (SSRF)"
-date: 2026-12-27 09:00:00 +0200
+date: 2026-11-21 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, ssrf, cloud-metadata, blind-ssrf, web-security, imds, vickie-li]
 description: "Making the server fetch on your behalf. A study guide built from Chapter 13 of Vickie Li's Bug Bounty Bootcamp: what SSRF is, finding URL-fetching features, hitting internal services and cloud metadata endpoints, exploiting blind SSRF with out-of-band channels, bypassing allowlists and IP filters, escalating to RCE and credential theft, and the defenses — allowlists, metadata hardening and network segmentation. Expanded with diagrams and hands-on practice."

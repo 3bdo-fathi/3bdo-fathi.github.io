@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Bug Bounty Bootcamp: Part 7 - Open Redirects"
-date: 2026-12-21 09:00:00 +0200
+date: 2026-11-09 09:00:00 +0200
 categories: [Cyber Security, Web Security]
 tags: [bug-bounty, bug-bounty-bootcamp, open-redirect, phishing, oauth, web-security, vickie-li]
 description: "The small bug that unlocks big ones. A study guide built from Chapter 7 of Vickie Li's Bug Bounty Bootcamp: what open redirects are, how parameter-based and referer-based redirects happen, how to find them, why they matter for phishing and for stealing OAuth tokens and secrets, how to bypass naive validation, and how to prevent them. Expanded with diagrams, extra sources and hands-on practice."

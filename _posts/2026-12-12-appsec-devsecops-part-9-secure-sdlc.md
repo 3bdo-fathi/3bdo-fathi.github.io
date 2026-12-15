@@ -1,7 +1,7 @@
 ---
 mermaid: true
 title: "Application Security & DevSecOps: Part 9 - Secure SDLC: Building Security Into Every Phase"
-date: 2026-12-12 09:00:00 +0200
+date: 2026-10-18 09:00:00 +0200
 categories: [Cyber Security, Application Security]
 tags: [appsec, devsecops, secure-sdlc, sdlc, shift-left, threat-modeling, security-requirements, data-classification, compliance, secure-design, secure-code-review, pentest, dast, artifact-integrity, application-security]
 description: "There is no single switch that makes code '100% secure' — security is a journey woven through every phase of the SDLC. This part walks the full secure SDLC: secure requirements (security requirements, data classification, compliance), secure design (architecture review and threat modeling), secure implementation (secure coding, code review/SAST, secret handling), secure testing (pentest and DAST), and secure deployment (change control, artifact integrity, environment hardening, logging) — the organisation-wide half of the story, with Secure CI/CD to follow."

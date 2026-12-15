@@ -1,6 +1,6 @@
 ---
 title: "HTB Labs: Part 8 - Command Injections - Full Solutions"
-date: 2026-11-12 08:00:00 +0200
+date: 2026-05-13 08:00:00 +0200
 categories: [Hack The Box, HTB Academy]
 tags: [hackthebox, htb-academy, command-injections, cpts, rce, filter-evasion, brace-expansion, command-obfuscation, flags, web-security]
 description: "Mastering OS command injection and input filter evasion: delimiter testing, newline injection, space bypasses using ${IFS} and brace expansion, blacklisted character bypasses via environment variable trimming, command obfuscation, and capstone exploitation."
