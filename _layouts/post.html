@@ -117,6 +117,9 @@ tail_includes:
         {% include series-nav-bottom.html %}
       </div>
     </div>
+    <aside class="docs-nav" id="docs-nav" aria-label="{% if page.series %}Series parts{% else %}More writeups{% endif %}">
+      {% include docs-sidebar.html %}
+    </aside>
     <div class="docs-rail">
     <aside class="toc-sticky-sidebar" id="toc-sticky-sidebar" aria-label="Table of Contents">
       <div class="toc-head">
@@ -126,9 +129,6 @@ tail_includes:
       </div>
       <ul class="toc-nav-list" id="dynamic-toc-list"></ul>
       <a href="#" class="toc-top-link" id="toc-top-link">Back to top &uarr;</a>
-    </aside>
-    <aside class="docs-nav" id="docs-nav" aria-label="{% if page.series %}Series parts{% else %}More writeups{% endif %}">
-      {% include docs-sidebar.html %}
     </aside>
     </div>
   </div>
@@ -481,7 +481,11 @@ tail_includes:
                    !h.closest('#toc-bar') &&
                    !h.closest('.series-nav-container') &&
                    !h.closest('.post-support-card') &&
-                   !h.closest('.post-dedication-bar');
+                   !h.closest('.post-dedication-bar') &&
+                   // Skip headings inside hidden blocks (e.g. the lab "Questions &
+                   // Targets Summary" card, which is display:none unless the post
+                   // actually has lab answers) so the TOC never shows a dead link.
+                   h.offsetParent !== null;
           });
 
           if (headings.length < 2) {

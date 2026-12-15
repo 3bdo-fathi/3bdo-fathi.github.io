@@ -1,405 +1,124 @@
-<!-- Click-to-Copy for HTB / Lab Solutions Answers & Flags -->
+<!-- Answer / Flag highlight — marks the answer by colour, no copy button -->
 <style>
-  /* ========================================================
-     Executive Lab Answer & Flag Copy Component (English Only)
-     ======================================================== */
+  /* A clear, non-interactive "this is the answer" pill. */
   .copyable-answer-box {
-    position: relative !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.55rem !important;
-    padding: 0.28rem 0.75rem !important;
-    margin: 0.15rem 0.25rem !important;
+    gap: 0.4rem !important;
+    padding: 0.2rem 0.6rem !important;
+    margin: 0.1rem 0.15rem !important;
     border-radius: 6px !important;
     font-family: var(--tac-mono, ui-monospace, monospace) !important;
-    font-size: 0.92rem !important;
+    font-size: 0.9rem !important;
     line-height: 1.4 !important;
     vertical-align: middle !important;
-    cursor: pointer !important;
-    user-select: all !important;
-    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
     box-sizing: border-box !important;
     text-decoration: none !important;
-    border: 1px solid transparent !important;
+    user-select: all !important;
+    background: color-mix(in srgb, var(--tac-green) 12%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--tac-green) 35%, transparent) !important;
+    color: var(--tac-green) !important;
   }
-
-  /* Answer Value Text */
-  .copyable-answer-box .answer-text {
-    font-weight: 700 !important;
-    letter-spacing: 0.025em !important;
-    word-break: break-all !important;
-  }
-
-  /* Integrated Action / Copy Badge */
-  .copyable-answer-box .answer-action {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 0.32rem !important;
-    padding-left: 0.45rem !important;
-    border-left: 1px solid currentColor !important;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 0.75rem !important;
-    font-weight: 600 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.04em !important;
-    line-height: 1 !important;
-    opacity: 0.8 !important;
-    pointer-events: none !important;
-    white-space: nowrap !important;
-    transition: all 0.18s ease !important;
-  }
-
-  .copyable-answer-box .answer-action svg {
-    display: inline-block !important;
-    vertical-align: middle !important;
-    flex-shrink: 0 !important;
-  }
-
-  .copyable-answer-box .answer-action .icon-check {
-    display: none !important;
-  }
-
-  /* Dark Mode Default State */
-  html:not([data-mode="light"]):not([data-bs-theme="light"]) .copyable-answer-box,
-  html[data-mode="dark"] .copyable-answer-box,
-  html[data-bs-theme="dark"] .copyable-answer-box {
-    background: color-mix(in srgb, var(--tac-green) 8%, transparent) !important;
-    border-color: color-mix(in srgb, var(--tac-green) 28%, transparent) !important;
-    color: var(--tac-green, var(--tac-green)) !important;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4) !important;
-  }
-
-  html:not([data-mode="light"]):not([data-bs-theme="light"]) .copyable-answer-box .answer-text,
-  html[data-mode="dark"] .copyable-answer-box .answer-text,
-  html[data-bs-theme="dark"] .copyable-answer-box .answer-text {
-    color: var(--tac-green, var(--tac-green)) !important;
-  }
-
-  html:not([data-mode="light"]):not([data-bs-theme="light"]) .copyable-answer-box .answer-action,
-  html[data-mode="dark"] .copyable-answer-box .answer-action,
-  html[data-bs-theme="dark"] .copyable-answer-box .answer-action {
-    border-left-color: color-mix(in srgb, var(--tac-green) 22%, transparent) !important;
-    color: var(--tac-green, var(--tac-green)) !important;
-  }
-
-  /* Dark Mode Hover State */
-  html:not([data-mode="light"]):not([data-bs-theme="light"]) .copyable-answer-box:hover,
-  html[data-mode="dark"] .copyable-answer-box:hover,
-  html[data-bs-theme="dark"] .copyable-answer-box:hover {
-    background: color-mix(in srgb, var(--tac-green) 16%, transparent) !important;
-    border-color: var(--tac-green, var(--tac-green)) !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--tac-green) 25%, transparent) !important;
-  }
-
-  html:not([data-mode="light"]):not([data-bs-theme="light"]) .copyable-answer-box:hover .answer-action,
-  html[data-mode="dark"] .copyable-answer-box:hover .answer-action,
-  html[data-bs-theme="dark"] .copyable-answer-box:hover .answer-action {
-    opacity: 1 !important;
-    color: #ffffff !important;
-  }
-
-  /* Light Mode Default State */
   html[data-mode="light"] .copyable-answer-box,
   html[data-bs-theme="light"] .copyable-answer-box {
-    background: color-mix(in srgb, var(--tac-green) 6%, transparent) !important;
-    border-color: color-mix(in srgb, var(--tac-green) 28%, transparent) !important;
-    color: var(--tac-green) !important;
-    box-shadow: 0 1px 3px rgba(140, 149, 159, 0.15) !important;
+    background: color-mix(in srgb, var(--tac-green) 9%, transparent) !important;
+    border-color: color-mix(in srgb, var(--tac-green) 35%, transparent) !important;
   }
 
-  html[data-mode="light"] .copyable-answer-box .answer-text,
-  html[data-bs-theme="light"] .copyable-answer-box .answer-text {
-    color: var(--tac-green) !important;
+  .copyable-answer-box .answer-text {
+    font-weight: 700 !important;
+    letter-spacing: 0.02em !important;
+    word-break: break-all !important;
+    color: inherit !important;
   }
 
-  html[data-mode="light"] .copyable-answer-box .answer-action,
-  html[data-bs-theme="light"] .copyable-answer-box .answer-action {
-    border-left-color: color-mix(in srgb, var(--tac-green) 22%, transparent) !important;
-    color: var(--tac-green) !important;
+  /* Small static marker that says "answer" — not a button. */
+  .copyable-answer-box .answer-marker {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    opacity: 0.9 !important;
   }
-
-  /* Light Mode Hover State */
-  html[data-mode="light"] .copyable-answer-box:hover,
-  html[data-bs-theme="light"] .copyable-answer-box:hover {
-    background: color-mix(in srgb, var(--tac-green) 12%, transparent) !important;
-    border-color: var(--tac-green) !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 3px 10px color-mix(in srgb, var(--tac-green) 18%, transparent) !important;
-  }
-
-  html[data-mode="light"] .copyable-answer-box:hover .answer-action,
-  html[data-bs-theme="light"] .copyable-answer-box:hover .answer-action {
-    opacity: 1 !important;
-    color: #047857 !important;
-  }
-
-  /* Active / Copied State (Smooth Emerald Green Confirmation) */
-  .copyable-answer-box.is-copied {
-    border-color: var(--tac-green) !important;
-    background: color-mix(in srgb, var(--tac-green) 15%, transparent) !important;
-  }
-
-  .copyable-answer-box.is-copied .answer-text {
-    color: var(--tac-green) !important;
-  }
-
-  .copyable-answer-box.is-copied .answer-action {
-    border-left-color: rgba(46, 160, 67, 0.35) !important;
-    color: var(--tac-green) !important;
-    opacity: 1 !important;
-  }
-
-  .copyable-answer-box.is-copied .answer-action .icon-copy {
-    display: none !important;
-  }
-
-  .copyable-answer-box.is-copied .answer-action .icon-check {
-    display: inline-block !important;
-  }
-
-  html[data-mode="light"] .copyable-answer-box.is-copied {
-    border-color: var(--tac-green) !important;
-    background: #dafbe1 !important;
-  }
-
-  html[data-mode="light"] .copyable-answer-box.is-copied .answer-text,
-  html[data-mode="light"] .copyable-answer-box.is-copied .answer-action {
-    color: var(--tac-green) !important;
-  }
-
-  /* Floating Toast Notification (English Only) */
-  #answer-copy-toast {
-    position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    z-index: 99999;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.7rem 1.25rem;
-    border-radius: 10px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 0.88rem;
-    font-weight: 600;
-    pointer-events: none;
-    opacity: 0;
-    transform: translateY(14px) scale(0.95);
-    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  #answer-copy-toast.show {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-  /* Toast Dark */
-  html:not([data-mode="light"]):not([data-bs-theme="light"]) #answer-copy-toast,
-  html[data-mode="dark"] #answer-copy-toast,
-  html[data-bs-theme="dark"] #answer-copy-toast {
-    background: #16181c;
-    border: 1px solid var(--tac-green);
-    color: var(--tac-green);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
-  }
-
-  /* Toast Light */
-  html[data-mode="light"] #answer-copy-toast,
-  html[data-bs-theme="light"] #answer-copy-toast {
-    background: #ffffff;
-    border: 1px solid #16a34a;
-    color: #15803d;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  .copyable-answer-box .answer-marker svg {
+    display: block !important;
+    width: 13px !important;
+    height: 13px !important;
   }
 </style>
 
 <script>
-  (function() {
-    function copyTextToClipboard(text, onSuccess) {
-      let done = false;
-      function triggerSuccess() {
-        if (!done) {
-          done = true;
-          if (onSuccess) onSuccess();
-        }
-      }
+  (function () {
+    // Wrap an answer value in a static, colour-coded "answer" pill. No copy,
+    // no click — just a clear visual marker. The text stays selectable.
+    function markAnswer(el, value) {
+      if (!el || el.classList.contains('copyable-answer-init')) return;
+      const cleanVal = (value || el.innerText || '').trim();
+      if (!cleanVal) return;
 
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(triggerSuccess).catch(function() {
-          fallbackCopyText(text, triggerSuccess);
-        });
-      } else {
-        fallbackCopyText(text, triggerSuccess);
-      }
-
-      // Safety net for fast tactile UI feedback
-      setTimeout(function() {
-        triggerSuccess();
-      }, 50);
+      el.classList.add('copyable-answer-box', 'copyable-answer-init');
+      el.removeAttribute('title');
+      el.setAttribute('data-answer', cleanVal);
+      el.innerHTML =
+        '<span class="answer-marker" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+        '</span>' +
+        '<span class="answer-text">' + cleanVal + '</span>';
     }
 
-    function fallbackCopyText(text, onSuccess) {
-      try {
-        const textArea = document.createElement("textarea");
-        textArea.value = text;
-        textArea.style.position = "fixed";
-        textArea.style.left = "-999999px";
-        textArea.style.top = "-999999px";
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textArea);
-      } catch (err) {
-        // Fallback suppressed
-      }
-      if (onSuccess) onSuccess();
-    }
+    // Kept for backward compatibility with flags-summary.html, which calls it.
+    window.makeAnswerCopyable = markAnswer;
 
-    function initCopyableAnswers() {
+    function initAnswers() {
       const article = document.querySelector('article .content');
       if (!article) return;
 
-      // Toast element creation (English Only)
-      let toast = document.getElementById('answer-copy-toast');
-      if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'answer-copy-toast';
-        toast.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> <span class="toast-msg">Copied to clipboard!</span>';
-        document.body.appendChild(toast);
-      }
-
-      let toastTimer = null;
-      function showToast(text) {
-        const msg = toast.querySelector('.toast-msg');
-        const truncated = text.length > 36 ? text.substring(0, 33) + '...' : text;
-        msg.textContent = 'Copied to clipboard: "' + truncated + '"';
-        toast.classList.add('show');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function() {
-          toast.classList.remove('show');
-        }, 2200);
-      }
-
-      function makeCopyable(el, textToCopy) {
-        if (!el || el.classList.contains('copyable-answer-init')) return;
-        const cleanVal = (textToCopy || el.innerText || '').trim();
-        if (!cleanVal) return;
-
-        el.classList.add('copyable-answer-box', 'copyable-answer-init');
-        el.setAttribute('title', 'Click to copy');
-        el.setAttribute('data-answer', cleanVal);
-
-        // Inject structured value + sleek inline SVG copy/check action
-        el.innerHTML = '<span class="answer-text">' + cleanVal + '</span>' +
-          '<span class="answer-action">' +
-            '<svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>' +
-            '<svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
-            '<span class="action-label">Copy</span>' +
-          '</span>';
-
-        let revertTimer = null;
-        el.addEventListener('click', function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-          const value = el.getAttribute('data-answer') || cleanVal;
-
-          // Instant tactile UI feedback
-          el.classList.add('is-copied');
-          const label = el.querySelector('.action-label');
-          if (label) label.textContent = 'Copied!';
-          showToast(value);
-
-          // Copy to clipboard
-          copyTextToClipboard(value);
-
-          if (revertTimer) clearTimeout(revertTimer);
-          revertTimer = setTimeout(function() {
-            el.classList.remove('is-copied');
-            if (label) label.textContent = 'Copy';
-          }, 1800);
-        });
-      }
-
-      window.makeAnswerCopyable = makeCopyable;
-      window.copyTextToClipboard = copyTextToClipboard;
-
-      // Clean up stray colon nodes after Flag / Answer strong tag
-      const strongs = article.querySelectorAll('blockquote.prompt-info p strong, .prompt-info p strong');
-      strongs.forEach(function(st) {
-        const stText = st.textContent.trim().toLowerCase();
-        if (stText.includes('flag / answer') || stText === 'flag' || stText === 'answer') {
-          // If followed by text node with ":"
-          let next = st.nextSibling;
-          if (next && next.nodeType === 3) {
-            const nextVal = next.textContent.trim();
-            if (nextVal === ':' || nextVal.startsWith(':')) {
-              next.textContent = next.textContent.replace(/^\s*:\s*/, ' ');
-              if (!st.textContent.trim().endsWith(':')) {
-                st.textContent = st.textContent.trim() + ':';
-              }
-            }
-          }
-        }
-      });
-
-      // 1. Process strong tags labeled "Flag / Answer" or "Flag"
-      const strongElements = article.querySelectorAll('strong');
-      strongElements.forEach(function(st) {
+      // 1. Codes next to a "Flag / Answer" label
+      article.querySelectorAll('strong').forEach(function (st) {
         const txt = st.textContent.trim().toLowerCase();
         if (txt.includes('flag / answer') || txt.includes('flag') || txt === 'answer:' || txt === 'answer') {
           const parent = st.parentElement;
           if (parent) {
-            const codes = parent.querySelectorAll('code');
-            codes.forEach(function(cd) {
+            parent.querySelectorAll('code').forEach(function (cd) {
               const val = cd.textContent.replace(/[\n\r]/g, '').trim();
-              if (val) makeCopyable(cd, val);
+              if (val) markAnswer(cd, val);
             });
           }
         }
       });
 
-      // 2. Process all codes inside prompt boxes (prompt-info, prompt-tip)
-      const promptCodes = article.querySelectorAll('blockquote.prompt-info code, blockquote.prompt-tip code');
-      promptCodes.forEach(function(cd) {
+      // 2. Codes inside prompt callouts (lab question boxes)
+      article.querySelectorAll('blockquote.prompt-info code, blockquote.prompt-tip code').forEach(function (cd) {
         const val = cd.textContent.replace(/[\n\r]/g, '').trim();
-        if (val) makeCopyable(cd, val);
+        if (val) markAnswer(cd, val);
       });
 
-      // 3. Process HTB{...} flags in any inline code
-      const allCodes = article.querySelectorAll('code:not(pre code)');
-      allCodes.forEach(function(cd) {
+      // 3. HTB{...} / flag{...} tokens in any inline code
+      article.querySelectorAll('code:not(pre code)').forEach(function (cd) {
         const val = cd.textContent.replace(/[\n\r]/g, '').trim();
-        if (/^HTB\{[^}]+\}$/i.test(val) || /^flag\{[^}]+\}$/i.test(val)) {
-          makeCopyable(cd, val);
-        }
+        if (/^HTB\{[^}]+\}$/i.test(val) || /^flag\{[^}]+\}$/i.test(val)) markAnswer(cd, val);
       });
 
-      // 4. Process raw text "Answer: [VALUE]" inside <p> and <li>
-      const paragraphs = article.querySelectorAll('p, li');
-      paragraphs.forEach(function(p) {
+      // 4. Raw "Answer: [VALUE]" text in <p> / <li>
+      article.querySelectorAll('p, li').forEach(function (p) {
         if (p.querySelector('.copyable-answer-box') || p.closest('pre')) return;
+        if (!p.innerHTML.includes('Answer:')) return;
 
-        if (p.innerHTML.includes('Answer:')) {
-          p.innerHTML = p.innerHTML.replace(/(?:^|\b)(Answer\s*:\s*)([^\n\r<]+)/g, function(match, prefix, ans) {
-            const trimmed = ans.trim();
-            if (!trimmed || trimmed.toLowerCase().startsWith('http') || trimmed.length > 80) {
-              return match;
-            }
-            return '<strong>' + prefix + '</strong><code class="copyable-answer-box" data-answer="' + trimmed.replace(/"/g, '&quot;') + '"><span class="answer-text">' + trimmed + '</span><span class="answer-action"><svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="action-label">Copy</span></span></code>';
-          });
-
-          p.querySelectorAll('.copyable-answer-box:not(.copyable-answer-init)').forEach(function(cd) {
-            makeCopyable(cd, cd.getAttribute('data-answer'));
-          });
-        }
+        p.innerHTML = p.innerHTML.replace(/(?:^|\b)(Answer\s*:\s*)([^\n\r<]+)/g, function (match, prefix, ans) {
+          const trimmed = ans.trim();
+          if (!trimmed || trimmed.toLowerCase().startsWith('http') || trimmed.length > 80) return match;
+          return '<strong>' + prefix + '</strong><code class="copyable-answer-box" data-answer="' +
+            trimmed.replace(/"/g, '&quot;') + '"><span class="answer-text">' + trimmed + '</span></code>';
+        });
+        p.querySelectorAll('.copyable-answer-box:not(.copyable-answer-init)').forEach(function (cd) {
+          markAnswer(cd, cd.getAttribute('data-answer'));
+        });
       });
     }
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initCopyableAnswers);
+      document.addEventListener('DOMContentLoaded', initAnswers);
     } else {
-      initCopyableAnswers();
+      initAnswers();
     }
   })();
 </script>
