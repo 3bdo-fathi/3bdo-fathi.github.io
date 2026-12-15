@@ -677,6 +677,28 @@ blockquote.prompt-info    { --cb-accent: var(--cb-info);   }
 blockquote.prompt-tip     { --cb-accent: var(--cb-tip);    }
 blockquote.prompt-warning { --cb-accent: var(--cb-warn);   }
 blockquote.prompt-danger  { --cb-accent: var(--cb-danger); }
+
+/* "About this series" note — deliberately plain: no colour, no box, no icon.
+   Just a quiet, muted aside set off by a thin neutral rule. */
+blockquote.about-series {
+  border: 0 !important;
+  border-left: 2px solid var(--tac-border) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  margin: 1.8rem 0 !important;
+  padding: 0.15rem 0 0.15rem 1.15rem !important;
+  color: var(--tac-muted) !important;
+  font-style: normal !important;
+  font-size: 0.9rem !important;
+  line-height: 1.7 !important;
+}
+blockquote.about-series::before { content: none !important; }
+blockquote.about-series,
+blockquote.about-series p,
+blockquote.about-series em { font-style: normal !important; }
+blockquote.about-series p { margin: 0 !important; }
+blockquote.about-series strong { color: var(--tac-text) !important; font-weight: 600; }
 blockquote[class^="prompt-"]::before {
   position: absolute !important;
   left: 0.55rem !important;

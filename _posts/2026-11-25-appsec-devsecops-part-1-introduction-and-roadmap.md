@@ -17,7 +17,7 @@ Most people enter security from the **offensive** side: they learn to *find* vul
 This is Part 1: the introduction. It frames the whole journey — what AppSec and DevSecOps are, how the roles differ, the big ideas you need up front, the roadmap of everything we'll cover, and the tooling landscape — with diagrams and references you can keep going back to.
 
 > **About this series:** my English study guide to **Application Security & DevSecOps**, built from **Mohamed Talaat**'s Arabic course **[Application Security & DevSecOps بالعربي](https://www.youtube.com/playlist?list=PLnEu5z2HM4uyIl-361XCrPR-WV0iLGvT4)** — re-explained in my own words and expanded with diagrams, worked code and authoritative sources (OWASP, NIST). Each part is written to stand on its own as a reference.
-{: .prompt-info }
+{: .about-series }
 
 ---
 

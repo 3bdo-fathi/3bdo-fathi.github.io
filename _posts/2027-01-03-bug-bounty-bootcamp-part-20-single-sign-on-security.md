@@ -16,9 +16,6 @@ toc: true
 
 ---
 
-> **About this series.** I bought my own copy of *Bug Bounty Bootcamp* by Vickie Li (No Starch Press) and wrote these notes in my own words while studying it — a free, independent summary I'm sharing in the hope it helps someone getting into bug bounty. It is **not** a substitute for the book, which goes much deeper: if these notes help you, [buy a copy](https://nostarch.com/bug-bounty-bootcamp) and support the author. Everything here is for education and **authorized** testing only — test only systems you own or have explicit permission to test.
-{: .prompt-info }
-
 ## Key Takeaways
 
 - **SSO** delegates authentication to an **identity provider (IdP)**; the app (**relying party / SP**) trusts the IdP's assertion of who you are.

@@ -15,7 +15,7 @@ toc: true
 Security that is bolted on at the end is the most expensive kind. **Application Security (AppSec)** is the discipline of building it in instead — finding, fixing and *preventing* vulnerabilities across the whole way software is made. This first module sets the foundations: what AppSec is, how an AppSec engineer thinks differently from a penetration tester, the development methodologies you'll work inside, and how a normal **SDLC** becomes a **Secure SDLC (SSDLC)**.
 
 > **About this series:** this is my written, expanded write-up of the **Application Security & SecOps** course by **Mohamed Selim** on **[Cyber3rb (سايبر عرب)](https://cyber3rb.com/)**. I re-explain each lecture in my own words, add diagrams, and link every concept to an authoritative source (OWASP, NIST, Microsoft). It's a study companion, not a transcript. *(Separate from, and complementary to, my [Application Security & DevSecOps](/archives/#series) series.)*
-{: .prompt-info }
+{: .about-series }
 
 ---
 
