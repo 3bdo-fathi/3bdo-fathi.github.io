@@ -8,13 +8,12 @@
 /* The post title now lives inside the middle column */
 .docs-layout .ed-post-head { max-width: none; margin-bottom: 2rem; }
 
-/* The series/parts nav is its own LEFT column, opposite the TOC on the right.
-   It is hidden below 1280px (the post shows an ed-series-box at the top there). */
+/* Left rail (TOC + series/parts nav). The parts list is hidden by default
+   and only appears inside the rail at >=1280px. */
 .docs-nav { display: none; }
 
 @media (min-width: 1120px) {
-  /* Two columns: the article, and the right TOC rail. The series nav only
-     joins as a third column on the left at >=1280px. */
+  /* Two columns: the article filling ALL remaining width, and the right rail. */
   .article-editorial-grid.docs-layout {
     grid-template-columns: minmax(0, 1fr) 15.5rem !important;
     gap: 3rem !important;
@@ -24,54 +23,42 @@
   .article-editorial-grid.docs-layout .article-main-col { grid-column: 1; grid-row: 1; }
   .article-editorial-grid.docs-layout .docs-rail { grid-column: 2; grid-row: 1; }
 
-  /* The TOC rail: a sticky, scrollable right column. */
+  /* The rail is the single sticky, scrollable right column:
+     Table of Contents on top, the series/parts list below it. */
   .docs-rail {
     position: sticky;
     top: 5.25rem;
     max-height: calc(100vh - 6.5rem);
     overflow-y: auto;
     overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
     scrollbar-width: none;
   }
   .docs-rail:hover { scrollbar-width: thin; scrollbar-color: var(--tac-border-strong) transparent; }
   .docs-rail::-webkit-scrollbar { width: 0; }
   .docs-rail:hover::-webkit-scrollbar { width: 6px; }
   .docs-rail:hover::-webkit-scrollbar-thumb { background: var(--tac-border-strong); border-radius: 3px; }
-  .docs-rail .toc-sticky-sidebar {
+
+  /* Children sit statically inside the scrolling rail (no nested sticky). */
+  .docs-rail .toc-sticky-sidebar,
+  .docs-rail .docs-nav {
     position: static !important;
     max-height: none !important;
     overflow: visible !important;
     top: auto !important;
   }
-  .docs-rail .toc-head { position: static !important; }
+  .docs-rail .toc-head,
+  .docs-rail .docs-nav-head { position: static !important; }
+  /* A hairline divider between the TOC and the parts list. */
+  .docs-rail .docs-nav { border-top: 1px solid var(--tac-border); padding-top: 1.4rem; }
 }
 
 @media (min-width: 1280px) {
-  /* Three columns: series/parts nav (LEFT) | article | TOC (RIGHT). */
+  /* Show the parts list inside the rail; hide the duplicate series box. */
+  .docs-nav { display: block; }
   .docs-layout .ed-series-box { display: none; }
-  .article-editorial-grid.docs-layout {
-    grid-template-columns: 15.5rem minmax(0, 1fr) 15.5rem !important;
-  }
-  .article-editorial-grid.docs-layout .docs-nav { display: block; grid-column: 1; grid-row: 1; }
-  .article-editorial-grid.docs-layout .article-main-col { grid-column: 2; grid-row: 1; }
-  .article-editorial-grid.docs-layout .docs-rail { grid-column: 3; grid-row: 1; }
-
-  /* The series nav is its own sticky, scrollable left column. */
-  .docs-nav {
-    position: sticky;
-    top: 5.25rem;
-    max-height: calc(100vh - 6.5rem);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-
-  /* Series panel toggled off → article reclaims the left column. */
-  html[data-series-nav="off"] .article-editorial-grid.docs-layout {
-    grid-template-columns: minmax(0, 1fr) 15.5rem !important;
-  }
-  html[data-series-nav="off"] .article-editorial-grid.docs-layout .docs-nav { display: none !important; }
-  html[data-series-nav="off"] .article-editorial-grid.docs-layout .article-main-col { grid-column: 1; }
-  html[data-series-nav="off"] .article-editorial-grid.docs-layout .docs-rail { grid-column: 2; }
 }
 
 .docs-nav-head {
@@ -154,23 +141,19 @@
   color: var(--tac-green) !important;
 }
 
-/* Focus mode hides both rails and centres the article at reading width. */
-html[data-read-focus="1"] .docs-rail,
-html[data-read-focus="1"] .docs-nav { display: none !important; }
+/* Focus mode hides the left rail and centres the article at reading width. */
+html[data-read-focus="1"] .docs-rail { display: none !important; }
 html[data-read-focus="1"] .article-editorial-grid.docs-layout {
   grid-template-columns: minmax(0, var(--ed-measure)) !important;
   justify-content: center;
 }
 
-/* Wide screens: the frame grows (responsive.css); give both rails a little
-   more room and let the article keep the centre. */
+/* Wide screens: the frame grows to 1440px (responsive.css); give the rail a
+   little more room and let the article keep taking the rest. */
 @media (min-width: 1500px) {
   .article-editorial-grid.docs-layout {
-    grid-template-columns: 16rem minmax(0, 1fr) 17rem !important;
-    gap: 3.5rem !important;
-  }
-  html[data-series-nav="off"] .article-editorial-grid.docs-layout {
     grid-template-columns: minmax(0, 1fr) 17rem !important;
+    gap: 4rem !important;
   }
 }
 

@@ -117,9 +117,6 @@ tail_includes:
         {% include series-nav-bottom.html %}
       </div>
     </div>
-    <aside class="docs-nav" id="docs-nav" aria-label="{% if page.series %}Series parts{% else %}More writeups{% endif %}">
-      {% include docs-sidebar.html %}
-    </aside>
     <div class="docs-rail">
     <aside class="toc-sticky-sidebar" id="toc-sticky-sidebar" aria-label="Table of Contents">
       <div class="toc-head">
@@ -129,6 +126,9 @@ tail_includes:
       </div>
       <ul class="toc-nav-list" id="dynamic-toc-list"></ul>
       <a href="#" class="toc-top-link" id="toc-top-link">Back to top &uarr;</a>
+    </aside>
+    <aside class="docs-nav" id="docs-nav" aria-label="{% if page.series %}Series parts{% else %}More writeups{% endif %}">
+      {% include docs-sidebar.html %}
     </aside>
     </div>
   </div>
