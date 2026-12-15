@@ -1,0 +1,9 @@
+# ==============================================================================
+# Post authors (guest / contributing authors).
+# Referenced from a post's front matter: `authors: [<id>]`.
+# The post byline links to `url`.
+# ==============================================================================
+
+abdelrahman-tamer:
+  name: Abdelrahman Tamer
+  url: https://www.linkedin.com/in/a0xtrojan/

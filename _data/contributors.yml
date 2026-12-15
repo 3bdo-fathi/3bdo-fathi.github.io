@@ -87,3 +87,19 @@
   resource_title: "Active Directory Lab Articles"
   resource_url: "/categories/penetration-testing/"
 
+- id: "abdelrahman-tamer"
+  name: "Abdelrahman Tamer"
+  handle: "@A0xTrojan"
+  profile_link: "https://www.linkedin.com/in/a0xtrojan/"
+  title: "Penetration Tester — Web, Android, API & Desktop"
+  category: "Educational Content Creators"
+  contribution: "Authoring the full walkthrough series for the 8kSec Android Application Exploitation Challenges — ten Android apps, each exploited end to end from static analysis to a working PoC."
+  why_it_matters: "Turns realistic Android app weaknesses — exported components, hardcoded secrets, client-side security checks, insecure deep links and dynamic code loading — into a repeatable mobile exploitation methodology using JADX, Frida and ADB."
+  topics:
+    - "Android Security"
+    - "Mobile Exploitation"
+    - "Frida Instrumentation"
+    - "Flutter Reversing"
+  resource_title: "8kSec Android Exploitation Series"
+  resource_url: "/academy/?course=8ksec-android-application-exploitation-challenges"
+

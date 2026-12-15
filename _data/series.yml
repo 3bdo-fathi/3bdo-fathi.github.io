@@ -8,6 +8,12 @@
   category: "hack-the-box"
   unit: "Modules"
 
+"8kSec Android Application Exploitation Challenges":
+  title: "8kSec Android App Exploitation"
+  desc: "Hands-on solutions to the 8kSec Android Application Exploitation Challenges by Abdelrahman Tamer: exported components, hardcoded secrets, Flutter AES-key recovery, TLS-pinning and root-detection bypass, insecure content providers, deep links and dynamic code loading — each challenge from static analysis to a working exploit."
+  category: "mobile-security"
+  unit: "Challenges"
+
 "Android Security Internals":
   title: "Android Security Internals"
   desc: "Breakdowns of kernel sandboxing, Binder IPC mechanisms, SELinux policies, and KeyStore storage."
