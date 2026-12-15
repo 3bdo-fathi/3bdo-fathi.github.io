@@ -590,6 +590,9 @@ tail_includes:
           document.querySelectorAll('#article-prose-content table:not(.rouge-table)').forEach(function (t) {
             const heads = Array.from(t.querySelectorAll('thead th')).map(function (th) { return th.textContent.trim(); });
             if (!heads.length || heads.length > 6) return;
+            // A key-value table (e.g. "At a glance") has an all-empty header row:
+            // flag it so CSS can hide the blank header band.
+            if (heads.every(function (h) { return h === ''; })) t.classList.add('is-headless');
             t.classList.add('is-stackable');
             t.querySelectorAll('tbody tr').forEach(function (tr) {
               Array.from(tr.children).forEach(function (td, i) { if (heads[i]) td.setAttribute('data-label', heads[i]); });

@@ -778,28 +778,32 @@ article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table),
   -webkit-overflow-scrolling: touch !important;
   border-collapse: separate !important;
   border-spacing: 0 !important;
-  border: 1px solid var(--tac-border-strong) !important;
-  border-radius: 10px !important;
+  border: 1px solid var(--tac-border) !important;
+  border-radius: 12px !important;
   margin: 2rem 0 !important;
   background: var(--tac-surface) !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: none !important;
 }
 
 .content table:not(.rouge-table) thead,
 article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table) thead {
   background: var(--tac-elevated) !important;
 }
+/* Key-value tables (no real header): hide the empty header band. */
+.content table.is-headless thead,
+article table.is-headless thead,
+.table-wrapper table.is-headless thead { display: none !important; }
 
 .content table:not(.rouge-table) th,
 article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table) th {
-  padding: 0.85rem 1.15rem !important;
-  font-family: var(--tac-mono) !important;
-  font-size: 0.8rem !important;
-  font-weight: 700 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.06em !important;
-  color: var(--tac-green) !important;
-  border-bottom: 2px solid var(--tac-border-strong) !important;
+  padding: 0.75rem 1.15rem !important;
+  font-family: inherit !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--tac-text) !important;
+  border-bottom: 1px solid var(--tac-border-strong) !important;
   white-space: nowrap !important;
   text-align: left;
 }
@@ -822,12 +826,12 @@ article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table) tr:la
 .content table:not(.rouge-table) tbody tr:nth-child(even),
 .article-prose table:not(.rouge-table) tbody tr:nth-child(even),
 article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table) tbody tr:nth-child(even) {
-  background: color-mix(in srgb, var(--tac-green) 2%, transparent) !important;
+  background: transparent !important;
 }
 
 .content table:not(.rouge-table) tbody tr:hover,
 article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table) tbody tr:hover {
-  background: color-mix(in srgb, var(--tac-green) 6%, transparent) !important;
+  background: color-mix(in srgb, var(--tac-elevated) 55%, transparent) !important;
 }
 
 /* Light mode table adjustments */
@@ -843,8 +847,8 @@ article:not(.post-card, .clean-card, .person-card) table:not(.rouge-table) tbody
 }
 
 [data-mode="light"] .content table:not(.rouge-table) th {
-  color: var(--tac-green) !important;
-  border-bottom-color: #e5e7eb !important;
+  color: var(--tac-text) !important;
+  border-bottom-color: #cbd5e1 !important;
 }
 
 [data-mode="light"] .content table:not(.rouge-table) td {
