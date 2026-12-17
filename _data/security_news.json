@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-16 20:38 UTC",
+  "last_updated": "2026-12-17 03:59 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,126 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "US Justice Department confirms cyberattack amid AI hacking wave",
+      "link": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical Neme...",
+      "date": "Dec 16, 2026",
+      "iso_date": "2026-12-16T20:34:34-05:00",
+      "timestamp": 1797471274
+    },
+    {
+      "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
+      "link": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data. [...]",
+      "date": "Dec 16, 2026",
+      "iso_date": "2026-12-16T17:32:21-05:00",
+      "timestamp": 1797460341
+    },
+    {
+      "title": "Insurance Sector's Cybersecurity Challenges Spiral Amid Spate of Attacks",
+      "link": "https://www.darkreading.com/cyber-risk/insurance-sector-cybersecurity-challenges-attacks",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "AI Security",
+      "desc": "Allstate, MetLife, and other insurers are valuable targets for AI-enabled attackers looking to steal vast amounts of sensitive data and exploit complex business interconnections.",
+      "date": "Dec 16, 2026",
+      "iso_date": "2026-12-16T22:23:17+00:00",
+      "timestamp": 1797459797
+    },
+    {
+      "title": "Hostelworld data breach exposes guest bookings, contact details",
+      "link": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information. [...]",
+      "date": "Dec 16, 2026",
+      "iso_date": "2026-12-16T16:37:40-05:00",
+      "timestamp": 1797457060
+    },
+    {
+      "title": "Warner plans AI focus as Senate Intel Committee chair",
+      "link": "https://therecord.media/warner-senate-intelligence-ai",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "AI Security",
+      "desc": "The incoming chair of the Senate Intelligence Committee is eyeing a broad agenda for next year centered on artificial intelligence, rejuvenating a beleaguered spy community and refocusing...",
+      "date": "Dec 16, 2026",
+      "iso_date": "2026-12-16T21:00:00+00:00",
+      "timestamp": 1797454800
+    },
+    {
+      "title": "CISA, cyber researchers warn of ransomware gangs using ‘NemesIIS’ bug",
+      "link": "https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Ransomware",
+      "desc": "Cybersecurity researchers said they've found hacking groups that have been able to deploy ransomware within a minute of their initial intrusion by exploiting the NemesIIS bug.",
+      "date": "Dec 16, 2026",
+      "iso_date": "2026-12-16T20:52:00+00:00",
+      "timestamp": 1797454320
+    },
+    {
+      "title": "Resy dining reservation service taken offline after security incident",
+      "link": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Cyber Intelligence",
+      "desc": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday. [...]",
+      "date": "Dec 16, 2026",
+      "iso_date": "2026-12-16T15:46:03-05:00",
+      "timestamp": 1797453963
+    },
+    {
+      "title": "Australia grapples with dozens of cyberattacks as PM blames AI",
+      "link": "https://therecord.media/australia-grapples-with-cyberattacks-as-pm-blames-ai",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "AI Security",
+      "desc": "A national cabinet meeting that will be convened next week will involve discussions about artificial intelligence and the recent cyber incidents, the prime minister said.",
+      "date": "Dec 16, 2026",
+      "iso_date": "2026-12-16T20:43:00+00:00",
+      "timestamp": 1797453780
+    },
+    {
+      "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
+      "link": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal...",
+      "date": "Dec 16, 2026",
+      "iso_date": "2026-12-16T15:42:34-05:00",
+      "timestamp": 1797453754
+    },
+    {
+      "title": "RandReaper UEFI Wiper Targets Israeli Security Ecosystem",
+      "link": "https://www.darkreading.com/cyberattacks-data-breaches/randreaper-uefi-wiper-targets-israeli-security-ecosystem",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "Malware",
+      "desc": "An Iran-aligned group called Rusty Boots deployed a novel destructive malware, but a botched deployment suggests limited sophistication.",
+      "date": "Dec 16, 2026",
+      "iso_date": "2026-12-16T20:38:20+00:00",
+      "timestamp": 1797453500
+    },
     {
       "title": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
       "link": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
@@ -133,18 +253,6 @@
       "timestamp": 1797436135
     },
     {
-      "title": "CISA warns of critical VMware vCenter Server flaw exploited in attacks",
-      "link": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) is warning that attackers are exploiting two critical vulnerabilities in VMware vCenter Server and ONLYOFFICE Workspace to...",
-      "date": "Dec 16, 2026",
-      "iso_date": "2026-12-16T10:28:51-05:00",
-      "timestamp": 1797434931
-    },
-    {
       "title": "New Pendlock Rust Backdoor Runs Only on Attacker-Approved Computers to Evade Detection",
       "link": "https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html",
       "source": "The Hacker News",
@@ -155,18 +263,6 @@
       "date": "Dec 16, 2026",
       "iso_date": "2026-12-16T20:46:11+05:30",
       "timestamp": 1797434171
-    },
-    {
-      "title": "The Real Challenge Isn’t the Deadline; It’s Knowing Your Exposure",
-      "link": "https://www.bleepingcomputer.com/news/security/the-real-challenge-isnt-the-deadline-its-knowing-your-exposure/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "As CISA's Known Exploited Vulnerabilities catalog grows, security teams face increasing pressure to quickly determine their actual exposure. RapidFort explains how runtime visibility, con...",
-      "date": "Dec 16, 2026",
-      "iso_date": "2026-12-16T10:00:10-05:00",
-      "timestamp": 1797433210
     },
     {
       "title": "Privacy Is Hard. NIST Updates Framework to Make It Easier",
@@ -181,18 +277,6 @@
       "timestamp": 1797432384
     },
     {
-      "title": "Czech PM blames years of security failures for Interior Ministry cyberattack",
-      "link": "https://therecord.media/czech-republic-cyberattack-babis",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "AI Security",
-      "desc": "Czech Prime Minister Andrej Babiš said a cyberattack last week on the country's Interior Ministry was a “systemic failure” that could have inflicted major damage.",
-      "date": "Dec 16, 2026",
-      "iso_date": "2026-12-16T14:45:00+00:00",
-      "timestamp": 1797432300
-    },
-    {
       "title": "Recently Patched FortiWeb Vulnerability Comes Under Attack",
       "link": "https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/",
       "source": "SecurityWeek",
@@ -205,18 +289,6 @@
       "timestamp": 1797430948
     },
     {
-      "title": "Scottish health board warned twice before hackers stole two decades of patient data",
-      "link": "https://therecord.media/nhs-cyberattack-scotland-ransomware",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "Ransomware",
-      "desc": "Britain’s data protection regulator fined a Scottish health board over a ransomware attack in 2024 that compromised personal information on hundreds of thousands of people — including chi...",
-      "date": "Dec 16, 2026",
-      "iso_date": "2026-12-16T13:30:00+00:00",
-      "timestamp": 1797427800
-    },
-    {
       "title": "Oracle Patches 797 Vulnerabilities With December 2026 CSPU",
       "link": "https://www.securityweek.com/oracle-patches-797-vulnerabilities-with-december-2026-cspu/",
       "source": "SecurityWeek",
@@ -227,18 +299,6 @@
       "date": "Dec 16, 2026",
       "iso_date": "2026-12-16T13:05:45+00:00",
       "timestamp": 1797426345
-    },
-    {
-      "title": "Webinar: How browser-based attacks bypass traditional security defenses",
-      "link": "https://www.bleepingcomputer.com/news/security/webinar-how-browser-based-attacks-bypass-traditional-security-defenses/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Cyber Intelligence",
-      "desc": "Join BleepingComputer and Nord Security for a live webinar exploring how browser-based attacks bypass traditional EDR and SSE defenses, and how organizations can better protect their user...",
-      "date": "Dec 16, 2026",
-      "iso_date": "2026-12-16T08:01:09-05:00",
-      "timestamp": 1797426069
     },
     {
       "title": "$1 Billion Funding Round Lifts Cyera Valuation to $20 Billion",
@@ -277,6 +337,18 @@
       "timestamp": 1797424220
     },
     {
+      "title": "CISA Adds 22 Known Exploited Vulnerabilities to Catalog",
+      "link": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Alerts",
+      "source_code": "CISA",
+      "badge_class": "src-cisa",
+      "tag": "Zero-Day / Exploit",
+      "desc": "CISA has added 22 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2022-0342 Zyxel Multiple Firewalls Improper Authe...",
+      "date": "Dec 16, 2026",
+      "iso_date": "2026-12-16T12:00:00+00:00",
+      "timestamp": 1797422400
+    },
+    {
       "title": "Rebuild the planet",
       "link": "https://thehackernews.com/2026/12/rebuild-planet.html",
       "source": "The Hacker News",
@@ -299,78 +371,6 @@
       "date": "Dec 16, 2026",
       "iso_date": "2026-12-16T11:31:30+00:00",
       "timestamp": 1797420690
-    },
-    {
-      "title": "GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images",
-      "link": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute ar...",
-      "date": "Dec 16, 2026",
-      "iso_date": "2026-12-16T16:54:34+05:30",
-      "timestamp": 1797420274
-    },
-    {
-      "title": "Max-Severity SAP NetWeaver Vulnerability Exploited in Attacks",
-      "link": "https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "Zero-Day / Exploit",
-      "desc": "CVE-2026-120017 is a missing authentication bug that could allow unauthenticated attackers to fully compromise vulnerable systems. The post Max-Severity SAP NetWeaver Vulnerability Exploi...",
-      "date": "Dec 16, 2026",
-      "iso_date": "2026-12-16T11:18:31+00:00",
-      "timestamp": 1797419911
-    },
-    {
-      "title": "Microsoft confirms self-spreading worm is exploiting NemesIIS flaw",
-      "link": "https://therecord.media/nemesiis-autohunt",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Unidentified hackers have developed a computer worm that exploits the critical Microsoft vulnerability NemesIIS, allowing the malware to spread automatically between vulnerable web server...",
-      "date": "Dec 16, 2026",
-      "iso_date": "2026-12-16T11:02:00+00:00",
-      "timestamp": 1797418920
-    },
-    {
-      "title": "Microsoft fixes Windows Hello issues caused by December updates",
-      "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-hello-issues-caused-by-december-updates/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Cyber Intelligence",
-      "desc": "Microsoft has resolved a known issue that caused Windows Hello sign-in problems after installing the December 2026 Windows security updates. [...]",
-      "date": "Dec 16, 2026",
-      "iso_date": "2026-12-16T05:54:04-05:00",
-      "timestamp": 1797418444
-    },
-    {
-      "title": "Allstate blames service disruptions on AI-driven cyberattacks",
-      "link": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "AI Security",
-      "desc": "Allstate Corporation, one of the largest property and casualty insurers in the United States, blamed service disruptions that began in mid-November on \"artificial intelligence-driven cybe...",
-      "date": "Dec 16, 2026",
-      "iso_date": "2026-12-16T04:34:00-05:00",
-      "timestamp": 1797413640
-    },
-    {
-      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
-      "link": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
-      "source": "Krebs on Security",
-      "source_code": "Krebs",
-      "badge_class": "src-krebs",
-      "tag": "Data Breach",
-      "desc": "The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent...",
-      "date": "Dec 16, 2026",
-      "iso_date": "2026-12-16T03:00:29+00:00",
-      "timestamp": 1797390029
     }
   ]
 }
