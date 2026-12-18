@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-17 21:38 UTC",
+  "last_updated": "2026-12-18 03:21 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,30 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "Abbott Suffers 14M+ Data Breach & Class 1 Device Recall",
+      "link": "https://www.darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "Data Breach",
+      "desc": "The healthcare giant is juggling cyber incidents across two separate divisions, which affect millions.",
+      "date": "Dec 17, 2026",
+      "iso_date": "2026-12-17T22:35:32+00:00",
+      "timestamp": 1797546932
+    },
+    {
+      "title": "What We Missed: Chinese Code Found in Air Force's Platform One",
+      "link": "https://www.darkreading.com/application-security/what-we-missed-chinese-code-air-force-platform-one",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "Zero-Day / Exploit",
+      "desc": "In this video, Dark Reading editors discuss some of the news they didn't get a chance to cover, including a major breach at HashiCorp and a new warning from Microsoft regarding AI safety.",
+      "date": "Dec 17, 2026",
+      "iso_date": "2026-12-17T21:30:07+00:00",
+      "timestamp": 1797543007
+    },
     {
       "title": "Booking.com warns of third-party breach exposing ID verification data",
       "link": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
@@ -347,30 +371,6 @@
       "date": "Dec 17, 2026",
       "iso_date": "2026-12-17T12:00:00+00:00",
       "timestamp": 1797508800
-    },
-    {
-      "title": "Tenda Technology Co. HG15",
-      "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
-      "source": "CISA Alerts",
-      "source_code": "CISA",
-      "badge_class": "src-cisa",
-      "tag": "AI Security",
-      "desc": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to gain full administrative access to the device, alter firewall rules, and expose a root-owned ...",
-      "date": "Dec 17, 2026",
-      "iso_date": "2026-12-17T12:00:00+00:00",
-      "timestamp": 1797508800
-    },
-    {
-      "title": "Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability",
-      "link": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Tracked as CVE-2026-145705, the HTTP.sys driver flaw allows remote, unauthenticated attackers to view memory from a privileged process. The post Microsoft Flags In-the-Wild Exploitation o...",
-      "date": "Dec 17, 2026",
-      "iso_date": "2026-12-17T11:53:15+00:00",
-      "timestamp": 1797508395
     }
   ]
 }
