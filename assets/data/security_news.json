@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-18 17:10 UTC",
+  "last_updated": "2026-12-18 21:27 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,90 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "FreshBooks takes accounting platform offline after security threat",
+      "link": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Cloud Security",
+      "desc": "Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more...",
+      "date": "Dec 18, 2026",
+      "iso_date": "2026-12-18T16:11:31-05:00",
+      "timestamp": 1797628291
+    },
+    {
+      "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+      "link": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data. [...]",
+      "date": "Dec 18, 2026",
+      "iso_date": "2026-12-18T15:12:09-05:00",
+      "timestamp": 1797624729
+    },
+    {
+      "title": "Side-channel attack could leak 1Password vault data to any site",
+      "link": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Zero-Day / Exploit",
+      "desc": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their pass...",
+      "date": "Dec 18, 2026",
+      "iso_date": "2026-12-18T14:54:51-05:00",
+      "timestamp": 1797623691
+    },
+    {
+      "title": "Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack",
+      "link": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.",
+      "date": "Dec 18, 2026",
+      "iso_date": "2026-12-18T18:38:26+00:00",
+      "timestamp": 1797619106
+    },
+    {
+      "title": "Italy passes social media bill for young teens, joining wave of countries banning access",
+      "link": "https://therecord.media/italy-social-media-ban-children",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Cyber Intelligence",
+      "desc": "Italy's proposed law for social media use by children sets the bar at 13 years or younger. It would join Turkey, Australia, Indonesia and Malaysia in enacting a ban.",
+      "date": "Dec 18, 2026",
+      "iso_date": "2026-12-18T18:32:00+00:00",
+      "timestamp": 1797618720
+    },
+    {
+      "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
+      "link": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Data Breach",
+      "desc": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor...",
+      "date": "Dec 18, 2026",
+      "iso_date": "2026-12-18T23:15:31+05:30",
+      "timestamp": 1797615931
+    },
+    {
+      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+      "link": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an update...",
+      "date": "Dec 18, 2026",
+      "iso_date": "2026-12-18T23:14:35+05:30",
+      "timestamp": 1797615875
+    },
     {
       "title": "British tax agency was hacked and never told 8.5 million people their data was stolen",
       "link": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
@@ -145,6 +229,18 @@
       "timestamp": 1797595343
     },
     {
+      "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+      "link": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Alerts",
+      "source_code": "CISA",
+      "badge_class": "src-cisa",
+      "tag": "Zero-Day / Exploit",
+      "desc": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-146857 Mitel MiCollab SQL Injection Vulnerab...",
+      "date": "Dec 18, 2026",
+      "iso_date": "2026-12-18T12:00:00+00:00",
+      "timestamp": 1797595200
+    },
+    {
       "title": "Critical Ping Identity Vulnerability Exploited in Attacks",
       "link": "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/",
       "source": "SecurityWeek",
@@ -241,18 +337,6 @@
       "timestamp": 1797589240
     },
     {
-      "title": "Crypto thefts top record $10 billion in 2026, with North Korea behind most losses",
-      "link": "https://therecord.media/crypto-thefts-hit-record-ten-billion",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "AI Security",
-      "desc": "Hackers stole more than $10 billion in cryptocurrency in 2026, setting a record, with North Korean groups responsible for most of the losses, according to new research from blockchain ana...",
-      "date": "Dec 18, 2026",
-      "iso_date": "2026-12-18T09:17:00+00:00",
-      "timestamp": 1797585420
-    },
-    {
       "title": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
       "link": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
       "source": "BleepingComputer",
@@ -287,90 +371,6 @@
       "date": "Dec 18, 2026",
       "iso_date": "2026-12-18T03:13:51-05:00",
       "timestamp": 1797581631
-    },
-    {
-      "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
-      "link": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Cyber Intelligence",
-      "desc": "An attacker used a stolen developer token to push unreviewed code to one of 1Password's production services and download customer account records before responders rolled the service back...",
-      "date": "Dec 18, 2026",
-      "iso_date": "2026-12-18T11:34:58+05:30",
-      "timestamp": 1797573898
-    },
-    {
-      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
-      "link": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Attackers have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protection company, said this week. Both are ...",
-      "date": "Dec 18, 2026",
-      "iso_date": "2026-12-18T11:30:54+05:30",
-      "timestamp": 1797573654
-    },
-    {
-      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
-      "link": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instan...",
-      "date": "Dec 18, 2026",
-      "iso_date": "2026-12-18T10:51:43+05:30",
-      "timestamp": 1797571303
-    },
-    {
-      "title": "LG 조사로 인해 한국의 산업 사이버 방어 체계가 면밀히 검토되고 있다",
-      "link": "https://www.darkreading.com/cyberattacks-data-breaches//lg-probe-south-korea-industrial-cyber-defenses-korean",
-      "source": "Dark Reading",
-      "source_code": "DarkReading",
-      "badge_class": "src-darkreading",
-      "tag": "Cyber Intelligence",
-      "desc": "한국의 LG 계열사를 겨냥한 세 건의 사이버 공격이 발생해 15개 배터리 공장이 가동을 중단했으며, 이에 따라 정부와 수사 당국이 수사에 착수했다.",
-      "date": "Dec 17, 2026",
-      "iso_date": "2026-12-17T22:55:02+00:00",
-      "timestamp": 1797548102
-    },
-    {
-      "title": "Abbott Suffers 14M+ Data Breach & Class 1 Device Recall",
-      "link": "https://www.darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall",
-      "source": "Dark Reading",
-      "source_code": "DarkReading",
-      "badge_class": "src-darkreading",
-      "tag": "Data Breach",
-      "desc": "The healthcare giant is juggling cyber incidents across two separate divisions, which affect millions.",
-      "date": "Dec 17, 2026",
-      "iso_date": "2026-12-17T22:35:32+00:00",
-      "timestamp": 1797546932
-    },
-    {
-      "title": "What We Missed: Chinese Code Found in Air Force's Platform One",
-      "link": "https://www.darkreading.com/application-security/what-we-missed-chinese-code-air-force-platform-one",
-      "source": "Dark Reading",
-      "source_code": "DarkReading",
-      "badge_class": "src-darkreading",
-      "tag": "Zero-Day / Exploit",
-      "desc": "In this video, Dark Reading editors discuss some of the news they didn't get a chance to cover, including a major breach at HashiCorp and a new warning from Microsoft regarding AI safety.",
-      "date": "Dec 17, 2026",
-      "iso_date": "2026-12-17T21:30:07+00:00",
-      "timestamp": 1797543007
-    },
-    {
-      "title": "Booking.com warns of third-party breach exposing ID verification data",
-      "link": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Data Breach",
-      "desc": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification docume...",
-      "date": "Dec 17, 2026",
-      "iso_date": "2026-12-17T15:19:23-05:00",
-      "timestamp": 1797538763
     }
   ]
 }
