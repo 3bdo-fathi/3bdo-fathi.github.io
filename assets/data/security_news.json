@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-18 21:27 UTC",
+  "last_updated": "2026-12-19 03:15 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,30 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+      "link": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individual...",
+      "date": "Dec 18, 2026",
+      "iso_date": "2026-12-18T17:41:27-05:00",
+      "timestamp": 1797633687
+    },
+    {
+      "title": "Hackers Hit 2 Polish Energy Companies, Cause Disruption",
+      "link": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "AI Security",
+      "desc": "Governments are warning that major attacks on critical infrastructure targets like Poland's will grow more and more common in the AI era.",
+      "date": "Dec 18, 2026",
+      "iso_date": "2026-12-18T21:36:22+00:00",
+      "timestamp": 1797629782
+    },
     {
       "title": "FreshBooks takes accounting platform offline after security threat",
       "link": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
@@ -347,30 +371,6 @@
       "date": "Dec 18, 2026",
       "iso_date": "2026-12-18T04:16:32-05:00",
       "timestamp": 1797585392
-    },
-    {
-      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
-      "link": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to ...",
-      "date": "Dec 18, 2026",
-      "iso_date": "2026-12-18T14:26:08+05:30",
-      "timestamp": 1797584168
-    },
-    {
-      "title": "1Password links November security breach to fake job interview",
-      "link": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Data Breach",
-      "desc": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview. [...]",
-      "date": "Dec 18, 2026",
-      "iso_date": "2026-12-18T03:13:51-05:00",
-      "timestamp": 1797581631
     }
   ]
 }
