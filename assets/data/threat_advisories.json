@@ -1,7 +1,7 @@
 {
   "catalog_version": "2026.12.19",
   "total_catalog_count": 24,
-  "last_updated": "2026-12-19 11:15 UTC",
+  "last_updated": "2026-12-19 16:18 UTC",
   "sources": [
     "CISA KEV (Actively Exploited)",
     "GitHub Advisory Database (GHSA Criticals)",

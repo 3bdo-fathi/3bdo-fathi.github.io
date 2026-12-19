@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-19 11:15 UTC",
+  "last_updated": "2026-12-19 16:18 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,54 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "GitHub 'fixes' in OpenAI Codex, Claude Code bug reports push malware",
+      "link": "https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Malware",
+      "desc": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments have appeared on issues in...",
+      "date": "Dec 19, 2026",
+      "iso_date": "2026-12-19T10:26:32-05:00",
+      "timestamp": 1797693992
+    },
+    {
+      "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+      "link": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 200onat its online store, Konami Style. [...]",
+      "date": "Dec 19, 2026",
+      "iso_date": "2026-12-19T10:17:34-05:00",
+      "timestamp": 1797693454
+    },
+    {
+      "title": "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
+      "link": "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/",
+      "source": "SecurityWeek",
+      "source_code": "SecurityWeek",
+      "badge_class": "src-secweek",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Acronis warns that two high-severity local privilege escalation flaws have been exploited in limited, targeted attacks. The post Fresh Acronis cPanel Backup Plugin Flaws Exploited in Atta...",
+      "date": "Dec 19, 2026",
+      "iso_date": "2026-12-19T12:58:06+00:00",
+      "timestamp": 1797685086
+    },
+    {
+      "title": "Russian Jailed in US for Role in ICS Hacking Spree",
+      "link": "https://www.securityweek.com/russian-jailed-in-us-for-role-in-ics-hacking-spree/",
+      "source": "SecurityWeek",
+      "source_code": "SecurityWeek",
+      "badge_class": "src-secweek",
+      "tag": "Cyber Espionage",
+      "desc": "Artem Revenskii worked with Sector16, a Russian government-sponsored group, on hacking operations targeting ICS and SCADA systems. The post Russian Jailed in US for Role in ICS Hacking Sp...",
+      "date": "Dec 19, 2026",
+      "iso_date": "2026-12-19T12:24:27+00:00",
+      "timestamp": 1797683067
+    },
     {
       "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
       "link": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
@@ -301,18 +349,6 @@
       "timestamp": 1797595200
     },
     {
-      "title": "Critical Ping Identity Vulnerability Exploited in Attacks",
-      "link": "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "Zero-Day / Exploit",
-      "desc": "An improper validation vulnerability in default, unhardened self-hosted PingAM installations could allow attackers to gain elevated access. The post Critical Ping Identity Vulnerability E...",
-      "date": "Dec 18, 2026",
-      "iso_date": "2026-12-18T11:41:57+00:00",
-      "timestamp": 1797594117
-    },
-    {
       "title": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
       "link": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
       "source": "The Hacker News",
@@ -335,42 +371,6 @@
       "date": "Dec 18, 2026",
       "iso_date": "2026-12-18T11:26:00+00:00",
       "timestamp": 1797593160
-    },
-    {
-      "title": "How to Prove Your AI Guardrails Stop Real Attacks",
-      "link": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "AI Security",
-      "desc": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one. The c...",
-      "date": "Dec 18, 2026",
-      "iso_date": "2026-12-18T16:55:19+05:30",
-      "timestamp": 1797593119
-    },
-    {
-      "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
-      "link": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]",
-      "date": "Dec 18, 2026",
-      "iso_date": "2026-12-18T06:24:48-05:00",
-      "timestamp": 1797593088
-    },
-    {
-      "title": "Second Anthropic-Found Drupal Flaw Comes Under Attack",
-      "link": "https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "Zero-Day / Exploit",
-      "desc": "CVE-2026-154269 lets unauthenticated attackers read restricted data through Drupal’s JSON:API module and is being exploited. The post Second Anthropic-Found Drupal Flaw Comes Under Attack...",
-      "date": "Dec 18, 2026",
-      "iso_date": "2026-12-18T11:04:15+00:00",
-      "timestamp": 1797591855
     }
   ]
 }
