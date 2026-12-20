@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-20 11:25 UTC",
+  "last_updated": "2026-12-20 16:34 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,30 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "Cyber czar nominee in jeopardy as lawmakers adjourn for the year",
+      "link": "https://therecord.media/cyber-czar-nominee-in-jeopardy-as-congress-adjourns",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Cyber Intelligence",
+      "desc": "Kirsten Davies, the nominee to be the new National Cyber Director, wasn’t taken up by Congress — and it’s unclear whether she will be before Democrats retake the majority in January.",
+      "date": "Dec 20, 2026",
+      "iso_date": "2026-12-20T16:22:00+00:00",
+      "timestamp": 1797783720
+    },
+    {
+      "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+      "link": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil and gas infrastructure facilities in the U...",
+      "date": "Dec 20, 2026",
+      "iso_date": "2026-12-20T10:26:44-05:00",
+      "timestamp": 1797780404
+    },
     {
       "title": "Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm",
       "link": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
@@ -347,30 +371,6 @@
       "date": "Dec 18, 2026",
       "iso_date": "2026-12-18T12:00:00+00:00",
       "timestamp": 1797595200
-    },
-    {
-      "title": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
-      "link": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Malware",
-      "desc": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru. It's assessed ...",
-      "date": "Dec 18, 2026",
-      "iso_date": "2026-12-18T17:07:38+05:30",
-      "timestamp": 1797593858
-    },
-    {
-      "title": "More than 20 brands hit in 10 days as Britain’s Christmas cyber breach wave spreads",
-      "link": "https://therecord.media/british-brands-report-wave-of-christmas-breaches",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "Data Breach",
-      "desc": "At least 22 brands operating in Britain have warned customers of cyber incidents in the past 10 days, with hackers potentially obtaining personal data from home addresses to medical presc...",
-      "date": "Dec 18, 2026",
-      "iso_date": "2026-12-18T11:26:00+00:00",
-      "timestamp": 1797593160
     }
   ]
 }
