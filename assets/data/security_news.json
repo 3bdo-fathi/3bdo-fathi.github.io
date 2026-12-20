@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-20 16:34 UTC",
+  "last_updated": "2026-12-20 20:56 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,18 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "Senate approves FISA renewal, sending it to Trump",
+      "link": "https://therecord.media/senate-approves-fisa-renewal-sending-it-to-trump",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Cyber Intelligence",
+      "desc": "Lawmakers voted 73-25 to reauthorize Section 702 of the Foreign Intelligence Surveillance Act in a final flurry of legislating before Democrats retake control of Congress next month.",
+      "date": "Dec 20, 2026",
+      "iso_date": "2026-12-20T16:43:00+00:00",
+      "timestamp": 1797784980
+    },
     {
       "title": "Cyber czar nominee in jeopardy as lawmakers adjourn for the year",
       "link": "https://therecord.media/cyber-czar-nominee-in-jeopardy-as-congress-adjourns",
@@ -181,6 +193,18 @@
       "timestamp": 1797624729
     },
     {
+      "title": "How CISOs Are Compressing Post-Quantum Migration Plans",
+      "link": "https://www.darkreading.com/cybersecurity-operations/how-ciso-compressing-post-quantum-migration-plans",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "Cyber Intelligence",
+      "desc": "Recent warnings about cryptographic weaknesses have security leaders accelerating their post-quantum cryptography migration plans, but moving faster without breaking things is hard.",
+      "date": "Dec 18, 2026",
+      "iso_date": "2026-12-18T20:11:56+00:00",
+      "timestamp": 1797624716
+    },
+    {
       "title": "Side-channel attack could leak 1Password vault data to any site",
       "link": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
       "source": "BleepingComputer",
@@ -313,18 +337,6 @@
       "timestamp": 1797604269
     },
     {
-      "title": "FBI warns of fake ‘CITA Lab’ company operating as North Korean front for blockchain attacks",
-      "link": "https://therecord.media/fbi-warns-of-fake-cita-lab-company-operating-as-north-korean-front",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "AI Security",
-      "desc": "In an alert published on Thursday evening, the FBI said North Korean hacking group TraderTraitor has used CITA Lab to “lure targets into fraudulent employment interviews and ‘code review ...",
-      "date": "Dec 18, 2026",
-      "iso_date": "2026-12-18T14:20:00+00:00",
-      "timestamp": 1797603600
-    },
-    {
       "title": "Amid Increasing Attacks, Small Businesses Need More Government Support",
       "link": "https://www.darkreading.com/cybersecurity-operations/increasing-attacks-small-businesses-government-support",
       "source": "Dark Reading",
@@ -359,18 +371,6 @@
       "date": "Dec 18, 2026",
       "iso_date": "2026-12-18T17:32:23+05:30",
       "timestamp": 1797595343
-    },
-    {
-      "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
-      "link": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
-      "source": "CISA Alerts",
-      "source_code": "CISA",
-      "badge_class": "src-cisa",
-      "tag": "Zero-Day / Exploit",
-      "desc": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-146857 Mitel MiCollab SQL Injection Vulnerab...",
-      "date": "Dec 18, 2026",
-      "iso_date": "2026-12-18T12:00:00+00:00",
-      "timestamp": 1797595200
     }
   ]
 }
