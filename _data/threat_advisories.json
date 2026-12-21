@@ -1,7 +1,7 @@
 {
   "catalog_version": "2026.12.21",
   "total_catalog_count": 24,
-  "last_updated": "2026-12-21 13:53 UTC",
+  "last_updated": "2026-12-21 23:56 UTC",
   "sources": [
     "CISA KEV (Actively Exploited)",
     "GitHub Advisory Database (GHSA Criticals)",
@@ -9,13 +9,13 @@
   ],
   "advisories": [
     {
-      "id": "CVE-2026-156317",
+      "id": "CVE-2026-70625",
       "source": "GitHub GHSA",
       "source_code": "GHSA",
       "vendor": "OpenSource",
       "product": "Package",
-      "name": "Floci 1.5.8 before 2.7.0 contains an external control of file path vulnerability in Lambda hot...",
-      "desc": "Floci 1.5.8 before 2.7.0 contains an external control of file path vulnerability in Lambda hot...",
+      "name": "Teable self-hosted 1.7.0 through 1.10.0, including release build release.2026-12-19T13-35-10Z...",
+      "desc": "Teable self-hosted 1.7.0 through 1.10.0, including release build release.2026-12-19T13-35-10Z...",
       "date": "Dec 21, 2026",
       "raw_date": "2026-12-21",
       "tag": "Critical RCE",
@@ -23,16 +23,16 @@
       "score": "CVSS 9.8",
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-w3fg-6gf8-p2gg"
+      "link": "https://github.com/advisories/GHSA-3pqf-3m4r-2mp8"
     },
     {
-      "id": "CVE-2026-156316",
+      "id": "CVE-2026-87751",
       "source": "GitHub GHSA",
       "source_code": "GHSA",
       "vendor": "OpenSource",
       "product": "Package",
-      "name": "Floci 1.5.10 before 2.7.0 contains an improper privilege management vulnerability in CodeBuild...",
-      "desc": "Floci 1.5.10 before 2.7.0 contains an improper privilege management vulnerability in CodeBuild...",
+      "name": "The WooCommerce Live Preview WordPress plugin before 3.0.0 does not validate the type or...",
+      "desc": "The WooCommerce Live Preview WordPress plugin before 3.0.0 does not validate the type or...",
       "date": "Dec 21, 2026",
       "raw_date": "2026-12-21",
       "tag": "Critical RCE",
@@ -40,16 +40,16 @@
       "score": "CVSS 9.8",
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-6hh8-wcqw-qhvm"
+      "link": "https://github.com/advisories/GHSA-5x49-qp4p-7phr"
     },
     {
-      "id": "CVE-2026-156302",
+      "id": "CVE-2026-86704",
       "source": "GitHub GHSA",
       "source_code": "GHSA",
       "vendor": "OpenSource",
       "product": "Package",
-      "name": "Securo 0.15.0 before 0.19.0 contains a stored cross-site scripting vulnerability because...",
-      "desc": "Securo 0.15.0 before 0.19.0 contains a stored cross-site scripting vulnerability because...",
+      "name": "The PasswordFree WordPress plugin before 1.1.8 does not correctly verify the login code on one of...",
+      "desc": "The PasswordFree WordPress plugin before 1.1.8 does not correctly verify the login code on one of...",
       "date": "Dec 21, 2026",
       "raw_date": "2026-12-21",
       "tag": "Critical RCE",
@@ -57,16 +57,16 @@
       "score": "CVSS 9.8",
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-9px4-mqff-wgx4"
+      "link": "https://github.com/advisories/GHSA-pg3v-fh82-j25j"
     },
     {
-      "id": "CVE-2026-156301",
+      "id": "CVE-2026-85269",
       "source": "GitHub GHSA",
       "source_code": "GHSA",
       "vendor": "OpenSource",
       "product": "Package",
-      "name": "HeadlessX before 2.2.0 contains a default credentials vulnerability where its Docker Compose...",
-      "desc": "HeadlessX before 2.2.0 contains a default credentials vulnerability where its Docker Compose...",
+      "name": "A Deserialization of Untrusted Data vulnerability in the Thrift metastore expression processing...",
+      "desc": "A Deserialization of Untrusted Data vulnerability in the Thrift metastore expression processing...",
       "date": "Dec 21, 2026",
       "raw_date": "2026-12-21",
       "tag": "Critical RCE",
@@ -74,16 +74,16 @@
       "score": "CVSS 9.8",
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-56x4-hjg6-p7hf"
+      "link": "https://github.com/advisories/GHSA-v5rv-qh2f-676x"
     },
     {
-      "id": "CVE-2026-156245",
+      "id": "CVE-2026-155815",
       "source": "GitHub GHSA",
       "source_code": "GHSA",
       "vendor": "OpenSource",
       "product": "Package",
-      "name": "A flaw has been found in TRENDnet TEW-921DAP 2.13B02/2.18B03. This affects an unknown part of the...",
-      "desc": "A flaw has been found in TRENDnet TEW-921DAP 2.13B02/2.18B03. This affects an unknown part of the...",
+      "name": "mcp-python-interpreter versions 1.2.4 through 1.2.5 contain a missing authentication...",
+      "desc": "mcp-python-interpreter versions 1.2.4 through 1.2.5 contain a missing authentication...",
       "date": "Dec 21, 2026",
       "raw_date": "2026-12-21",
       "tag": "Critical RCE",
@@ -91,16 +91,16 @@
       "score": "CVSS 9.8",
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-ch3m-6jxf-5j6g"
+      "link": "https://github.com/advisories/GHSA-c242-46m2-q4p9"
     },
     {
-      "id": "CVE-2026-156226",
+      "id": "CVE-2026-148045",
       "source": "GitHub GHSA",
       "source_code": "GHSA",
       "vendor": "OpenSource",
       "product": "Package",
-      "name": "A flaw has been found in Netis NC63 3.0.0.3327. The affected element is the function FUN_00402f84...",
-      "desc": "A flaw has been found in Netis NC63 3.0.0.3327. The affected element is the function FUN_00402f84...",
+      "name": "Buffer overflow in Dawn in Google Chrome on on Android prior to 159.0.8154.58 allowed a remote...",
+      "desc": "Buffer overflow in Dawn in Google Chrome on on Android prior to 159.0.8154.58 allowed a remote...",
       "date": "Dec 21, 2026",
       "raw_date": "2026-12-21",
       "tag": "Critical RCE",
@@ -108,16 +108,16 @@
       "score": "CVSS 9.8",
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-gc42-jf2j-7765"
+      "link": "https://github.com/advisories/GHSA-2rc2-h4r7-rrq5"
     },
     {
-      "id": "CVE-2026-156211",
+      "id": "CVE-2026-141908",
       "source": "GitHub GHSA",
       "source_code": "GHSA",
       "vendor": "OpenSource",
       "product": "Package",
-      "name": "A vulnerability has been found in TOTOLINK X5000R 9.1.0cu.2350_B20230313/9.1.0cu.2415_B20250515....",
-      "desc": "A vulnerability has been found in TOTOLINK X5000R 9.1.0cu.2350_B20230313/9.1.0cu.2415_B20250515....",
+      "name": "Use after free in FedCM in Google Chrome prior to 158.0.8127.107 allowed a remote attacker...",
+      "desc": "Use after free in FedCM in Google Chrome prior to 158.0.8127.107 allowed a remote attacker...",
       "date": "Dec 21, 2026",
       "raw_date": "2026-12-21",
       "tag": "Critical RCE",
@@ -125,16 +125,16 @@
       "score": "CVSS 9.8",
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-wcjj-cg6r-44wp"
+      "link": "https://github.com/advisories/GHSA-575w-jwf6-wq8r"
     },
     {
-      "id": "CVE-2026-156212",
+      "id": "CVE-2026-141887",
       "source": "GitHub GHSA",
       "source_code": "GHSA",
       "vendor": "OpenSource",
       "product": "Package",
-      "name": "A vulnerability was found in TOTOLINK A7100RU up to 7.4cu.2313_B20191024. Affected by this issue...",
-      "desc": "A vulnerability was found in TOTOLINK A7100RU up to 7.4cu.2313_B20191024. Affected by this issue...",
+      "name": "Improper state validation in ANGLE in Google Chrome on on Android prior to 158.0.8127.107 allowed...",
+      "desc": "Improper state validation in ANGLE in Google Chrome on on Android prior to 158.0.8127.107 allowed...",
       "date": "Dec 21, 2026",
       "raw_date": "2026-12-21",
       "tag": "Critical RCE",
@@ -142,16 +142,16 @@
       "score": "CVSS 9.8",
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-3hxj-53vx-69x7"
+      "link": "https://github.com/advisories/GHSA-29xq-mjrm-mp43"
     },
     {
-      "id": "CVE-2026-156196",
+      "id": "CVE-2026-141898",
       "source": "GitHub GHSA",
       "source_code": "GHSA",
       "vendor": "OpenSource",
       "product": "Package",
-      "name": "A security vulnerability has been detected in TOTOLINK A720R 4.1.5cu.532_B20210610. The affected...",
-      "desc": "A security vulnerability has been detected in TOTOLINK A720R 4.1.5cu.532_B20210610. The affected...",
+      "name": "Use after free in FileSystem in Google Chrome prior to 158.0.8127.107 allowed a remote attacker...",
+      "desc": "Use after free in FileSystem in Google Chrome prior to 158.0.8127.107 allowed a remote attacker...",
       "date": "Dec 21, 2026",
       "raw_date": "2026-12-21",
       "tag": "Critical RCE",
@@ -159,16 +159,16 @@
       "score": "CVSS 9.8",
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-5rrr-59fw-mq5q"
+      "link": "https://github.com/advisories/GHSA-rrhj-vhwx-3wq9"
     },
     {
-      "id": "CVE-2026-91976",
+      "id": "CVE-2026-141844",
       "source": "GitHub GHSA",
       "source_code": "GHSA",
       "vendor": "OpenSource",
       "product": "Package",
-      "name": "Xen Orchestra xo-server-auth-ldap before 0.10.14 contains an authentication bypass vulnerability...",
-      "desc": "Xen Orchestra xo-server-auth-ldap before 0.10.14 contains an authentication bypass vulnerability...",
+      "name": "Use after free in QUIC in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote...",
+      "desc": "Use after free in QUIC in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote...",
       "date": "Dec 21, 2026",
       "raw_date": "2026-12-21",
       "tag": "Critical RCE",
@@ -176,16 +176,16 @@
       "score": "CVSS 9.8",
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-rqqc-2x3p-fqf4"
+      "link": "https://github.com/advisories/GHSA-v7q3-2qxh-5r94"
     },
     {
-      "id": "CVE-2026-91974",
+      "id": "CVE-2026-141825",
       "source": "GitHub GHSA",
       "source_code": "GHSA",
       "vendor": "OpenSource",
       "product": "Package",
-      "name": "xoa-updater before 0.53.0, the Xen Orchestra Appliance update service, lacks authentication on...",
-      "desc": "xoa-updater before 0.53.0, the Xen Orchestra Appliance update service, lacks authentication on...",
+      "name": "Out of bounds write in Tint in Google Chrome on on Mac prior to 158.0.8127.107 allowed a remote...",
+      "desc": "Out of bounds write in Tint in Google Chrome on on Mac prior to 158.0.8127.107 allowed a remote...",
       "date": "Dec 21, 2026",
       "raw_date": "2026-12-21",
       "tag": "Critical RCE",
@@ -193,24 +193,24 @@
       "score": "CVSS 9.8",
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-7qfq-hcwq-pmcj"
+      "link": "https://github.com/advisories/GHSA-v55r-rc46-9prw"
     },
     {
-      "id": "CVE-2026-156192",
+      "id": "CVE-2026-141874",
       "source": "GitHub GHSA",
       "source_code": "GHSA",
       "vendor": "OpenSource",
       "product": "Package",
-      "name": "A security flaw has been discovered in Symetrix Edge Audio DSP 1.26. This issue affects the...",
-      "desc": "A security flaw has been discovered in Symetrix Edge Audio DSP 1.26. This issue affects the...",
-      "date": "Dec 20, 2026",
-      "raw_date": "2026-12-20",
+      "name": "Use after free in Views in Google Chrome on on Windows prior to 158.0.8127.107 allowed a remote...",
+      "desc": "Use after free in Views in Google Chrome on on Windows prior to 158.0.8127.107 allowed a remote...",
+      "date": "Dec 21, 2026",
+      "raw_date": "2026-12-21",
       "tag": "Critical RCE",
       "severity": "HIGH",
       "score": "CVSS 9.8",
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-mhhv-643g-5qv7"
+      "link": "https://github.com/advisories/GHSA-jr3v-c6v8-mjrx"
     },
     {
       "id": "CVE-2026-152070",
