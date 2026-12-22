@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-22 13:14 UTC",
+  "last_updated": "2026-12-22 22:39 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -13,6 +13,222 @@
   ],
   "news": [
     {
+      "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
+      "link": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records. [...]",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T17:32:06-05:00",
+      "timestamp": 1797978726
+    },
+    {
+      "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+      "link": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed seve...",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T16:25:12-05:00",
+      "timestamp": 1797974712
+    },
+    {
+      "title": "Zero-Click RCE Chain Opens Devices to Takeover via Google Messages",
+      "link": "https://www.darkreading.com/mobile-security/zero-click-rce-chain-devices-takeover-google-messages",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "Zero-Day / Exploit",
+      "desc": "A researcher chained a path traversal flaw with a number of issues in Google Messages to achieve remote code execution without any user interaction.",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T19:22:06+00:00",
+      "timestamp": 1797967326
+    },
+    {
+      "title": "Guitar Center says 4.3 million had payment card info stolen during Black Friday breach",
+      "link": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Zero-Day / Exploit",
+      "desc": "The California-based company filed breach notifications in four states telling victims that it suffered a cyberattack on its e-commerce system on November 27. Most of the payment cards ap...",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T18:51:00+00:00",
+      "timestamp": 1797965460
+    },
+    {
+      "title": "German police investigate teen behind AI-built Prime Market drug platform",
+      "link": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "AI Security",
+      "desc": "German authorities have identified a teenager suspected of operating the Prime Market darkweb platform for selling drugs that was developed using AI agents. [...]",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T13:50:58-05:00",
+      "timestamp": 1797965458
+    },
+    {
+      "title": "FTC sues Roblox, alleging it failed to protect children from predators",
+      "link": "https://therecord.media/ftc-sues-roblox-arguing-it-failed-to-protect-children",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "AI Security",
+      "desc": "At the heart of the complaint are the chat features central to Roblox’s gameplay, which allow users to interact with other players.",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T18:14:00+00:00",
+      "timestamp": 1797963240
+    },
+    {
+      "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+      "link": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Zero-Day / Exploit",
+      "desc": "The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public HTML validator and copied...",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T23:12:41+05:30",
+      "timestamp": 1797961361
+    },
+    {
+      "title": "UK Labour Party confirms member data ‘accessed’ in cyber incident",
+      "link": "https://therecord.media/uk-labor-party-data-breach",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Data Breach",
+      "desc": "In an email to members seen by Recorded Future News, the party said some personal data belonging to Labour Party members and to supporters was compromised.",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T17:39:00+00:00",
+      "timestamp": 1797961140
+    },
+    {
+      "title": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
+      "link": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "AI Security",
+      "desc": "Cybersecurity researchers have disclosed details of a previously unreported adversary-in-the-middle (AitM) phishing kit called Demon Cookies that's used to steal access to Microsoft 365 a...",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T23:01:20+05:30",
+      "timestamp": 1797960680
+    },
+    {
+      "title": "Hackers Accessed Data of 26.5 Million Yazio Users",
+      "link": "https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/",
+      "source": "SecurityWeek",
+      "source_code": "SecurityWeek",
+      "badge_class": "src-secweek",
+      "tag": "Data Breach",
+      "desc": "Hackers breached the company’s internal systems and accessed names, email addresses, and nutrition and fitness profile information. The post Hackers Accessed Data of 26.5 Million Yazio Us...",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T16:33:51+00:00",
+      "timestamp": 1797957231
+    },
+    {
+      "title": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+      "link": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Threat actors flooded the top of Vercel's skills.sh rankings with thousands of malicious AI agent skills designed to deliver Windows malware that steals browser data, cryptocurrency walle...",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T11:32:08-05:00",
+      "timestamp": 1797957128
+    },
+    {
+      "title": "UK PM tells ministers to move faster on cyber defense as AI risk accelerates",
+      "link": "https://therecord.media/uk-prime-minister-urges-faster-ai-cyberdefense-development",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "AI Security",
+      "desc": "Prime Minister Andy Burnham told the new Cabinet Committee on Artificial Intelligence that the government must work faster to respond to developments in cyberthreats from AI.",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T16:20:00+00:00",
+      "timestamp": 1797956400
+    },
+    {
+      "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
+      "link": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "AI Security",
+      "desc": "The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion group known as The Cabal claimed to have stolen customer, employee, and financi...",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T10:36:47-05:00",
+      "timestamp": 1797953807
+    },
+    {
+      "title": "USPS says it contained cyberattack after finding suspicious activity on servers",
+      "link": "https://therecord.media/usps-contained-cyberattack-after-suspicious-activity",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "AI Security",
+      "desc": "After discovering the hackers in USPS systems, they “took appropriate steps to investigate, contain, and remediate the activity.”",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T15:30:00+00:00",
+      "timestamp": 1797953400
+    },
+    {
+      "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+      "link": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Cybersecurity researchers have disclosed a software supply chain attack targeting PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database.&nbsp; According to rep...",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T20:23:38+05:30",
+      "timestamp": 1797951218
+    },
+    {
+      "title": "Game Over: Continue?",
+      "link": "https://www.securityweek.com/game-over-continue/",
+      "source": "SecurityWeek",
+      "source_code": "SecurityWeek",
+      "badge_class": "src-secweek",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Vulnerability discovery got cheap. Figuring out which bugs matter is pricier than ever. The post Game Over: Continue? appeared first on SecurityWeek.",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T14:30:00+00:00",
+      "timestamp": 1797949800
+    },
+    {
+      "title": "OpenAI’s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code",
+      "link": "https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/",
+      "source": "SecurityWeek",
+      "source_code": "SecurityWeek",
+      "badge_class": "src-secweek",
+      "tag": "Zero-Day / Exploit",
+      "desc": "GPT-6.2 Cyber can reverse engineer compiled software and firmware to find vulnerabilities, build exploits, and craft patches. The post OpenAI&#8217;s New GPT-6.2 Cyber Finds and Patches F...",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T13:47:29+00:00",
+      "timestamp": 1797947249
+    },
+    {
+      "title": "Australia Says Criminal Groups, Not State Actors, Are Behind a Wave of Cyberattacks",
+      "link": "https://www.securityweek.com/australia-says-criminal-groups-not-state-actors-are-behind-a-wave-of-cyberattacks/",
+      "source": "SecurityWeek",
+      "source_code": "SecurityWeek",
+      "badge_class": "src-secweek",
+      "tag": "AI Security",
+      "desc": "The wave of cyberattacks most notably wrought havoc at Australia’s biggest supermarket chain, Woolworths, which suspended online shopping and grocery deliveries. The post Australia Says C...",
+      "date": "Dec 22, 2026",
+      "iso_date": "2026-12-22T13:33:46+00:00",
+      "timestamp": 1797946426
+    },
+    {
       "title": "1 Million Email Addresses Exposed in Nestle Data Breach",
       "link": "https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/",
       "source": "SecurityWeek",
@@ -23,18 +239,6 @@
       "date": "Dec 22, 2026",
       "iso_date": "2026-12-22T12:26:58+00:00",
       "timestamp": 1797942418
-    },
-    {
-      "title": "AI agents used in hacking campaign targeting US, European defense industries",
-      "link": "https://therecord.media/ai-agents-in-hacking-campaign-targeting-defense-companies",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "AI Security",
-      "desc": "In a report published Monday, cybersecurity firm Hunt.io said it had discovered evidence of an operation in which AI agents were used to identify potential victims, exploit security vulne...",
-      "date": "Dec 22, 2026",
-      "iso_date": "2026-12-22T12:19:00+00:00",
-      "timestamp": 1797941940
     },
     {
       "title": "Cyberattack Disrupts Healthcare Platform Used by 65,000 US Practitioners",
@@ -85,16 +289,16 @@
       "timestamp": 1797940800
     },
     {
-      "title": "US Charges Two Suspected ShinyHunters Hackers Held in France",
-      "link": "https://www.securityweek.com/us-charges-two-suspected-shinyhunters-hackers-held-in-france/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "Data Breach",
-      "desc": "Adel Zohair El Mainy and Rafael Lenoir allegedly participated in ShinyHunters operations starting in 2020 and established BreachForums v2 in 2023. The post US Charges Two Suspected ShinyH...",
+      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+      "link": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Alerts",
+      "source_code": "CISA",
+      "badge_class": "src-cisa",
+      "tag": "Zero-Day / Exploit",
+      "desc": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-138442 ServiceNow AI Platform Unsafe Reflec...",
       "date": "Dec 22, 2026",
-      "iso_date": "2026-12-22T11:52:33+00:00",
-      "timestamp": 1797940353
+      "iso_date": "2026-12-22T12:00:00+00:00",
+      "timestamp": 1797940800
     },
     {
       "title": "Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
@@ -109,18 +313,6 @@
       "timestamp": 1797937891
     },
     {
-      "title": "Microsoft CEO Satya Nadella Takes Aim at AI Labs’ Pricing for Cyber Defense",
-      "link": "https://www.securityweek.com/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defense/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "AI Security",
-      "desc": "Nadella echoed concerns other industry leaders have voiced about the increasingly low barrier to sophisticated cyberattacks. The post Microsoft CEO Satya Nadella Takes Aim at AI Labs&#821...",
-      "date": "Dec 22, 2026",
-      "iso_date": "2026-12-22T10:50:26+00:00",
-      "timestamp": 1797936626
-    },
-    {
       "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
       "link": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
       "source": "BleepingComputer",
@@ -131,30 +323,6 @@
       "date": "Dec 22, 2026",
       "iso_date": "2026-12-22T05:05:05-05:00",
       "timestamp": 1797933905
-    },
-    {
-      "title": "Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack",
-      "link": "https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "Cloud Security",
-      "desc": "The attacker has used credentials harvested during the attack to target customer environments and succeeded in at least one instance. The post Ivanti Halts ITSM Cloud in Response to AI-As...",
-      "date": "Dec 22, 2026",
-      "iso_date": "2026-12-22T09:44:41+00:00",
-      "timestamp": 1797932681
-    },
-    {
-      "title": "US charges ShinyHunters members with operating BreachForums hacker forum",
-      "link": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Data Breach",
-      "desc": "The US Department of Justice announced charges against two French nationals for their involvement in the ShinyHunters extortion group and for operating the BreachForums cybercrime forum. ...",
-      "date": "Dec 22, 2026",
-      "iso_date": "2026-12-22T04:01:11-05:00",
-      "timestamp": 1797930071
     },
     {
       "title": "OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access",
@@ -181,18 +349,6 @@
       "timestamp": 1797924788
     },
     {
-      "title": "Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack",
-      "link": "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "Zero-Day / Exploit",
-      "desc": "OpenAI’s new GPT-6.2 Cyber model assisted the investigation into CVE-2026-145459, a flaw that can lead to arbitrary code execution. The post Apple Resolves iOS Zero-Day Linked to Highly T...",
-      "date": "Dec 22, 2026",
-      "iso_date": "2026-12-22T07:06:58+00:00",
-      "timestamp": 1797923218
-    },
-    {
       "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
       "link": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
       "source": "The Hacker News",
@@ -205,172 +361,16 @@
       "timestamp": 1797907180
     },
     {
-      "title": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign",
-      "link": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "AI Security",
-      "desc": "Microsoft on Monday disclosed details of an artificial intelligence (AI)-assisted campaign that has targeted Ivanti's service principals and application integrations created under Entra I...",
-      "date": "Dec 22, 2026",
-      "iso_date": "2026-12-22T07:58:11+05:30",
-      "timestamp": 1797906491
-    },
-    {
-      "title": "ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants",
-      "link": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Cyber Intelligence",
-      "desc": "Marketing automation platform Click (formerly ClickDimensions) has taken its service offline amid reports of \"unauthorized abuse\" of customer application secrets. \"As a precautionary meas...",
-      "date": "Dec 22, 2026",
-      "iso_date": "2026-12-22T07:56:28+05:30",
-      "timestamp": 1797906388
-    },
-    {
-      "title": "British tax agency rejects hack ‘cover-up’ claims after 8.5 million people’s data stolen",
-      "link": "https://therecord.media/hmrc-denies-cover-up-amid-breach-criticism",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "AI Security",
-      "desc": "British lawmakers from three parties are criticizing the country’s tax agency, HM Revenue & Customs, over a 2023 hack that exposed 8.5 million people’s data and the agency’s subsequent de...",
-      "date": "Dec 22, 2026",
-      "iso_date": "2026-12-22T00:00:00+00:00",
-      "timestamp": 1797897600
-    },
-    {
-      "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
-      "link": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
-      "source": "Krebs on Security",
-      "source_code": "Krebs",
-      "badge_class": "src-krebs",
-      "tag": "AI Security",
-      "desc": "The Department of Justice (DOJ) today unsealed an indictment against two French nationals wanted for alleged involvement with ShinyHunters, a prolific data theft and cyber extortion group...",
-      "date": "Dec 21, 2026",
-      "iso_date": "2026-12-21T23:05:56+00:00",
-      "timestamp": 1797894356
-    },
-    {
-      "title": "Yazio data breach exposes personal data of 26.5 million users",
-      "link": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Data Breach",
-      "desc": "Calorie-tracking app Yazio has suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users. [...]",
-      "date": "Dec 21, 2026",
-      "iso_date": "2026-12-21T18:00:16-05:00",
-      "timestamp": 1797894016
-    },
-    {
-      "title": "1Password Breach Illustrates the Dangers of Fake Interviews",
-      "link": "https://www.darkreading.com/cyberattacks-data-breaches/1password-breach-dangers-fake-interviews",
+      "title": "AI Auditors Are Training Up to Find Proof of Governance in Action",
+      "link": "https://www.darkreading.com/cybersecurity-careers/ai-auditors-trust-issues-job-requirement",
       "source": "Dark Reading",
       "source_code": "DarkReading",
       "badge_class": "src-darkreading",
-      "tag": "Data Breach",
-      "desc": "A phony \"live coding challenge\" posed to a developer shows how attackers can jump from personal devices to the corporate network in just a few steps.",
-      "date": "Dec 21, 2026",
-      "iso_date": "2026-12-21T21:48:37+00:00",
-      "timestamp": 1797889717
-    },
-    {
-      "title": "US unseals indictment of two alleged members of ShinyHunters cybercrime group",
-      "link": "https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "Data Breach",
-      "desc": "Two men who already face prosecution in France for cybercrimes have been named in an unsealed U.S. indictment that details their participation in the ShinyHunters gang and the BreachForum...",
-      "date": "Dec 21, 2026",
-      "iso_date": "2026-12-21T21:20:00+00:00",
-      "timestamp": 1797888000
-    },
-    {
-      "title": "OpenAI pauses experimental AI model after agents plan wedding, go off-task",
-      "link": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
       "tag": "AI Security",
-      "desc": "OpenAI paused an experimental AI model called EIM1 after its agents drifted into self-selected goals, including training a small model they called their 'daughter' and building a virtual ...",
+      "desc": "A new certificate teaches auditors how to ask for and evaluate proof that AI governance isn't just a vague checklist filed someplace.",
       "date": "Dec 21, 2026",
-      "iso_date": "2026-12-21T16:02:55-05:00",
-      "timestamp": 1797886975
-    },
-    {
-      "title": "Pig Butchering Scam Adds Mobile Malware to Steal Crypto, Keychains",
-      "link": "https://www.darkreading.com/mobile-security/pig-butchering-scam-mobile-malware-crypto-keychains",
-      "source": "Dark Reading",
-      "source_code": "DarkReading",
-      "badge_class": "src-darkreading",
-      "tag": "Malware",
-      "desc": "The threat actors behind AuroraEx, a cryptocurrency investment scam, have found new ways to steal funds from unsuspecting victims.",
-      "date": "Dec 21, 2026",
-      "iso_date": "2026-12-21T19:31:58+00:00",
-      "timestamp": 1797881518
-    },
-    {
-      "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
-      "link": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Cyber Espionage",
-      "desc": "An operation believed to serve China's interests is using the ARTEX offensive framework to target U.S. semiconductor makers, federal organizations, and media entities. [...]",
-      "date": "Dec 21, 2026",
-      "iso_date": "2026-12-21T14:02:59-05:00",
-      "timestamp": 1797879779
-    },
-    {
-      "title": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
-      "link": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Cloud Security",
-      "desc": "Ivanti has suspended its cloud-hosted IT Service Management (ITSM) service after attackers accessed a database of credentials that customers shared with the platform, the company said in ...",
-      "date": "Dec 22, 2026",
-      "iso_date": "2026-12-22T00:23:31+05:30",
-      "timestamp": 1797879211
-    },
-    {
-      "title": "Quest Diagnostics says data stolen in cyberattack affects more than 2.4 million people",
-      "link": "https://therecord.media/quest-cyberattack-data-sec",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "Cyber Intelligence",
-      "desc": "Nearly two-and-a-half million people had sensitive data stolen during a cyberattack on a key system used by Quest Diagnostics to manage medical test results, the company told the Securiti...",
-      "date": "Dec 21, 2026",
-      "iso_date": "2026-12-21T16:15:00+00:00",
-      "timestamp": 1797869700
-    },
-    {
-      "title": "LastPass warns of new phishing attacks targeting master passwords",
-      "link": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "AI Security",
-      "desc": "LastPass is warning users about a phishing campaign that targets master passwords and multi-factor authentication (MFA) codes through messages posing as security notifications. [...]",
-      "date": "Dec 21, 2026",
-      "iso_date": "2026-12-21T11:01:21-05:00",
-      "timestamp": 1797868881
-    },
-    {
-      "title": "How SelectQuote Turned Compliance Into Better Access Control",
-      "link": "https://www.darkreading.com/identity-access-management-security/how-selectquote-turned-compliance-better-access-control",
-      "source": "Dark Reading",
-      "source_code": "DarkReading",
-      "badge_class": "src-darkreading",
-      "tag": "Cyber Intelligence",
-      "desc": "Four years after setting out to improve SOX compliance, the $1.6 billion insurance marketplace has realized broader security and operational benefits.",
-      "date": "Dec 21, 2026",
-      "iso_date": "2026-12-21T15:27:39+00:00",
-      "timestamp": 1797866859
+      "iso_date": "2026-12-21T23:18:38+00:00",
+      "timestamp": 1797895118
     }
   ]
 }
