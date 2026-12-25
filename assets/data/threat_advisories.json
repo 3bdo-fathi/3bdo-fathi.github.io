@@ -1,13 +1,30 @@
 {
-  "catalog_version": "2026.12.24",
+  "catalog_version": "2026.12.25",
   "total_catalog_count": 24,
-  "last_updated": "2026-12-24 22:22 UTC",
+  "last_updated": "2026-12-25 03:58 UTC",
   "sources": [
     "CISA KEV (Actively Exploited)",
     "GitHub Advisory Database (GHSA Criticals)",
     "NIST NVD"
   ],
   "advisories": [
+    {
+      "id": "CVE-2026-159640",
+      "source": "GitHub GHSA",
+      "source_code": "GHSA",
+      "vendor": "OpenSource",
+      "product": "Package",
+      "name": "Dokploy 0.28.0 before 0.31.0 contains an OS command injection and path traversal vulnerability in...",
+      "desc": "Dokploy 0.28.0 before 0.31.0 contains an OS command injection and path traversal vulnerability in...",
+      "date": "Dec 25, 2026",
+      "raw_date": "2026-12-25",
+      "tag": "Critical RCE",
+      "severity": "HIGH",
+      "score": "CVSS 9.8",
+      "trend": "▲ SURGE",
+      "trend_class": "trend-warning",
+      "link": "https://github.com/advisories/GHSA-8xp2-6jc7-f5f8"
+    },
     {
       "id": "CVE-2026-159580",
       "source": "GitHub GHSA",
@@ -194,23 +211,6 @@
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
       "link": "https://github.com/advisories/GHSA-87wm-3p36-4xcw"
-    },
-    {
-      "id": "CVE-2026-128953",
-      "source": "GitHub GHSA",
-      "source_code": "GHSA",
-      "vendor": "OpenSource",
-      "product": "Package",
-      "name": "Dell System Update, versions prior to 2.3.0.2, contains an Improper Limitation of a Pathname to a...",
-      "desc": "Dell System Update, versions prior to 2.3.0.2, contains an Improper Limitation of a Pathname to a...",
-      "date": "Dec 24, 2026",
-      "raw_date": "2026-12-24",
-      "tag": "Critical RCE",
-      "severity": "HIGH",
-      "score": "CVSS 9.8",
-      "trend": "▲ SURGE",
-      "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-hj65-j5jq-33qh"
     },
     {
       "id": "CVE-2026-156442",
