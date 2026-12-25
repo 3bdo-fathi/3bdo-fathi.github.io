@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-25 03:58 UTC",
+  "last_updated": "2026-12-25 13:04 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,78 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
+      "link": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
+      "source": "SecurityWeek",
+      "source_code": "SecurityWeek",
+      "badge_class": "src-secweek",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Other noteworthy stories that might have slipped under the radar: USPS cyber incident, Chinese espionage targets The Intercept, MOTT.ADB botnet targets Android devices. The post In Other ...",
+      "date": "Dec 25, 2026",
+      "iso_date": "2026-12-25T12:33:46+00:00",
+      "timestamp": 1798202026
+    },
+    {
+      "title": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+      "link": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Malware",
+      "desc": "Cybersecurity researchers have identified a new generation of a backdoor called BLINDINGCAN that has been put to use by the North Korea-linked Lazarus Group (aka Hidden Cobra), targeting ...",
+      "date": "Dec 25, 2026",
+      "iso_date": "2026-12-25T15:31:01+05:30",
+      "timestamp": 1798192861
+    },
+    {
+      "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+      "link": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "AI Security",
+      "desc": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted...",
+      "date": "Dec 25, 2026",
+      "iso_date": "2026-12-25T14:45:38+05:30",
+      "timestamp": 1798190138
+    },
+    {
+      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+      "link": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Zero-Day / Exploit",
+      "desc": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security...",
+      "date": "Dec 25, 2026",
+      "iso_date": "2026-12-25T12:23:34+05:30",
+      "timestamp": 1798181614
+    },
+    {
+      "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+      "link": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Data Breach",
+      "desc": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outsi...",
+      "date": "Dec 25, 2026",
+      "iso_date": "2026-12-25T11:39:38+05:30",
+      "timestamp": 1798178978
+    },
+    {
+      "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+      "link": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Malware",
+      "desc": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification...",
+      "date": "Dec 25, 2026",
+      "iso_date": "2026-12-25T11:16:28+05:30",
+      "timestamp": 1798177588
+    },
     {
       "title": "Singapore healthcare data breach impacts 1.1 million people",
       "link": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
@@ -193,30 +265,6 @@
       "timestamp": 1798104600
     },
     {
-      "title": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
-      "link": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "AI Security",
-      "desc": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model inf...",
-      "date": "Dec 24, 2026",
-      "iso_date": "2026-12-24T14:54:19+05:30",
-      "timestamp": 1798104259
-    },
-    {
-      "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
-      "link": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security fl...",
-      "date": "Dec 24, 2026",
-      "iso_date": "2026-12-24T14:54:16+05:30",
-      "timestamp": 1798104256
-    },
-    {
       "title": "Palo Alto Networks to Acquire Terra Security in Reported $500 Million Deal",
       "link": "https://www.securityweek.com/palo-alto-networks-to-acquire-terra-security-in-reported-500-million-deal/",
       "source": "SecurityWeek",
@@ -229,18 +277,6 @@
       "timestamp": 1798102793
     },
     {
-      "title": "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
-      "link": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An...",
-      "date": "Dec 24, 2026",
-      "iso_date": "2026-12-24T12:02:03+05:30",
-      "timestamp": 1798093923
-    },
-    {
       "title": "Open Source Projects Fix 21,000 Issues Reported by Anthropic’s AI Scanner",
       "link": "https://www.securityweek.com/open-source-projects-fix-21000-issues-reported-by-anthropics-ai-scanner/",
       "source": "SecurityWeek",
@@ -251,18 +287,6 @@
       "date": "Dec 24, 2026",
       "iso_date": "2026-12-24T06:29:15+00:00",
       "timestamp": 1798093755
-    },
-    {
-      "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
-      "link": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited V...",
-      "date": "Dec 24, 2026",
-      "iso_date": "2026-12-24T11:18:28+05:30",
-      "timestamp": 1798091308
     },
     {
       "title": "F5 Bets Agent Intent Will Become a Critical Security Control",
@@ -337,18 +361,6 @@
       "timestamp": 1798056000
     },
     {
-      "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
-      "link": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner sinc...",
-      "date": "Dec 24, 2026",
-      "iso_date": "2026-12-24T01:06:16+05:30",
-      "timestamp": 1798054576
-    },
-    {
       "title": "Healthcare Gets New AI-Focused Playbooks",
       "link": "https://www.darkreading.com/cybersecurity-operations/healthcare-new-ai-playbooks",
       "source": "Dark Reading",
@@ -359,18 +371,6 @@
       "date": "Dec 23, 2026",
       "iso_date": "2026-12-23T18:49:38+00:00",
       "timestamp": 1798051778
-    },
-    {
-      "title": "W3C resets all account passwords after hackers breach its systems",
-      "link": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code. [...]",
-      "date": "Dec 23, 2026",
-      "iso_date": "2026-12-23T13:33:14-05:00",
-      "timestamp": 1798050794
     }
   ]
 }
