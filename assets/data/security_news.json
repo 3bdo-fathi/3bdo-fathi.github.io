@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-25 13:04 UTC",
+  "last_updated": "2026-12-25 22:20 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,54 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+      "link": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "AI Security",
+      "desc": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure...",
+      "date": "Dec 25, 2026",
+      "iso_date": "2026-12-25T23:58:52+05:30",
+      "timestamp": 1798223332
+    },
+    {
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "link": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash ...",
+      "date": "Dec 25, 2026",
+      "iso_date": "2026-12-25T22:49:21+05:30",
+      "timestamp": 1798219161
+    },
+    {
+      "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+      "link": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the databas...",
+      "date": "Dec 25, 2026",
+      "iso_date": "2026-12-25T21:23:47+05:30",
+      "timestamp": 1798214027
+    },
+    {
+      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "link": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Malware",
+      "desc": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileg...",
+      "date": "Dec 25, 2026",
+      "iso_date": "2026-12-25T10:21:32-05:00",
+      "timestamp": 1798212092
+    },
     {
       "title": "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
       "link": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
@@ -97,18 +145,6 @@
       "timestamp": 1798144545
     },
     {
-      "title": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
-      "link": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it descri...",
-      "date": "Dec 24, 2026",
-      "iso_date": "2026-12-24T21:32:30+05:30",
-      "timestamp": 1798128150
-    },
-    {
       "title": "Pentagon turns to private sector to bolster offensive cyber capabilities",
       "link": "https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking",
       "source": "The Record",
@@ -131,30 +167,6 @@
       "date": "Dec 24, 2026",
       "iso_date": "2026-12-24T14:30:00+00:00",
       "timestamp": 1798122600
-    },
-    {
-      "title": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
-      "link": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Malware",
-      "desc": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans mo...",
-      "date": "Dec 24, 2026",
-      "iso_date": "2026-12-24T19:39:37+05:30",
-      "timestamp": 1798121377
-    },
-    {
-      "title": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories",
-      "link": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "AI Security",
-      "desc": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line s...",
-      "date": "Dec 24, 2026",
-      "iso_date": "2026-12-24T19:36:20+05:30",
-      "timestamp": 1798121180
     },
     {
       "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
@@ -359,18 +371,6 @@
       "date": "Dec 23, 2026",
       "iso_date": "2026-12-23T20:00:00+00:00",
       "timestamp": 1798056000
-    },
-    {
-      "title": "Healthcare Gets New AI-Focused Playbooks",
-      "link": "https://www.darkreading.com/cybersecurity-operations/healthcare-new-ai-playbooks",
-      "source": "Dark Reading",
-      "source_code": "DarkReading",
-      "badge_class": "src-darkreading",
-      "tag": "AI Security",
-      "desc": "Two new playbooks from the Coalition for Health AI aim to help healthcare organizations defend against AI attacks and strengthen security operations.",
-      "date": "Dec 23, 2026",
-      "iso_date": "2026-12-23T18:49:38+00:00",
-      "timestamp": 1798051778
     }
   ]
 }
