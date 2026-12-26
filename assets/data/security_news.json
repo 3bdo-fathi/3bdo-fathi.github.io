@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-26 12:10 UTC",
+  "last_updated": "2026-12-26 21:14 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,42 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "link": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline....",
+      "date": "Dec 26, 2026",
+      "iso_date": "2026-12-26T11:49:38-05:00",
+      "timestamp": 1798303778
+    },
+    {
+      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "link": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Zero-Day / Exploit",
+      "desc": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 millio...",
+      "date": "Dec 26, 2026",
+      "iso_date": "2026-12-26T10:32:34-05:00",
+      "timestamp": 1798299154
+    },
+    {
+      "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+      "link": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Cyber Intelligence",
+      "desc": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHun...",
+      "date": "Dec 26, 2026",
+      "iso_date": "2026-12-26T09:31:40-05:00",
+      "timestamp": 1798295500
+    },
     {
       "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
       "link": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
@@ -253,18 +289,6 @@
       "timestamp": 1798109425
     },
     {
-      "title": "MongoDB warns of critical flaw enabling admin password resets",
-      "link": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges. [...]",
-      "date": "Dec 24, 2026",
-      "iso_date": "2026-12-24T04:49:51-05:00",
-      "timestamp": 1798105791
-    },
-    {
       "title": "SpaceX confirms it imposed speed limit that cut off Ukrainian drones, two months after Musk pointed to Washington",
       "link": "https://therecord.media/spacex-confirms-it-imposed-ukraine-starlink-limits",
       "source": "The Record",
@@ -323,30 +347,6 @@
       "date": "Dec 23, 2026",
       "iso_date": "2026-12-23T21:25:00+00:00",
       "timestamp": 1798061100
-    },
-    {
-      "title": "Casio says Yotpo breach exposed 1.35 million customer records",
-      "link": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Data Breach",
-      "desc": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers. [...]",
-      "date": "Dec 23, 2026",
-      "iso_date": "2026-12-23T15:56:29-05:00",
-      "timestamp": 1798059389
-    },
-    {
-      "title": "Australian agencies pause online services over holidays to thwart hackers",
-      "link": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Cyber Intelligence",
-      "desc": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution. [...]",
-      "date": "Dec 23, 2026",
-      "iso_date": "2026-12-23T15:19:22-05:00",
-      "timestamp": 1798057162
     },
     {
       "title": "Carnegie Mellon, Duke Face AI-Assisted Cyberattacks",
