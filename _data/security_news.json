@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-25 22:20 UTC",
+  "last_updated": "2026-12-26 03:56 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,18 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
+      "link": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Zero-Day / Exploit",
+      "desc": "A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled finan...",
+      "date": "Dec 26, 2026",
+      "iso_date": "2026-12-26T03:40:54+05:30",
+      "timestamp": 1798236654
+    },
     {
       "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
       "link": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
@@ -119,18 +131,6 @@
       "date": "Dec 25, 2026",
       "iso_date": "2026-12-25T11:39:38+05:30",
       "timestamp": 1798178978
-    },
-    {
-      "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
-      "link": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Malware",
-      "desc": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification...",
-      "date": "Dec 25, 2026",
-      "iso_date": "2026-12-25T11:16:28+05:30",
-      "timestamp": 1798177588
     },
     {
       "title": "Singapore healthcare data breach impacts 1.1 million people",
