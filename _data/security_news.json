@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-27 12:24 UTC",
+  "last_updated": "2026-12-27 21:43 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,30 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "Vodafone data breach exposes banking details of some UK customers",
+      "link": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]",
+      "date": "Dec 27, 2026",
+      "iso_date": "2026-12-27T11:40:59-05:00",
+      "timestamp": 1798389659
+    },
+    {
+      "title": "Rogers warns of data breach impacting internet and TV customers",
+      "link": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]",
+      "date": "Dec 27, 2026",
+      "iso_date": "2026-12-27T10:37:46-05:00",
+      "timestamp": 1798385866
+    },
     {
       "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
       "link": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
@@ -229,18 +253,6 @@
       "timestamp": 1798120833
     },
     {
-      "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
-      "link": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. [...]",
-      "date": "Dec 24, 2026",
-      "iso_date": "2026-12-24T08:02:50-05:00",
-      "timestamp": 1798117370
-    },
-    {
       "title": "CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days",
       "link": "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/",
       "source": "SecurityWeek",
@@ -275,18 +287,6 @@
       "date": "Dec 24, 2026",
       "iso_date": "2026-12-24T12:19:04+00:00",
       "timestamp": 1798114744
-    },
-    {
-      "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
-      "link": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid c...",
-      "date": "Dec 24, 2026",
-      "iso_date": "2026-12-24T05:50:25-05:00",
-      "timestamp": 1798109425
     },
     {
       "title": "SpaceX confirms it imposed speed limit that cut off Ukrainian drones, two months after Musk pointed to Washington",
