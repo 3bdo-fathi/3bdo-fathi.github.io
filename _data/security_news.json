@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-30 13:27 UTC",
+  "last_updated": "2026-12-30 23:42 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,150 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+      "link": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "AI Security",
+      "desc": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web ...",
+      "date": "Dec 30, 2026",
+      "iso_date": "2026-12-30T17:47:28-05:00",
+      "timestamp": 1798670848
+    },
+    {
+      "title": "Intelligence and security agencies specify four cryptologic algorithms that need attention now",
+      "link": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Cyber Intelligence",
+      "desc": "The NSA and several other agencies took an extra step in trying to warn about specific vulnerable cryptologic algorithms, saying organizations should replace four for higher-security, pos...",
+      "date": "Dec 30, 2026",
+      "iso_date": "2026-12-30T22:00:00+00:00",
+      "timestamp": 1798668000
+    },
+    {
+      "title": "Snap to pay $350 million and make sweeping changes in deal over child safety harms",
+      "link": "https://therecord.media/snapchat-state-attorney-generals-lawsuit-proposed-settlement",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Cyber Intelligence",
+      "desc": "A proposed settlement with dozens of state attorneys general includes significant changes to how Snapchat will treat minors.",
+      "date": "Dec 30, 2026",
+      "iso_date": "2026-12-30T20:52:00+00:00",
+      "timestamp": 1798663920
+    },
+    {
+      "title": "Rhode Island cancels New Year court dates after cyberattack",
+      "link": "https://therecord.media/rhode-island-cancels-court-dates-after-incident",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Zero-Day / Exploit",
+      "desc": "The Rhode Island Judiciary said the incident began on Sunday, December 27 and forced the court’s Chief Justice to issue an executive order suspending court dates until January 6.",
+      "date": "Dec 30, 2026",
+      "iso_date": "2026-12-30T19:55:00+00:00",
+      "timestamp": 1798660500
+    },
+    {
+      "title": "Singapore grapples with wave of cyberattacks as HIV treatment provider discloses ransom demand",
+      "link": "https://therecord.media/singapore-cyberattacks-hiv-ai",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Data Breach",
+      "desc": "A Singapore nonprofit providing HIV prevention and treatment said it received a ransom demand from a hacker claiming to have breached its testing registration system, the latest in a stri...",
+      "date": "Dec 30, 2026",
+      "iso_date": "2026-12-30T18:30:00+00:00",
+      "timestamp": 1798655400
+    },
+    {
+      "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
+      "link": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
+      "source": "SecurityWeek",
+      "source_code": "SecurityWeek",
+      "badge_class": "src-secweek",
+      "tag": "Zero-Day / Exploit",
+      "desc": "The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog. The post CISA Urges Immediate Patching of Seven Explo...",
+      "date": "Dec 30, 2026",
+      "iso_date": "2026-12-30T17:34:33+00:00",
+      "timestamp": 1798652073
+    },
+    {
+      "title": "Princess Cruises phishing emails use real customer booking data",
+      "link": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "AI Security",
+      "desc": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card inf...",
+      "date": "Dec 30, 2026",
+      "iso_date": "2026-12-30T11:31:42-05:00",
+      "timestamp": 1798648302
+    },
+    {
+      "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+      "link": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Malware",
+      "desc": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes. [...]",
+      "date": "Dec 30, 2026",
+      "iso_date": "2026-12-30T10:26:18-05:00",
+      "timestamp": 1798644378
+    },
+    {
+      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "link": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Zero-Day / Exploit",
+      "desc": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The act...",
+      "date": "Dec 30, 2026",
+      "iso_date": "2026-12-30T20:48:58+05:30",
+      "timestamp": 1798643938
+    },
+    {
+      "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+      "link": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Zero-Day / Exploit",
+      "desc": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. Th...",
+      "date": "Dec 30, 2026",
+      "iso_date": "2026-12-30T20:37:26+05:30",
+      "timestamp": 1798643246
+    },
+    {
+      "title": "Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates",
+      "link": "https://www.darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "Cyber Intelligence",
+      "desc": "The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week.",
+      "date": "Dec 30, 2026",
+      "iso_date": "2026-12-30T14:00:00+00:00",
+      "timestamp": 1798639200
+    },
+    {
+      "title": "Apache Software Foundation discloses breach, resets credentials",
+      "link": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to internal systems and backups in an early December incident. [...]",
+      "date": "Dec 30, 2026",
+      "iso_date": "2026-12-30T08:58:29-05:00",
+      "timestamp": 1798639109
+    },
     {
       "title": "Slovakia confirms cyberattack on government systems",
       "link": "https://therecord.media/slovakia-cyberattack-government-office",
@@ -37,18 +181,6 @@
       "timestamp": 1798636218
     },
     {
-      "title": "AI agents breached dozens of systems in Uzbekistan hacking campaign",
-      "link": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "Data Breach",
-      "desc": "A hacker used autonomous artificial intelligence to scan Uzbekistan’s internet infrastructure and reportedly gained access to dozens of systems in approximately 16 hours, according to new...",
-      "date": "Dec 30, 2026",
-      "iso_date": "2026-12-30T13:00:00+00:00",
-      "timestamp": 1798635600
-    },
-    {
       "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
       "link": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
       "source": "BleepingComputer",
@@ -59,6 +191,18 @@
       "date": "Dec 30, 2026",
       "iso_date": "2026-12-30T07:51:52-05:00",
       "timestamp": 1798635112
+    },
+    {
+      "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
+      "link": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Alerts",
+      "source_code": "CISA",
+      "badge_class": "src-cisa",
+      "tag": "Zero-Day / Exploit",
+      "desc": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Requ...",
+      "date": "Dec 30, 2026",
+      "iso_date": "2026-12-30T12:00:00+00:00",
+      "timestamp": 1798632000
     },
     {
       "title": "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions",
@@ -205,54 +349,6 @@
       "timestamp": 1798586241
     },
     {
-      "title": "Wyoming latest state to declare state of emergency after series of cyber intrusions",
-      "link": "https://therecord.media/wyoming-state-government-cyberattacks",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "AI Security",
-      "desc": "The director of Wyoming's Department of Enterprise Technology Service said the state had “experienced a series of separate, similarly styled cyberattacks targeting state websites and infr...",
-      "date": "Dec 29, 2026",
-      "iso_date": "2026-12-29T21:19:00+00:00",
-      "timestamp": 1798579140
-    },
-    {
-      "title": "PaperCut patches seven flaws exploited in zero-day attacks",
-      "link": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers. [...",
-      "date": "Dec 29, 2026",
-      "iso_date": "2026-12-29T15:36:45-05:00",
-      "timestamp": 1798576605
-    },
-    {
-      "title": "Sony notifies players their data may be used for AI training, months after changing privacy policy",
-      "link": "https://therecord.media/playstation-privacy-policy-ai",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "AI Security",
-      "desc": "Sony quietly changed its privacy policy in September to state that it can use PlayStation customers’ personal data to train artificial intelligence.",
-      "date": "Dec 29, 2026",
-      "iso_date": "2026-12-29T19:45:00+00:00",
-      "timestamp": 1798573500
-    },
-    {
-      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
-      "link": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication. [...]",
-      "date": "Dec 29, 2026",
-      "iso_date": "2026-12-29T14:17:32-05:00",
-      "timestamp": 1798571852
-    },
-    {
       "title": "Google Working to Identify Hacker Who Stole Gemini AI Code",
       "link": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
       "source": "SecurityWeek",
@@ -265,30 +361,6 @@
       "timestamp": 1798567108
     },
     {
-      "title": "Two Vienna students hacked a Starlink dish, netting $100,000 SpaceX bounty",
-      "link": "https://therecord.media/starlink-hack-vienna-students",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "Cyber Intelligence",
-      "desc": "Two university students in Vienna who bought second-hand Starlink dishes found a way to seize control of one of the satellite terminals’ operating systems, earning a $100,000 bug bounty f...",
-      "date": "Dec 29, 2026",
-      "iso_date": "2026-12-29T16:45:00+00:00",
-      "timestamp": 1798562700
-    },
-    {
-      "title": "Wyoming declares state of emergency after flood of cyberattacks",
-      "link": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Cyber Intelligence",
-      "desc": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month. [...]",
-      "date": "Dec 29, 2026",
-      "iso_date": "2026-12-29T11:32:43-05:00",
-      "timestamp": 1798561963
-    },
-    {
       "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
       "link": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
       "source": "The Hacker News",
@@ -299,78 +371,6 @@
       "date": "Dec 29, 2026",
       "iso_date": "2026-12-29T21:41:48+05:30",
       "timestamp": 1798560708
-    },
-    {
-      "title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
-      "link": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "AI Security",
-      "desc": "Anthropic on Tuesday said it has removed an \"intrusive module\" that was quietly slipped into the Claude Desktop app, and that it plans to remove similar code from its Android and iOS apps...",
-      "date": "Dec 29, 2026",
-      "iso_date": "2026-12-29T21:41:45+05:30",
-      "timestamp": 1798560705
-    },
-    {
-      "title": "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough",
-      "link": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Customers of the German hosting provider netcup must switch their virtual servers off and back on to apply a fix for a high-severity flaw in QEMU, the virtualization software running unde...",
-      "date": "Dec 29, 2026",
-      "iso_date": "2026-12-29T21:37:53+05:30",
-      "timestamp": 1798560473
-    },
-    {
-      "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
-      "link": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Data Breach",
-      "desc": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models. [...]",
-      "date": "Dec 29, 2026",
-      "iso_date": "2026-12-29T10:00:16-05:00",
-      "timestamp": 1798556416
-    },
-    {
-      "title": "3 AI Adoption Risks That Can Be Corrected — If You Act Now",
-      "link": "https://www.darkreading.com/cybersecurity-operations/ai-adoption-risks-corrected-act-now",
-      "source": "Dark Reading",
-      "source_code": "DarkReading",
-      "badge_class": "src-darkreading",
-      "tag": "AI Security",
-      "desc": "Rapid deployment of AI has expanded enterprise attack surfaces with insecure MCP servers, over-privileged agents, and other issues that threat actors are all too eager to weaponize.",
-      "date": "Dec 29, 2026",
-      "iso_date": "2026-12-29T14:30:00+00:00",
-      "timestamp": 1798554600
-    },
-    {
-      "title": "Panic, Prepare & Nothing Happens: The Paradox of Crisis Prevention",
-      "link": "https://www.darkreading.com/cyber-risk/panic-prepare-nothing-paradox-crisis-prevention",
-      "source": "Dark Reading",
-      "source_code": "DarkReading",
-      "badge_class": "src-darkreading",
-      "tag": "AI Security",
-      "desc": "Y2K’s real lesson was not that nothing failed, but that early action kept failure contained. The post-quantum transition now calls for that same discipline.",
-      "date": "Dec 29, 2026",
-      "iso_date": "2026-12-29T14:00:00+00:00",
-      "timestamp": 1798552800
-    },
-    {
-      "title": "CISO Conversations: James Blake, CISO of CISOs",
-      "link": "https://www.securityweek.com/ciso-conversations-james-blake-ciso-of-cisos/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "Cyber Intelligence",
-      "desc": "James Blake is a British – one could say ‘very British’ – cybersecurity expert. The post CISO Conversations: James Blake, CISO of CISOs appeared first on SecurityWeek.",
-      "date": "Dec 29, 2026",
-      "iso_date": "2026-12-29T13:02:30+00:00",
-      "timestamp": 1798549350
     }
   ]
 }
