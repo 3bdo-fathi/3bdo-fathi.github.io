@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-30 23:42 UTC",
+  "last_updated": "2026-12-31 04:29 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,42 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+      "link": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "AI Security",
+      "desc": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digita...",
+      "date": "Dec 31, 2026",
+      "iso_date": "2026-12-31T07:47:50+05:30",
+      "timestamp": 1798683470
+    },
+    {
+      "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+      "link": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Cyber Intelligence",
+      "desc": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records...",
+      "date": "Dec 31, 2026",
+      "iso_date": "2026-12-31T06:48:44+05:30",
+      "timestamp": 1798679924
+    },
+    {
+      "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+      "link": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "AI Security",
+      "desc": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity invol...",
+      "date": "Dec 31, 2026",
+      "iso_date": "2026-12-31T06:44:13+05:30",
+      "timestamp": 1798679653
+    },
     {
       "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
       "link": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
@@ -313,18 +349,6 @@
       "timestamp": 1798607925
     },
     {
-      "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
-      "link": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Data Breach",
-      "desc": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last wee...",
-      "date": "Dec 30, 2026",
-      "iso_date": "2026-12-30T08:08:42+05:30",
-      "timestamp": 1798598322
-    },
-    {
       "title": "Why One-Size-Fits-All AI Governance Fails in APAC",
       "link": "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac",
       "source": "Dark Reading",
@@ -347,30 +371,6 @@
       "date": "Dec 29, 2026",
       "iso_date": "2026-12-29T23:17:21+00:00",
       "timestamp": 1798586241
-    },
-    {
-      "title": "Google Working to Identify Hacker Who Stole Gemini AI Code",
-      "link": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "Cloud Security",
-      "desc": "A hacker broke into a Google cloud testing environment and took code from two widely available Gemini 4 models. The post Google Working to Identify Hacker Who Stole Gemini AI Code appeare...",
-      "date": "Dec 29, 2026",
-      "iso_date": "2026-12-29T17:58:28+00:00",
-      "timestamp": 1798567108
-    },
-    {
-      "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
-      "link": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon cod...",
-      "date": "Dec 29, 2026",
-      "iso_date": "2026-12-29T21:41:48+05:30",
-      "timestamp": 1798560708
     }
   ]
 }
