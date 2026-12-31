@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-31 13:43 UTC",
+  "last_updated": "2026-12-31 22:58 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -13,6 +13,114 @@
   ],
   "news": [
     {
+      "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+      "link": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "AI Security",
+      "desc": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artific...",
+      "date": "Dec 31, 2026",
+      "iso_date": "2026-12-31T15:56:54-05:00",
+      "timestamp": 1798750614
+    },
+    {
+      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+      "link": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
+      "date": "Dec 31, 2026",
+      "iso_date": "2026-12-31T11:14:11-05:00",
+      "timestamp": 1798733651
+    },
+    {
+      "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+      "link": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
+      "date": "Dec 31, 2026",
+      "iso_date": "2026-12-31T10:49:47-05:00",
+      "timestamp": 1798732187
+    },
+    {
+      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+      "link": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Zero-Day / Exploit",
+      "desc": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to t...",
+      "date": "Dec 31, 2026",
+      "iso_date": "2026-12-31T20:47:26+05:30",
+      "timestamp": 1798730246
+    },
+    {
+      "title": "Zoho confirms data breach after hackers compromise employee accounts",
+      "link": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+      "source": "BleepingComputer",
+      "source_code": "Bleeping",
+      "badge_class": "src-bleeping",
+      "tag": "Data Breach",
+      "desc": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack. [...]",
+      "date": "Dec 31, 2026",
+      "iso_date": "2026-12-31T09:45:30-05:00",
+      "timestamp": 1798728330
+    },
+    {
+      "title": "Italian luxury brand Brunello Cucinelli confirms data theft, ransom demand",
+      "link": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Ransomware",
+      "desc": "The company said it received the demand on December 30 and was investigating whether the attack was linked to a breach disclosed earlier this month, when a ransomware group claimed to hav...",
+      "date": "Dec 31, 2026",
+      "iso_date": "2026-12-31T14:37:00+00:00",
+      "timestamp": 1798727820
+    },
+    {
+      "title": "Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security",
+      "link": "https://www.darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "AI Security",
+      "desc": "Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security",
+      "date": "Dec 31, 2026",
+      "iso_date": "2026-12-31T14:30:54+00:00",
+      "timestamp": 1798727454
+    },
+    {
+      "title": "France pulls the plug on state websites amid ‘unprecedented’ hacks",
+      "link": "https://therecord.media/france-cyberattacks-website-offline",
+      "source": "The Record",
+      "source_code": "TheRecord",
+      "badge_class": "src-record",
+      "tag": "Cyber Intelligence",
+      "desc": "The French government took its tax website offline and suspended driver’s license applications following a cyber intrusion, with Prime Minister Sébastien Lecornu warning that an unprecede...",
+      "date": "Dec 31, 2026",
+      "iso_date": "2026-12-31T14:15:00+00:00",
+      "timestamp": 1798726500
+    },
+    {
+      "title": "The Good News: Cybersecurity's Bright Spots in 2026",
+      "link": "https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026",
+      "source": "Dark Reading",
+      "source_code": "DarkReading",
+      "badge_class": "src-darkreading",
+      "tag": "AI Security",
+      "desc": "Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year.",
+      "date": "Dec 31, 2026",
+      "iso_date": "2026-12-31T14:00:00+00:00",
+      "timestamp": 1798725600
+    },
+    {
       "title": "Spanish soccer federation hit by cyberattack ahead of winter transfer window",
       "link": "https://therecord.media/spain-football-rfef-cyberattack",
       "source": "The Record",
@@ -23,6 +131,18 @@
       "date": "Dec 31, 2026",
       "iso_date": "2026-12-31T13:15:00+00:00",
       "timestamp": 1798722900
+    },
+    {
+      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+      "link": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "source": "CISA Alerts",
+      "source_code": "CISA",
+      "badge_class": "src-cisa",
+      "tag": "Zero-Day / Exploit",
+      "desc": "CISA has added one new vulnerability to its&nbsp;Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-160777 Halo Service Solutions HaloPSA Au...",
+      "date": "Dec 31, 2026",
+      "iso_date": "2026-12-31T12:00:00+00:00",
+      "timestamp": 1798718400
     },
     {
       "title": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
@@ -205,30 +325,6 @@
       "timestamp": 1798668000
     },
     {
-      "title": "Snap to pay $350 million and make sweeping changes in deal over child safety harms",
-      "link": "https://therecord.media/snapchat-state-attorney-generals-lawsuit-proposed-settlement",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "Cyber Intelligence",
-      "desc": "A proposed settlement with dozens of state attorneys general includes significant changes to how Snapchat will treat minors.",
-      "date": "Dec 30, 2026",
-      "iso_date": "2026-12-30T20:52:00+00:00",
-      "timestamp": 1798663920
-    },
-    {
-      "title": "Rhode Island cancels New Year court dates after cyberattack",
-      "link": "https://therecord.media/rhode-island-cancels-court-dates-after-incident",
-      "source": "The Record",
-      "source_code": "TheRecord",
-      "badge_class": "src-record",
-      "tag": "Zero-Day / Exploit",
-      "desc": "The Rhode Island Judiciary said the incident began on Sunday, December 27 and forced the court’s Chief Justice to issue an executive order suspending court dates until January 6.",
-      "date": "Dec 30, 2026",
-      "iso_date": "2026-12-30T19:55:00+00:00",
-      "timestamp": 1798660500
-    },
-    {
       "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
       "link": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
       "source": "SecurityWeek",
@@ -265,18 +361,6 @@
       "timestamp": 1798644378
     },
     {
-      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
-      "link": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "Zero-Day / Exploit",
-      "desc": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The act...",
-      "date": "Dec 30, 2026",
-      "iso_date": "2026-12-30T20:48:58+05:30",
-      "timestamp": 1798643938
-    },
-    {
       "title": "Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates",
       "link": "https://www.darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation",
       "source": "Dark Reading",
@@ -287,90 +371,6 @@
       "date": "Dec 30, 2026",
       "iso_date": "2026-12-30T14:00:00+00:00",
       "timestamp": 1798639200
-    },
-    {
-      "title": "Apache Software Foundation discloses breach, resets credentials",
-      "link": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Data Breach",
-      "desc": "The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to internal systems and backups in an early December incident. [...]",
-      "date": "Dec 30, 2026",
-      "iso_date": "2026-12-30T08:58:29-05:00",
-      "timestamp": 1798639109
-    },
-    {
-      "title": "Webinar: Why protecting passwords is no longer enough",
-      "link": "https://www.bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Cyber Intelligence",
-      "desc": "Attackers don't always need to steal passwords to compromise corporate accounts. Join BleepingComputer and Nord Security for a live webinar exploring browser-based attacks and the securit...",
-      "date": "Dec 30, 2026",
-      "iso_date": "2026-12-30T08:10:18-05:00",
-      "timestamp": 1798636218
-    },
-    {
-      "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
-      "link": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Zero-Day / Exploit",
-      "desc": "A 26-year-old local privilege escalation flaw in the GNU C Library (glibc) allows unprivileged local attackers to gain root on default installations of major Linux distributions. [...]",
-      "date": "Dec 30, 2026",
-      "iso_date": "2026-12-30T07:51:52-05:00",
-      "timestamp": 1798635112
-    },
-    {
-      "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
-      "link": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
-      "source": "CISA Alerts",
-      "source_code": "CISA",
-      "badge_class": "src-cisa",
-      "tag": "Zero-Day / Exploit",
-      "desc": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Requ...",
-      "date": "Dec 30, 2026",
-      "iso_date": "2026-12-30T12:00:00+00:00",
-      "timestamp": 1798632000
-    },
-    {
-      "title": "Coinbase says Christmas Day hack didn't affect customer funds",
-      "link": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
-      "source": "BleepingComputer",
-      "source_code": "Bleeping",
-      "badge_class": "src-bleeping",
-      "tag": "Cyber Intelligence",
-      "desc": "Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers behind a crypto theft incident on Christmas Day didn't steal any customer funds. [...]",
-      "date": "Dec 30, 2026",
-      "iso_date": "2026-12-30T04:16:32-05:00",
-      "timestamp": 1798622192
-    },
-    {
-      "title": "Oscar Health Data Breaches Impact 8.1 Million People",
-      "link": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/",
-      "source": "SecurityWeek",
-      "source_code": "SecurityWeek",
-      "badge_class": "src-secweek",
-      "tag": "Data Breach",
-      "desc": "Contact information, Social Security numbers, and health insurance details were stolen in three separate incidents. The post Oscar Health Data Breaches Impact 8.1 Million People appeared ...",
-      "date": "Dec 30, 2026",
-      "iso_date": "2026-12-30T09:06:43+00:00",
-      "timestamp": 1798621603
-    },
-    {
-      "title": "Why One-Size-Fits-All AI Governance Fails in APAC",
-      "link": "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac",
-      "source": "Dark Reading",
-      "source_code": "DarkReading",
-      "badge_class": "src-darkreading",
-      "tag": "AI Security",
-      "desc": "Global AI strategies often fall short in the Asia-Pacific region. In this video Q&A, IQSIGHT's Sudhir Tiku explains why localized governance, edge AI, and data sovereignty matter, and how...",
-      "date": "Dec 30, 2026",
-      "iso_date": "2026-12-30T02:00:00+00:00",
-      "timestamp": 1798596000
     }
   ]
 }
