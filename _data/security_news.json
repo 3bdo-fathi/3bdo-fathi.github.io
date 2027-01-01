@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-31 22:58 UTC",
+  "last_updated": "2027-01-01 04:45 UTC",
   "total_count": 30,
   "sources": [
     "The Hacker News",
@@ -12,6 +12,18 @@
     "CISA Alerts"
   ],
   "news": [
+    {
+      "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+      "link": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+      "source": "The Hacker News",
+      "source_code": "THN",
+      "badge_class": "src-thn",
+      "tag": "Ransomware",
+      "desc": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason...",
+      "date": "Jan 01, 2027",
+      "iso_date": "2027-01-01T07:33:26+05:30",
+      "timestamp": 1798769006
+    },
     {
       "title": "Virginia declares state of emergency over escalating AI cyberattacks",
       "link": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
@@ -287,18 +299,6 @@
       "date": "Dec 31, 2026",
       "iso_date": "2026-12-31T06:48:44+05:30",
       "timestamp": 1798679924
-    },
-    {
-      "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
-      "link": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
-      "source": "The Hacker News",
-      "source_code": "THN",
-      "badge_class": "src-thn",
-      "tag": "AI Security",
-      "desc": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity invol...",
-      "date": "Dec 31, 2026",
-      "iso_date": "2026-12-31T06:44:13+05:30",
-      "timestamp": 1798679653
     },
     {
       "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
