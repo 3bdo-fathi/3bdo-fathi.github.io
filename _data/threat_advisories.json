@@ -1,13 +1,30 @@
 {
-  "catalog_version": "2027.01.01",
+  "catalog_version": "2027.01.02",
   "total_catalog_count": 24,
-  "last_updated": "2027-01-01 23:03 UTC",
+  "last_updated": "2027-01-02 04:13 UTC",
   "sources": [
     "CISA KEV (Actively Exploited)",
     "GitHub Advisory Database (GHSA Criticals)",
     "NIST NVD"
   ],
   "advisories": [
+    {
+      "id": "CVE-2026-163802",
+      "source": "GitHub GHSA",
+      "source_code": "GHSA",
+      "vendor": "OpenSource",
+      "product": "Package",
+      "name": "A vulnerability has been found in D-Link DCS-932L 1.14.04. This impacts the function...",
+      "desc": "A vulnerability has been found in D-Link DCS-932L 1.14.04. This impacts the function...",
+      "date": "Jan 02, 2027",
+      "raw_date": "2027-01-02",
+      "tag": "Critical RCE",
+      "severity": "HIGH",
+      "score": "CVSS 9.8",
+      "trend": "▲ SURGE",
+      "trend_class": "trend-warning",
+      "link": "https://github.com/advisories/GHSA-p563-pq56-fvjc"
+    },
     {
       "id": "CVE-2026-156503",
       "source": "GitHub GHSA",
@@ -194,23 +211,6 @@
       "trend": "▲ SURGE",
       "trend_class": "trend-warning",
       "link": "https://github.com/advisories/GHSA-9wjh-5mf7-gw4j"
-    },
-    {
-      "id": "CVE-2026-160013",
-      "source": "GitHub GHSA",
-      "source_code": "GHSA",
-      "vendor": "OpenSource",
-      "product": "Package",
-      "name": "Improper Control of Generation of Code ('Code Injection') vulnerability in Wasiliy Strecker...",
-      "desc": "Improper Control of Generation of Code ('Code Injection') vulnerability in Wasiliy Strecker...",
-      "date": "Jan 01, 2027",
-      "raw_date": "2027-01-01",
-      "tag": "Command Injection",
-      "severity": "HIGH",
-      "score": "CVSS 9.8",
-      "trend": "▲ SURGE",
-      "trend_class": "trend-warning",
-      "link": "https://github.com/advisories/GHSA-wvpp-wc26-5ffw"
     },
     {
       "id": "CVE-2026-160777",
